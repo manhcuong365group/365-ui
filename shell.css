@@ -136,7 +136,8 @@
   background: var(--shell-surface);
   border-bottom: 2px solid var(--shell-accent);
 }
-@media (min-width: 768px) { .ui-appbar { flex-wrap: nowrap; padding: 6px 16px; gap: 12px; } }
+@media (min-width: 768px) { .ui-appbar { padding: 6px 16px; gap: 12px; } }
+@media (min-width: 1024px) { .ui-appbar { flex-wrap: nowrap; } }
 @media (min-width: 1024px) { .ui-appbar { padding: 6px 24px; } }
 .ui-appbar-title { min-width: 0; flex: 0 1 auto; margin: 0; font-size: 17px; font-weight: 600; color: var(--shell-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-appbar-actions { margin-left: auto; display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
@@ -151,7 +152,7 @@
   order: 99; flex: 1 1 100%; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px;
   border: 1px solid var(--shell-border); border-radius: 10px; background: var(--shell-surface); color: var(--shell-muted);
 }
-@media (min-width: 768px) { .ui-search { order: 0; flex: 0 1 26rem; margin-left: auto; } .ui-search + .ui-appbar-actions { margin-left: 0; } }
+@media (min-width: 1024px) { .ui-search { order: 0; flex: 0 1 26rem; margin-left: auto; } .ui-search + .ui-appbar-actions { margin-left: 0; } }
 .ui-search { min-width: 0; }
 .ui-search input { min-width: 0; flex: 1 1 0%; border: 0; outline: 0; background: transparent; font: inherit; font-size: 14px; color: var(--shell-fg); }
 .ui-kbd { flex-shrink: 0; border: 1px solid var(--shell-border); border-radius: 6px; padding: 0 6px; font-size: 12px; color: var(--shell-muted); }
