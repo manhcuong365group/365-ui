@@ -12,40 +12,40 @@ main{max-width:1200px;margin:0 auto;padding:24px 16px;display:grid;gap:24px}h2.s
 </style></head><body><main>
 <!-- Mỗi khối dưới đây là mẫu chuẩn; app Next dùng component React mỏng ánh xạ đúng lớp này, Laravel dùng Blade partial. -->
 <h2 class="sec">PageHeader</h2>
-<header class="ui-page-header"><div><h1 class="ui-page-title">Dịch vụ – Bán hàng</h1><p class="ui-page-desc">Một danh sách chung cho đơn dịch vụ và đơn bán hàng.</p></div>
-<div class="ui-page-actions"><button class="ui-btn">+ Đơn bán hàng</button><button class="ui-btn" data-variant="primary">+ Đơn dịch vụ</button></div></header>
+<header class="kit-page-header"><div><h1 class="kit-page-title">Dịch vụ – Bán hàng</h1><p class="kit-page-desc">Một danh sách chung cho đơn dịch vụ và đơn bán hàng.</p></div>
+<div class="kit-page-actions"><button class="kit-btn">+ Đơn bán hàng</button><button class="kit-btn" data-variant="primary">+ Đơn dịch vụ</button></div></header>
 
 <h2 class="sec">Stat / KPI</h2>
-<section class="ui-stat-grid" aria-label="Số liệu">
-<div class="ui-stat"><span class="ui-stat-head"><span class="ui-stat-icon" data-tone="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3h18v18H3z"/></svg></span><span class="ui-stat-label">Đơn trong danh sách</span></span><span class="ui-stat-value">128</span></div>
-<div class="ui-stat"><span class="ui-stat-head"><span class="ui-stat-icon" data-tone="warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/></svg></span><span class="ui-stat-label">Đang thực hiện</span></span><span class="ui-stat-value">12</span><span class="ui-stat-hint">3 quá hạn</span></div>
-<a class="ui-stat" href="#" aria-current="page"><span class="ui-stat-head"><span class="ui-stat-icon" data-tone="danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18M3 12h18"/></svg></span><span class="ui-stat-label">Còn công nợ</span></span><span class="ui-stat-value">4</span></a>
-<div class="ui-stat"><span class="ui-stat-head"><span class="ui-stat-icon" data-tone="success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5 9-10"/></svg></span><span class="ui-stat-label">Hoàn thành</span></span><span class="ui-stat-value">96</span></div></section>
+<section class="kit-stat-grid" aria-label="Số liệu">
+<div class="kit-stat"><span class="kit-stat-head"><span class="kit-stat-icon" data-tone="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3h18v18H3z"/></svg></span><span class="kit-stat-label">Đơn trong danh sách</span></span><span class="kit-stat-value">128</span></div>
+<div class="kit-stat"><span class="kit-stat-head"><span class="kit-stat-icon" data-tone="warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/></svg></span><span class="kit-stat-label">Đang thực hiện</span></span><span class="kit-stat-value">12</span><span class="kit-stat-hint">3 quá hạn</span></div>
+<a class="kit-stat" href="#" aria-current="page"><span class="kit-stat-head"><span class="kit-stat-icon" data-tone="danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18M3 12h18"/></svg></span><span class="kit-stat-label">Còn công nợ</span></span><span class="kit-stat-value">4</span></a>
+<div class="kit-stat"><span class="kit-stat-head"><span class="kit-stat-icon" data-tone="success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5 9-10"/></svg></span><span class="kit-stat-label">Hoàn thành</span></span><span class="kit-stat-value">96</span></div></section>
 
 <h2 class="sec">Tabs / Segmented</h2>
 <div class="row"><nav class="ui-tabs"><a class="ui-tab" aria-current="page" href="#">Tất cả</a><a class="ui-tab" href="#">Dịch vụ</a><a class="ui-tab" href="#">Bán hàng</a></nav></div>
 
 <h2 class="sec">Toolbar + Form (Input / Select / Date / Checkbox, hint, error)</h2>
-<form class="ui-card ui-toolbar"><label class="ui-field">Tìm<input class="ui-input" placeholder="Mã đơn, SĐT"></label>
-<label class="ui-field">Trạng thái<select class="ui-input"><option>Tất cả</option></select></label>
-<label class="ui-field">Từ ngày<input class="ui-input" type="date"></label>
-<label class="ui-check"><input type="checkbox">Còn công nợ</label><button class="ui-btn" data-variant="primary">Lọc</button></form>
-<section class="ui-card ui-form-section"><h2>Thông tin khách</h2>
-<label class="ui-field">Số điện thoại<input class="ui-input" aria-invalid="true" value="09"><span class="ui-error">Số điện thoại chưa đủ 10 số.</span></label>
-<label class="ui-field">Ghi chú<textarea class="ui-input"></textarea><span class="ui-hint">Không bắt buộc.</span></label></section>
+<form class="kit-card kit-toolbar"><label class="kit-field">Tìm<input class="kit-input" placeholder="Mã đơn, SĐT"></label>
+<label class="kit-field">Trạng thái<select class="kit-input"><option>Tất cả</option></select></label>
+<label class="kit-field">Từ ngày<input class="kit-input" type="date"></label>
+<label class="kit-check"><input type="checkbox">Còn công nợ</label><button class="kit-btn" data-variant="primary">Lọc</button></form>
+<section class="kit-card kit-form-section"><h2>Thông tin khách</h2>
+<label class="kit-field">Số điện thoại<input class="kit-input" aria-invalid="true" value="09"><span class="kit-error">Số điện thoại chưa đủ 10 số.</span></label>
+<label class="kit-field">Ghi chú<textarea class="kit-input"></textarea><span class="kit-hint">Không bắt buộc.</span></label></section>
 
 <h2 class="sec">Table + Badge + Pagination</h2>
-<div class="ui-table-wrap"><table class="ui-table"><thead><tr><th>Mã</th><th>Khách</th><th>Trạng thái</th><th class="num">Tổng tiền</th></tr></thead>
-<tbody><tr><td>DV-0012</td><td>Nguyễn Văn A</td><td><span class="ui-badge" data-tone="success">Hoàn thành</span></td><td class="num">12.500.000</td></tr>
-<tr><td>DV-0013</td><td>Trần Thị B</td><td><span class="ui-badge" data-tone="warning">Đang làm</span></td><td class="num">3.200.000</td></tr>
-<tr><td>DV-0014</td><td>Lê C</td><td><span class="ui-badge">Nháp</span></td><td class="num">0</td></tr></tbody></table></div>
-<nav class="ui-pagination" aria-label="Phân trang"><span>1–20 / 128</span><span class="row"><a class="ui-btn" href="#">Trước</a><a class="ui-btn" href="#">Sau</a></span></nav>
+<div class="kit-table-wrap"><table class="kit-table"><thead><tr><th>Mã</th><th>Khách</th><th>Trạng thái</th><th class="num">Tổng tiền</th></tr></thead>
+<tbody><tr><td>DV-0012</td><td>Nguyễn Văn A</td><td><span class="kit-badge" data-tone="success">Hoàn thành</span></td><td class="num">12.500.000</td></tr>
+<tr><td>DV-0013</td><td>Trần Thị B</td><td><span class="kit-badge" data-tone="warning">Đang làm</span></td><td class="num">3.200.000</td></tr>
+<tr><td>DV-0014</td><td>Lê C</td><td><span class="kit-badge">Nháp</span></td><td class="num">0</td></tr></tbody></table></div>
+<nav class="kit-pagination" aria-label="Phân trang"><span>1–20 / 128</span><span class="row"><a class="kit-btn" href="#">Trước</a><a class="kit-btn" href="#">Sau</a></span></nav>
 
 <h2 class="sec">Empty state</h2>
-<div class="ui-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 13l3-8h12l3 8v6H3z"/></svg><span class="ui-empty-title">Chưa có đơn nào</span><span>Tạo đơn từ báo giá hoặc nhập trực tiếp.</span><button class="ui-btn">Tạo đơn dịch vụ</button></div>
+<div class="kit-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 13l3-8h12l3 8v6H3z"/></svg><span class="kit-empty-title">Chưa có đơn nào</span><span>Tạo đơn từ báo giá hoặc nhập trực tiếp.</span><button class="kit-btn">Tạo đơn dịch vụ</button></div>
 
 <h2 class="sec">Dialog · Toast · Skeleton</h2>
-<div class="row" style="align-items:flex-start"><div class="ui-dialog" role="dialog" aria-label="Xác nhận"><h2 class="ui-dialog-title">Huỷ đơn DV-0013?</h2><p class="ui-hint">Không hoàn tác được.</p>
-<div class="ui-dialog-actions"><button class="ui-btn" data-variant="ghost">Thôi</button><button class="ui-btn" data-variant="danger">Huỷ đơn</button></div></div>
-<div style="display:grid;gap:12px;width:280px"><div class="ui-toast" role="status">Đã lưu đơn DV-0012.</div><div class="ui-skeleton" style="height:16px"></div><div class="ui-skeleton" style="height:16px;width:60%"></div></div></div>
+<div class="row" style="align-items:flex-start"><div class="kit-dialog" role="dialog" aria-label="Xác nhận"><h2 class="kit-dialog-title">Huỷ đơn DV-0013?</h2><p class="kit-hint">Không hoàn tác được.</p>
+<div class="kit-dialog-actions"><button class="kit-btn" data-variant="ghost">Thôi</button><button class="kit-btn" data-variant="danger">Huỷ đơn</button></div></div>
+<div style="display:grid;gap:12px;width:280px"><div class="kit-toast" role="status">Đã lưu đơn DV-0012.</div><div class="kit-skeleton" style="height:16px"></div><div class="kit-skeleton" style="height:16px;width:60%"></div></div></div>
 </main></body></html>
