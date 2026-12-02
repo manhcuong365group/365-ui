@@ -7,7 +7,8 @@
  */
 .ui-shell {
   --shell-accent: var(--color-primary, #0d9488);
-  --shell-accent-soft: color-mix(in srgb, var(--shell-accent) 10%, #fff);
+  --shell-accent-soft: var(--color-primary-soft, color-mix(in srgb, var(--shell-accent) 10%, #fff));
+  --shell-accent-strong: var(--color-primary-hover, var(--shell-accent));
   --shell-bg: var(--color-canvas, #f8fafc);
   --shell-nav-bg: var(--color-surface-subtle, #f8fafc);
   --shell-surface: var(--color-surface, #fff);
@@ -53,7 +54,7 @@
 .ui-sidebar-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; min-height: var(--shell-top-h); }
 .ui-brand { display: flex; min-width: 0; flex: 1 1 0%; align-items: center; gap: 10px; color: var(--shell-fg); text-decoration: none; }
 .ui-brand-mark {
-  display: grid; place-items: center; flex-shrink: 0; width: 36px; height: 36px; border-radius: 10px;
+  display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px;
   background: var(--shell-accent); color: #fff; font-weight: 800; font-size: 13px; letter-spacing: -.02em;
 }
 .ui-brand-text { min-width: 0; line-height: 1.2; }
@@ -68,7 +69,7 @@
 .ui-nav > div:first-child > .ui-nav-title { margin-top: 4px; }
 .ui-nav-item {
   position: relative; display: flex; align-items: center; gap: 10px;
-  min-height: 44px; padding: 4px 8px; border-radius: 10px;
+  min-height: 44px; padding: 4px 8px; border-radius: 8px;
   font-size: 14px; font-weight: 500; color: var(--shell-fg); text-decoration: none;
   outline: none; transition: background-color .15s ease;
 }
@@ -92,17 +93,12 @@
 
 /* Ô icon màu pastel theo nhóm (chữ -700 trên nền -100: đạt AA ≥ 4.5:1) */
 .ui-nav-tile {
-  display: inline-grid; place-items: center; flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px;
-  background: #f1f5f9; color: #334155;
+  display: inline-grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px;
+  background: var(--shell-tile, color-mix(in srgb, var(--shell-fg) 6%, transparent)); color: var(--shell-muted);
 }
-.ui-nav-tile > svg { width: 16px; height: 16px; }
-.ui-nav-tile[data-tone="sky"] { background: #e0f2fe; color: #0369a1; }
-.ui-nav-tile[data-tone="violet"] { background: #ede9fe; color: #6d28d9; }
-.ui-nav-tile[data-tone="emerald"] { background: #d1fae5; color: #047857; }
-.ui-nav-tile[data-tone="amber"] { background: #fef3c7; color: #92400e; }
-.ui-nav-tile[data-tone="orange"] { background: #ffedd5; color: #c2410c; }
-.ui-nav-tile[data-tone="rose"] { background: #ffe4e6; color: #be123c; }
-.ui-nav-tile[data-tone="slate"] { background: #e2e8f0; color: #334155; }
+/* Một kiểu icon: lucide 18px, nét 1.75 (data-tone cũ bỏ qua: ô trung tính, chỉ mục đang chọn dùng accent nhạt) */
+.ui-nav-tile > svg, .ui-iconbtn > svg { width: 18px; height: 18px; stroke-width: 1.75; flex-shrink: 0; }
+.ui-nav-item[aria-current="page"] .ui-nav-tile, .ui-nav-item[data-group-on="true"] .ui-nav-tile { background: var(--shell-accent-soft); color: var(--shell-accent-strong); }
 
 .ui-sidebar-foot { border-top: 1px solid var(--shell-border); padding: 8px 12px; }
 
@@ -134,7 +130,7 @@
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   min-height: var(--shell-top-h); padding: 6px 12px;
   background: var(--shell-surface);
-  border-bottom: 2px solid var(--shell-accent);
+  border-bottom: 1px solid var(--shell-border);
 }
 @media (min-width: 768px) { .ui-appbar { padding: 6px 16px; gap: 12px; } }
 @media (min-width: 1024px) { .ui-appbar { flex-wrap: nowrap; } }
@@ -143,14 +139,16 @@
 .ui-appbar-actions { margin-left: auto; display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 .ui-iconbtn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-shrink: 0;
-  min-width: 44px; height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; font-size: 14px; font-weight: 600;
+  min-width: 44px; height: 44px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; font-size: 14px; font-weight: 600;
   color: var(--shell-muted); cursor: pointer; text-decoration: none; font: inherit;
 }
+@media (min-width: 768px) { .ui-iconbtn { min-width: 40px; height: 40px; } .ui-search { min-height: 40px; } }
+.ui-iconbtn:disabled { opacity: .5; cursor: not-allowed; }
 .ui-iconbtn:hover { background: var(--shell-hover); color: var(--shell-fg); }
 .ui-iconbtn:focus-visible, .ui-search:focus-within { outline: 2px solid var(--shell-accent); outline-offset: 1px; }
 .ui-search {
   order: 99; flex: 1 1 100%; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px;
-  border: 1px solid var(--shell-border); border-radius: 10px; background: var(--shell-surface); color: var(--shell-muted);
+  border: 1px solid var(--shell-border); border-radius: 8px; background: var(--shell-surface); color: var(--shell-muted);
 }
 @media (min-width: 1024px) { .ui-search { order: 0; flex: 0 1 26rem; margin-left: auto; } .ui-search + .ui-appbar-actions { margin-left: 0; } }
 .ui-search { min-width: 0; }
@@ -159,7 +157,7 @@
 @media (max-width: 1023px) { .ui-kbd { display: none; } }
 .ui-appbar-avatar {
   display: grid; place-items: center; width: 32px; height: 32px; border-radius: 999px;
-  background: var(--shell-accent); color: #fff; font-size: 13px; font-weight: 700;
+  background: var(--shell-accent-soft); color: var(--shell-accent-strong); font-size: 13px; font-weight: 600;
 }
 
 /* Thanh công cụ đầu nội dung (phạm vi, chế độ xem…) */
