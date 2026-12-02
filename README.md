@@ -89,3 +89,6 @@ Sidebar nhóm + ô icon màu pastel + thu gọn thành thanh icon, header gọn 
 - Trạng thái thu gọn: cookie `ui_sidebar=collapsed`, server render `data-sidebar` trên `.ui-shell` → không nháy.
 - React (Next.js): component mỏng trong app dùng các lớp này (mẫu: Cửa hàng 365 `src/components/shell`). Laravel/HTML: `docs/shell.html` + `shell.js`.
 - Ô icon: `.ui-nav-tile[data-tone=sky|violet|emerald|amber|orange|rose|slate]`, đạt AA.
+
+## UI kit nội dung trang (0.15.0)
+`@import "@365/ui/kit.css";` — PageHeader, Card, Toolbar, Button, Stat/KPI (một kiểu, tông là chấm nhỏ), Badge, Table, Form (input/select/date/checkbox/hint/error), Empty, Pagination, Dialog, Toast, Skeleton. Mẫu: docs/ui-kit.html.

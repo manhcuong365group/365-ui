@@ -1,0 +1,97 @@
+/*
+ * @365/ui — UI KIT nội dung trang (0.15.0). File riêng, lớp tiền tố ui-, dùng token --color-* của app
+ * (primary, primary-soft, primary-hover, accent, accent-border, fg, fg-muted, border, border-strong, surface, surface-subtle,
+ *  success/warning/danger/info + -soft). Khoảng cách 4/8/12/16/24/32, chữ >= 13px, nút 40 (44 dưới 768px), bo 8/12.
+ * Mẫu đầy đủ: docs/ui-kit.html. Áp: @import "@365/ui/kit.css";
+ */
+:root { --ui-r: 8px; --ui-r-card: 12px; --ui-h: 44px; --ui-shadow: 0 1px 2px rgb(24 24 27 / 6%); }
+@media (min-width: 768px) { :root { --ui-h: 40px; } }
+
+/* PageHeader */
+.ui-page-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 16px; }
+.ui-page-title { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; color: var(--color-fg); }
+.ui-page-desc { margin: 4px 0 0; max-width: 48rem; font-size: 14px; color: var(--color-fg-muted); }
+.ui-page-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* Card */
+.ui-card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--ui-r-card); padding: 16px; box-shadow: var(--ui-shadow); }
+@media (min-width: 768px) { .ui-card { padding: 24px; } }
+.ui-card-title { margin: 0 0 12px; font-size: 16px; font-weight: 600; color: var(--color-fg); }
+
+/* Toolbar / Filter bar */
+.ui-toolbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; }
+
+/* Button: secondary (mặc định) / primary / ghost / danger */
+.ui-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--ui-h); padding: 0 16px; border-radius: var(--ui-r);
+  border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-fg); font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.ui-btn:hover { background: var(--color-surface-subtle); border-color: #a1a1aa; }
+.ui-btn[data-variant="primary"] { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+.ui-btn[data-variant="primary"]:hover { background: var(--color-primary-hover); }
+.ui-btn[data-variant="ghost"] { border-color: transparent; background: transparent; }
+.ui-btn[data-variant="danger"] { background: var(--color-danger); border-color: var(--color-danger); color: #fff; }
+.ui-btn:disabled, .ui-btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.ui-btn:focus-visible, .ui-input:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* Stat / KPI: một kiểu nền trắng; tông chỉ ở chấm nhỏ cạnh nhãn (không thẻ màu đặc) */
+.ui-stat { display: grid; align-content: start; gap: 4px; min-width: 8rem; padding: 16px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--ui-r-card); color: var(--color-fg); text-decoration: none; }
+a.ui-stat:hover { border-color: #a1a1aa; }
+.ui-stat-label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: var(--color-fg-muted); }
+.ui-stat-label::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--color-border-strong); flex-shrink: 0; }
+.ui-stat[data-tone="success"] .ui-stat-label::before { background: var(--color-success); }
+.ui-stat[data-tone="warning"] .ui-stat-label::before { background: #d97706; }
+.ui-stat[data-tone="danger"] .ui-stat-label::before { background: var(--color-danger); }
+.ui-stat[data-tone="info"] .ui-stat-label::before { background: var(--color-info); }
+.ui-stat[data-tone="primary"] .ui-stat-label::before { background: var(--color-primary); }
+.ui-stat-value { font-size: 24px; line-height: 32px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ui-stat-hint { font-size: 13px; color: var(--color-fg-muted); }
+.ui-stat[aria-current] { border-color: var(--color-accent-border, var(--color-primary)); background: var(--color-primary-soft); }
+
+/* Badge / Status pill (luôn có chữ) */
+.ui-badge { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 500; line-height: 20px;
+  background: var(--color-surface-subtle); color: var(--color-fg-muted); border: 1px solid var(--color-border); }
+.ui-badge[data-tone="success"] { background: var(--color-success-soft); color: var(--color-success); border-color: transparent; }
+.ui-badge[data-tone="warning"] { background: var(--color-warning-soft); color: var(--color-warning); border-color: transparent; }
+.ui-badge[data-tone="danger"] { background: var(--color-danger-soft); color: var(--color-danger); border-color: transparent; }
+.ui-badge[data-tone="info"] { background: var(--color-info-soft); color: var(--color-info); border-color: transparent; }
+
+/* Table: header nền nhạt, số căn phải */
+.ui-table-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--ui-r-card); background: var(--color-surface); }
+.ui-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.ui-table th { padding: 10px 12px; text-align: left; font-size: 13px; font-weight: 600; color: var(--color-fg-muted); background: var(--color-surface-subtle); border-bottom: 1px solid var(--color-border); white-space: nowrap; }
+.ui-table td { padding: 12px; border-bottom: 1px solid var(--color-border); vertical-align: middle; }
+.ui-table tr:last-child td { border-bottom: 0; }
+.ui-table tbody tr:hover { background: var(--color-surface-subtle); }
+.ui-table .num, .ui-table [data-num] { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Form: label / input / select / date / checkbox / hint / error */
+.ui-field { display: grid; gap: 4px; font-size: 14px; font-weight: 500; color: var(--color-fg); }
+.ui-input { min-height: var(--ui-h); padding: 0 12px; border: 1px solid var(--color-border-strong); border-radius: var(--ui-r); background: var(--color-surface); color: var(--color-fg); font: inherit; font-size: 14px; }
+textarea.ui-input { padding: 8px 12px; min-height: 88px; }
+.ui-input:disabled, .ui-input[readonly] { background: var(--color-surface-subtle); }
+.ui-input[aria-invalid="true"] { border-color: var(--color-danger); }
+.ui-hint { font-size: 13px; font-weight: 400; color: var(--color-fg-muted); }
+.ui-error { font-size: 13px; font-weight: 500; color: var(--color-danger); }
+.ui-check { display: inline-flex; align-items: center; gap: 8px; min-height: var(--ui-h); font-size: 14px; }
+.ui-check input { width: 18px; height: 18px; accent-color: var(--color-primary); }
+.ui-form-section { display: grid; gap: 16px; }
+.ui-form-section > h2 { margin: 0; font-size: 16px; font-weight: 600; }
+
+/* Empty state */
+.ui-empty { display: grid; justify-items: center; gap: 8px; padding: 32px 16px; text-align: center; border: 1px dashed var(--color-border-strong); border-radius: var(--ui-r-card); color: var(--color-fg-muted); font-size: 14px; }
+.ui-empty-title { font-size: 15px; font-weight: 600; color: var(--color-fg); }
+
+/* Pagination */
+.ui-pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--color-fg-muted); }
+
+/* Dialog / Drawer */
+.ui-dialog { width: min(32rem, calc(100vw - 32px)); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 16px; box-shadow: 0 24px 64px rgb(24 24 27 / 22%); padding: 24px; }
+.ui-dialog-title { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
+.ui-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
+
+/* Toast */
+.ui-toast { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-radius: var(--ui-r-card); background: var(--color-fg); color: #fff; font-size: 14px; box-shadow: 0 8px 24px rgb(24 24 27 / 20%); }
+
+/* Skeleton */
+.ui-skeleton { border-radius: var(--ui-r); background: linear-gradient(90deg, var(--color-surface-subtle), #e4e4e7, var(--color-surface-subtle)); background-size: 200% 100%; animation: ui-sk 1.2s ease-in-out infinite; }
+@keyframes ui-sk { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .ui-skeleton { animation: none; } }
