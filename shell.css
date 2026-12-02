@@ -163,6 +163,24 @@
 /* Thanh công cụ đầu nội dung (phạm vi, chế độ xem…) */
 .ui-pagebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin-bottom: 16px; }
 
+/* 0.16.0 — đầu trang gọn theo seo.365:
+ * .ui-appbar-btn: nút phụ trung tính trong thanh trên (icon + chữ, vd Góp ý), không nền màu.
+ * .ui-appbar-tools: nhóm công cụ (phạm vi, chế độ xem) đặt trong thanh trên từ 1280px; dưới 1280px dùng .ui-pagebar.
+ * .ui-pagebar[data-narrow]: chỉ hiện dưới 1280px (khi công cụ đã lên thanh trên). */
+.ui-appbar-btn {
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; min-height: 40px; padding: 0 12px;
+  border: 1px solid var(--shell-border); border-radius: 8px; background: var(--shell-surface);
+  font: inherit; font-size: 14px; font-weight: 600; color: var(--shell-fg); cursor: pointer; text-decoration: none;
+}
+.ui-appbar-btn:hover { background: var(--shell-hover); }
+.ui-appbar-btn:focus-visible { outline: 2px solid var(--shell-accent); outline-offset: 1px; }
+.ui-appbar-btn svg { color: var(--shell-muted); }
+.ui-appbar-tools { display: none; }
+@media (min-width: 1280px) {
+  .ui-appbar-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .ui-pagebar[data-narrow] { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) { .ui-sidebar, .ui-nav-item { transition: none; } }
 @media print { .ui-sidebar, .ui-appbar, .ui-pagebar { display: none !important; } }
 
