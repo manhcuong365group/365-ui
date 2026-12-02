@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UI kit 365</title>
-<link rel="stylesheet" href="../shell.css"><link rel="stylesheet" href="../kit.css">
+<link rel="stylesheet" href="../shell.css"><link rel="stylesheet" href="../kit.css"><link rel="stylesheet" href="../tabbar.css">
 <style>
 :root{--color-primary:#be2a62;--color-primary-hover:#9f1f50;--color-primary-soft:#fdf2f6;--color-accent:#9f1f50;--color-accent-border:#f3a6c4;
 --color-fg:#18181b;--color-fg-muted:#52525b;--color-border:#e4e4e7;--color-border-strong:#d4d4d8;--color-surface:#fff;--color-surface-subtle:#f4f4f5;--color-canvas:#fafafa;
@@ -16,10 +16,11 @@ main{max-width:1200px;margin:0 auto;padding:24px 16px;display:grid;gap:24px}h2.s
 <div class="ui-page-actions"><button class="ui-btn">+ Đơn bán hàng</button><button class="ui-btn" data-variant="primary">+ Đơn dịch vụ</button></div></header>
 
 <h2 class="sec">Stat / KPI</h2>
-<div class="grid4"><div class="ui-stat" data-tone="info"><span class="ui-stat-label">Đơn trong danh sách</span><span class="ui-stat-value">128</span></div>
-<div class="ui-stat" data-tone="warning"><span class="ui-stat-label">Đang thực hiện</span><span class="ui-stat-value">12</span><span class="ui-stat-hint">3 quá hạn</span></div>
-<a class="ui-stat" data-tone="danger" href="#" aria-current="page"><span class="ui-stat-label">Còn công nợ</span><span class="ui-stat-value">4</span></a>
-<div class="ui-stat" data-tone="success"><span class="ui-stat-label">Hoàn thành</span><span class="ui-stat-value">96</span></div></div>
+<section class="ui-stat-grid" aria-label="Số liệu">
+<div class="ui-stat"><span class="ui-stat-head"><span class="ui-stat-icon" data-tone="info"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 3h18v18H3z"/></svg></span><span class="ui-stat-label">Đơn trong danh sách</span></span><span class="ui-stat-value">128</span></div>
+<div class="ui-stat"><span class="ui-stat-head"><span class="ui-stat-icon" data-tone="warning"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/></svg></span><span class="ui-stat-label">Đang thực hiện</span></span><span class="ui-stat-value">12</span><span class="ui-stat-hint">3 quá hạn</span></div>
+<a class="ui-stat" href="#" aria-current="page"><span class="ui-stat-head"><span class="ui-stat-icon" data-tone="danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 3v18M3 12h18"/></svg></span><span class="ui-stat-label">Còn công nợ</span></span><span class="ui-stat-value">4</span></a>
+<div class="ui-stat"><span class="ui-stat-head"><span class="ui-stat-icon" data-tone="success"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12l5 5 9-10"/></svg></span><span class="ui-stat-label">Hoàn thành</span></span><span class="ui-stat-value">96</span></div></section>
 
 <h2 class="sec">Tabs / Segmented</h2>
 <div class="row"><nav class="ui-tabs"><a class="ui-tab" aria-current="page" href="#">Tất cả</a><a class="ui-tab" href="#">Dịch vụ</a><a class="ui-tab" href="#">Bán hàng</a></nav></div>
@@ -41,7 +42,7 @@ main{max-width:1200px;margin:0 auto;padding:24px 16px;display:grid;gap:24px}h2.s
 <nav class="ui-pagination" aria-label="Phân trang"><span>1–20 / 128</span><span class="row"><a class="ui-btn" href="#">Trước</a><a class="ui-btn" href="#">Sau</a></span></nav>
 
 <h2 class="sec">Empty state</h2>
-<div class="ui-empty"><span class="ui-empty-title">Chưa có đơn nào</span><span>Tạo đơn từ báo giá hoặc nhập trực tiếp.</span><button class="ui-btn">Tạo đơn dịch vụ</button></div>
+<div class="ui-empty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 13l3-8h12l3 8v6H3z"/></svg><span class="ui-empty-title">Chưa có đơn nào</span><span>Tạo đơn từ báo giá hoặc nhập trực tiếp.</span><button class="ui-btn">Tạo đơn dịch vụ</button></div>
 
 <h2 class="sec">Dialog · Toast · Skeleton</h2>
 <div class="row" style="align-items:flex-start"><div class="ui-dialog" role="dialog" aria-label="Xác nhận"><h2 class="ui-dialog-title">Huỷ đơn DV-0013?</h2><p class="ui-hint">Không hoàn tác được.</p>
