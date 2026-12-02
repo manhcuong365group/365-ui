@@ -1,12 +1,12 @@
 /* @365/ui — JS nhỏ cho khung app (app không dùng React, vd Laravel Blade). Không phụ thuộc thư viện.
  * - [data-shell-toggle]: desktop (≥768px) thu gọn/mở sidebar, lưu cookie ui_sidebar; mobile mở drawer.
- * - [data-shell-close], .ui-scrim, Esc: đóng drawer, trả focus về nút ☰.
+ * - [data-shell-close], .ui-shell-scrim, Esc: đóng drawer, trả focus về nút ☰.
  * - Ctrl/⌘K: focus ô [data-shell-search] (bỏ qua khi đang gõ textarea/contenteditable). */
 (function () {
   var shell = document.querySelector(".ui-shell");
   if (!shell) return;
   var side = shell.querySelector(".ui-sidebar");
-  var scrim = shell.querySelector(".ui-scrim");
+  var scrim = shell.querySelector(".ui-shell-scrim");
   var lastToggle = null;
   var desktop = function () { return window.matchMedia("(min-width: 768px)").matches; };
   function setDrawer(open) {
@@ -22,7 +22,7 @@
     document.querySelectorAll("[data-shell-toggle]").forEach(function (b) { b.setAttribute("aria-expanded", desktop() ? String(!collapsed) : String(side && side.getAttribute("data-open") === "true")); });
   }
   document.addEventListener("click", function (e) {
-    var t = e.target.closest && e.target.closest("[data-shell-toggle],[data-shell-close],.ui-scrim");
+    var t = e.target.closest && e.target.closest("[data-shell-toggle],[data-shell-close],.ui-shell-scrim");
     if (!t) return;
     if (t.hasAttribute("data-shell-toggle")) {
       lastToggle = t;
