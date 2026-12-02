@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.15.3 — kit-badge thêm tông primary, violet
+- `.kit-badge[data-tone="primary"|"violet"]` (cùng bộ tông với `.kit-stat-icon`; StatusBadge của kit đã nhận tone này). Không đổi lớp cũ.
+
 ## 0.12.0 — touch.css: vùng chạm >= 44px dùng chung
 - `touch.css` mới (+ export `@365/ui/touch.css`): trong `@media (pointer: coarse)` nút, tab, select, input, nút icon, summary, menuitem, mục sidebar, link dạng nút, nhãn checkbox/radio cao/rộng >= 44px; ô tick vẽ lại hộp 44px (ô thấy được 20px); lối thoát `data-ui-plain`. Gộp từ Kho + Nhân sự + CRM. Chuột không đổi.
 - `patterns.css`: ô tick của `.ui-touch-scope` (24px + lề 10px) chỉ còn áp khi `pointer: fine` để không đụng touch.css. Không đổi/đổi tên class.
