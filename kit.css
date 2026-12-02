@@ -123,6 +123,8 @@ textarea.kit-input { padding: 8px 12px; min-height: 88px; }
 .ui-shell-content table:not([data-ui-plain]) tbody td { padding: 12px; font-size: 14px; vertical-align: middle; }
 .ui-shell-content table:not([data-ui-plain]) tbody tr:hover { background: var(--color-surface-subtle); }
 .ui-shell-content table:not([data-ui-plain]) td.tabular-nums, .ui-shell-content table:not([data-ui-plain]) th.tabular-nums { text-align: right; }
-.ui-shell-content :is(.text-\[10px\], .text-\[11px\], .text-\[12px\], .text-\[0\.7rem\], .text-\[0\.75rem\]) { font-size: 13px; line-height: 20px; }
 
 }
+
+/* Sàn chữ 13px trong khung app — NGOÀI @layer để thắng lớp tiện ích text-[10px|11px|12px] của Tailwind (0.16.1; trước đó trong layer nên không có tác dụng). */
+.ui-shell-content :is(.text-\[10px\], .text-\[11px\], .text-\[12px\], .text-\[0\.7rem\], .text-\[0\.75rem\]) { font-size: 13px; line-height: 20px; }

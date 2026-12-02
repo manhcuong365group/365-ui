@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.1 — sàn chữ phụ 13px
+- `tokens.css`: `.cell-sub` và dòng phụ text-xs/10–11px trong ô bảng `.app-content td` từ 10px → 13px (Nhân sự: mã NV, ngày hết hạn trong bảng chỉ còn 10px).
+- `kit.css`: luật nâng `.text-[10px|11px|12px]` lên 13px trong `.ui-shell-content` chuyển ra NGOÀI `@layer components` để thắng lớp tiện ích Tailwind (trước không có tác dụng).
+
 ## 0.16.0 — đầu trang gọn theo seo.365 (chỉ thêm lớp, không đổi lớp cũ)
 - `shell.css`: `.ui-appbar-btn` (nút phụ trung tính icon + chữ trong thanh trên, thay nút Góp ý nền màu); `.ui-appbar-tools` (nhóm phạm vi/chế độ xem trong thanh trên từ 1280px); `.ui-pagebar[data-narrow]` (thanh công cụ chỉ hiện dưới 1280px).
 - `kit.css`: `.kit-page-title` 24px từ 1024px (trước 20px); `.kit-page-back` — link quay lại nhỏ, trung tính, đặt trên tiêu đề bên trái.
