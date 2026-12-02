@@ -11,6 +11,12 @@ main{max-width:1200px;margin:0 auto;padding:24px 16px;display:grid;gap:24px}h2.s
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.grid4{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 </style></head><body><main>
 <!-- Mỗi khối dưới đây là mẫu chuẩn; app Next dùng component React mỏng ánh xạ đúng lớp này, Laravel dùng Blade partial. -->
+<h2 class="sec">Luật icon (bắt buộc)</h2>
+<section class="kit-card"><ul style="margin:0;padding-left:20px;font-size:14px;line-height:22px">
+<li>Chỗ nào có icon phải là <b>icon thật</b>: lucide SVG, cùng bộ, cỡ 16/18px, nét 1.75; logo SVG chính thức cho Zalo, mạng xã hội, hãng.</li>
+<li><b>Cấm</b> emoji và ký tự giả icon trên nút, link, chỉ báo: ✓ ✔ ✕ ☎ ✉ → ← › ‹ ▾ ▲ ▼ ● ★. Dùng Check, X, Phone, Mail, ArrowRight, ArrowLeft, ChevronRight, ChevronLeft, ChevronDown, ArrowUp, ArrowDown, Star.</li>
+<li>Icon trang trí: <code>aria-hidden</code>; nút chỉ có icon: <code>aria-label</code>. Mũi tên trong câu chữ/dữ liệu (vd “Loại › Ngành”, “A → B” trong lịch sử) là dấu chữ, không phải icon.</li>
+</ul></section>
 <h2 class="sec">PageHeader</h2>
 <header class="kit-page-header"><div><h1 class="kit-page-title">Dịch vụ – Bán hàng</h1><p class="kit-page-desc">Một danh sách chung cho đơn dịch vụ và đơn bán hàng.</p></div>
 <div class="kit-page-actions"><button class="kit-btn">+ Đơn bán hàng</button><button class="kit-btn" data-variant="primary">+ Đơn dịch vụ</button></div></header>
