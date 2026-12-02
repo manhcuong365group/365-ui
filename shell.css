@@ -165,3 +165,20 @@
 
 @media (prefers-reduced-motion: reduce) { .ui-sidebar, .ui-nav-item { transition: none; } }
 @media print { .ui-sidebar, .ui-appbar, .ui-pagebar { display: none !important; } }
+
+/* ---------- Tab lọc trong trang (0.14.1): trung tính, mục chọn accent tiết chế ----------
+ * <nav class="ui-tabs"><a class="ui-tab" aria-current="page">Tất cả</a><a class="ui-tab">Dịch vụ</a></nav> (hoặc button aria-selected/aria-pressed) */
+.ui-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.ui-tab {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 8px;
+  border: 1px solid var(--color-border-strong, #d4d4d8); background: var(--color-surface, #fff);
+  color: var(--color-fg, #18181b); font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+@media (min-width: 768px) { .ui-tab { min-height: 40px; } }
+.ui-tab:hover { border-color: #a1a1aa; background: var(--color-surface-subtle, #f4f4f5); }
+.ui-tab:is([aria-current], [aria-selected="true"], [aria-pressed="true"]) {
+  border-color: var(--color-accent-border, color-mix(in srgb, var(--color-primary) 35%, #fff));
+  background: var(--color-primary-soft, color-mix(in srgb, var(--color-primary) 8%, #fff));
+  color: var(--color-accent, var(--color-primary-hover, var(--color-primary)));
+}
+.ui-tab:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
