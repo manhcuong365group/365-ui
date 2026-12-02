@@ -82,3 +82,10 @@ Blade (Đặt hàng): `x-ui.*` dùng đúng class `ui-*` bên dưới (chưa là
 | Focus Ring | `:focus-visible` trong `base.css` | — | — | https://namethatui.com/web/focus-ring-web → Focus Ring |
 
 Ghi chú: Combobox, Data Table, Avatar Group, Form Field, Divider, Progress mới có CSS (React để đợt sau). Dialog/Drawer/Lightbox/Toaster dùng `react-dom` (portal).
+
+## Khung app chung (0.13.0)
+Sidebar nhóm + ô icon màu pastel + thu gọn thành thanh icon, header gọn (☰ · tiêu đề · tìm Ctrl K · thông báo · góp ý · đổi hệ thống · người dùng), mobile là drawer.
+- `@import "@365/ui/shell.css";` (file riêng, lớp `ui-`; app không import thì không ảnh hưởng). Màu: `--shell-accent` (mặc định `--color-primary`).
+- Trạng thái thu gọn: cookie `ui_sidebar=collapsed`, server render `data-sidebar` trên `.ui-shell` → không nháy.
+- React (Next.js): component mỏng trong app dùng các lớp này (mẫu: Cửa hàng 365 `src/components/shell`). Laravel/HTML: `docs/shell.html` + `shell.js`.
+- Ô icon: `.ui-nav-tile[data-tone=sky|violet|emerald|amber|orange|rose|slate]`, đạt AA.
