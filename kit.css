@@ -63,6 +63,8 @@ a.kit-stat:hover { border-color: #a1a1aa; }
 .kit-badge[data-tone="warning"] { background: var(--color-warning-soft); color: var(--color-warning); border-color: transparent; }
 .kit-badge[data-tone="danger"] { background: var(--color-danger-soft); color: var(--color-danger); border-color: transparent; }
 .kit-badge[data-tone="info"] { background: var(--color-info-soft); color: var(--color-info); border-color: transparent; }
+.kit-badge[data-tone="primary"] { background: var(--color-primary-soft); color: var(--color-primary); border-color: transparent; }
+.kit-badge[data-tone="violet"] { background: #f5f3ff; color: #6d28d9; border-color: transparent; }
 
 /* Table: header nền nhạt, số căn phải */
 .kit-table-wrap { overflow-x: auto; border: 1px solid var(--color-border); border-radius: var(--ui-r-card); background: var(--color-surface); }
