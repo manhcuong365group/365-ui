@@ -69,7 +69,7 @@
 .ui-nav > div:first-child > .ui-nav-title { margin-top: 4px; }
 .ui-nav-item {
   position: relative; display: flex; align-items: center; gap: 10px;
-  min-height: 44px; padding: 4px 8px; border-radius: 8px;
+  min-height: 44px; padding: 4px 8px; border-radius: var(--radius-control, 12px);
   font-size: 14px; font-weight: 500; color: var(--shell-fg); text-decoration: none;
   outline: none; transition: background-color .15s ease;
 }
@@ -139,7 +139,7 @@
 .ui-appbar-actions { margin-left: auto; display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 .ui-iconbtn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-shrink: 0;
-  min-width: 44px; height: 44px; padding: 0 8px; border: 0; border-radius: 8px; background: transparent; font-size: 14px; font-weight: 600;
+  min-width: 44px; height: 44px; padding: 0 8px; border: 0; border-radius: var(--radius-control, 12px); background: transparent; font-size: 14px; font-weight: 600;
   color: var(--shell-muted); cursor: pointer; text-decoration: none; font: inherit;
 }
 @media (min-width: 768px) { .ui-iconbtn { min-width: 40px; height: 40px; } .ui-search { min-height: 40px; } }
@@ -148,7 +148,7 @@
 .ui-iconbtn:focus-visible, .ui-search:focus-within { outline: 2px solid var(--shell-accent); outline-offset: 1px; }
 .ui-search {
   order: 99; flex: 1 1 100%; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px;
-  border: 1px solid var(--shell-border); border-radius: 8px; background: var(--shell-surface); color: var(--shell-muted);
+  border: 1px solid var(--shell-border); border-radius: var(--radius-control, 12px); background: var(--shell-surface); color: var(--shell-muted);
 }
 @media (min-width: 1024px) { .ui-search { order: 0; flex: 0 1 26rem; margin-left: auto; } .ui-search + .ui-appbar-actions { margin-left: 0; } }
 .ui-search { min-width: 0; }
@@ -169,7 +169,7 @@
  * .ui-pagebar[data-narrow]: chỉ hiện dưới 1280px (khi công cụ đã lên thanh trên). */
 .ui-appbar-btn {
   display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; min-height: 40px; padding: 0 12px;
-  border: 1px solid var(--shell-border); border-radius: 8px; background: var(--shell-surface);
+  border: 1px solid var(--shell-border); border-radius: var(--radius-control, 12px); background: var(--shell-surface);
   font: inherit; font-size: 14px; font-weight: 600; color: var(--shell-fg); cursor: pointer; text-decoration: none;
 }
 .ui-appbar-btn:hover { background: var(--shell-hover); }
@@ -188,7 +188,7 @@
  * <nav class="ui-tabs"><a class="ui-tab" aria-current="page">Tất cả</a><a class="ui-tab">Dịch vụ</a></nav> (hoặc button aria-selected/aria-pressed) */
 .ui-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
 .ui-tab {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 8px;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--radius-control, 12px);
   border: 1px solid var(--color-border-strong, #d4d4d8); background: var(--color-surface, #fff);
   color: var(--color-fg, #18181b); font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
 }

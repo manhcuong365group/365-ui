@@ -7,7 +7,7 @@
 /* Trong @layer components: lớp tiện ích Tailwind (print:hidden, min-w-*, padding riêng) vẫn thắng khi trang cần. */
 @layer components {
 
-:root { --ui-r: 8px; --ui-r-card: 12px; --ui-h: 44px; --ui-shadow: 0 1px 2px rgb(24 24 27 / 6%); }
+:root { --ui-r: 12px; --ui-r-card: 12px; --ui-h: 44px; --ui-shadow: 0 1px 2px rgb(24 24 27 / 6%); }
 @media (min-width: 768px) { :root { --ui-h: 40px; } }
 
 /* PageHeader */

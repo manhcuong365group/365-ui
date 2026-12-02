@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.0 — bo góc 12px (Owner 02/12: đồng bộ web auto365)
+- `tokens.css`: `--radius-control` 8px → 12px (nút, ô nhập, chip, dropdown, tab, mục menu); `--radius-dialog` 16px → 12px (modal, ngăn kéo). `--radius-card` giữ 12px.
+- `kit.css`: `--ui-r` 8px → 12px. `shell.css`/`theme.css`/`components.css`: các chỗ ghi cứng 8px/0.5rem/0.625rem chuyển sang `var(--radius-control)`.
+- GIỮ 8px (ô nhỏ bên trong, 12px làm tròn gần thành hình tròn): ô icon 32px của logo/mục menu (`shell.css` .ui-brand-mark, .ui-nav-icon), ô 32px `theme.css` ~dòng 680; 6px/4px của kbd, checkbox giữ nguyên.
+- App nâng theo: nếu app ghi đè `--radius-control: 8px` / `--radius-dialog: 16px` trong `@theme` thì đổi theo hoặc xoá dòng ghi đè.
+
 ## 0.16.1 — sàn chữ phụ 13px
 - `tokens.css`: `.cell-sub` và dòng phụ text-xs/10–11px trong ô bảng `.app-content td` từ 10px → 13px (Nhân sự: mã NV, ngày hết hạn trong bảng chỉ còn 10px).
 - `kit.css`: luật nâng `.text-[10px|11px|12px]` lên 13px trong `.ui-shell-content` chuyển ra NGOÀI `@layer components` để thắng lớp tiện ích Tailwind (trước không có tác dụng).
