@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.0 — đầu trang gọn theo seo.365 (chỉ thêm lớp, không đổi lớp cũ)
+- `shell.css`: `.ui-appbar-btn` (nút phụ trung tính icon + chữ trong thanh trên, thay nút Góp ý nền màu); `.ui-appbar-tools` (nhóm phạm vi/chế độ xem trong thanh trên từ 1280px); `.ui-pagebar[data-narrow]` (thanh công cụ chỉ hiện dưới 1280px).
+- `kit.css`: `.kit-page-title` 24px từ 1024px (trước 20px); `.kit-page-back` — link quay lại nhỏ, trung tính, đặt trên tiêu đề bên trái.
+- App nâng theo: Góp ý dùng `.ui-appbar-btn`; bỏ vạch màu đầu thanh trên; nền trang trung tính (zinc 50), màu nhận diện chỉ ở nút chính/mục chọn; link "Về danh sách" chuyển thành `.kit-page-back` trên tiêu đề.
+
 ## 0.15.3 — kit-badge thêm tông primary, violet
 - `.kit-badge[data-tone="primary"|"violet"]` (cùng bộ tông với `.kit-stat-icon`; StatusBadge của kit đã nhận tone này). Không đổi lớp cũ.
 
