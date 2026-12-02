@@ -11,13 +11,13 @@ export type KitTone = "neutral" | "info" | "success" | "warning" | "danger" | "v
 /** Đầu trang: 1 h1 + mô tả + nút bên phải. */
 export function PageHeader({ title, description, actions, eyebrow }: { title: ReactNode; description?: ReactNode; actions?: ReactNode; eyebrow?: string }) {
   return (
-    <header className="ui-page-header">
+    <header className="kit-page-header">
       <div style={{ minWidth: 0 }}>
         {eyebrow ? <p className="sr-only">{eyebrow}</p> : null}
-        <h1 className="ui-page-title">{title}</h1>
-        {description ? <p className="ui-page-desc">{description}</p> : null}
+        <h1 className="kit-page-title">{title}</h1>
+        {description ? <p className="kit-page-desc">{description}</p> : null}
       </div>
-      {actions ? <div className="ui-page-actions">{actions}</div> : null}
+      {actions ? <div className="kit-page-actions">{actions}</div> : null}
     </header>
   );
 }
@@ -25,8 +25,8 @@ export function PageHeader({ title, description, actions, eyebrow }: { title: Re
 /** Thẻ khung: tiêu đề tuỳ chọn. */
 export function Card({ title, children, className = "" }: { title?: ReactNode; children: ReactNode; className?: string }) {
   return (
-    <section className={`ui-card ${className}`}>
-      {title ? <h2 className="ui-card-title">{title}</h2> : null}
+    <section className={`kit-card ${className}`}>
+      {title ? <h2 className="kit-card-title">{title}</h2> : null}
       {children}
     </section>
   );
@@ -38,36 +38,36 @@ export function StatCard({ label, value, hint, icon: Icon, tone = "neutral", hre
 }) {
   const body = (
     <>
-      <span className="ui-stat-head">
-        {Icon ? <span className="ui-stat-icon" data-tone={tone}><Icon aria-hidden /></span> : null}
-        <span className="ui-stat-label">{label}</span>
+      <span className="kit-stat-head">
+        {Icon ? <span className="kit-stat-icon" data-tone={tone}><Icon aria-hidden /></span> : null}
+        <span className="kit-stat-label">{label}</span>
       </span>
-      <span className="ui-stat-value">{value}</span>
-      {hint != null ? <span className="ui-stat-hint">{hint}</span> : null}
+      <span className="kit-stat-value">{value}</span>
+      {hint != null ? <span className="kit-stat-hint">{hint}</span> : null}
     </>
   );
   if (href) {
-    return <As href={href} className="ui-stat" aria-current={current ? "page" : undefined}>{body}</As>;
+    return <As href={href} className="kit-stat" aria-current={current ? "page" : undefined}>{body}</As>;
   }
-  return <div className="ui-stat">{body}</div>;
+  return <div className="kit-stat">{body}</div>;
 }
 
 export function StatGrid({ children, label = "Số liệu" }: { children: ReactNode; label?: string }) {
-  return <section aria-label={label} className="ui-stat-grid">{children}</section>;
+  return <section aria-label={label} className="kit-stat-grid">{children}</section>;
 }
 
 /** Nhãn trạng thái (luôn có chữ). */
 export function StatusBadge({ tone = "neutral", children }: { tone?: KitTone; children: ReactNode }) {
-  return <span className="ui-badge" data-tone={tone === "neutral" ? undefined : tone}>{children}</span>;
+  return <span className="kit-badge" data-tone={tone === "neutral" ? undefined : tone}>{children}</span>;
 }
 
 /** Ô nhập có nhãn + gợi ý/lỗi. */
 export function Field({ label, hint, error, children }: { label: ReactNode; hint?: ReactNode; error?: ReactNode; children: ReactNode }) {
   return (
-    <label className="ui-field">
+    <label className="kit-field">
       {label}
       {children}
-      {error ? <span className="ui-error">{error}</span> : hint ? <span className="ui-hint">{hint}</span> : null}
+      {error ? <span className="kit-error">{error}</span> : hint ? <span className="kit-hint">{hint}</span> : null}
     </label>
   );
 }
@@ -75,9 +75,9 @@ export function Field({ label, hint, error, children }: { label: ReactNode; hint
 /** Trống: nói rõ chưa có gì + việc nên làm. */
 export function KitEmpty({ title, children, action, icon: Icon }: { title: string; children?: ReactNode; action?: ReactNode; icon?: LucideIcon }) {
   return (
-    <div className="ui-empty" role="status">
+    <div className="kit-empty" role="status">
       {Icon ? <Icon aria-hidden /> : null}
-      <span className="ui-empty-title">{title}</span>
+      <span className="kit-empty-title">{title}</span>
       {children ? <span>{children}</span> : null}
       {action}
     </div>
