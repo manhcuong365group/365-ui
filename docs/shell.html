@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- Mẫu khung app @365/ui (HTML thuần / Blade). Laravel: đặt vào layouts/app.blade.php,
+     data-sidebar = request()->cookie('ui_sidebar') === 'collapsed' ? 'collapsed' : 'expanded' (render từ server, không nháy).
+     Menu lọc theo quyền như cũ (@can ...) — khung KHÔNG đổi phân quyền. Icon: lucide (SVG). -->
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mẫu khung 365</title><link rel="stylesheet" href="../shell.css">
+<style>body{margin:0;font-family:Inter,system-ui,sans-serif}:root{--color-primary:#0066cc}</style></head>
+<body>
+<div class="ui-shell" data-sidebar="expanded">
+  <div class="ui-scrim" hidden></div>
+  <aside id="app-sidebar" class="ui-sidebar" aria-label="Điều hướng" data-open="false">
+    <div class="ui-sidebar-head">
+      <a class="ui-brand" href="/"><span class="ui-brand-mark">365</span><span class="ui-brand-text"><span class="ui-brand-name">Đặt hàng</span><span class="ui-brand-sub">365 Group</span></span></a>
+      <button type="button" class="ui-iconbtn ui-collapse-hide ui-drawer-only" data-shell-close aria-label="Đóng menu">✕</button>
+    </div>
+    <nav class="ui-nav" aria-label="Menu chính">
+      <div><p class="ui-nav-title">Hôm nay</p><ul>
+        <li><a class="ui-nav-item" href="#" aria-current="page" aria-label="Tổng quan" title="Tổng quan"><span class="ui-nav-tile" data-tone="sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></span><span class="ui-nav-label">Tổng quan</span></a></li>
+        <li><a class="ui-nav-item" href="#" aria-label="Đơn hàng" title="Đơn hàng"><span class="ui-nav-tile" data-tone="sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></span><span class="ui-nav-label">Đơn hàng</span><span class="ui-nav-badge">12</span></a></li>
+      </ul></div>
+    </nav>
+  </aside>
+  <div class="ui-shell-main">
+    <header class="ui-topbar">
+      <button type="button" class="ui-iconbtn" data-shell-toggle aria-controls="app-sidebar" aria-expanded="true" aria-label="Mở/thu menu">☰</button>
+      <h1 class="ui-topbar-title">Tổng quan</h1>
+      <form class="ui-search" role="search" action="/search"><label class="sr-only" for="q">Tìm</label><input id="q" name="q" data-shell-search placeholder="Tìm…"><kbd class="ui-kbd">Ctrl K</kbd></form>
+      <div class="ui-topbar-actions"><a class="ui-iconbtn" href="#" aria-label="Góp ý">✎</a><button class="ui-iconbtn" aria-label="Thông báo">🔔</button><a class="ui-iconbtn" href="#" aria-label="Đổi hệ thống">▦</a><span class="ui-avatar" aria-hidden="true">A</span></div>
+    </header>
+    <main class="ui-shell-content"><div class="ui-pagebar">(phạm vi, chế độ xem)</div>Nội dung</main>
+  </div>
+</div>
+<script src="../shell.js"></script>
+</body></html>
