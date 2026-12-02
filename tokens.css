@@ -66,6 +66,6 @@
 }
 
 /* Owner 06/11/2026: ô bảng gộp thông tin chính + phụ — chính cỡ thường nằm trên, phụ = 60% cỡ chính nằm dưới
-   (sàn 10px cho đọc được). Dùng class .cell-sub; quy tắc sau bắt sẵn dòng phụ chữ nhỏ (text-xs/10–11px) trong ô bảng. */
-.cell-sub { display: block; font-size: max(10px, 0.525rem); line-height: 1rem; font-weight: 400; color: var(--color-fg-muted); }
-.app-content td :is(span, div, a):is(.text-xs, .text-\[11px\], .text-\[10px\]):not(:first-child) { font-size: max(10px, 0.525rem); line-height: 1rem; }
+   (0.16.1: 13px, tối thiểu chuẩn chữ phụ; trước 10px quá nhỏ). Dùng class .cell-sub; quy tắc sau bắt sẵn dòng phụ chữ nhỏ (text-xs/10–11px) trong ô bảng. */
+.cell-sub { display: block; font-size: 0.8125rem; line-height: 1.15rem; font-weight: 400; color: var(--color-fg-muted); }
+.app-content td :is(span, div, a):is(.text-xs, .text-\[11px\], .text-\[10px\]):not(:first-child) { font-size: 0.8125rem; line-height: 1.15rem; }
