@@ -3,6 +3,7 @@
 ## 0.17.1 — sửa menu: rê chuột mất chữ, ô icon trắng (Owner 03/12)
 - shell.css: chữ mục menu luôn --shell-fg ở hover/focus/chọn (theme.css cũ đặt chữ gần trắng khi hover → chìm trên nền sáng).
 - Ô icon mặc định nền nhạt 9% màu hệ thống (--shell-tile mặc định), hover 16%, chọn 18%; icon --shell-fg.
+- .ui-appbar z-index 20 → 35: panel chuông/menu nổi trong header không còn bị nội dung trang (z-30) đè (Owner 03/12, Kho Xuất hàng).
 
 ## 0.17.0 — bo góc 12px (Owner 02/12: đồng bộ web auto365)
 - `tokens.css`: `--radius-control` 8px → 12px (nút, ô nhập, chip, dropdown, tab, mục menu); `--radius-dialog` 16px → 12px (modal, ngăn kéo). `--radius-card` giữ 12px.

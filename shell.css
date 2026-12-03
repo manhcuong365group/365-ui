@@ -134,7 +134,8 @@
 
 /* ---------- Topbar ---------- */
 .ui-appbar {
-  position: sticky; top: 0; z-index: 20;
+  /* z 35: cao hơn nội dung trang (header bảng ghim z-30), thấp hơn ngăn kéo 40. Header tạo stacking context nên panel chuông/menu tài khoản bên trong chỉ thắng được nội dung khi header đứng trên. */
+  position: sticky; top: 0; z-index: 35;
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   min-height: var(--shell-top-h); padding: 6px 12px;
   background: var(--shell-surface);
