@@ -139,7 +139,7 @@ import { Eye, FileOutput, SlidersHorizontal, History, XCircle, Trash2 } from "lu
   ]} />
 </td>
 ```
-Props mục: `label`, `icon` (component lucide hoặc node), `onSelect` | `href`, `danger`, `hidden`, `disabled`, `title`, `testId`. Laravel/HTML: dùng cùng lớp `.kit-row-menu*` trong kit.css.
+Props mục: `label`, `icon` (component lucide hoặc node), `onSelect` | `href`, `danger`, `hidden`, `disabled`, `title`, `testId`. CSS: `@import "@365/ui/row-menu.css";` (kit.css đã gồm sẵn). Laravel/HTML dùng cùng lớp `.kit-row-menu*`.
 
 ## Cổng lint CI
 `node node_modules/@365/ui/bin/ui-lint.mjs` (kiểm) · `--update` (ghi baseline lỗi cũ). Cấu hình `ui-lint.config.json`: `dirs`, `ignore`, `allowBold`, `baseline`.

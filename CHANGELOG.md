@@ -1,7 +1,7 @@
 # Changelog
 
 ## 0.21.0 — RowActionsMenu: menu ⋮ thao tác hàng bảng dùng chung (Owner 03/12)
-- `src/row-actions-menu.tsx` + lớp `.kit-row-menu*` trong kit.css: lấy từ menu ⋮ của Kho. items [{label, icon, onSelect|href, danger, hidden, disabled}], mục đỏ cuối có vạch ngăn, bàn phím, tự lật, 44px trên điện thoại.
+- `src/row-actions-menu.tsx` + `row-menu.css` (lớp `.kit-row-menu*`, kit.css import sẵn): lấy từ menu ⋮ của Kho. items [{label, icon, onSelect|href, danger, hidden, disabled}], mục đỏ cuối có vạch ngăn, bàn phím, tự lật, 44px trên điện thoại.
 
 ## 0.20.1 — menu "…" và ui-lint
 - PageHeader: menu "…" tự đóng khi bấm ra ngoài và Esc (focus trả về nút "…").

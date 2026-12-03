@@ -17,6 +17,7 @@
     "shell.css",
     "shell.js",
     "kit.css",
+    "row-menu.css",
     "bin"
   ],
   "exports": {
@@ -33,6 +34,7 @@
     "./shell.css": "./shell.css",
     "./shell.js": "./shell.js",
     "./kit.css": "./kit.css",
+    "./row-menu.css": "./row-menu.css",
     "./bin/ui-lint.mjs": "./bin/ui-lint.mjs"
   },
   "peerDependencies": {
