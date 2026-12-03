@@ -84,11 +84,7 @@ export function StickyPageHeader({ title, description, note, actions, moreAction
         <div className="kit-page-actions" data-has-more={moreActions ? "" : undefined}>
           {moreActions ? <span className="kit-page-more-inline">{moreActions}</span> : null}
           {moreActions ? (
-            <details className="kit-page-more" onClick={(e) => { if ((e.target as HTMLElement).closest(".kit-page-more__menu")) e.currentTarget.open = false; }}
-              onKeyDown={(e) => { if (e.key === "Escape") e.currentTarget.open = false; }}>
-              <summary className="kit-btn" data-icon-only="" aria-label="Thao tác khác"><Ellipsis aria-hidden /></summary>
-              <div className="kit-page-more__menu">{moreActions}</div>
-            </details>
+            <PageMore>{moreActions}</PageMore>
           ) : null}
           {actions}
         </div>
@@ -136,4 +132,31 @@ export function TableToolbar({ children, start }: { children: ReactNode; start?:
 /** Ô thao tác cuối hàng bảng: các nút sm cùng một dòng. */
 export function RowActions({ children }: { children: ReactNode }) {
   return <div className="kit-row-actions">{children}</div>;
+}
+
+/** Menu "…" của đầu trang (điện thoại): đóng khi chọn mục, bấm ra ngoài, hoặc Esc (trả focus về nút "…"). */
+function PageMore({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDetailsElement>(null);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const close = (focus: boolean) => {
+      const el = ref.current;
+      if (!el) return;
+      el.open = false;
+      if (focus) el.querySelector("summary")?.focus();
+    };
+    const onDown = (e: PointerEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) close(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { e.preventDefault(); close(true); } };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("pointerdown", onDown); document.removeEventListener("keydown", onKey); };
+  }, [open]);
+  return (
+    <details ref={ref} className="kit-page-more" onToggle={(e) => setOpen(e.currentTarget.open)}
+      onClick={(e) => { if ((e.target as HTMLElement).closest(".kit-page-more__menu")) e.currentTarget.open = false; }}>
+      <summary className="kit-btn" data-icon-only="" aria-label="Thao tác khác"><Ellipsis aria-hidden /></summary>
+      <div className="kit-page-more__menu">{children}</div>
+    </details>
+  );
 }

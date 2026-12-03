@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.20.1 — menu "…" và ui-lint
+- PageHeader: menu "…" tự đóng khi bấm ra ngoài và Esc (focus trả về nút "…").
+- ui-lint: bỏ qua chú thích CSS nhiều dòng; kiểm cả viết gộp `font:` (cỡ chữ ngoài thang, đậm > 600).
+
 ## 0.20.0 — kit theo đúng thang chữ đã chốt (rà soát 03/12)
 - Mọi CSS của gói: cỡ chữ chỉ còn 12/13/14/16/20/24 (10–11→12, 13.5/15→14, 17/18→16, 22→20, 28→24; rem đổi ra px); đậm tối đa 600 (h1–h4, b/strong, số KPI, brand, tiêu đề trang); bo khung 16/20 → 12 (giữ 16 ở ô tick touch.css vì là viền trong suốt).
 - Tiêu đề trang 20/600 mọi khổ (bỏ 24 từ 1024px); số KPI 24/600; nút điện thoại 14.
