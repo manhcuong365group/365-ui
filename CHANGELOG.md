@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.2 — panel chuông không bị đè (Owner 03/12)
+- .ui-appbar z-index 20 → 35: panel chuông/menu nổi trong header không bị nội dung trang (z-30) đè.
+- .ui-nav-tile bo theo --radius-control (12px).
+
 ## 0.17.1 — sửa menu: rê chuột mất chữ, ô icon trắng (Owner 03/12)
 - shell.css: chữ mục menu luôn --shell-fg ở hover/focus/chọn (theme.css cũ đặt chữ gần trắng khi hover → chìm trên nền sáng).
 - Ô icon mặc định nền nhạt 9% màu hệ thống (--shell-tile mặc định), hover 16%, chọn 18%; icon --shell-fg.
