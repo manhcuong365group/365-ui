@@ -4,7 +4,7 @@
 - `kit.css`: PageHeader dính `[data-sticky]` (Quay về luôn thấy, 390 ẩn mô tả), `.kit-note`, nút không xuống dòng + `data-size="sm"` + `data-icon-only`, `.kit-link`, `.kit-row-actions`, `.kit-filterbar`, `.kit-tabs/.kit-tab` (chọn rõ), `.kit-table-toolbar` (hàng riêng căn phải), `.kit-actions-cell`, `.kit-system-card/grid`, biến z-index `--z-*`.
 - `src/page.tsx` (export từ gói): `Button`, `ButtonLink`, `TextLink`, `StickyPageHeader`, `FilterBar`, `KitTabs`, `TableToolbar`, `RowActions`.
 - `bin/ui-lint.mjs`: cổng CI cấm text-[Npx], màu cứng, font-bold ngoài danh sách, button/a tự tô bg-*; baseline lỗi cũ.
-- `docs/ui-kit.html`: khối mẫu trang chuẩn, nút đủ trạng thái, SystemCard. Không đổi lớp cũ.
+- `docs/ui-kit.html`: khối mẫu trang chuẩn, nút đủ trạng thái, SystemCard. Đổi có chủ ý ở lớp cũ: `.kit-btn` thêm `white-space: nowrap` (Owner: nút không xuống dòng); còn lại chỉ áp khi có `[data-sticky]`/lớp mới.
 
 ## 0.17.2 — panel chuông không bị đè (Owner 03/12)
 - .ui-appbar z-index 20 → 35: panel chuông/menu nổi trong header không bị nội dung trang (z-30) đè.

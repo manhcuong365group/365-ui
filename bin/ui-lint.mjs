@@ -40,7 +40,7 @@ const RULES = {
   "px-text": (line) => line.match(/\btext-\[\d+(?:\.\d+)?(?:px|rem|em)\]/g) ?? [],
   "hard-color": (line) => [
     ...(line.match(/\b(?:bg|text|border|ring|fill|stroke|from|to|via|outline|shadow|decoration|divide|accent|caret)-\[(?:#|rgb|hsl)[^\]]*\]/g) ?? []),
-    ...(line.match(/(?<![\w&/=-])#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![\w-])(?=["'`;\s),}])/g) ?? []).filter(() => !/href=["']#/.test(line)),
+    ...(line.replace(/href=(["'])#[^"']*/g, "").match(/(?<![\w&/=-])#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![\w-])(?=["'`;\s),}])/g) ?? []),
     ...(line.match(/\brgba?\(\s*\d/g) ?? []),
   ],
   "font-bold": (line, file) => (allowBold.some((a) => file.startsWith(a)) ? [] : line.match(/\bfont-(?:bold|extrabold|black)\b/g) ?? []),
