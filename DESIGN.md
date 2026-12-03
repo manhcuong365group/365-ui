@@ -80,6 +80,13 @@ Tên component tra theo namethatui (bảng trong README). Không tự đặt tê
 - **Form/Phiếu**: `.workflow-form` rộng 64rem, nhóm trường trong thẻ, nút Huỷ/Lưu cuối form; điện thoại thanh nút dính đáy (trên tab dưới).
 - **Xem nhanh**: ngăn kéo phải (máy tính) / tấm trượt dưới (điện thoại) thay vì rời trang.
 
+## 4b. Mẫu trang chuẩn (0.19.0) — mọi trang danh sách cùng MỘT bộ
+Thứ tự: `StickyPageHeader` (`.kit-page-header[data-sticky]`: Quay về trên tiêu đề, h1, mô tả 1 câu, chú thích `.kit-note` dòng riêng, nút phải; dính dưới thanh trên) → `FilterBar` (`.kit-filterbar`) → `KitTabs` (`.kit-tabs/.kit-tab`, chọn = gạch 2px + nền nhạt + chữ 600) → `TableToolbar` (`.kit-table-toolbar`, HÀNG RIÊNG trên bảng, căn phải; cấm đặt nút đè lên viền/đầu bảng) → bảng `.kit-table-wrap` (cột thao tác `.kit-actions-cell`, nút `data-size="sm"` trong `.kit-row-actions`, link phụ `.kit-link[data-tone=muted]`) → `KitEmpty`.
+Nút: `.kit-btn` / `<Button variant size icon>`, 4 biến thể primary/secondary/ghost/danger, cỡ sm 32 · md 40 (44 khi chạm), KHÔNG xuống dòng; chữ nút ngắn (≤ 3 từ, không ngoặc). Link chữ: `.kit-link` / `<TextLink>`.
+z-index chỉ qua biến: `--z-table-head 20 · --z-page-head 25 · --z-appbar 35 · --z-dropdown 50 · --z-modal 60 · --z-toast 70`.
+Cổng: thẻ hệ thống `.kit-system-card` trong `.kit-system-grid` (màu riêng qua `--sys-c`).
+Cổng CI: `node node_modules/@365/ui/bin/ui-lint.mjs` (cấm `text-[Npx]`, màu hex/rgb cứng, `font-bold` ngoài `allowBold`, `<button>/<a>` tự tô `bg-*`); lỗi cũ vào `.ui-lint-baseline.json` bằng `--update`, chỉ chặn lỗi mới. Tham khảo mẫu: README mục "Bản tham khảo thiết kế".
+
 ## 5. Quy tắc UX
 ### 5.1 Định dạng dữ liệu — 12 quy tắc + chuẩn định dạng của Sếp (bắt buộc mọi hệ thống)
 Nguồn: "Bộ quy tắc liên kết và vận hành toàn hệ thống" (Sếp, 28/11/2026).

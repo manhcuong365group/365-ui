@@ -1,6 +1,6 @@
 {
   "name": "@365/ui",
-  "version": "0.18.0",
+  "version": "0.19.0",
   "description": "Giao diện chung các hệ thống 365 Group (Tailwind v4)",
   "license": "UNLICENSED",
   "files": [
@@ -16,7 +16,8 @@
     "touch.css",
     "shell.css",
     "shell.js",
-    "kit.css"
+    "kit.css",
+    "bin"
   ],
   "exports": {
     ".": "./src/index.ts",
@@ -31,11 +32,15 @@
     "./touch.css": "./touch.css",
     "./shell.css": "./shell.css",
     "./shell.js": "./shell.js",
-    "./kit.css": "./kit.css"
+    "./kit.css": "./kit.css",
+    "./bin/ui-lint.mjs": "./bin/ui-lint.mjs"
   },
   "peerDependencies": {
     "react": ">=19",
     "react-dom": ">=19",
     "lucide-react": ">=1"
+  },
+  "bin": {
+    "ui-lint": "bin/ui-lint.mjs"
   }
 }

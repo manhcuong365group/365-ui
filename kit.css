@@ -1,5 +1,5 @@
 /*
- * @365/ui — UI KIT nội dung trang (0.15.0). File riêng, lớp tiền tố ui-, dùng token --color-* của app
+ * @365/ui — UI KIT nội dung trang (0.15.0, mẫu trang 0.19.0). File riêng, lớp tiền tố ui-, dùng token --color-* của app
  * (primary, primary-soft, primary-hover, accent, accent-border, fg, fg-muted, border, border-strong, surface, surface-subtle,
  *  success/warning/danger/info + -soft). Khoảng cách 4/8/12/16/24/32, chữ >= 13px, nút 40 (44 dưới 768px), bo 8/12.
  * Mẫu đầy đủ: docs/ui-kit.html. Áp: @import "@365/ui/kit.css";
@@ -114,6 +114,98 @@ textarea.kit-input { padding: 8px 12px; min-height: 88px; }
 .kit-skeleton { border-radius: var(--ui-r); background: linear-gradient(90deg, var(--color-surface-subtle), #e4e4e7, var(--color-surface-subtle)); background-size: 200% 100%; animation: ui-sk 1.2s ease-in-out infinite; }
 @keyframes ui-sk { to { background-position: -200% 0; } }
 @media (prefers-reduced-motion: reduce) { .kit-skeleton { animation: none; } }
+
+
+/* ================= 0.19.0 — MẪU TRANG CHUẨN (Owner 03/12: Nhân sự dải trắng/Quay về mất/Tùy chỉnh cột bị đè; dieuhanh /leads nút xuống 2 dòng) =================
+ * Thứ tự trang: PageHeader (sticky) → FilterBar → Tabs → TableToolbar (hàng riêng, căn phải) → bảng → EmptyState. */
+
+/* PageHeader dính: luôn thấy tiêu đề + nút Quay về khi cuộn. Nằm dưới thanh trên (--shell-top-h). Nền = nền trang nên không có dải trắng. */
+.kit-page-header[data-sticky] { position: sticky; top: var(--kit-sticky-top, var(--shell-top-h, 0px)); z-index: 25;
+  margin: -12px -12px 16px; padding: 12px; background: var(--color-bg, var(--color-surface-subtle)); border-bottom: 1px solid transparent; }
+.kit-page-header[data-sticky][data-stuck] { border-bottom-color: var(--color-border); }
+@media (min-width: 768px) { .kit-page-header[data-sticky] { margin-inline: -16px; padding-inline: 16px; } }
+@media (min-width: 1024px) { .kit-page-header[data-sticky] { margin-inline: -24px; padding-inline: 24px; } }
+.kit-page-header { align-items: center; }
+.kit-page-header > :first-child { min-width: 0; flex: 1 1 18rem; }
+.kit-page-back { white-space: nowrap; }
+/* Chú thích gọn TÁCH khỏi mô tả (mô tả ≤ 1 câu; ghi chú phụ dòng riêng, nhỏ, nhạt). */
+.kit-page-desc { overflow-wrap: anywhere; }
+.kit-note { display: flex; align-items: flex-start; gap: 6px; margin: 4px 0 0; font-size: 13px; line-height: 20px; color: var(--color-fg-muted); }
+.kit-note > svg { width: 14px; height: 14px; margin-top: 3px; flex: none; }
+@media (max-width: 767px) {
+  .kit-page-header { gap: 8px; }
+  .kit-page-header[data-sticky] { padding-block: 8px; }
+  .kit-page-header[data-sticky] .kit-page-desc, .kit-page-header[data-sticky] .kit-note { display: none; } /* 390: chỉ giữ Quay về + tiêu đề + nút, đỡ chiếm màn */
+  .kit-page-actions { width: 100%; }
+  .kit-page-actions > .kit-btn { flex: 1 1 0; }
+}
+
+/* Button: không bao giờ xuống dòng; cỡ sm cho trong bảng / thanh công cụ */
+.kit-btn { white-space: nowrap; flex-shrink: 0; line-height: 20px; transition: background-color .15s, border-color .15s; }
+.kit-btn > svg { width: 16px; height: 16px; flex: none; }
+.kit-btn[data-size="sm"] { min-height: 32px; padding: 0 10px; gap: 6px; font-size: 13px; font-weight: 500; }
+.kit-btn[data-size="sm"] > svg { width: 14px; height: 14px; }
+@media (pointer: coarse) { .kit-btn[data-size="sm"] { min-height: 40px; } }
+.kit-btn[data-variant="secondary"] { background: var(--color-surface); }
+.kit-btn[data-variant="ghost"]:hover { background: var(--color-surface-muted, var(--color-surface-subtle)); }
+.kit-btn[data-variant="danger"]:hover { background: var(--color-danger-hover, var(--color-danger)); }
+.kit-btn[data-icon-only] { padding: 0; width: var(--ui-h); }
+.kit-btn[data-icon-only][data-size="sm"] { width: 32px; }
+.kit-btn:focus-visible, .kit-link:focus-visible, .kit-tab:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* Link: hành động dạng chữ (vd "Lịch sử"), có gạch khi rê, không phải chữ xanh thô */
+.kit-link { display: inline-flex; align-items: center; gap: 4px; border-radius: 6px; font-size: 14px; font-weight: 500; color: var(--color-primary); text-decoration: none; white-space: nowrap; cursor: pointer; background: none; border: 0; padding: 0; font-family: inherit; }
+.kit-link:hover { color: var(--color-primary-hover); text-decoration: underline; text-underline-offset: 3px; }
+.kit-link > svg { width: 14px; height: 14px; flex: none; }
+.kit-link[data-tone="muted"] { color: var(--color-fg-muted); }
+.kit-link[data-tone="muted"]:hover { color: var(--color-fg); }
+
+/* Ô thao tác trong bảng: nút sm cùng một hàng, căn phải, không xuống dòng */
+.kit-row-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: nowrap; white-space: nowrap; }
+
+/* FilterBar: ô lọc + nút, xuống dòng gọn; 390 xếp cột */
+.kit-filterbar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; margin-bottom: 16px; }
+.kit-filterbar > .kit-field { flex: 0 1 14rem; min-width: 10rem; }
+.kit-filterbar > .kit-field[data-grow] { flex: 1 1 18rem; }
+.kit-filterbar__actions { display: flex; gap: 8px; margin-left: auto; }
+@media (max-width: 767px) { .kit-filterbar > .kit-field { flex: 1 1 100%; } .kit-filterbar__actions { width: 100%; margin-left: 0; } .kit-filterbar__actions > .kit-btn { flex: 1 1 0; } }
+
+/* Tabs: active rõ (gạch 2px màu chính + chữ đậm + nền nhạt) */
+.kit-tabs { display: flex; gap: 4px; overflow-x: auto; margin-bottom: 16px; border-bottom: 1px solid var(--color-border); scrollbar-width: none; }
+.kit-tabs::-webkit-scrollbar { display: none; }
+.kit-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-bottom: -1px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent; border-radius: var(--ui-r) var(--ui-r) 0 0;
+  background: none; color: var(--color-fg-muted); font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; text-decoration: none; cursor: pointer; }
+.kit-tab:hover { color: var(--color-fg); background: var(--color-surface-subtle); }
+.kit-tab[aria-selected="true"], .kit-tab[aria-current="page"], .kit-tab[aria-pressed="true"] { color: var(--color-primary); border-bottom-color: var(--color-primary); background: var(--color-primary-soft); font-weight: 600; }
+.kit-tab__count { min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--color-surface-muted, var(--color-surface-subtle)); font-size: 12px; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+.kit-tab:is([aria-selected="true"], [aria-current="page"], [aria-pressed="true"]) .kit-tab__count { background: var(--color-primary); color: var(--color-primary-fg, #fff); }
+
+/* TableToolbar: HÀNG RIÊNG trên bảng (không chồng lên đầu bảng), căn phải; trái để đếm/ghi chú */
+.kit-table-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 8px; margin: 0 0 8px; position: relative; z-index: 1; }
+.kit-table-toolbar__start { margin-right: auto; min-width: 0; font-size: 13px; color: var(--color-fg-muted); }
+.kit-table-toolbar + .kit-table-wrap, .kit-table-toolbar + * { margin-top: 0; }
+.kit-table td.kit-actions-cell, .kit-table th.kit-actions-cell { text-align: right; white-space: nowrap; width: 1%; }
+
+/* Badge: không xuống dòng; EmptyState có hành động căn giữa */
+.kit-empty > .kit-btn, .kit-empty > .kit-row-actions { margin-top: 4px; }
+
+
+/* Lớp chồng chuẩn (0.19.0): dùng biến, không tự đặt z-index số */
+:root { --z-table-head: 20; --z-page-head: 25; --z-appbar: 35; --z-dropdown: 50; --z-modal: 60; --z-toast: 70; }
+.kit-page-header[data-sticky] { z-index: var(--z-page-head); }
+
+/* SystemCard — thẻ hệ thống ở Cổng: cùng cao, cả thẻ là link, icon trong ô nhạt màu hệ thống (--sys-c) */
+.kit-system-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+.kit-system-card { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr auto; column-gap: 12px; row-gap: 4px; min-height: 132px; padding: 16px;
+  background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--ui-r-card); box-shadow: var(--ui-shadow); color: var(--color-fg); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.kit-system-card:hover { border-color: var(--sys-c, var(--color-primary)); box-shadow: 0 0 0 1px var(--sys-c, var(--color-primary)); }
+.kit-system-card:focus-visible { outline: 2px solid var(--sys-c, var(--color-primary)); outline-offset: 2px; }
+.kit-system-card__icon { grid-row: 1 / 3; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--ui-r); background: color-mix(in srgb, var(--sys-c, var(--color-primary)) 12%, transparent); color: var(--sys-c, var(--color-primary)); }
+.kit-system-card__icon > svg { width: 20px; height: 20px; }
+.kit-system-card__title { margin: 0; font-size: 16px; font-weight: 600; line-height: 24px; }
+.kit-system-card__desc { margin: 0; font-size: 13px; line-height: 20px; color: var(--color-fg-muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.kit-system-card__foot { grid-column: 2; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; font-weight: 500; color: var(--sys-c, var(--color-primary)); }
+.kit-system-card[aria-disabled="true"] { opacity: .55; pointer-events: none; }
 
 /* ---------- Tự chuẩn hoá nội dung trong khung app (như seo.365group): không cần sửa từng trang ----------
  * Chỉ trong .ui-shell-content. Bảng: khung viền bo, đầu cột nền nhạt chữ 13px/600, dòng 14px, kẻ mảnh, hover; số (.tabular-nums) căn phải.

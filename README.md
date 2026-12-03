@@ -110,3 +110,15 @@ Chuẩn chung cho Cửa hàng, Nhân sự, CRM, Quản Lý Toàn Diện, Đặt 
 - Khoảng cách theo thang 4/8/12/16/24.
 - Không ghi cỡ chữ cứng (`text-[15px]`, `style={{fontSize}}`); dùng class trên.
 - Tham khảo đo: seo.365group.com.vn, Linear, Notion, Flowbite admin đều dùng thân 13–14px, tiêu đề 600.
+
+## Bản tham khảo thiết kế (0.19.0)
+| Component | Mẫu | Lấy gì |
+|---|---|---|
+| Page header dính | shadcn blocks dashboard-01, Vercel dashboard, seo.365group.com.vn | Quay về trên tiêu đề, 1 câu mô tả, dính khi cuộn |
+| Button / Link | Catalyst Button, Flowbite Buttons | 4 biến thể, 2 cỡ, không xuống dòng |
+| Tabs | namethatui Tabs, Linear, Radix Tabs | tab chọn gạch 2px + nền nhạt |
+| Filter bar, Data table + toolbar | shadcn Data Table, Flowbite admin | toolbar hàng riêng căn phải, thao tác cột phải |
+| System card | Vercel project cards, Linear | thẻ cùng cao, cả thẻ là link |
+
+## Cổng lint CI
+`node node_modules/@365/ui/bin/ui-lint.mjs` (kiểm) · `--update` (ghi baseline lỗi cũ). Cấu hình `ui-lint.config.json`: `dirs`, `ignore`, `allowBold`, `baseline`.
