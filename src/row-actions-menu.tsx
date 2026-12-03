@@ -83,6 +83,7 @@ export function RowActionsMenu({ items: all, recordLabel, linkComponent: LinkCom
 
   const close = useCallback((restoreFocus: boolean) => {
     setOpen(false);
+    setPos(null);
     if (restoreFocus) triggerRef.current?.focus();
   }, []);
 
@@ -93,14 +94,20 @@ export function RowActionsMenu({ items: all, recordLabel, linkComponent: LinkCom
     const h = menuRef.current?.offsetHeight ?? 0;
     if (!rect) return;
     const below = rect.bottom + 4;
-    const top = below + h > window.innerHeight - 4 ? Math.max(4, rect.top - h - 4) : below;
+    const fitsBelow = below + h <= window.innerHeight - 4;
+    const top = fitsBelow || window.innerHeight - rect.bottom >= rect.top ? below : Math.max(4, rect.top - h - 4);
     const left = Math.max(4, Math.min(rect.right - width, window.innerWidth - width - 4));
     setPos({ top, left });
   }, [open, width]);
 
+  // Focus mục đầu sau khi menu đã hiện (lúc đo còn visibility:hidden, không nhận focus).
+  const placed = open && pos !== null;
+  useEffect(() => {
+    if (placed) itemRefs.current.find((el) => el && !(el as HTMLButtonElement).disabled)?.focus({ preventScroll: true });
+  }, [placed]);
+
   useEffect(() => {
     if (!open) return;
-    itemRefs.current.find((el) => el && !(el as HTMLButtonElement).disabled)?.focus({ preventScroll: true });
     const openedAt = Date.now();
     const onPointer = (e: PointerEvent) => {
       const t = e.target as Node;
