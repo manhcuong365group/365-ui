@@ -120,7 +120,7 @@ Chuẩn chung cho Cửa hàng, Nhân sự, CRM, Quản Lý Toàn Diện, Đặt 
 | Filter bar, Data table + toolbar | shadcn Data Table, Flowbite admin | toolbar hàng riêng căn phải, thao tác cột phải |
 | System card | Vercel project cards, Linear | thẻ cùng cao, cả thẻ là link |
 
-## Menu thao tác hàng bảng — RowActionsMenu (0.21.0)
+## Menu thao tác hàng bảng — RowActionsMenu (0.21.1, panel qua portal ra body)
 Một kiểu cho cột Thao tác ở mọi hệ thống (Kho, dieuhanh, Nhân sự, CRM, Đặt hàng, Cửa hàng): nút "⋮" (32px, điện thoại 44px) mở menu bo 12, icon lucide 16 + chữ 14. Mục `danger` (Hủy/Xóa) chữ đỏ, tự xếp cuối, có vạch ngăn. `aria-haspopup="menu"`/`aria-expanded`, đóng bằng Esc/bấm ngoài/cuộn, mũi tên ↑↓ Home End, tự lật lên khi sát đáy, không tràn mép. Không dùng nhiều nút xếp dọc trong ô.
 
 ```tsx

@@ -10,11 +10,12 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 import type { LucideIcon } from "lucide-react";
 import { EllipsisVertical } from "lucide-react";
 
 /**
- * Menu thao tác hàng bảng (0.21.0) — nút "⋮" mở danh sách: Xem → nghiệp vụ → Lịch sử → mục đỏ (Hủy/Xóa) cuối, có vạch ngăn.
+ * Menu thao tác hàng bảng (0.21.1: panel render ra document.body qua portal, không lệch trong @container / bị cắt trong dialog) — nút "⋮" mở danh sách: Xem → nghiệp vụ → Lịch sử → mục đỏ (Hủy/Xóa) cuối, có vạch ngăn.
  * Chỉ gắn lớp kit.css (.kit-row-menu*). Đóng bằng Esc / bấm ngoài / cuộn; mũi tên lên-xuống, Home/End; tự lật lên khi sát đáy.
  */
 export interface RowMenuItem {
@@ -163,7 +164,7 @@ export function RowActionsMenu({ items: all, recordLabel, linkComponent: LinkCom
       >
         <EllipsisVertical size={16} aria-hidden />
       </button>
-      {open && (
+      {open && createPortal(
         <div
           ref={menuRef}
           id={menuId}
@@ -197,7 +198,8 @@ export function RowActionsMenu({ items: all, recordLabel, linkComponent: LinkCom
                 onClick={() => { close(true); item.onSelect?.(); }}>{body}</button>
             );
           })}
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );
