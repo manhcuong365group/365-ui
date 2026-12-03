@@ -10,11 +10,12 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 import type { LucideIcon } from "lucide-react";
 import { EllipsisVertical } from "lucide-react";
 
 /**
- * Menu thao tác hàng bảng (0.21.0) — nút "⋮" mở danh sách: Xem → nghiệp vụ → Lịch sử → mục đỏ (Hủy/Xóa) cuối, có vạch ngăn.
+ * Menu thao tác hàng bảng (0.21.1: panel render ra document.body qua portal, không lệch trong @container / bị cắt trong dialog) — nút "⋮" mở danh sách: Xem → nghiệp vụ → Lịch sử → mục đỏ (Hủy/Xóa) cuối, có vạch ngăn.
  * Chỉ gắn lớp kit.css (.kit-row-menu*). Đóng bằng Esc / bấm ngoài / cuộn; mũi tên lên-xuống, Home/End; tự lật lên khi sát đáy.
  */
 export interface RowMenuItem {
@@ -133,7 +134,7 @@ export function RowActionsMenu({ items: all, recordLabel, linkComponent: LinkCom
 
   const onMenuKeyDown = (e: ReactKeyboardEvent) => {
     if (e.key === "Escape") { e.preventDefault(); close(true); return; }
-    if (e.key === "Tab") { close(false); return; }
+    if (e.key === "Tab") { close(true); return; }
     // Chỉ đi qua mục bấm được (nút disabled không nhận focus → kẹt).
     const enabled = itemRefs.current.filter((el): el is HTMLElement => !!el && !(el as HTMLButtonElement).disabled);
     const current = enabled.findIndex((el) => el === document.activeElement);
@@ -163,7 +164,7 @@ export function RowActionsMenu({ items: all, recordLabel, linkComponent: LinkCom
       >
         <EllipsisVertical size={16} aria-hidden />
       </button>
-      {open && (
+      {open && createPortal(
         <div
           ref={menuRef}
           id={menuId}
@@ -197,7 +198,9 @@ export function RowActionsMenu({ items: all, recordLabel, linkComponent: LinkCom
                 onClick={() => { close(true); item.onSelect?.(); }}>{body}</button>
             );
           })}
-        </div>
+        </div>,
+        // <dialog>.showModal() khoá mọi thứ ngoài nó → portal vào chính dialog đó; còn lại ra body.
+        triggerRef.current?.closest("dialog") ?? document.body,
       )}
     </div>
   );

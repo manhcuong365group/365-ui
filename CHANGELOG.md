@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.21.1 — RowActionsMenu: panel menu ra document.body (createPortal)
+- Panel `position:fixed` dựng ngoài cây DOM của bảng: không lệch trong khung `@container`/transform, không bị cắt bởi dialog `overflow` (trên lớp phủ `.ui-scrim` z 60; nằm trong `<dialog>` thì portal vào chính dialog đó); Tab trả focus về nút rồi đi tiếp. Giữ nguyên đặt theo getBoundingClientRect, lật lên, đóng Esc/cuộn/resize/bấm ngoài, trả focus nút, aria, nút 44px ở điện thoại.
+
 ## 0.21.0 — RowActionsMenu: menu ⋮ thao tác hàng bảng dùng chung (Owner 03/12)
 - `src/row-actions-menu.tsx` + `row-menu.css` (lớp `.kit-row-menu*`, kit.css import sẵn): lấy từ menu ⋮ của Kho. items [{label, icon, onSelect|href, danger, hidden, disabled}], mục đỏ cuối có vạch ngăn, bàn phím, tự lật, 44px trên điện thoại.
 
