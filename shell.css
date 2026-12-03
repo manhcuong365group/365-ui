@@ -55,10 +55,10 @@
 .ui-brand { display: flex; min-width: 0; flex: 1 1 0%; align-items: center; gap: 10px; color: var(--shell-fg); text-decoration: none; }
 .ui-brand-mark {
   display: grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px;
-  background: var(--shell-accent); color: #fff; font-weight: 800; font-size: 13px; letter-spacing: -.02em;
+  background: var(--shell-accent); color: #fff; font-weight: 600; font-size: 13px; letter-spacing: -.02em;
 }
 .ui-brand-text { min-width: 0; line-height: 1.2; }
-.ui-brand-name { display: block; font-size: 14px; font-weight: 700; }
+.ui-brand-name { display: block; font-size: 14px; font-weight: 600; }
 .ui-brand-sub { display: block; font-size: 13px; color: var(--shell-muted); }
 
 .ui-nav { flex: 1 1 0%; min-height: 0; overflow-y: auto; padding: 4px 12px 16px; scrollbar-width: thin; }
@@ -85,7 +85,7 @@
 }
 .ui-nav-label { min-width: 0; flex: 1 1 0%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-nav-sub { margin: 2px 0 4px 22px !important; padding-left: 12px !important; border-left: 1px solid var(--shell-border); }
-.ui-nav-sub .ui-nav-item { min-height: 40px; font-size: 13.5px; }
+.ui-nav-sub .ui-nav-item { min-height: 40px; font-size: 14px; }
 .ui-nav-badge {
   flex-shrink: 0; border-radius: 6px; padding: 0 6px; font-size: 12px; font-variant-numeric: tabular-nums;
   background: color-mix(in srgb, var(--shell-fg) 8%, transparent); color: var(--shell-muted);
@@ -144,7 +144,7 @@
 @media (min-width: 768px) { .ui-appbar { padding: 6px 16px; gap: 12px; } }
 @media (min-width: 1024px) { .ui-appbar { flex-wrap: nowrap; } }
 @media (min-width: 1024px) { .ui-appbar { padding: 6px 24px; } }
-.ui-appbar-title { min-width: 0; flex: 0 1 auto; margin: 0; font-size: 17px; font-weight: 600; color: var(--shell-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-appbar-title { min-width: 0; flex: 0 1 auto; margin: 0; font-size: 16px; font-weight: 600; color: var(--shell-fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ui-appbar-actions { margin-left: auto; display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 .ui-iconbtn {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex-shrink: 0;
@@ -195,17 +195,13 @@
 
 /* ---------- Tab lọc trong trang (0.14.1): trung tính, mục chọn accent tiết chế ----------
  * <nav class="ui-tabs"><a class="ui-tab" aria-current="page">Tất cả</a><a class="ui-tab">Dịch vụ</a></nav> (hoặc button aria-selected/aria-pressed) */
-.ui-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.ui-tabs { display: flex; flex-wrap: nowrap; gap: 4px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--color-border, #e4e4e7); } /* 0.20.0: 1 kiểu gạch chân như .kit-tabs, không xuống 2 hàng */
+.ui-tabs::-webkit-scrollbar { display: none; }
 .ui-tab {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--radius-control, 12px);
-  border: 1px solid var(--color-border-strong, #d4d4d8); background: var(--color-surface, #fff);
-  color: var(--color-fg, #18181b); font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-bottom: -1px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent; border-radius: var(--radius-control, 12px) var(--radius-control, 12px) 0 0;
+  background: none; color: var(--color-fg-muted, #52525b); font-size: 14px; font-weight: 500; white-space: nowrap; text-decoration: none; cursor: pointer;
 }
 @media (min-width: 768px) { .ui-tab { min-height: 40px; } }
-.ui-tab:hover { border-color: #a1a1aa; background: var(--color-surface-subtle, #f4f4f5); }
-.ui-tab:is([aria-current], [aria-selected="true"], [aria-pressed="true"]) {
-  border-color: var(--color-accent-border, color-mix(in srgb, var(--color-primary) 35%, #fff));
-  background: var(--color-primary-soft, color-mix(in srgb, var(--color-primary) 8%, #fff));
-  color: var(--color-accent, var(--color-primary-hover, var(--color-primary)));
-}
+.ui-tab:hover { color: var(--color-fg, #18181b); background: var(--color-surface-subtle, #f4f4f5); }
+.ui-tab:is([aria-current], [aria-selected="true"], [aria-pressed="true"]) { color: var(--color-primary); border-bottom-color: var(--color-primary); font-weight: 600; }
 .ui-tab:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }

@@ -19,7 +19,7 @@
   }
   /* Chữ nút tối thiểu 15px (Đặt hàng đang 12px). */
   :is(.app-content, .app-dialog, [data-ui-buttons]) :is(button, a.inline-flex:is(.rounded-md, .rounded-lg, .rounded-xl)):not([data-ui-plain], .m-chip, [role="tab"], [role="option"], [role="menuitem"]):is(.text-xs, .text-sm) {
-    font-size: 15px;
+    font-size: 14px;
   }
   /* Chạm: lún nhẹ thay cho hover. */
   :is(.app-content, .app-dialog, [data-ui-buttons]) :is(button, [role="button"], .btn, a.inline-flex:is(.rounded-md, .rounded-lg, .rounded-xl)):not(:disabled, [data-ui-plain]):active {

@@ -1,6 +1,6 @@
 {
   "name": "@365/ui",
-  "version": "0.19.0",
+  "version": "0.20.0",
   "description": "Giao diện chung các hệ thống 365 Group (Tailwind v4)",
   "license": "UNLICENSED",
   "files": [
@@ -42,5 +42,8 @@
   },
   "bin": {
     "ui-lint": "bin/ui-lint.mjs"
+  },
+  "scripts": {
+    "lint:ui": "node bin/ui-lint.mjs"
   }
 }

@@ -76,7 +76,7 @@ export function SystemSwitcher({ systems, portalHref, current, className = "" }:
         }`}
       >
         <span
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-base font-bold text-white"
+          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-base font-semibold text-white"
           style={{ backgroundColor: i.color }}
           aria-hidden="true"
         >
@@ -112,7 +112,7 @@ export function SystemSwitcher({ systems, portalHref, current, className = "" }:
         >
           <div className="flex flex-wrap items-start gap-3">
             <div className="min-w-0 flex-1">
-              <div className="text-base font-bold text-fg">Chuyển đổi hệ thống</div>
+              <div className="text-base font-semibold text-fg">Chuyển đổi hệ thống</div>
               <div className="text-xs text-fg-muted">Chọn hệ thống bạn muốn truy cập</div>
             </div>
             <button type="button" aria-label="Đóng" onClick={() => setOpen(false)} className="order-2 rounded-lg p-1.5 text-fg-muted hover:bg-surface-subtle sm:order-3">
@@ -131,7 +131,7 @@ export function SystemSwitcher({ systems, portalHref, current, className = "" }:
             </label>
           </div>
 
-          <div className="mb-2 mt-4 flex items-center gap-2 text-sm font-bold text-fg">
+          <div className="mb-2 mt-4 flex items-center gap-2 text-sm font-semibold text-fg">
             Hệ thống của bạn
             <span className="rounded-full bg-primary-soft px-2 text-xs font-semibold text-primary">{shown.length}</span>
           </div>
@@ -143,7 +143,7 @@ export function SystemSwitcher({ systems, portalHref, current, className = "" }:
 
           {recentItems.length > 0 && !needle && (
             <>
-              <div className="mb-2 mt-4 flex items-center gap-2 border-t border-border pt-3 text-sm font-bold text-fg">
+              <div className="mb-2 mt-4 flex items-center gap-2 border-t border-border pt-3 text-sm font-semibold text-fg">
                 <Clock size={14} aria-hidden="true" />
                 Truy cập gần đây
               </div>

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Ellipsis } from "lucide-react";
 
 /**
  * Mẫu trang chuẩn (0.19.0). Chỉ gắn lớp kit.css (@import "@365/ui/kit.css").
@@ -55,8 +55,8 @@ export function TextLink({ icon: Icon, tone, children, className = "", as: As = 
  * Đầu trang dính: Quay về (trên tiêu đề, trái) + h1 + mô tả ngắn + chú thích + hành động (phải).
  * Dính dưới thanh trên khi cuộn; 390px ẩn mô tả/chú thích, nút giãn đều.
  */
-export function StickyPageHeader({ title, description, note, actions, backHref, backLabel = "Quay về", backAs: BackAs = "a", sticky = true }: {
-  title: ReactNode; description?: ReactNode; note?: ReactNode; actions?: ReactNode; backHref?: string; backLabel?: string; backAs?: React.ElementType; sticky?: boolean;
+export function StickyPageHeader({ title, description, note, actions, moreActions, backHref, backLabel = "Quay về", backAs: BackAs = "a", sticky = true }: {
+  title: ReactNode; description?: ReactNode; note?: ReactNode; actions?: ReactNode; /** Hành động phụ: máy tính hiện cạnh nút chính, điện thoại gom vào nút "…". */ moreActions?: ReactNode; backHref?: string; backLabel?: string; backAs?: React.ElementType; sticky?: boolean;
 }) {
   const ref = useRef<HTMLElement>(null);
   const [stuck, setStuck] = useState(false);
@@ -80,7 +80,18 @@ export function StickyPageHeader({ title, description, note, actions, backHref, 
         {description ? <p className="kit-page-desc">{description}</p> : null}
         {note ? <p className="kit-note">{note}</p> : null}
       </div>
-      {actions ? <div className="kit-page-actions">{actions}</div> : null}
+      {actions || moreActions ? (
+        <div className="kit-page-actions" data-has-more={moreActions ? "" : undefined}>
+          {moreActions}
+          {moreActions ? (
+            <details className="kit-page-more">
+              <summary className="kit-btn" data-icon-only="" aria-label="Thao tác khác"><Ellipsis aria-hidden /></summary>
+              <div className="kit-page-more__menu">{moreActions}</div>
+            </details>
+          ) : null}
+          {actions}
+        </div>
+      ) : null}
     </header>
   );
 }
