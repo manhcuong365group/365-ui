@@ -148,7 +148,7 @@ a.m-row::after, button.m-row::after { content: "›"; font-size: 20px; color: va
   .app-dialog__panel {
     position: relative;
     max-height: 92dvh;
-    border-radius: var(--radius-card, 12px) 20px 0 0;
+    border-radius: var(--radius-card, 12px) var(--radius-card, 12px) 0 0;
     padding-bottom: env(safe-area-inset-bottom);
   }
   .app-dialog__panel::before {
