@@ -120,5 +120,26 @@ Chuẩn chung cho Cửa hàng, Nhân sự, CRM, Quản Lý Toàn Diện, Đặt 
 | Filter bar, Data table + toolbar | shadcn Data Table, Flowbite admin | toolbar hàng riêng căn phải, thao tác cột phải |
 | System card | Vercel project cards, Linear | thẻ cùng cao, cả thẻ là link |
 
+## Menu thao tác hàng bảng — RowActionsMenu (0.21.0)
+Một kiểu cho cột Thao tác ở mọi hệ thống (Kho, dieuhanh, Nhân sự, CRM, Đặt hàng, Cửa hàng): nút "⋮" (32px, điện thoại 44px) mở menu bo 12, icon lucide 16 + chữ 14. Mục `danger` (Hủy/Xóa) chữ đỏ, tự xếp cuối, có vạch ngăn. `aria-haspopup="menu"`/`aria-expanded`, đóng bằng Esc/bấm ngoài/cuộn, mũi tên ↑↓ Home End, tự lật lên khi sát đáy, không tràn mép. Không dùng nhiều nút xếp dọc trong ô.
+
+```tsx
+import Link from "next/link";
+import { RowActionsMenu } from "@365/ui";
+import { Eye, FileOutput, SlidersHorizontal, History, XCircle, Trash2 } from "lucide-react";
+
+<td className="kit-actions-cell">
+  <RowActionsMenu recordLabel={row.code} linkComponent={Link} items={[
+    { label: "Xem chi tiết", icon: Eye, href: `/phieu/${row.id}` },
+    { label: "Xuất seri", icon: FileOutput, onSelect: () => exportSerial(row) },
+    { label: "Điều chỉnh", icon: SlidersHorizontal, onSelect: () => adjust(row), hidden: !canAdjust },
+    { label: "Lịch sử", icon: History, onSelect: () => openHistory(row) },
+    { label: "Hủy phiếu", icon: XCircle, danger: true, onSelect: () => cancel(row), disabled: row.locked, title: "Phiếu đã khoá" },
+    { label: "Xóa phiếu", icon: Trash2, danger: true, onSelect: () => remove(row) },
+  ]} />
+</td>
+```
+Props mục: `label`, `icon` (component lucide hoặc node), `onSelect` | `href`, `danger`, `hidden`, `disabled`, `title`, `testId`. Laravel/HTML: dùng cùng lớp `.kit-row-menu*` trong kit.css.
+
 ## Cổng lint CI
 `node node_modules/@365/ui/bin/ui-lint.mjs` (kiểm) · `--update` (ghi baseline lỗi cũ). Cấu hình `ui-lint.config.json`: `dirs`, `ignore`, `allowBold`, `baseline`.
