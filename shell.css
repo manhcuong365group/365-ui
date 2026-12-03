@@ -93,7 +93,7 @@
 
 /* Ô icon màu pastel theo nhóm (chữ -700 trên nền -100: đạt AA ≥ 4.5:1) */
 .ui-nav-tile {
-  display: inline-grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px;
+  display: inline-grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: var(--radius-control, 12px);
   background: var(--shell-tile, color-mix(in srgb, var(--shell-accent) 9%, var(--shell-surface))); color: var(--shell-fg);
   transition: background-color .15s ease;
 }
@@ -134,7 +134,8 @@
 
 /* ---------- Topbar ---------- */
 .ui-appbar {
-  position: sticky; top: 0; z-index: 20;
+  /* z 35: cao hơn nội dung trang (header bảng ghim z-30), thấp hơn ngăn kéo 40. Header tạo stacking context nên panel chuông/menu tài khoản bên trong chỉ thắng nội dung khi header đứng trên. */
+  position: sticky; top: 0; z-index: 35;
   display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
   min-height: var(--shell-top-h); padding: 6px 12px;
   background: var(--shell-surface);
