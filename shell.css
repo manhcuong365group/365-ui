@@ -94,11 +94,19 @@
 /* Ô icon màu pastel theo nhóm (chữ -700 trên nền -100: đạt AA ≥ 4.5:1) */
 .ui-nav-tile {
   display: inline-grid; place-items: center; flex-shrink: 0; width: 32px; height: 32px; border-radius: 8px;
-  background: var(--shell-tile, color-mix(in srgb, var(--shell-fg) 6%, transparent)); color: var(--shell-muted);
+  background: var(--shell-tile, color-mix(in srgb, var(--shell-accent) 9%, var(--shell-surface))); color: var(--shell-fg);
+  transition: background-color .15s ease;
 }
+/* Rê chuột / focus: ô icon đậm hơn một nấc cùng sắc hệ thống */
+.ui-nav-item:is(:hover, :focus-visible) .ui-nav-tile { background: color-mix(in srgb, var(--shell-accent) 16%, var(--shell-surface)); }
 /* Một kiểu icon: lucide 18px, nét 1.75 (data-tone cũ bỏ qua: ô trung tính, chỉ mục đang chọn dùng accent nhạt) */
 .ui-nav-tile > svg, .ui-iconbtn > svg { width: 18px; height: 18px; stroke-width: 1.75; flex-shrink: 0; }
-.ui-nav-item[aria-current="page"] .ui-nav-tile, .ui-nav-item[data-group-on="true"] .ui-nav-tile { background: var(--shell-accent-soft); color: var(--shell-accent-strong); }
+.ui-nav-item[aria-current="page"] .ui-nav-tile, .ui-nav-item[data-group-on="true"] .ui-nav-tile { background: color-mix(in srgb, var(--shell-accent) 18%, var(--shell-surface)); color: var(--shell-accent-strong); }
+
+/* Chống đè từ theme.css cũ (sidebar tối: .nav-item:hover / .active đặt chữ trắng, nền tối): trong khung sáng chữ luôn --shell-fg ở mọi trạng thái (hover/focus/chọn), nền hover trung tính. */
+.ui-sidebar .ui-nav-item, .ui-sidebar .ui-nav-item:is(:hover, :focus-visible, [aria-current="page"], .active) { color: var(--shell-fg); }
+.ui-sidebar .ui-nav-item:hover:not([aria-current="page"]) { background: var(--shell-hover); }
+.ui-sidebar .ui-nav-item[aria-current="page"], .ui-sidebar .ui-nav-item.active[aria-current="page"] { background: var(--shell-surface); }
 
 .ui-sidebar-foot { border-top: 1px solid var(--shell-border); padding: 8px 12px; }
 
