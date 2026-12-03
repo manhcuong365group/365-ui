@@ -1,0 +1,127 @@
+"use client";
+import { useEffect, useRef, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
+import type { LucideIcon } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
+
+/**
+ * Mẫu trang chuẩn (0.19.0). Chỉ gắn lớp kit.css (@import "@365/ui/kit.css").
+ * Thứ tự: <StickyPageHeader/> → <FilterBar/> → <KitTabs/> → <TableToolbar/> → bảng (.kit-table-wrap) → <KitEmpty/>.
+ */
+
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
+export type ButtonSize = "sm" | "md";
+
+type BtnBase = { variant?: ButtonVariant; size?: ButtonSize; icon?: LucideIcon; iconOnly?: boolean; children?: ReactNode };
+
+function btnProps({ variant = "secondary", size = "md", iconOnly }: BtnBase) {
+  return {
+    "data-variant": variant,
+    "data-size": size === "sm" ? "sm" : undefined,
+    "data-icon-only": iconOnly ? "" : undefined,
+  };
+}
+
+/** Nút: 1 dòng (không xuống dòng), icon + chữ. Nút trong bảng dùng size="sm". iconOnly bắt buộc aria-label. */
+export function Button({ variant, size, icon: Icon, iconOnly, children, className = "", type = "button", ...rest }: BtnBase & ButtonHTMLAttributes<HTMLButtonElement>) {
+  return (
+    <button type={type} className={`kit-btn ${className}`} {...btnProps({ variant, size, iconOnly })} {...rest}>
+      {Icon ? <Icon aria-hidden /> : null}
+      {iconOnly ? null : children}
+    </button>
+  );
+}
+
+/** Link mang dáng nút (điều hướng). Dùng `as` để truyền next/link. */
+export function ButtonLink({ variant, size, icon: Icon, iconOnly, children, className = "", as: As = "a", ...rest }: BtnBase & AnchorHTMLAttributes<HTMLAnchorElement> & { as?: React.ElementType }) {
+  return (
+    <As className={`kit-btn ${className}`} {...btnProps({ variant, size, iconOnly })} {...rest}>
+      {Icon ? <Icon aria-hidden /> : null}
+      {iconOnly ? null : children}
+    </As>
+  );
+}
+
+/** Link chữ (vd "Lịch sử"): màu chính, gạch khi rê. tone="muted" cho link phụ. */
+export function TextLink({ icon: Icon, tone, children, className = "", as: As = "a", ...rest }: { icon?: LucideIcon; tone?: "muted"; children: ReactNode; as?: React.ElementType } & AnchorHTMLAttributes<HTMLAnchorElement>) {
+  return (
+    <As className={`kit-link ${className}`} data-tone={tone} {...rest}>
+      {Icon ? <Icon aria-hidden /> : null}
+      {children}
+    </As>
+  );
+}
+
+/**
+ * Đầu trang dính: Quay về (trên tiêu đề, trái) + h1 + mô tả ngắn + chú thích + hành động (phải).
+ * Dính dưới thanh trên khi cuộn; 390px ẩn mô tả/chú thích, nút giãn đều.
+ */
+export function StickyPageHeader({ title, description, note, actions, backHref, backLabel = "Quay về", backAs: BackAs = "a", sticky = true }: {
+  title: ReactNode; description?: ReactNode; note?: ReactNode; actions?: ReactNode; backHref?: string; backLabel?: string; backAs?: React.ElementType; sticky?: boolean;
+}) {
+  const ref = useRef<HTMLElement>(null);
+  const [stuck, setStuck] = useState(false);
+  useEffect(() => {
+    if (!sticky) return;
+    const onScroll = () => {
+      const el = ref.current;
+      if (!el) return;
+      const top = parseFloat(getComputedStyle(el).top) || 0;
+      setStuck(el.getBoundingClientRect().top <= top + 0.5 && window.scrollY > 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [sticky]);
+  return (
+    <header ref={ref} className="kit-page-header" data-sticky={sticky ? "" : undefined} data-stuck={stuck ? "" : undefined}>
+      <div>
+        {backHref ? <BackAs href={backHref} className="kit-page-back"><ArrowLeft aria-hidden width={16} height={16} />{backLabel}</BackAs> : null}
+        <h1 className="kit-page-title">{title}</h1>
+        {description ? <p className="kit-page-desc">{description}</p> : null}
+        {note ? <p className="kit-note">{note}</p> : null}
+      </div>
+      {actions ? <div className="kit-page-actions">{actions}</div> : null}
+    </header>
+  );
+}
+
+/** Hàng lọc: các Field + nhóm nút (căn phải). */
+export function FilterBar({ children, actions, onSubmit, label = "Bộ lọc" }: { children: ReactNode; actions?: ReactNode; onSubmit?: React.FormEventHandler<HTMLFormElement>; label?: string }) {
+  return (
+    <form role="search" aria-label={label} className="kit-filterbar" onSubmit={onSubmit}>
+      {children}
+      {actions ? <div className="kit-filterbar__actions">{actions}</div> : null}
+    </form>
+  );
+}
+
+/** Tabs điều hướng (link) hoặc nút: item.current → trạng thái chọn rõ. */
+export function KitTabs({ items, label, linkAs: LinkAs = "a" }: {
+  items: { key: string; label: ReactNode; href?: string; count?: number; current?: boolean; onSelect?: () => void }[]; label: string; linkAs?: React.ElementType;
+}) {
+  return (
+    <nav className="kit-tabs" aria-label={label}>
+      {items.map((t) => {
+        const inner = <>{t.label}{t.count != null ? <span className="kit-tab__count">{t.count}</span> : null}</>;
+        return t.href
+          ? <LinkAs key={t.key} href={t.href} className="kit-tab" aria-current={t.current ? "page" : undefined}>{inner}</LinkAs>
+          : <button key={t.key} type="button" className="kit-tab" aria-pressed={!!t.current} onClick={t.onSelect}>{inner}</button>;
+      })}
+    </nav>
+  );
+}
+
+/** Thanh công cụ bảng: HÀNG RIÊNG trên bảng, căn phải (Tùy chỉnh cột, Xuất…). `start` = đếm/ghi chú bên trái. */
+export function TableToolbar({ children, start }: { children: ReactNode; start?: ReactNode }) {
+  return (
+    <div className="kit-table-toolbar">
+      {start ? <div className="kit-table-toolbar__start">{start}</div> : null}
+      {children}
+    </div>
+  );
+}
+
+/** Ô thao tác cuối hàng bảng: các nút sm cùng một dòng. */
+export function RowActions({ children }: { children: ReactNode }) {
+  return <div className="kit-row-actions">{children}</div>;
+}
