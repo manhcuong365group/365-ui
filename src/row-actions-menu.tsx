@@ -134,7 +134,7 @@ export function RowActionsMenu({ items: all, recordLabel, linkComponent: LinkCom
 
   const onMenuKeyDown = (e: ReactKeyboardEvent) => {
     if (e.key === "Escape") { e.preventDefault(); close(true); return; }
-    if (e.key === "Tab") { close(false); return; }
+    if (e.key === "Tab") { close(true); return; }
     // Chỉ đi qua mục bấm được (nút disabled không nhận focus → kẹt).
     const enabled = itemRefs.current.filter((el): el is HTMLElement => !!el && !(el as HTMLButtonElement).disabled);
     const current = enabled.findIndex((el) => el === document.activeElement);
@@ -199,7 +199,8 @@ export function RowActionsMenu({ items: all, recordLabel, linkComponent: LinkCom
             );
           })}
         </div>,
-        document.body,
+        // <dialog>.showModal() khoá mọi thứ ngoài nó → portal vào chính dialog đó; còn lại ra body.
+        triggerRef.current?.closest("dialog") ?? document.body,
       )}
     </div>
   );
