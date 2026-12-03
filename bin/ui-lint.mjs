@@ -85,13 +85,19 @@ for (const abs of files) {
     ((results[file] ??= {})[rule] ??= []).push({ line: ln, what });
   };
   if (file.endsWith(".css")) {
-    lines.forEach((raw, idx) => {
-      const line = raw.replace(/\/\*.*?\*\//g, "");
-      for (const m of line.matchAll(/font-size:\s*([0-9.]+)(px|rem)/g)) {
-        const px = m[2] === "rem" ? parseFloat(m[1]) * 16 : parseFloat(m[1]);
-        if (!SIZES.has(px)) add("css-size", idx + 1, m[0]);
+    // Bỏ chú thích (kể cả nhiều dòng) nhưng giữ xuống dòng để số dòng đúng.
+    const clean = text.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " ")).split("\n");
+    const badSize = (num, unit) => { const px = unit === "rem" ? parseFloat(num) * 16 : parseFloat(num); return !SIZES.has(px); };
+    clean.forEach((line, idx) => {
+      for (const m of line.matchAll(/font-size:\s*([0-9.]+)(px|rem)\b/g)) if (badSize(m[1], m[2])) add("css-size", idx + 1, m[0]);
+      for (const m of line.matchAll(/font-weight:\s*(bold|bolder|[7-9]00)\b/g)) add("css-weight", idx + 1, m[0]);
+      // Viết gộp: font: [style] [weight] size[/line-height] family
+      for (const m of line.matchAll(/(?<![\w-])font:\s*([^;}]+)/g)) {
+        const v = m[1];
+        const s = v.match(/(?:^|\s)([0-9.]+)(px|rem)(?=\s*\/|\s)/);
+        if (s && badSize(s[1], s[2])) add("css-size", idx + 1, m[0].trim());
+        if (/(?:^|\s)(bold|bolder|[7-9]00)(?=\s)/.test(v)) add("css-weight", idx + 1, m[0].trim());
       }
-      for (const m of line.matchAll(/font-weight:\s*(bold|bolder|[7-9]00)/g)) add("css-weight", idx + 1, m[0]);
     });
     continue;
   }
