@@ -92,3 +92,21 @@ Sidebar nhóm + ô icon màu pastel + thu gọn thành thanh icon, header gọn 
 
 ## UI kit nội dung trang (0.15.0)
 `@import "@365/ui/kit.css";` — PageHeader, Card, Toolbar, Button, Stat/KPI (một kiểu, tông là chấm nhỏ), Badge, Table, Form (input/select/date/checkbox/hint/error), Empty, Pagination, Dialog, Toast, Skeleton. Mẫu: docs/ui-kit.html.
+
+## Thang chữ nội bộ (0.18.0, 03/12/2026)
+Chuẩn chung cho Cửa hàng, Nhân sự, CRM, Quản Lý Toàn Diện, Đặt hàng, Kho/Cổng. Gói đổi token Tailwind, app không cần sửa class.
+
+| Vai trò | Class | Cỡ / dòng | Đậm |
+|---|---|---|---|
+| Thân, bảng, ô nhập, nút | `text-sm` / `text-base` | 14 / 20px | 400 (tên trong ô bảng 500) |
+| Chữ phụ, dòng 2 trong ô | `text-xs` | 13 / 18px | 400 |
+| Nhãn, chip, đầu cột | 12px (sàn, không nhỏ hơn) | 12 / 16px | 600 |
+| Tiêu đề mục, tiêu đề hộp thoại | `text-lg` | 16 / 24px | 600 |
+| Tiêu đề trang (h1) | `text-xl` | 20 / 28px | 600 |
+| Số liệu thẻ | `text-2xl` | 24 / 32px | 600 |
+
+- Đậm tối đa 600: `font-bold` và `font-extrabold` được đặt = 600. Không dùng 700.
+- Hàng bảng/danh sách cao 44px (đệm 12px + dòng 20px), không phình.
+- Khoảng cách theo thang 4/8/12/16/24.
+- Không ghi cỡ chữ cứng (`text-[15px]`, `style={{fontSize}}`); dùng class trên.
+- Tham khảo đo: seo.365group.com.vn, Linear, Notion, Flowbite admin đều dùng thân 13–14px, tiêu đề 600.
