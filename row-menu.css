@@ -5,7 +5,7 @@
   color: var(--color-fg); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-control, 12px); }
 .kit-row-menu__trigger:hover, .kit-row-menu__trigger[aria-expanded="true"] { color: var(--color-primary); border-color: var(--color-primary); }
 .kit-row-menu__trigger:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
-.kit-row-menu__list { z-index: var(--z-dropdown, 50); overflow: hidden auto; max-height: calc(100vh - 8px); padding: 4px 0;
+.kit-row-menu__list { z-index: 65; overflow: hidden auto; max-height: calc(100vh - 8px); padding: 4px 0;
   background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; box-shadow: 0 8px 24px rgb(24 24 27 / 12%); }
 .kit-row-menu__item { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 36px; padding: 0 12px; border: 0; background: transparent;
   color: var(--color-fg); font-size: 14px; line-height: 20px; text-align: left; text-decoration: none; cursor: pointer; }
