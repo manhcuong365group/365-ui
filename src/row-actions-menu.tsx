@@ -134,12 +134,15 @@ export function RowActionsMenu({ items: all, recordLabel, linkComponent: LinkCom
   const onMenuKeyDown = (e: ReactKeyboardEvent) => {
     if (e.key === "Escape") { e.preventDefault(); close(true); return; }
     if (e.key === "Tab") { close(false); return; }
-    const current = itemRefs.current.findIndex((el) => el === document.activeElement);
-    const next = nextMenuIndex(e.key, current, items.length);
-    if (next >= 0) { e.preventDefault(); itemRefs.current[next]?.focus({ preventScroll: true }); }
+    // Chỉ đi qua mục bấm được (nút disabled không nhận focus → kẹt).
+    const enabled = itemRefs.current.filter((el): el is HTMLElement => !!el && !(el as HTMLButtonElement).disabled);
+    const current = enabled.findIndex((el) => el === document.activeElement);
+    const next = nextMenuIndex(e.key, current, enabled.length);
+    if (next >= 0) { e.preventDefault(); enabled[next].focus({ preventScroll: true }); }
   };
 
   const firstDanger = items.findIndex((i) => i.danger);
+  itemRefs.current.length = items.length;
 
   return (
     <div className={className ? `kit-row-menu ${className}` : "kit-row-menu"}>
@@ -188,9 +191,9 @@ export function RowActionsMenu({ items: all, recordLabel, linkComponent: LinkCom
               </>
             );
             return item.href && !item.disabled ? (
-              <LinkComp key={item.label} href={item.href} {...common} onClick={() => close(false)}>{body}</LinkComp>
+              <LinkComp key={`${item.label}-${idx}`} href={item.href} {...common} onClick={() => close(false)}>{body}</LinkComp>
             ) : (
-              <button key={item.label} type="button" {...common} disabled={item.disabled}
+              <button key={`${item.label}-${idx}`} type="button" {...common} disabled={item.disabled}
                 onClick={() => { close(true); item.onSelect?.(); }}>{body}</button>
             );
           })}
