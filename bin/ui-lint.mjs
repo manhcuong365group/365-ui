@@ -5,6 +5,8 @@
  *   px-text      text-[13px] / text-[0.8rem]…   → dùng thang chữ (text-xs/sm/base… của @365/ui)
  *   hard-color   #hex, rgb()/rgba(), bg-[#…]    → dùng token (bg-primary, text-fg-muted…)
  *   font-bold    font-bold/extrabold/black      → font-semibold; chỉ được ở file trong "allowBold"
+ *   css-size     (file .css) font-size ngoài {12,13,14,16,20,24}px  (0.20.0)
+ *   css-weight   (file .css) font-weight > 600 / bold            (0.20.0)
  *   raw-button   <button>/<a>/<Link> tự tô bg-* → dùng kit-btn / <Button>/<ButtonLink> (@365/ui)
  * Dùng:   node node_modules/@365/ui/bin/ui-lint.mjs            (kiểm, exit 1 nếu có lỗi mới)
  *         node node_modules/@365/ui/bin/ui-lint.mjs --update   (ghi lại baseline = hiện trạng)
@@ -22,7 +24,8 @@ const dirs = (cfg.dirs ?? ["src", "app", "components", "resources/views"]).filte
 const ignore = cfg.ignore ?? [];
 const allowBold = cfg.allowBold ?? [];
 const baselinePath = join(root, cfg.baseline ?? ".ui-lint-baseline.json");
-const EXT = /\.(tsx|jsx|blade\.php)$/;
+const EXT = /\.(tsx|jsx|blade\.php|css)$/;
+const SIZES = new Set([12, 13, 14, 16, 20, 24]); // thang chữ đã chốt (0.20.0)
 const SKIP_DIR = new Set(["node_modules", ".next", "vendor", "dist", "build", ".git", "storage"]);
 
 function walk(dir, out) {
@@ -81,6 +84,17 @@ for (const abs of files) {
     if (/ui-lint-ignore/.test(lines[ln - 1] ?? "")) return;
     ((results[file] ??= {})[rule] ??= []).push({ line: ln, what });
   };
+  if (file.endsWith(".css")) {
+    lines.forEach((raw, idx) => {
+      const line = raw.replace(/\/\*.*?\*\//g, "");
+      for (const m of line.matchAll(/font-size:\s*([0-9.]+)(px|rem)/g)) {
+        const px = m[2] === "rem" ? parseFloat(m[1]) * 16 : parseFloat(m[1]);
+        if (!SIZES.has(px)) add("css-size", idx + 1, m[0]);
+      }
+      for (const m of line.matchAll(/font-weight:\s*(bold|bolder|[7-9]00)/g)) add("css-weight", idx + 1, m[0]);
+    });
+    continue;
+  }
   lines.forEach((line, idx) => {
     if (/^\s*(\/\/|\*|\/\*)/.test(line)) return; // bỏ chú thích
     for (const [rule, fn] of Object.entries(RULES)) for (const w of fn(line, file)) add(rule, idx + 1, w);

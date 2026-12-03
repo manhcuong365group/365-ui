@@ -27,15 +27,15 @@
 .m-card {
   padding: 14px;
   border: 1px solid var(--color-border);
-  border-radius: 16px;
+  border-radius: var(--radius-card, 12px);
   background: var(--color-surface);
   box-shadow: 0 1px 2px rgb(16 24 40 / 0.04);
 }
 
 /* Ô số liệu: <div class="m-stats"><div class="m-stat"><b class="m-stat__value">12</b><span class="m-stat__label">Đang xử lý</span></div></div> */
 .m-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; }
-.m-stat { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface); }
-.m-stat__value { font-size: 24px; font-weight: 800; line-height: 1.1; color: var(--color-fg); }
+.m-stat { display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; border: 1px solid var(--color-border); border-radius: var(--radius-card, 12px); background: var(--color-surface); }
+.m-stat__value { font-size: 24px; font-weight: 600; line-height: 1.1; color: var(--color-fg); }
 .m-stat__label { font-size: 12px; color: var(--color-fg-muted); }
 
 /* Vòng tiến độ: <div class="m-ring" style="--value:72">72%</div> */
@@ -62,10 +62,10 @@
 }
 
 /* Tiêu đề lớn */
-.m-largetitle { font-size: 28px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.m-largetitle { font-size: 20px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
 
 /* Dòng kiểu cài đặt: <div class="m-rows"><a class="m-row"><span>Nhãn</span><span>Giá trị</span></a></div> */
-.m-rows { overflow: hidden; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface); }
+.m-rows { overflow: hidden; border: 1px solid var(--color-border); border-radius: var(--radius-card, 12px); background: var(--color-surface); }
 .m-row {
   display: flex;
   align-items: center;
@@ -107,7 +107,7 @@ a.m-row::after, button.m-row::after { content: "›"; font-size: 20px; color: va
     column-gap: 10px;
     padding: 12px 14px;
     border: 1px solid var(--color-border);
-    border-radius: 16px;
+    border-radius: var(--radius-card, 12px);
     background: var(--color-surface);
     box-shadow: 0 1px 2px rgb(16 24 40 / 0.04);
   }
@@ -119,7 +119,7 @@ a.m-row::after, button.m-row::after { content: "›"; font-size: 20px; color: va
     justify-content: flex-start;
     padding-bottom: 6px !important;
     text-align: left;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
   }
   .app-content table[data-cards] > tbody > tr > td[data-m="status"] {
@@ -148,7 +148,7 @@ a.m-row::after, button.m-row::after { content: "›"; font-size: 20px; color: va
   .app-dialog__panel {
     position: relative;
     max-height: 92dvh;
-    border-radius: 20px 20px 0 0;
+    border-radius: var(--radius-card, 12px) var(--radius-card, 12px) 0 0;
     padding-bottom: env(safe-area-inset-bottom);
   }
   .app-dialog__panel::before {

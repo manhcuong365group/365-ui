@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.20.0 — kit theo đúng thang chữ đã chốt (rà soát 03/12)
+- Mọi CSS của gói: cỡ chữ chỉ còn 12/13/14/16/20/24 (10–11→12, 13.5/15→14, 17/18→16, 22→20, 28→24; rem đổi ra px); đậm tối đa 600 (h1–h4, b/strong, số KPI, brand, tiêu đề trang); bo khung 16/20 → 12 (giữ 16 ở ô tick touch.css vì là viền trong suốt).
+- Tiêu đề trang 20/600 mọi khổ (bỏ 24 từ 1024px); số KPI 24/600; nút điện thoại 14.
+- PageHeader dính trên điện thoại: hành động phụ (`moreActions`) gom vào nút "…", chỉ giữ nút chính; tiêu đề 16 một dòng; ẩn tiêu đề trùng ở thanh trên (`.ui-appbar-title`) khi trang có header dính.
+- Tabs kit 1 kiểu gạch chân (bỏ nền tab chọn), không xuống 2 hàng, cuộn ngang.
+- ui-lint: luật `css-size` (font-size ngoài thang) và `css-weight` (> 600) cho file .css; gói tự chạy `npm run lint:ui`.
+- App nâng theo: trang nào cần chữ to hơn phải tự xin ngoại lệ (ui-lint-ignore + lý do).
+
 ## 0.19.0 — mẫu trang chuẩn + cổng lint CI (Owner 03/12)
 - `kit.css`: PageHeader dính `[data-sticky]` (Quay về luôn thấy, 390 ẩn mô tả), `.kit-note`, nút không xuống dòng + `data-size="sm"` + `data-icon-only`, `.kit-link`, `.kit-row-actions`, `.kit-filterbar`, `.kit-tabs/.kit-tab` (chọn rõ), `.kit-table-toolbar` (hàng riêng căn phải), `.kit-actions-cell`, `.kit-system-card/grid`, biến z-index `--z-*`.
 - `src/page.tsx` (export từ gói): `Button`, `ButtonLink`, `TextLink`, `StickyPageHeader`, `FilterBar`, `KitTabs`, `TableToolbar`, `RowActions`.

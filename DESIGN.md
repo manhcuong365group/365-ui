@@ -80,6 +80,9 @@ Tên component tra theo namethatui (bảng trong README). Không tự đặt tê
 - **Form/Phiếu**: `.workflow-form` rộng 64rem, nhóm trường trong thẻ, nút Huỷ/Lưu cuối form; điện thoại thanh nút dính đáy (trên tab dưới).
 - **Xem nhanh**: ngăn kéo phải (máy tính) / tấm trượt dưới (điện thoại) thay vì rời trang.
 
+## 4a. Thang chữ (0.20.0, bắt buộc, ui-lint chặn)
+Thân/bảng/nút 14 · phụ 13 · nhãn tối thiểu 12 · mục 16/600 · tiêu đề trang 20/600 · số KPI 24/600. Đậm tối đa 600 (kể cả b/strong). Bo 12. Hàng bảng 44.
+
 ## 4b. Mẫu trang chuẩn (0.19.0) — mọi trang danh sách cùng MỘT bộ
 Thứ tự: `StickyPageHeader` (`.kit-page-header[data-sticky]`: Quay về trên tiêu đề, h1, mô tả 1 câu, chú thích `.kit-note` dòng riêng, nút phải; dính dưới thanh trên) → `FilterBar` (`.kit-filterbar`) → `KitTabs` (`.kit-tabs/.kit-tab`, chọn = gạch 2px + nền nhạt + chữ 600) → `TableToolbar` (`.kit-table-toolbar`, HÀNG RIÊNG trên bảng, căn phải; cấm đặt nút đè lên viền/đầu bảng) → bảng `.kit-table-wrap` (cột thao tác `.kit-actions-cell`, nút `data-size="sm"` trong `.kit-row-actions`, link phụ `.kit-link[data-tone=muted]`) → `KitEmpty`.
 Nút: `.kit-btn` / `<Button variant size icon>`, 4 biến thể primary/secondary/ghost/danger, cỡ sm 32 · md 40 (44 khi chạm), KHÔNG xuống dòng; chữ nút ngắn (≤ 3 từ, không ngoặc). Link chữ: `.kit-link` / `<TextLink>`.

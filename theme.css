@@ -151,7 +151,7 @@ textarea {
   background: var(--bg-surface);
   padding-inline: 0.75rem;
   color: var(--text-primary);
-  font-size: 0.875rem;
+  font-size: 14px;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
@@ -195,7 +195,7 @@ textarea {
 
 .form-field__label {
   color: var(--text-primary);
-  font-size: 0.875rem;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -212,7 +212,7 @@ textarea {
   padding: 0.625rem 0.75rem;
   color: var(--text-primary);
   background: var(--bg-surface);
-  font-size: 0.875rem;
+  font-size: 14px;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
@@ -267,7 +267,7 @@ input[type="date"].form-field__control {
 .form-field__hint,
 .form-field__error {
   margin: 0;
-  font-size: 0.875rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -280,7 +280,7 @@ input[type="date"].form-field__control {
 }
 
 .app-dialog .form-field__label {
-  font-size: 0.8125rem;
+  font-size: 13px;
   text-transform: uppercase;
 }
 
@@ -290,7 +290,7 @@ input[type="date"].form-field__control {
 
 /* Thêm/Cập nhật sản phẩm: title-case labels and green/red status selects per the doc mockup. */
 .app-dialog .product-form .form-field__label {
-  font-size: 0.875rem;
+  font-size: 14px;
   text-transform: none;
 }
 
@@ -392,7 +392,7 @@ input[type="date"].form-field__control {
     content: attr(data-label);
     color: var(--text-secondary);
     font-family: ui-sans-serif, system-ui, sans-serif;
-    font-size: 0.75rem;
+    font-size: 12px;
     font-weight: 600;
     line-height: 1.4;
   }
@@ -478,7 +478,7 @@ input[type="date"].form-field__control {
   overflow-wrap: anywhere;
   margin: 0;
   color: var(--text-primary);
-  font-size: 1rem;
+  font-size: 16px;
   font-weight: 600;
   line-height: 1.4;
 }
@@ -500,7 +500,7 @@ input[type="date"].form-field__control {
 .app-dialog__subtitle {
   margin: 0.25rem 0 0;
   color: var(--text-secondary);
-  font-size: 0.875rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -549,7 +549,7 @@ input[type="date"].form-field__control {
   padding: 0.625rem 0.75rem;
   color: var(--text-primary);
   background: var(--color-surface);
-  font-size: 0.875rem;
+  font-size: 14px;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
@@ -651,7 +651,7 @@ input[type="date"].form-field__control {
 }
 
 .sidebar-brand-title {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--color-nav-fg);
   letter-spacing: -0.2px;
@@ -686,7 +686,7 @@ input[type="date"].form-field__control {
   padding: 9px 12px;
   border-radius: 6px;
   color: var(--sidebar-muted);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 500;
   transition: all 0.15s ease-in-out;
 }
@@ -708,7 +708,7 @@ input[type="date"].form-field__control {
   gap: 8px;
   height: 35px;
   padding: 0 11px;
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.3;
   white-space: nowrap;
   border-radius: var(--radius-control);
@@ -811,7 +811,7 @@ input[type="date"].form-field__control {
   border-radius: var(--radius-control);
   background: var(--color-surface);
   padding: 0.5rem 0.75rem;
-  font-size: 0.875rem;
+  font-size: 14px;
 }
 
 .list-toolbar__search {
@@ -827,7 +827,7 @@ input[type="date"].form-field__control {
 
 .list-toolbar__count {
   color: var(--color-fg-muted);
-  font-size: 0.8125rem;
+  font-size: 13px;
   font-weight: 500;
 }
 
