@@ -1,6 +1,6 @@
 {
   "name": "@365/ui",
-  "version": "0.20.1",
+  "version": "0.21.0",
   "description": "Giao diện chung các hệ thống 365 Group (Tailwind v4)",
   "license": "UNLICENSED",
   "files": [
@@ -17,6 +17,7 @@
     "shell.css",
     "shell.js",
     "kit.css",
+    "row-menu.css",
     "bin"
   ],
   "exports": {
@@ -33,6 +34,7 @@
     "./shell.css": "./shell.css",
     "./shell.js": "./shell.js",
     "./kit.css": "./kit.css",
+    "./row-menu.css": "./row-menu.css",
     "./bin/ui-lint.mjs": "./bin/ui-lint.mjs"
   },
   "peerDependencies": {
