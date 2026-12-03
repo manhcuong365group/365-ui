@@ -48,7 +48,7 @@
   width: var(--size);
   height: var(--size);
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--color-fg);
 }
 .m-ring::before {
@@ -120,7 +120,7 @@ a.m-row::after, button.m-row::after { content: "›"; font-size: 20px; color: va
     padding-bottom: 6px !important;
     text-align: left;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 600;
   }
   .app-content table[data-cards] > tbody > tr > td[data-m="status"] {
     grid-row: 1;
