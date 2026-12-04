@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { ArrowDown, ArrowUp, ArrowUpDown, CalendarDays, Check, ChevronDown, Plus } from "lucide-react";
 
 /*
@@ -43,9 +44,11 @@ export function parseDateVN(text: string): string | null {
   return `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 }
 
-/** Tự chèn "/" khi gõ số: 0412 → 04/12, 04122026 → 04/12/2026. */
+/** Gõ toàn số thì tự chèn "/": 0412 → 04/12, 04122026 → 04/12/2026. Có dấu phân cách (dán 1/12/2026, 2026-12-04) thì giữ nguyên. */
 function maskDate(raw: string): string {
   const digits = raw.replace(/\D/g, "").slice(0, 8);
+  /* Có dấu phân cách không đúng vị trí dd/mm/ (dán 1/12/2026, 2026-12-04) → giữ nguyên để parse. */
+  if (/\D/.test(raw) && !/^\d{2}(\/(\d{2}(\/\d{0,4})?)?)?$/.test(raw)) return raw.replace(/[^\d/.-]/g, "").slice(0, 10);
   if (digits.length <= 2) return digits;
   if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
   return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
@@ -69,10 +72,11 @@ function usePopoverPosition(open: boolean, anchor: React.RefObject<HTMLElement |
     if (!open) return;
     place();
     window.addEventListener("resize", place);
-    window.addEventListener("scroll", place, true);
+    const onScroll = (e: Event) => { if (!(e.target instanceof Node && (e.target as Element).closest?.(".kit-popover"))) place(); };
+    window.addEventListener("scroll", onScroll, true);
     return () => {
       window.removeEventListener("resize", place);
-      window.removeEventListener("scroll", place, true);
+      window.removeEventListener("scroll", onScroll, true);
     };
   }, [open, place]);
   return style;
@@ -138,6 +142,7 @@ export function SearchSelect({
   const [active, setActive] = useState(0);
   const box = useRef<HTMLDivElement>(null);
   const list = useRef<HTMLUListElement>(null);
+  const pop = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const panel = usePopoverPosition(open, box);
   const selected = options.find((o) => o.value === cur);
@@ -153,7 +158,7 @@ export function SearchSelect({
 
   useEffect(() => {
     if (!open) return;
-    const close = (e: PointerEvent) => { if (!box.current?.contains(e.target as Node)) { setOpen(false); setQ(""); } };
+    const close = (e: PointerEvent) => { const t = e.target as Node; if (!box.current?.contains(t) && !pop.current?.contains(t)) { setOpen(false); setQ(""); } };
     document.addEventListener("pointerdown", close);
     return () => document.removeEventListener("pointerdown", close);
   }, [open]);
@@ -210,12 +215,12 @@ export function SearchSelect({
         onKeyDown={onKey}
       />
       <ChevronDown className="kit-combobox__chevron" aria-hidden />
-      {open ? (
-        <div className="kit-popover kit-combobox__panel" style={panel}>
+      {open ? createPortal(
+        <div ref={pop} className="kit-popover kit-combobox__panel" style={panel}>
           <ul ref={list} id={listId} role="listbox" aria-label={ariaLabel} className="kit-combobox__list">
             {hits.length === 0 ? <li className="kit-combobox__empty" role="presentation">Không thấy kết quả phù hợp</li> : hits.map((o, i) => (
               <li
-                key={o.value || "_empty"}
+                key={`${i}:${o.value}`}
                 id={`${uid}-o${i}`}
                 data-i={i}
                 role="option"
@@ -239,7 +244,8 @@ export function SearchSelect({
               </li>
             ) : null}
           </ul>
-        </div>
+        </div>,
+        box.current?.closest("dialog") ?? document.body,
       ) : null}
     </div>
   );
@@ -287,15 +293,17 @@ export function DateInput({ value, defaultValue = "", onChange, name, id, ariaLa
     const masked = maskDate(raw);
     setText(masked);
     if (masked === "") { setBad(false); commit(""); return; }
-    if (masked.length === 10) {
-      const d = parseDateVN(masked);
+    const isoPaste = /^\d{4}-\d{2}-\d{2}$/.test(masked) ? masked : null;
+    const d = isoPaste ?? (/^\d{1,2}[/.-]\d{1,2}[/.-]\d{4}$/.test(masked) ? parseDateVN(masked) : null);
+    if (d || masked.length >= 8) {
       const ok = d && !outOfRange(d);
       setBad(!ok);
-      if (ok && d !== iso) commit(d);
-    } else setBad(false);
+      if (ok) { if (d !== iso) commit(d); if (isoPaste || masked !== formatDateVN(d)) setText(formatDateVN(d)); }
+      else if (iso) commit(""); /* chữ sai → không gửi ngày cũ */
+    } else { setBad(false); if (iso) commit(""); }
   };
   const onBlur = () => {
-    if (text && text.length < 10) setBad(true);
+    if (text && !parseDateVN(text)) setBad(true);
   };
   const openPicker = () => {
     const el = picker.current;
@@ -367,7 +375,7 @@ export type DataTableProps<T> = {
   cards?: boolean;
 };
 
-/** Bảng dữ liệu chuẩn: hàng 44, chữ 14, số tabular-nums căn phải, đầu cột dính, sắp xếp bằng nút (aria-sort), < 640 thành thẻ. */
+/** Bảng dữ liệu chuẩn: hàng 44, chữ 14, số tabular-nums căn phải, sắp xếp bằng nút (aria-sort), < 640 thành thẻ. */
 export function DataTable<T>({ columns, rows, rowKey, caption, sort, onSortChange, empty, loading, onRowClick, cards = true }: DataTableProps<T>) {
   const toggle = (key: string) => onSortChange?.({ key, dir: sort?.key === key && sort.dir === "asc" ? "desc" : "asc" });
   const val = (row: T, c: DataColumn<T>) => (c.cell ? c.cell(row) : ((row as Record<string, unknown>)[c.key] as ReactNode));
@@ -383,7 +391,7 @@ export function DataTable<T>({ columns, rows, rowKey, caption, sort, onSortChang
               return (
                 <th key={c.key} scope="col" style={c.width ? { width: c.width } : undefined} data-num={c.num ? "" : undefined}
                   className={`${c.mobile === "actions" ? "kit-actions-cell " : ""}${c.className ?? ""}`}
-                  aria-sort={dir ? (dir === "asc" ? "ascending" : "descending") : c.sortable ? "none" : undefined}>
+                  aria-sort={dir ? (dir === "asc" ? "ascending" : "descending") : c.sortable && onSortChange ? "none" : undefined}>
                   {c.sortable && onSortChange ? (
                     <button type="button" className="kit-sort" data-active={dir ? "" : undefined} onClick={() => toggle(c.key)}>
                       {c.header}<Icon aria-hidden />
@@ -402,7 +410,8 @@ export function DataTable<T>({ columns, rows, rowKey, caption, sort, onSortChang
           ) : rows.length === 0 ? (
             <tr className="kit-data-table__empty"><td colSpan={columns.length}>{empty ?? "Chưa có dữ liệu."}</td></tr>
           ) : rows.map((row) => (
-            <tr key={rowKey(row)} data-clickable={onRowClick ? "" : undefined}
+            <tr key={rowKey(row)} data-clickable={onRowClick ? "" : undefined} tabIndex={onRowClick ? 0 : undefined}
+              onKeyDown={onRowClick ? (e) => { if (e.key === "Enter" && e.target === e.currentTarget) onRowClick(row); } : undefined}
               onClick={onRowClick ? (e) => { if (!(e.target as HTMLElement).closest("a,button,input,select,textarea,label,[role=menu]")) onRowClick(row); } : undefined}>
               {columns.map((c) => (
                 <td key={c.key} data-label={c.mobileLabel ?? (typeof c.header === "string" ? c.header : undefined)} data-m={c.mobile} data-num={c.num ? "" : undefined}

@@ -109,7 +109,7 @@ export function FilterBar({ children, actions, onSubmit, label = "Bộ lọc", a
       {advanced || actions ? (
         <div className="kit-filterbar__actions">
           {advanced ? (
-            <button type="button" className="kit-btn" data-variant="ghost" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((o) => !o)}>
+            <button type="button" className="kit-btn" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((o) => !o)}>
               <SlidersHorizontal aria-hidden />Lọc thêm{advancedCount > 0 ? <span className="kit-tab__count">{advancedCount}</span> : null}
             </button>
           ) : null}

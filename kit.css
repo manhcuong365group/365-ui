@@ -250,9 +250,9 @@ textarea.kit-input { padding: 8px 12px; min-height: 88px; }
 /* ================= 0.22.0 — SearchSelect · DateInput · FilterBar 2 tầng · DataTable (src/data-controls.tsx) ================= */
 @layer components {
 .kit-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.kit-input { width: 100%; box-sizing: border-box; }
-.kit-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-soft); }
-.kit-input::placeholder { color: var(--color-fg-muted); opacity: .8; }
+.kit-combobox > .kit-input, .kit-date > .kit-input { width: 100%; box-sizing: border-box; }
+:is(.kit-combobox, .kit-date) > .kit-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-soft); }
+:is(.kit-combobox, .kit-date) > .kit-input::placeholder { color: var(--color-fg-muted); opacity: .8; }
 
 /* SearchSelect (combobox): ô gõ + mũi tên; bảng nổi fixed (không bị khung cuộn cắt) */
 .kit-combobox { position: relative; min-width: 0; width: 100%; }
@@ -295,10 +295,10 @@ textarea.kit-input { padding: 8px 12px; min-height: 88px; }
 /* DataTable: hàng 44, chữ 14, đầu cột dính, nút sắp xếp, < 640 thành thẻ */
 .kit-data-table { max-width: 100%; }
 .kit-data-table .kit-table { font-variant-numeric: tabular-nums; }
-.kit-data-table .kit-table thead th { position: sticky; top: 0; z-index: var(--z-table-head, 20); }
 .kit-data-table .kit-table td { box-sizing: border-box; height: 44px; padding-block: 6px; font-size: 14px; line-height: 20px; }
 .kit-data-table .kit-table [data-num] { text-align: right; }
 .kit-data-table tr[data-clickable] { cursor: pointer; }
+.kit-data-table tr[data-clickable]:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
 .kit-data-table__empty td { height: auto; padding: 32px 16px; text-align: center; color: var(--color-fg-muted); }
 .kit-data-table__skeleton .kit-skeleton { display: block; height: 14px; }
 .kit-sort { display: inline-flex; align-items: center; gap: 4px; margin: -4px -6px; padding: 4px 6px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; white-space: nowrap; }
