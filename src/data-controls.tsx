@@ -282,6 +282,13 @@ export function DateInput({ value, defaultValue = "", onChange, name, id, ariaLa
   const [text, setText] = useState(formatDateVN(iso));
   const [bad, setBad] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
+  const textRef = useRef<HTMLInputElement>(null);
+  /** Chữ còn dở/sai/ngoài khoảng → báo cho trình duyệt để form không gửi (tránh server nhận rỗng, xoá ngày cũ). */
+  useEffect(() => {
+    const d = text ? parseDateVN(text) : "";
+    const msg = !text ? "" : !d ? "Ngày chưa đúng, nhập dạng dd/mm/yyyy" : (min && d < min) || (max && d > max) ? "Ngày nằm ngoài khoảng cho phép" : "";
+    textRef.current?.setCustomValidity(msg);
+  }, [text, min, max]);
   /** Đổi do chính ô chữ → không ghi đè chữ đang gõ; đổi từ ngoài (value mới, bộ chọn lịch) → hiện lại. */
   const typedIso = useRef<string | null>(null);
   useEffect(() => {
@@ -322,6 +329,7 @@ export function DateInput({ value, defaultValue = "", onChange, name, id, ariaLa
     <div className={`kit-date ${className}`}>
       {name ? <input type="hidden" name={name} value={iso} /> : null}
       <input
+        ref={textRef}
         id={inputId}
         className="kit-input kit-date__input"
         inputMode="numeric"
@@ -340,7 +348,7 @@ export function DateInput({ value, defaultValue = "", onChange, name, id, ariaLa
       <button type="button" className="kit-date__btn" aria-label="Mở lịch" disabled={disabled} onClick={openPicker}>
         <CalendarDays aria-hidden />
       </button>
-      <input ref={picker} type="date" className="kit-date__native" tabIndex={-1} aria-hidden min={min} max={max} value={iso}
+      <input ref={picker} type="date" className="kit-date__native" tabIndex={-1} aria-hidden form="kit-date-no-form" min={min} max={max} value={iso}
         onChange={(e) => { setBad(false); commit(e.target.value); }} />
     </div>
   );

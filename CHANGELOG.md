@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.22.1 — DateInput chặn gửi ngày sai (04/12)
+- `DateInput`: chữ dở/sai/ngoài min–max → `setCustomValidity`, form không gửi được (trước: ô ẩn gửi rỗng, server có thể xoá ngày cũ hoặc nhận rỗng ở ô bắt buộc). Ô date gốc ẩn tách khỏi form (`form` riêng) để `min/max` của nó không chặn submit với lỗi "invalid form control is not focusable".
+- `.kit-tab` cao 44px ở màn ≤ 640px (vùng chạm).
+
 ## 0.22.0 — SearchSelect, DateInput, FilterBar 2 tầng, DataTable (đợt 2 rà soát UI nội bộ, 04/12)
 - `src/data-controls.tsx` (+ mục 0.22.0 trong kit.css): `SearchSelect` combobox gộp bản Kho + Cửa hàng PR #184 (gõ không dấu nhiều từ, ↑↓ Home End Enter Esc Tab, aria-activedescendant, ô ẩn `name`, `hint`, `limit`, `emptyLabel`, "Thêm mới", bảng nổi fixed tự lật). `DateInput` luôn dd/mm/yyyy, tự chèn "/", nút lịch, lưu ISO, báo ngày sai; tiện ích `todayVN/formatDateVN/parseDateVN` theo Asia/Ho_Chi_Minh. `DataTable` hàng 44, chữ 14, tabular-nums, đầu cột dính, sắp xếp `aria-sort`, hàng bấm được nhận Tab/Enter, < 640 thành thẻ. Bảng nổi SearchSelect portal ra body (hoặc dialog chứa nó).
 - `FilterBar` thêm `advanced` + `advancedCount`: tầng 2 ẩn sau nút "Lọc thêm" (aria-expanded). Không truyền → như cũ.
