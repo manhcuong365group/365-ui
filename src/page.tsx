@@ -1,7 +1,7 @@
 "use client";
-import { useEffect, useRef, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type AnchorHTMLAttributes, type ButtonHTMLAttributes, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
-import { ArrowLeft, Ellipsis } from "lucide-react";
+import { ArrowLeft, Ellipsis, SlidersHorizontal } from "lucide-react";
 
 /**
  * Mẫu trang chuẩn (0.19.0). Chỉ gắn lớp kit.css (@import "@365/ui/kit.css").
@@ -93,12 +93,30 @@ export function StickyPageHeader({ title, description, note, actions, moreAction
   );
 }
 
-/** Hàng lọc: các Field + nhóm nút (căn phải). */
-export function FilterBar({ children, actions, onSubmit, label = "Bộ lọc" }: { children: ReactNode; actions?: ReactNode; onSubmit?: React.FormEventHandler<HTMLFormElement>; label?: string }) {
+/**
+ * Hàng lọc 2 tầng (0.22.0): tầng 1 = ô tìm + 1–3 lọc hay dùng + nút; tầng 2 (`advanced`) = lọc thêm, ẩn sau nút "Lọc thêm"
+ * (hiện số lọc đang bật qua `advancedCount`). Bỏ `advanced` → 1 tầng như cũ.
+ */
+export function FilterBar({ children, actions, onSubmit, label = "Bộ lọc", advanced, advancedCount = 0, defaultAdvancedOpen }: {
+  children: ReactNode; actions?: ReactNode; onSubmit?: React.FormEventHandler<HTMLFormElement>; label?: string;
+  advanced?: ReactNode; advancedCount?: number; defaultAdvancedOpen?: boolean;
+}) {
+  const [open, setOpen] = useState(defaultAdvancedOpen ?? false);
+  const panelId = useId();
   return (
-    <form role="search" aria-label={label} className="kit-filterbar" onSubmit={onSubmit}>
+    <form role="search" aria-label={label} className="kit-filterbar" data-tiered={advanced ? "" : undefined} onSubmit={onSubmit}>
       {children}
-      {actions ? <div className="kit-filterbar__actions">{actions}</div> : null}
+      {advanced || actions ? (
+        <div className="kit-filterbar__actions">
+          {advanced ? (
+            <button type="button" className="kit-btn" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((o) => !o)}>
+              <SlidersHorizontal aria-hidden />Lọc thêm{advancedCount > 0 ? <span className="kit-tab__count">{advancedCount}</span> : null}
+            </button>
+          ) : null}
+          {actions}
+        </div>
+      ) : null}
+      {advanced ? <div id={panelId} className="kit-filterbar__advanced" hidden={!open}>{advanced}</div> : null}
     </form>
   );
 }

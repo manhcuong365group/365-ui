@@ -90,6 +90,13 @@ z-index chỉ qua biến: `--z-table-head 20 · --z-page-head 25 · --z-appbar 3
 Cổng: thẻ hệ thống `.kit-system-card` trong `.kit-system-grid` (màu riêng qua `--sys-c`).
 Cổng CI: `node node_modules/@365/ui/bin/ui-lint.mjs` (cấm `text-[Npx]`, màu hex/rgb cứng, `font-bold` ngoài `allowBold`, `<button>/<a>` tự tô `bg-*`); lỗi cũ vào `.ui-lint-baseline.json` bằng `--update`, chỉ chặn lỗi mới. Tham khảo mẫu: README mục "Bản tham khảo thiết kế".
 
+## 4c. Điều khiển dữ liệu (0.22.0) — thay `<select>`/`<input type=date>`/bảng tự chế
+- Chọn trong danh sách > 7 mục (hàng, khách, NCC, nhân viên, kho): `SearchSelect` (`.kit-combobox`). Ít mục: `<select class="kit-input">`.
+- Ngày: `DateInput` (`.kit-date`), luôn dd/mm/yyyy, giá trị ISO; ngày "hôm nay" dùng `todayVN()`, hiển thị `formatDateVN()`.
+- Bộ lọc nhiều trường: `FilterBar` 2 tầng — tầng 1 tìm + ≤ 3 lọc hay dùng, còn lại vào `advanced` ("Lọc thêm" + số lọc đang bật).
+- Bảng danh sách: `DataTable` (hàng 44, chữ 14, số căn phải tabular-nums, sắp xếp bằng nút đầu cột, < 640 thành thẻ). Tab: `KitTabs` gạch chân, không chip.
+- Mẫu: `docs/data-controls.html`.
+
 ## 5. Quy tắc UX
 ### 5.1 Định dạng dữ liệu — 12 quy tắc + chuẩn định dạng của Sếp (bắt buộc mọi hệ thống)
 Nguồn: "Bộ quy tắc liên kết và vận hành toàn hệ thống" (Sếp, 28/11/2026).

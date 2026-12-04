@@ -1,0 +1,23 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    # Repo public → runner GitHub miễn phí (runner self-hosted của Kho gắn riêng repo kho-bao-hanh-365).
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Cài công cụ kiểm (không ghi package.json)
+        run: npm install --no-save --no-package-lock typescript@5 @types/react@19 @types/react-dom@19 react@19 react-dom@19 lucide-react@latest
+      - name: tsc
+        run: npx tsc -p tsconfig.json
+      - name: ui-lint
+        run: node bin/ui-lint.mjs

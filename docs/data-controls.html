@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dữ liệu và bộ lọc 365</title>
+<link rel="stylesheet" href="../kit.css">
+<style>
+:root{--color-primary:#be2a62;--color-primary-hover:#9f1f50;--color-primary-soft:#fdf2f6;--color-accent:#9f1f50;--color-accent-border:#f3a6c4;
+--color-fg:#18181b;--color-fg-muted:#52525b;--color-border:#e4e4e7;--color-border-strong:#d4d4d8;--color-surface:#fff;--color-surface-subtle:#f4f4f5;--color-canvas:#fafafa;
+--color-success:#167544;--color-success-soft:#e7f7ed;--color-warning:#8a5a00;--color-warning-soft:#fff3d9;--color-danger:#c81e1e;--color-danger-soft:#fef2f2;--color-info:#245da1;--color-info-soft:#e8f2ff}
+--color-surface-muted:#ececee;--color-primary-fg:#fff}
+body{margin:0;background:var(--color-canvas);font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--color-fg);font-size:14px}
+main{max-width:1200px;margin:0 auto;padding:24px 16px;display:grid;gap:16px}h2.sec{font-size:13px;font-weight:600;color:var(--color-fg-muted);margin:16px 0 0}
+.demo-open .kit-popover{position:relative;margin-top:4px;max-height:260px}.demo-open .kit-combobox__chevron{top:22px}
+.grid2{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body><main>
+<!-- Markup đúng như component React 0.22.0 render (src/data-controls.tsx, FilterBar trong src/page.tsx). -->
+<header class="kit-page-header"><div><h1 class="kit-page-title">Xuất kho</h1><p class="kit-page-desc">Mẫu 0.22.0: SearchSelect, DateInput, FilterBar 2 tầng, DataTable, tab gạch chân.</p></div></header>
+
+<form class="kit-filterbar" role="search" aria-label="Bộ lọc" data-tiered>
+  <label class="kit-field" data-grow>Tìm<input class="kit-input" placeholder="Mã phiếu, khách hàng, seri"></label>
+  <label class="kit-field">Kho<div class="kit-combobox"><input class="kit-input kit-combobox__input" role="combobox" aria-expanded="false" value="Tất cả kho" readonly><svg class="kit-combobox__chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div></label>
+  <label class="kit-field">Từ ngày<div class="kit-date"><input class="kit-input kit-date__input" value="01/12/2026" inputmode="numeric"><button type="button" class="kit-date__btn" aria-label="Mở lịch"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button></div></label>
+  <label class="kit-field">Đến ngày<div class="kit-date"><input class="kit-input kit-date__input" value="04/12/2026" inputmode="numeric"><button type="button" class="kit-date__btn" aria-label="Mở lịch"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button></div></label>
+  <div class="kit-filterbar__actions"><button type="button" class="kit-btn" aria-expanded="true"><svg viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg>Lọc thêm<span class="kit-tab__count">2</span></button><button class="kit-btn" data-variant="primary">Lọc</button></div>
+  <div class="kit-filterbar__advanced">
+    <label class="kit-field">Nhân viên<div class="kit-combobox"><input class="kit-input kit-combobox__input" value="NV1009 · Trần Minh" readonly><svg class="kit-combobox__chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div></label>
+    <label class="kit-field">Loại phiếu<div class="kit-combobox"><input class="kit-input kit-combobox__input" value="Bảo hành" readonly><svg class="kit-combobox__chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></div></label>
+    <label class="kit-field">Ngày sai<div class="kit-date"><input class="kit-input kit-date__input" value="31/02/2026" aria-invalid="true"><button type="button" class="kit-date__btn" aria-label="Mở lịch"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></button></div></label>
+  </div>
+</form>
+
+<nav class="kit-tabs" aria-label="Trạng thái"><a class="kit-tab" aria-current="page" href="#">Tất cả <span class="kit-tab__count">128</span></a><a class="kit-tab" href="#">Chờ duyệt <span class="kit-tab__count">6</span></a><a class="kit-tab" href="#">Đã xuất <span class="kit-tab__count">122</span></a></nav>
+
+<div class="kit-table-wrap kit-data-table"><table class="kit-table" data-cards><caption class="kit-sr-only">Phiếu xuất kho</caption>
+<thead><tr><th aria-sort="descending"><button class="kit-sort" data-active>Mã phiếu<svg viewBox="0 0 24 24"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></button></th><th>Khách hàng</th><th>Ngày</th><th data-num aria-sort="none"><button class="kit-sort">Số lượng<svg viewBox="0 0 24 24"><path d="m21 16-4 4-4-4M17 20V4M3 8l4-4 4 4M7 4v16"/></svg></button></th><th data-num>Thành tiền</th><th>Trạng thái</th><th class="kit-actions-cell">Thao tác</th></tr></thead>
+<tbody>
+<tr><td data-label="Mã phiếu" data-m="title">PX-2026-0128</td><td data-label="Khách hàng">Nguyễn Văn An</td><td data-label="Ngày">04/12/2026</td><td data-label="Số lượng" data-num>12</td><td data-label="Thành tiền" data-num>15.500.000</td><td data-label="Trạng thái"><span class="kit-badge" data-tone="warning">Chờ duyệt</span></td><td data-m="actions" class="kit-actions-cell"><div class="kit-row-actions"><button class="kit-btn" data-size="sm">Xem</button></div></td></tr>
+<tr><td data-label="Mã phiếu" data-m="title">PX-2026-0127</td><td data-label="Khách hàng">Công ty Auto 365</td><td data-label="Ngày">03/12/2026</td><td data-label="Số lượng" data-num>4</td><td data-label="Thành tiền" data-num>1.250.000</td><td data-label="Trạng thái"><span class="kit-badge" data-tone="success">Đã xuất</span></td><td data-m="actions" class="kit-actions-cell"><div class="kit-row-actions"><button class="kit-btn" data-size="sm">Xem</button></div></td></tr>
+<tr><td data-label="Mã phiếu" data-m="title">PX-2026-0126</td><td data-label="Khách hàng">Lê Thị Hà</td><td data-label="Ngày">02/12/2026</td><td data-label="Số lượng" data-num>120</td><td data-label="Thành tiền" data-num>248.900.000</td><td data-label="Trạng thái"><span class="kit-badge" data-tone="success">Đã xuất</span></td><td data-m="actions" class="kit-actions-cell"><div class="kit-row-actions"><button class="kit-btn" data-size="sm">Xem</button></div></td></tr>
+</tbody></table></div>
+
+<h2 class="sec">SearchSelect đang mở (gõ "cuon" không dấu, ↑ ↓ Enter Esc, Thêm mới)</h2>
+<div class="grid2">
+<div class="kit-field">Hàng hoá<div class="kit-combobox demo-open" data-open><input class="kit-input kit-combobox__input" role="combobox" aria-expanded="true" value="cuon" aria-activedescendant="o1"><svg class="kit-combobox__chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+<div class="kit-popover kit-combobox__panel"><ul class="kit-combobox__list" role="listbox">
+<li class="kit-combobox__option" role="option" aria-selected="true" id="o0"><span class="kit-combobox__text"><b>AT-0155</b><span class="kit-combobox__sep"> · </span>Cuộn film cách nhiệt 1,5m</span><span class="kit-combobox__hint">Tồn 24</span><svg class="kit-combobox__check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></li>
+<li class="kit-combobox__option" role="option" aria-selected="false" data-active id="o1"><span class="kit-combobox__text"><b>AT-0156</b><span class="kit-combobox__sep"> · </span>Cuộn film PPF bóng</span><span class="kit-combobox__hint">Tồn 8</span></li>
+<li class="kit-combobox__option" role="option" aria-selected="false"><span class="kit-combobox__text"><b>AT-0210</b><span class="kit-combobox__sep"> · </span>Cuộn dán sàn chống trượt</span><span class="kit-combobox__hint">Tồn 0</span></li>
+<li class="kit-combobox__option kit-combobox__add" role="option" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Thêm mới</li>
+</ul></div></div></div>
+<div class="kit-field">Không thấy kết quả<div class="kit-combobox demo-open" data-open><input class="kit-input kit-combobox__input" value="xyz"><svg class="kit-combobox__chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+<div class="kit-popover kit-combobox__panel"><ul class="kit-combobox__list" role="listbox"><li class="kit-combobox__empty" role="presentation">Không thấy kết quả phù hợp</li></ul></div></div></div>
+</div>
+</main></body></html>

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.22.0 — SearchSelect, DateInput, FilterBar 2 tầng, DataTable (đợt 2 rà soát UI nội bộ, 04/12)
+- `src/data-controls.tsx` (+ mục 0.22.0 trong kit.css): `SearchSelect` combobox gộp bản Kho + Cửa hàng PR #184 (gõ không dấu nhiều từ, ↑↓ Home End Enter Esc Tab, aria-activedescendant, ô ẩn `name`, `hint`, `limit`, `emptyLabel`, "Thêm mới", bảng nổi fixed tự lật). `DateInput` luôn dd/mm/yyyy, tự chèn "/", nút lịch, lưu ISO, báo ngày sai; tiện ích `todayVN/formatDateVN/parseDateVN` theo Asia/Ho_Chi_Minh. `DataTable` hàng 44, chữ 14, tabular-nums, đầu cột dính, sắp xếp `aria-sort`, hàng bấm được nhận Tab/Enter, < 640 thành thẻ. Bảng nổi SearchSelect portal ra body (hoặc dialog chứa nó).
+- `FilterBar` thêm `advanced` + `advancedCount`: tầng 2 ẩn sau nút "Lọc thêm" (aria-expanded). Không truyền → như cũ.
+- **Đổi toàn hệ thống:** mọi `.kit-table`/`.ui-table` hàng 1 dòng từ ~60–68px về đúng 44px (`height: 44px` nay là border-box; trước đây cộng thêm padding). App nâng gói cần chụp lại bảng.
+- Demo: `docs/data-controls.html`. Tab gạch chân giữ `KitTabs`/`Tabs` (đã 1 kiểu từ 0.20.0).
+
 ## 0.21.1 — RowActionsMenu: panel menu ra document.body (createPortal)
 - Panel `position:fixed` dựng ngoài cây DOM của bảng: không lệch trong khung `@container`/transform, không bị cắt bởi dialog `overflow` (trên lớp phủ `.ui-scrim` z 60; nằm trong `<dialog>` thì portal vào chính dialog đó); Tab trả focus về nút rồi đi tiếp. Giữ nguyên đặt theo getBoundingClientRect, lật lên, đóng Esc/cuộn/resize/bấm ngoài, trả focus nút, aria, nút 44px ở điện thoại.
 
