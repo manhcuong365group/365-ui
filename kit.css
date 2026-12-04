@@ -244,5 +244,81 @@ textarea.kit-input { padding: 8px 12px; min-height: 88px; }
 .ui-shell-content :is(.text-\[10px\], .text-\[11px\], .text-\[12px\], .text-\[0\.7rem\], .text-\[0\.75rem\]) { font-size: 13px; line-height: 20px; }
 
 /* 0.20.0: hàng bảng tối thiểu 44px */
-@media (min-width: 768px) { .kit-table tbody td, .ui-table:not(.ui-table-cards) tbody td { height: 44px; } }
+@media (min-width: 768px) { .kit-table tbody td, .ui-table:not(.ui-table-cards) tbody td { box-sizing: border-box; height: 44px; } } /* 0.22.0: border-box — trước đây 44 + padding = 60–68px */
 
+
+/* ================= 0.22.0 — SearchSelect · DateInput · FilterBar 2 tầng · DataTable (src/data-controls.tsx) ================= */
+@layer components {
+.kit-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.kit-input { width: 100%; box-sizing: border-box; }
+.kit-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-soft); }
+.kit-input::placeholder { color: var(--color-fg-muted); opacity: .8; }
+
+/* SearchSelect (combobox): ô gõ + mũi tên; bảng nổi fixed (không bị khung cuộn cắt) */
+.kit-combobox { position: relative; min-width: 0; width: 100%; }
+.kit-combobox__input { padding-right: 36px; text-overflow: ellipsis; cursor: text; }
+.kit-combobox__chevron { position: absolute; right: 12px; top: 50%; width: 16px; height: 16px; translate: 0 -50%; color: var(--color-fg-muted); pointer-events: none; transition: rotate .15s; }
+.kit-combobox[data-open] .kit-combobox__chevron { rotate: 180deg; }
+.kit-popover { z-index: var(--z-dropdown, 50); display: flex; flex-direction: column; overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--ui-r); box-shadow: 0 12px 32px -8px rgb(24 24 27 / 18%); }
+.kit-combobox__list { flex: 1 1 auto; min-height: 0; margin: 0; padding: 4px; list-style: none; overflow-y: auto; overscroll-behavior: contain; }
+.kit-combobox__option { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px; border-radius: 8px; font-size: 14px; color: var(--color-fg); cursor: pointer; }
+@media (pointer: coarse) { .kit-combobox__option { min-height: 44px; } }
+.kit-combobox__option[data-active] { background: var(--color-surface-muted, var(--color-surface-subtle)); }
+.kit-combobox__option[aria-selected="true"] { font-weight: 600; }
+.kit-combobox__option[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.kit-combobox__text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kit-combobox__text > b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.kit-combobox__sep, .kit-combobox__muted { color: var(--color-fg-muted); }
+.kit-combobox__hint { flex: none; font-size: 13px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.kit-combobox__check { flex: none; width: 16px; height: 16px; color: var(--color-primary); }
+.kit-combobox__empty { padding: 8px 12px; font-size: 13px; color: var(--color-fg-muted); }
+.kit-combobox__add { margin-top: 4px; border-top: 1px solid var(--color-border); border-radius: 0 0 8px 8px; font-weight: 600; color: var(--color-primary); gap: 8px; }
+.kit-combobox__add > svg { width: 16px; height: 16px; }
+
+/* DateInput: dd/mm/yyyy + nút lịch; ô date gốc ẩn chỉ để mở bộ chọn */
+.kit-date { position: relative; min-width: 0; width: 100%; }
+.kit-date__input { padding-right: 44px; font-variant-numeric: tabular-nums; }
+.kit-date__btn { position: absolute; right: 4px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 6px; background: none; color: var(--color-fg-muted); cursor: pointer; }
+.kit-date__btn:hover { background: var(--color-surface-subtle); color: var(--color-fg); }
+.kit-date__btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 0; }
+.kit-date__btn > svg { width: 16px; height: 16px; }
+@media (pointer: coarse) { .kit-date__btn { width: 40px; height: 40px; right: 2px; } }
+.kit-date__native { position: absolute; right: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+
+/* FilterBar 2 tầng: tầng 2 chiếm cả hàng, nền nhạt */
+.kit-filterbar__actions > .kit-btn .kit-tab__count { background: var(--color-primary); color: var(--color-primary-fg, #fff); }
+.kit-filterbar__advanced { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 8px 12px; flex: 1 1 100%; padding: 12px; background: var(--color-surface-subtle); border: 1px solid var(--color-border); border-radius: var(--ui-r); }
+.kit-filterbar__advanced[hidden] { display: none; }
+.kit-filterbar__advanced > .kit-field { flex: 0 1 14rem; min-width: 10rem; }
+@media (max-width: 767px) { .kit-filterbar__advanced > .kit-field { flex: 1 1 100%; } }
+
+/* DataTable: hàng 44, chữ 14, đầu cột dính, nút sắp xếp, < 640 thành thẻ */
+.kit-data-table { max-width: 100%; }
+.kit-data-table .kit-table { font-variant-numeric: tabular-nums; }
+.kit-data-table .kit-table thead th { position: sticky; top: 0; z-index: var(--z-table-head, 20); }
+.kit-data-table .kit-table td { box-sizing: border-box; height: 44px; padding-block: 6px; font-size: 14px; line-height: 20px; }
+.kit-data-table .kit-table [data-num] { text-align: right; }
+.kit-data-table tr[data-clickable] { cursor: pointer; }
+.kit-data-table__empty td { height: auto; padding: 32px 16px; text-align: center; color: var(--color-fg-muted); }
+.kit-data-table__skeleton .kit-skeleton { display: block; height: 14px; }
+.kit-sort { display: inline-flex; align-items: center; gap: 4px; margin: -4px -6px; padding: 4px 6px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; cursor: pointer; white-space: nowrap; }
+.kit-sort:hover, .kit-sort[data-active] { color: var(--color-fg); }
+.kit-sort > svg { width: 14px; height: 14px; opacity: .55; }
+.kit-sort[data-active] > svg { opacity: 1; color: var(--color-primary); }
+.kit-sort:focus-visible { outline: 2px solid var(--color-primary); }
+th[data-num] .kit-sort { flex-direction: row-reverse; }
+@media (max-width: 639px) {
+  .kit-data-table:has(table[data-cards]) { border: 0; background: none; overflow: visible; }
+  .kit-data-table table[data-cards], .kit-data-table table[data-cards] tbody { display: block; }
+  .kit-data-table table[data-cards] thead { display: none; }
+  .kit-data-table table[data-cards] tbody tr { display: grid; gap: 4px; margin-bottom: 8px; padding: 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--ui-r-card); }
+  .kit-data-table table[data-cards] tbody tr:hover { background: var(--color-surface); }
+  .kit-data-table table[data-cards] td { display: flex; justify-content: space-between; gap: 12px; height: auto; padding: 0; border: 0; text-align: right; }
+  .kit-data-table table[data-cards] td[data-label]::before { content: attr(data-label); flex: none; color: var(--color-fg-muted); font-size: 13px; text-align: left; }
+  .kit-data-table table[data-cards] td[data-m="title"] { order: -1; justify-content: flex-start; font-weight: 600; text-align: left; }
+  .kit-data-table table[data-cards] td[data-m="title"]::before, .kit-data-table table[data-cards] td[data-m="actions"]::before { content: none; }
+  .kit-data-table table[data-cards] td[data-m="hide"] { display: none; }
+  .kit-data-table table[data-cards] td[data-m="actions"] { justify-content: flex-end; width: auto; margin-top: 4px; }
+  .kit-data-table table[data-cards] .kit-data-table__empty { display: block; }
+}
+}
