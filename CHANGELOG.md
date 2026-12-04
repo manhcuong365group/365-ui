@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.22.2 — sửa `.kit-tab` 44px mobile (04/12)
+- Dòng `@media` 0.22.1 bị chèn giữa khối `.kit-tab` nên không có tác dụng; chuyển ra sau khối.
+
 ## 0.22.1 — DateInput chặn gửi ngày sai (04/12)
 - `DateInput`: chữ dở/sai/ngoài min–max → `setCustomValidity`, form không gửi được (trước: ô ẩn gửi rỗng, server có thể xoá ngày cũ hoặc nhận rỗng ở ô bắt buộc). Ô date gốc ẩn tách khỏi form (`form` riêng) để `min/max` của nó không chặn submit với lỗi "invalid form control is not focusable".
 - `.kit-tab` cao 44px ở màn ≤ 640px (vùng chạm).
