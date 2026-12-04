@@ -282,9 +282,16 @@ export function DateInput({ value, defaultValue = "", onChange, name, id, ariaLa
   const [text, setText] = useState(formatDateVN(iso));
   const [bad, setBad] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
-  useEffect(() => { setText(formatDateVN(iso)); setBad(false); }, [iso]);
+  /** Đổi do chính ô chữ → không ghi đè chữ đang gõ; đổi từ ngoài (value mới, bộ chọn lịch) → hiện lại. */
+  const fromText = useRef(false);
+  useEffect(() => {
+    if (fromText.current) { fromText.current = false; return; }
+    setText(formatDateVN(iso)); setBad(false);
+  }, [iso]);
 
-  const commit = (next: string) => {
+  const commit = (next: string, typed = false) => {
+    if (next === iso) return;
+    fromText.current = typed;
     if (value === undefined) setInner(next);
     onChange?.(next);
   };
@@ -292,15 +299,15 @@ export function DateInput({ value, defaultValue = "", onChange, name, id, ariaLa
   const onText = (raw: string) => {
     const masked = maskDate(raw);
     setText(masked);
-    if (masked === "") { setBad(false); commit(""); return; }
+    if (masked === "") { setBad(false); commit("", true); return; }
     const isoPaste = /^\d{4}-\d{2}-\d{2}$/.test(masked) ? masked : null;
     const d = isoPaste ?? (/^\d{1,2}[/.-]\d{1,2}[/.-]\d{4}$/.test(masked) ? parseDateVN(masked) : null);
-    if (d || masked.length >= 8) {
+    if (d || masked.length >= 10) {
       const ok = d && !outOfRange(d);
       setBad(!ok);
-      if (ok) { if (d !== iso) commit(d); if (isoPaste || masked !== formatDateVN(d)) setText(formatDateVN(d)); }
-      else if (iso) commit(""); /* chữ sai → không gửi ngày cũ */
-    } else { setBad(false); if (iso) commit(""); }
+      if (ok) { commit(d, true); if (isoPaste || masked !== formatDateVN(d)) setText(formatDateVN(d)); }
+      else commit("", true); /* chữ sai → không gửi ngày cũ, giữ chữ để sửa */
+    } else { setBad(false); commit("", true); }
   };
   const onBlur = () => {
     if (text && !parseDateVN(text)) setBad(true);
