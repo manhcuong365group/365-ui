@@ -283,15 +283,15 @@ export function DateInput({ value, defaultValue = "", onChange, name, id, ariaLa
   const [bad, setBad] = useState(false);
   const picker = useRef<HTMLInputElement>(null);
   /** Đổi do chính ô chữ → không ghi đè chữ đang gõ; đổi từ ngoài (value mới, bộ chọn lịch) → hiện lại. */
-  const fromText = useRef(false);
+  const typedIso = useRef<string | null>(null);
   useEffect(() => {
-    if (fromText.current) { fromText.current = false; return; }
+    const typed = typedIso.current === iso; typedIso.current = null; if (typed) return;
     setText(formatDateVN(iso)); setBad(false);
   }, [iso]);
 
   const commit = (next: string, typed = false) => {
     if (next === iso) return;
-    fromText.current = typed;
+    typedIso.current = typed ? next : null;
     if (value === undefined) setInner(next);
     onChange?.(next);
   };
