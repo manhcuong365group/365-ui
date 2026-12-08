@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.23.0 — tách CSS ô nhập/ô chọn/ô ngày, SearchSelect `searchPlaceholder` (đợt 3, 08/12)
+- File mới `form-controls.css` (export `@365/ui/form-controls.css`): `.kit-field/.kit-input/.kit-hint/.kit-error/.kit-sr-only/.kit-popover/.kit-combobox*/.kit-date*` + token `--ui-h/--ui-r`. App không nạp kit.css vẫn dùng được SearchSelect + DateInput. kit.css `@import` file này → app đang nạp kit.css không phải đổi gì; không đổi giá trị CSS nào.
+- `SearchSelect`: prop `searchPlaceholder` (chữ mờ khi mở danh sách chưa chọn) — để Kho bỏ bản SearchSelect riêng.
+
 ## 0.22.2 — sửa `.kit-tab` 44px mobile (04/12)
 - Dòng `@media` 0.22.1 bị chèn giữa khối `.kit-tab` nên không có tác dụng; chuyển ra sau khối.
 

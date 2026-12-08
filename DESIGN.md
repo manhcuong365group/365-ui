@@ -95,6 +95,7 @@ Cổng CI: `node node_modules/@365/ui/bin/ui-lint.mjs` (cấm `text-[Npx]`, màu
 - Ngày: `DateInput` (`.kit-date`), luôn dd/mm/yyyy, giá trị ISO; ngày "hôm nay" dùng `todayVN()`, hiển thị `formatDateVN()`.
 - Bộ lọc nhiều trường: `FilterBar` 2 tầng — tầng 1 tìm + ≤ 3 lọc hay dùng, còn lại vào `advanced` ("Lọc thêm" + số lọc đang bật).
 - Bảng danh sách: `DataTable` (hàng 44, chữ 14, số căn phải tabular-nums, sắp xếp bằng nút đầu cột, < 640 thành thẻ). Tab: `KitTabs` gạch chân, không chip.
+- CSS ô nhập/ô chọn/ô ngày tách riêng `form-controls.css` (0.23.0): app không nạp kit.css vẫn `@import "@365/ui/form-controls.css"`. Không giữ bản SearchSelect/ô ngày riêng trong app.
 - Mẫu: `docs/data-controls.html`.
 
 ## 5. Quy tắc UX
