@@ -5,7 +5,8 @@ import { createPortal } from "react-dom";
 import { ArrowDown, ArrowUp, ArrowUpDown, CalendarDays, Check, ChevronDown, Plus } from "lucide-react";
 
 /*
- * 0.22.0 — SearchSelect (combobox), DateInput (dd/mm/yyyy, giờ VN), DataTable. Lớp CSS ở kit.css (mục 0.22.0).
+ * 0.22.0 — SearchSelect (combobox), DateInput (dd/mm/yyyy, giờ VN), DataTable. CSS: SearchSelect + DateInput ở form-controls.css
+ * (0.23.0, nạp riêng được; kit.css đã gồm), DataTable ở kit.css (mục 0.22.0).
  * Tra cứu: namethatui.com/web/{combobox, date-picker, data-table}.
  */
 
@@ -98,6 +99,8 @@ export type SearchSelectProps = {
   /** Bắt buộc khi không có `<label htmlFor>` bọc ngoài. */
   ariaLabel?: string;
   placeholder?: string;
+  /** Chữ mờ khi đang mở danh sách mà chưa chọn gì, vd "Tìm mã, tên khách…" (0.23.0). Không có → dùng `placeholder`. */
+  searchPlaceholder?: string;
   /** Thêm dòng "không chọn" (value ""), vd "Tất cả kho". */
   emptyLabel?: string;
   /** Hiện "Thêm mới" cuối danh sách (mở form tạo nhanh). */
@@ -129,7 +132,7 @@ function OptionText({ label }: { label: string }) {
  * ↑ ↓ Home End Enter Esc Tab. Gộp từ bản Kho (thêm mới, bảng nổi fixed) + Cửa hàng (gõ thẳng, ô ẩn name, hint, limit).
  */
 export function SearchSelect({
-  options, value, defaultValue = "", onChange, name, id, ariaLabel, placeholder = "Gõ mã hoặc tên để tìm…", emptyLabel,
+  options, value, defaultValue = "", onChange, name, id, ariaLabel, placeholder = "Gõ mã hoặc tên để tìm…", searchPlaceholder, emptyLabel,
   onAddNew, addNewLabel = "Thêm mới", required, disabled, invalid, limit = 80, className = "",
 }: SearchSelectProps) {
   const uid = useId();
@@ -208,7 +211,7 @@ export function SearchSelect({
         autoComplete="off"
         disabled={disabled}
         value={open ? q : selected?.label ?? (cur && emptyLabel === undefined ? cur : "")}
-        placeholder={open && selected ? selected.label : !cur && emptyLabel ? emptyLabel : placeholder}
+        placeholder={open && selected ? selected.label : open && searchPlaceholder ? searchPlaceholder : !cur && emptyLabel ? emptyLabel : placeholder}
         title={selected?.label}
         onClick={openList}
         onChange={(e) => { setQ(e.target.value); setOpen(true); setActive(0); }}

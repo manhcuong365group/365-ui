@@ -141,5 +141,15 @@ import { Eye, FileOutput, SlidersHorizontal, History, XCircle, Trash2 } from "lu
 ```
 Props mục: `label`, `icon` (component lucide hoặc node), `onSelect` | `href`, `danger`, `hidden`, `disabled`, `title`, `testId`. CSS: `@import "@365/ui/row-menu.css";` (kit.css đã gồm sẵn). Laravel/HTML dùng cùng lớp `.kit-row-menu*`.
 
+## Ô chọn · ô ngày — SearchSelect, DateInput (0.22.0; CSS riêng 0.23.0)
+```tsx
+import { SearchSelect, DateInput } from "@365/ui";
+<SearchSelect id="kh" value={id} onChange={setId} placeholder="-- Chọn khách --" searchPlaceholder="Tìm mã, tên khách…"
+  options={rows.map((c) => ({ value: c.id, label: `${c.code} · ${c.name}`, hint: c.phone }))} onAddNew={openCreate} />
+<DateInput id="tu" value={from} onChange={setFrom} ariaLabel="Từ ngày" />   {/* ISO yyyy-mm-dd, hiện dd/mm/yyyy */}
+```
+- Nhãn dạng `MÃ · Tên` → mã tự in đậm; `hint` hiện bên phải và được tìm. `name` → gửi form qua ô ẩn như `<select>`.
+- CSS: `@import "@365/ui/form-controls.css";` — dùng được khi app KHÔNG nạp kit.css (kit.css đã gồm sẵn). Đổi cỡ bằng lớp Tailwind trên `className` (CSS trong `@layer components`).
+
 ## Cổng lint CI
 `node node_modules/@365/ui/bin/ui-lint.mjs` (kiểm) · `--update` (ghi baseline lỗi cũ). Cấu hình `ui-lint.config.json`: `dirs`, `ignore`, `allowBold`, `baseline`.

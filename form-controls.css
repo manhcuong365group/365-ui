@@ -1,0 +1,58 @@
+/*
+ * @365/ui 0.23.0 — Ô nhập · ô chọn (SearchSelect) · ô ngày (DateInput). File riêng: app KHÔNG nạp kit.css vẫn dùng được.
+ *   @import "@365/ui/form-controls.css";   (kit.css đã gồm sẵn — app có kit.css không cần thêm dòng này)
+ * Lớp: .kit-field .kit-input .kit-hint .kit-error .kit-sr-only .kit-popover .kit-combobox* .kit-date*. Token: --color-* của app.
+ * Trong @layer components: lớp tiện ích Tailwind (w-*, h-*) của app vẫn thắng khi cần đổi cỡ.
+ */
+@layer components {
+
+:root { --ui-r: 12px; --ui-h: 44px; }
+@media (min-width: 768px) { :root { --ui-h: 40px; } }
+
+/* Trường form: nhãn / ô nhập / gợi ý / lỗi */
+.kit-field { display: grid; gap: 4px; font-size: 14px; font-weight: 500; color: var(--color-fg); }
+.kit-input { min-height: var(--ui-h); padding: 0 12px; border: 1px solid var(--color-border-strong); border-radius: var(--ui-r); background: var(--color-surface); color: var(--color-fg); font: inherit; font-size: 14px; }
+textarea.kit-input { padding: 8px 12px; min-height: 88px; }
+.kit-input:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+.kit-input:disabled, .kit-input[readonly] { background: var(--color-surface-subtle); }
+.kit-input[aria-invalid="true"] { border-color: var(--color-danger); }
+.kit-hint { font-size: 13px; font-weight: 400; color: var(--color-fg-muted); }
+.kit-error { font-size: 13px; font-weight: 500; color: var(--color-danger); }
+
+.kit-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.kit-combobox > .kit-input, .kit-date > .kit-input { width: 100%; box-sizing: border-box; }
+:is(.kit-combobox, .kit-date) > .kit-input:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px var(--color-primary-soft); }
+:is(.kit-combobox, .kit-date) > .kit-input::placeholder { color: var(--color-fg-muted); opacity: .8; }
+
+/* SearchSelect (combobox): ô gõ + mũi tên; bảng nổi fixed (không bị khung cuộn cắt) */
+.kit-combobox { position: relative; min-width: 0; width: 100%; }
+.kit-combobox__input { padding-right: 36px; text-overflow: ellipsis; cursor: text; }
+.kit-combobox__chevron { position: absolute; right: 12px; top: 50%; width: 16px; height: 16px; translate: 0 -50%; color: var(--color-fg-muted); pointer-events: none; transition: rotate .15s; }
+.kit-combobox[data-open] .kit-combobox__chevron { rotate: 180deg; }
+.kit-popover { z-index: var(--z-dropdown, 50); display: flex; flex-direction: column; overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--ui-r); box-shadow: 0 12px 32px -8px rgb(24 24 27 / 18%); }
+.kit-combobox__list { flex: 1 1 auto; min-height: 0; margin: 0; padding: 4px; list-style: none; overflow-y: auto; overscroll-behavior: contain; }
+.kit-combobox__option { display: flex; align-items: center; gap: 12px; min-height: 40px; padding: 0 12px; border-radius: 8px; font-size: 14px; color: var(--color-fg); cursor: pointer; }
+@media (pointer: coarse) { .kit-combobox__option { min-height: 44px; } }
+.kit-combobox__option[data-active] { background: var(--color-surface-muted, var(--color-surface-subtle)); }
+.kit-combobox__option[aria-selected="true"] { font-weight: 600; }
+.kit-combobox__option[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.kit-combobox__text { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kit-combobox__text > b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.kit-combobox__sep, .kit-combobox__muted { color: var(--color-fg-muted); }
+.kit-combobox__hint { flex: none; font-size: 13px; color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.kit-combobox__check { flex: none; width: 16px; height: 16px; color: var(--color-primary); }
+.kit-combobox__empty { padding: 8px 12px; font-size: 13px; color: var(--color-fg-muted); }
+.kit-combobox__add { margin-top: 4px; border-top: 1px solid var(--color-border); border-radius: 0 0 8px 8px; font-weight: 600; color: var(--color-primary); gap: 8px; }
+.kit-combobox__add > svg { width: 16px; height: 16px; }
+
+/* DateInput: dd/mm/yyyy + nút lịch; ô date gốc ẩn chỉ để mở bộ chọn */
+.kit-date { position: relative; min-width: 0; width: 100%; }
+.kit-date__input { padding-right: 44px; font-variant-numeric: tabular-nums; }
+.kit-date__btn { position: absolute; right: 4px; top: 50%; translate: 0 -50%; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 6px; background: none; color: var(--color-fg-muted); cursor: pointer; }
+.kit-date__btn:hover { background: var(--color-surface-subtle); color: var(--color-fg); }
+.kit-date__btn:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 0; }
+.kit-date__btn > svg { width: 16px; height: 16px; }
+@media (pointer: coarse) { .kit-date__btn { width: 40px; height: 40px; right: 2px; } }
+.kit-date__native { position: absolute; right: 0; bottom: 0; width: 1px; height: 1px; opacity: 0; pointer-events: none; border: 0; padding: 0; }
+
+}
