@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.23.1 — SearchSelect không kéo cả trang khi mở (08/12)
+- Mở danh sách trên trang dài (đo live Kho /bao-hanh/tao-phieu-tiep-nhan, 390px): trang nhảy xuống 928px, ô và bảng chọn ra ngoài màn hình. Nguyên nhân: bảng nổi lần vẽ đầu chưa `position: fixed` (nằm cuối body) + `scrollIntoView` của dòng đang chọn cuộn cả cửa sổ. Sửa: bảng nổi fixed ngay từ đầu; dòng đang chọn chỉ cuộn trong danh sách.
+
 ## 0.23.0 — tách CSS ô nhập/ô chọn/ô ngày, SearchSelect `searchPlaceholder` (đợt 3, 08/12)
 - File mới `form-controls.css` (export `@365/ui/form-controls.css`): `.kit-field/.kit-input/.kit-hint/.kit-error/.kit-sr-only/.kit-popover/.kit-combobox*/.kit-date*` + token `--ui-h/--ui-r`. App không nạp kit.css vẫn dùng được SearchSelect + DateInput. kit.css `@import` file này → app đang nạp kit.css không phải đổi gì; không đổi giá trị CSS nào.
 - `SearchSelect`: prop `searchPlaceholder` (chữ mờ khi mở danh sách chưa chọn) — để Kho bỏ bản SearchSelect riêng.

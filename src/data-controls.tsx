@@ -57,7 +57,8 @@ function maskDate(raw: string): string {
 
 /** Vị trí bảng nổi: position fixed theo ô → không bị khung cuộn/hộp thoại cắt; gần đáy màn hình thì mở lên. */
 function usePopoverPosition(open: boolean, anchor: React.RefObject<HTMLElement | null>, need = 300) {
-  const [style, setStyle] = useState<CSSProperties>({ visibility: "hidden" });
+  // fixed ngay từ đầu: lần vẽ đầu bảng nổi không nằm trong luồng cuối body (làm trang dài ra/cuộn).
+  const [style, setStyle] = useState<CSSProperties>({ position: "fixed", top: 0, left: 0, visibility: "hidden" });
   const place = useCallback(() => {
     const r = anchor.current?.getBoundingClientRect();
     if (!r) return;
@@ -165,7 +166,14 @@ export function SearchSelect({
     document.addEventListener("pointerdown", close);
     return () => document.removeEventListener("pointerdown", close);
   }, [open]);
-  useEffect(() => { if (open) list.current?.querySelector(`[data-i="${active}"]`)?.scrollIntoView({ block: "nearest" }); }, [active, open]);
+  // Chỉ cuộn trong danh sách — scrollIntoView kéo cả trang khi bảng nổi chưa kịp đặt vị trí (0.23.1).
+  useEffect(() => {
+    const ul = list.current, el = open ? ul?.querySelector<HTMLElement>(`[data-i="${active}"]`) : null;
+    if (!ul || !el) return;
+    const a = el.getBoundingClientRect(), b = ul.getBoundingClientRect();
+    if (a.top < b.top) ul.scrollTop -= b.top - a.top;
+    else if (a.bottom > b.bottom) ul.scrollTop += a.bottom - b.bottom;
+  }, [active, open]);
 
   const openList = () => {
     if (disabled) return;
