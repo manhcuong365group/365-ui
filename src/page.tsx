@@ -123,12 +123,12 @@ export function FilterBar({ children, actions, onSubmit, label = "Bộ lọc", a
 
 /** Tabs điều hướng (link) hoặc nút: item.current → trạng thái chọn rõ. */
 export function KitTabs({ items, label, linkAs: LinkAs = "a" }: {
-  items: { key: string; label: ReactNode; href?: string; count?: number; current?: boolean; onSelect?: () => void }[]; label: string; linkAs?: React.ElementType;
+  items: { key: string; label: ReactNode; icon?: ReactNode; href?: string; count?: number; current?: boolean; onSelect?: () => void }[]; label: string; linkAs?: React.ElementType;
 }) {
   return (
     <nav className="kit-tabs" aria-label={label}>
       {items.map((t) => {
-        const inner = <>{t.label}{t.count != null ? <span className="kit-tab__count">{t.count}</span> : null}</>;
+        const inner = <>{t.icon}{t.label}{t.count != null ? <span className="kit-tab__count">{t.count}</span> : null}</>;
         return t.href
           ? <LinkAs key={t.key} href={t.href} className="kit-tab" aria-current={t.current ? "page" : undefined}>{inner}</LinkAs>
           : <button key={t.key} type="button" className="kit-tab" aria-pressed={!!t.current} onClick={t.onSelect}>{inner}</button>;

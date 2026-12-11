@@ -159,6 +159,8 @@
   order: 99; flex: 1 1 100%; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px;
   border: 1px solid var(--shell-border); border-radius: var(--radius-control, 12px); background: var(--shell-surface); color: var(--shell-muted);
 }
+/* 0.24.0: 16px trên điện thoại/máy tính bảng nhỏ — iOS Safari không tự zoom khi focus */
+@media (max-width: 767px) { .ui-search input { font-size: 16px; } }
 @media (min-width: 1024px) { .ui-search { order: 0; flex: 0 1 26rem; margin-left: auto; } .ui-search + .ui-appbar-actions { margin-left: 0; } }
 .ui-search { min-width: 0; }
 .ui-search input { min-width: 0; flex: 1 1 0%; border: 0; outline: 0; background: transparent; font: inherit; font-size: 14px; color: var(--shell-fg); }

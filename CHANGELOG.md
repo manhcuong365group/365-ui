@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.24.0 — đồng bộ UI lô 1: ô tìm mobile 16px · tab icon + nền chọn · bảng cuộn ngang có bóng (Owner 11/12)
+- Không breaking. Sidebar/token nav giữ nguyên (mỗi app giữ màu riêng).
+- Ô tìm topbar (`.ui-search input`, `.ui-topbar__search > input`) cỡ 16px ở ≤ 767px → iOS không tự zoom khi focus.
+- `.kit-tab`: icon `svg` 18px; tab chọn có nền `--color-primary-soft` (ngoài gạch chân + chữ đậm + số đếm). `KitTabs` item thêm `icon?: ReactNode` (tuỳ chọn).
+- `.kit-table-wrap`: bóng mờ hai mép khi cuộn ngang được (CSS thuần); ≤ 640px ô không xuống dòng (bảng cuộn ngang, trừ `data-cards`). `.kit-table[data-zebra]` bật dòng chẵn lẻ (tuỳ chọn).
+- **Nâng cấp app:** đổi phiên bản gói lên 0.24.0 (tag `v0.24.0`), chụp lại trang có tab + bảng ở 390/768/1920. Muốn icon tab: truyền `icon` cho `KitTabs` hoặc đặt `<svg>` trước nhãn `.kit-tab`. Bảng nhiều cột trên mobile không cần sửa gì; bảng dùng `data-cards`/DataTable không đổi.
+
 ## 0.23.1 — SearchSelect không kéo cả trang khi mở (08/12)
 - Mở danh sách trên trang dài (đo live Kho /bao-hanh/tao-phieu-tiep-nhan, 390px): trang nhảy xuống 928px, ô và bảng chọn ra ngoài màn hình. Nguyên nhân: bảng nổi lần vẽ đầu chưa `position: fixed` (nằm cuối body) + `scrollIntoView` của dòng đang chọn cuộn cả cửa sổ. Sửa: bảng nổi fixed ngay từ đầu; dòng đang chọn chỉ cuộn trong danh sách.
 

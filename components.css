@@ -115,6 +115,7 @@
   .ui-topbar__search:focus-within > input { width: 100%; padding: 0 12px 0 34px; color: var(--color-fg); cursor: text; }
   .ui-topbar__search:focus-within > input::placeholder { color: var(--color-fg-subtle); }
   .ui-topbar__actions { margin-left: 0; }
+  .ui-topbar__search > input { font-size: 16px; } /* 0.24.0: không zoom iOS */
 }
 
 /* ---- Tiêu đề trang ---- */
