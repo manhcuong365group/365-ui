@@ -2,7 +2,7 @@
 
 Nguồn chuẩn DUY NHẤT cho phần dùng chung của mọi hệ thống nội bộ 365 (Kho/Cổng, Nhân sự, CRM, Quản Lý Toàn Diện, Cửa hàng 365, Đặt hàng).
 Mỗi app có `DESIGN.md` riêng ở gốc repo = link về file này + màu/khác biệt riêng. Lệch nhau thì: **token màu theo DESIGN.md của app, mọi thứ khác theo file này.**
-Nội dung lấy từ code gói (bản `v0.12.0`, commit `4bb04bc` các app đang ghim). Đổi gói → tăng version + tag → PR nâng từng app → sửa file này cùng PR.
+Nội dung khớp code gói tới `v0.23.1` (11/12/2026); lịch sử đổi ở CHANGELOG.md. Phiên bản mỗi app đang ghim: chưa xác minh (xem package.json từng app). Đổi gói → tăng version + tag → PR nâng từng app → sửa file này cùng PR.
 
 ## 1. Phong cách chung
 - Phần mềm nghiệp vụ nội bộ: **gọn, rõ, đọc nhanh, nhiều dữ liệu**. Không trang trí, không gradient, không emoji, không chữ quảng cáo.
@@ -148,7 +148,7 @@ Hiển thị liên kết: tên + mã + trạng thái; có nút mở hồ sơ ngu
 - Không dùng `fg-subtle` cho chữ đọc; không placeholder thay nhãn.
 - Không thêm biến CSS cũ (`--primary`, `--sidebar`…) ở chỗ mới.
 - Không tự viết hàm định dạng số/ngày/SĐT trong component.
-- Không sửa gói rồi để app ghim commit cũ mà không ghi lại; app đang ghim `4bb04bc` (v0.12.0).
+- Không sửa gói rồi để app ghim commit cũ mà không ghi lại; ghi tag đã ghim trong PR nâng của app.
 - Không xoá danh mục đã phát sinh dữ liệu — chuyển Ngưng hoạt động.
 
 ## 7. Quy trình kiểm (mọi PR UI)

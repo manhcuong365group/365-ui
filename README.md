@@ -4,7 +4,7 @@
 
 Giao diện chung cho Kho, Nhân sự, CRM (Next) và Đặt hàng (Laravel). Chỉ có CSS, dùng Tailwind v4.
 
-Cài: `"@365/ui": "github:manhcuong365group/365-ui#v0.1.0"`
+Cài: `"@365/ui": "github:manhcuong365group/365-ui#v0.23.1"` (ghim tag mới nhất; xem CHANGELOG.md)
 
 ```css
 @import "tailwindcss";
