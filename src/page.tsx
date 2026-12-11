@@ -121,19 +121,45 @@ export function FilterBar({ children, actions, onSubmit, label = "Bộ lọc", a
   );
 }
 
-/** Tabs điều hướng (link) hoặc nút: item.current → trạng thái chọn rõ. */
-export function KitTabs({ items, label, linkAs: LinkAs = "a" }: {
-  items: { key: string; label: ReactNode; icon?: ReactNode; href?: string; count?: number; current?: boolean; onSelect?: () => void }[]; label: string; linkAs?: React.ElementType;
-}) {
-  return (
-    <nav className="kit-tabs" aria-label={label}>
-      {items.map((t) => {
-        const inner = <>{t.icon}{t.label}{t.count != null ? <span className="kit-tab__count">{t.count}</span> : null}</>;
-        return t.href
-          ? <LinkAs key={t.key} href={t.href} className="kit-tab" aria-current={t.current ? "page" : undefined}>{inner}</LinkAs>
-          : <button key={t.key} type="button" className="kit-tab" aria-pressed={!!t.current} onClick={t.onSelect}>{inner}</button>;
-      })}
+export type KitTabItem = { key: string; label: ReactNode; icon?: ReactNode; href?: string; count?: number; current?: boolean; onSelect?: () => void; disabled?: boolean; panelId?: string };
+
+/**
+ * Tabs DUY NHẤT của 365 (0.25.0): gạch chân, cuộn ngang khi tràn (tab đang chọn tự cuộn vào khung), badge đếm `count`, ←/→/Home/End.
+ * - Có `href` → điều hướng: <nav> + link aria-current="page" (mỗi tab một URL, vd ?tab=).
+ * - Không `href` → role="tablist"/"tab" + aria-selected, roving tabindex; `panelId` → aria-controls.
+ */
+export function KitTabs({ items, label, linkAs: LinkAs = "a" }: { items: KitTabItem[]; label: string; linkAs?: React.ElementType }) {
+  const ref = useRef<HTMLElement>(null);
+  const isNav = items.some((t) => t.href);
+  useEffect(() => {
+    const el = ref.current?.querySelector<HTMLElement>('[aria-current="page"],[aria-selected="true"]');
+    const box = ref.current;
+    if (el && box && box.scrollWidth > box.clientWidth) box.scrollLeft = el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2;
+  });
+  const onKey = (e: React.KeyboardEvent) => {
+    const all = Array.from(ref.current?.querySelectorAll<HTMLElement>(".kit-tab:not([aria-disabled=\"true\"]):not(:disabled)") ?? []);
+    const i = all.indexOf(document.activeElement as HTMLElement);
+    if (i < 0) return;
+    const n = e.key === "ArrowRight" ? (i + 1) % all.length : e.key === "ArrowLeft" ? (i - 1 + all.length) % all.length : e.key === "Home" ? 0 : e.key === "End" ? all.length - 1 : -1;
+    if (n < 0) return;
+    e.preventDefault();
+    all[n].focus();
+    if (!isNav) all[n].click();
+  };
+  const inner = (t: KitTabItem) => <>{t.icon}{t.label}{t.count != null ? <span className="kit-tab__count">{t.count}</span> : null}</>;
+  return isNav ? (
+    <nav ref={ref} className="kit-tabs" aria-label={label} onKeyDown={onKey}>
+      {items.map((t) => (
+        <LinkAs key={t.key} href={t.href} className="kit-tab" aria-current={t.current ? "page" : undefined}>{inner(t)}</LinkAs>
+      ))}
     </nav>
+  ) : (
+    <div ref={ref as React.RefObject<HTMLDivElement>} role="tablist" className="kit-tabs" aria-label={label} onKeyDown={onKey}>
+      {items.map((t) => (
+        <button key={t.key} type="button" role="tab" className="kit-tab" aria-selected={!!t.current} aria-controls={t.panelId}
+          tabIndex={t.current ? 0 : -1} disabled={t.disabled} onClick={t.onSelect}>{inner(t)}</button>
+      ))}
+    </div>
   );
 }
 

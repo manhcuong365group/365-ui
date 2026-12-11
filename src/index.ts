@@ -5,5 +5,5 @@ export { Tabs, Breadcrumbs, Pagination, pageList, Steps, Timeline, Accordion, ty
 export { Switch, ToggleGroup, Tooltip, type ToggleOption } from "./controls";
 export { PageHeader, Card, StatCard, StatGrid, StatusBadge, Field, KitEmpty, type KitTone } from "./kit";
 export { RowActionsMenu, nextMenuIndex, type RowMenuItem, type RowActionsMenuProps } from "./row-actions-menu";
-export { Button, ButtonLink, TextLink, StickyPageHeader, FilterBar, KitTabs, TableToolbar, RowActions, type ButtonVariant, type ButtonSize } from "./page";
+export { Button, ButtonLink, TextLink, StickyPageHeader, FilterBar, KitTabs, type KitTabItem, TableToolbar, RowActions, type ButtonVariant, type ButtonSize } from "./page";
 export { SearchSelect, DateInput, DataTable, foldVi, todayVN, formatDateVN, parseDateVN, type SearchSelectOption, type SearchSelectProps, type DateInputProps, type DataColumn, type DataTableProps, type SortDir } from "./data-controls";
