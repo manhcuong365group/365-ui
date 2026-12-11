@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.25.1 — `KitTabs` cuộn tab chọn đúng vị trí (11/12)
+- Đo live Điều hành /calendar 768px: thanh tab cuộn lệch 91px khi tab đầu đang chọn (`offsetLeft` tính theo khung định vị ngoài, không theo thanh tab). Sửa: tính bằng `getBoundingClientRect` so với thanh tab.
+- Lưu ý dùng: `linkAs={Link}` là hàm → chỉ truyền được từ client component. Trang server component: bọc `KitTabs` trong một file `"use client"` nhỏ, chỉ truyền `items`.
+
 ## 0.25.0 — chốt `KitTabs` là Tabs duy nhất (Owner 11/12)
 - Không breaking. `KitTabs` có `href` → `<nav>` + `aria-current="page"` (như cũ); không `href` → `role="tablist"`/`role="tab"` + `aria-selected`, roving tabindex (trước là `aria-pressed`). Thêm item `disabled`, `panelId` (→ `aria-controls`), export `type KitTabItem`.
 - Bàn phím cả hai kiểu: ←/→/Home/End (kiểu nút: chọn luôn). Tràn ngang: tab đang chọn tự cuộn vào giữa khung. Viền focus vào trong (không bị khung cuộn cắt). `.kit-tab:disabled` mờ.

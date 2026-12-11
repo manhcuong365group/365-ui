@@ -134,7 +134,7 @@ export function KitTabs({ items, label, linkAs: LinkAs = "a" }: { items: KitTabI
   useEffect(() => {
     const el = ref.current?.querySelector<HTMLElement>('[aria-current="page"],[aria-selected="true"]');
     const box = ref.current;
-    if (el && box && box.scrollWidth > box.clientWidth) box.scrollLeft = el.offsetLeft - (box.clientWidth - el.offsetWidth) / 2;
+    if (el && box && box.scrollWidth > box.clientWidth) box.scrollLeft += el.getBoundingClientRect().left - box.getBoundingClientRect().left - (box.clientWidth - el.offsetWidth) / 2;
   });
   const onKey = (e: React.KeyboardEvent) => {
     const all = Array.from(ref.current?.querySelectorAll<HTMLElement>(".kit-tab:not([aria-disabled=\"true\"]):not(:disabled)") ?? []);
