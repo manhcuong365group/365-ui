@@ -1,6 +1,8 @@
-# AGENTS.md — @365/ui
+# 365-ui
+1. Think before coding: nói rõ giả định, chưa rõ thì hỏi, có cách đơn giản hơn thì nói.
+2. Simplicity first: code tối thiểu đúng yêu cầu, không thêm tính năng/trừu tượng thừa.
+3. Surgical changes: chỉ sửa đúng chỗ cần, giữ style cũ, không refactor ngoài phạm vi.
+4. Goal-driven: đặt tiêu chí xong kiểm được (test/ảnh live), lặp tới khi đạt.
+Trả lời tiếng Việt; không in secret, không push --force, không xoá/ghi DB production khi chưa hỏi Owner.
 
-- **Làm UI đọc `DESIGN.md` trước** — chuẩn giao diện chung mọi hệ thống 365. Đổi gói: sửa DESIGN.md cùng PR, tăng version + tag, rồi PR nâng từng app.
-- Gói chỉ có CSS + component React (`src/`, export ở `src/index.ts`); không có build. Mỗi thay đổi: tăng `version` trong package.json + mục mới đầu `CHANGELOG.md` + tag `vX.Y.Z` sau khi gộp. Cách dùng từng file CSS/component: `README.md`; demo: `*-demo.html`, `docs/*.html`.
-- Kiểm cục bộ = CI (`.github/workflows/ci.yml`): `npx tsc -p tsconfig.json` và `node bin/ui-lint.mjs` (cấu hình `ui-lint.config.json`; thang chữ, màu thô bị chặn). Không `npm install` trong repo (CI cài công cụ với `--no-save`).
-- `docs/superpowers/` là spec/plan cũ 27/10/2026 (lịch sử, không phải chuẩn hiện hành).
+- Kiểm (= CI): `npx tsc -p tsconfig.json && node bin/ui-lint.mjs`. Mỗi thay đổi: tăng `version` + `CHANGELOG.md`, tag `vX.Y.Z` sau khi gộp.
