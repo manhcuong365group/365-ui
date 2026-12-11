@@ -172,9 +172,12 @@ a.kit-stat:hover { border-color: #a1a1aa; }
 .kit-tab { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; margin-bottom: -1px; padding: 0 12px; border: 0; border-bottom: 2px solid transparent; border-radius: var(--ui-r) var(--ui-r) 0 0;
   background: none; color: var(--color-fg-muted); font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; text-decoration: none; cursor: pointer; }
 @media (max-width: 640px) { .kit-tab { min-height: 44px; } }
+/* 0.24.0: icon 18px trước nhãn; tab chọn có nền nhạt (màu chính từng app) */
+.kit-tab > svg { flex: none; width: 18px; height: 18px; }
 .kit-tab:hover { color: var(--color-fg); background: var(--color-surface-subtle); }
 .kit-tab[aria-selected="true"], .kit-tab[aria-current="page"], .kit-tab[aria-pressed="true"] { color: var(--color-primary); border-bottom-color: var(--color-primary); font-weight: 600; } /* 0.20.0: 1 kiểu gạch chân, không nền */
 .kit-tab__count { min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--color-surface-muted, var(--color-surface-subtle)); font-size: 12px; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+.kit-tab:is([aria-selected="true"], [aria-current="page"], [aria-pressed="true"]) { background: var(--color-primary-soft); }
 .kit-tab:is([aria-selected="true"], [aria-current="page"], [aria-pressed="true"]) .kit-tab__count { background: var(--color-primary); color: var(--color-primary-fg, #fff); }
 
 /* TableToolbar: HÀNG RIÊNG trên bảng (không chồng lên đầu bảng), căn phải; trái để đếm/ghi chú */
@@ -280,4 +283,20 @@ th[data-num] .kit-sort { flex-direction: row-reverse; }
   .kit-data-table table[data-cards] td[data-m="actions"] { justify-content: flex-end; width: auto; margin-top: 4px; }
   .kit-data-table table[data-cards] .kit-data-table__empty { display: block; }
 }
+}
+
+/* ================= 0.24.0 — bảng chuẩn: cuộn ngang có bóng, zebra tuỳ chọn, mobile không xuống dòng ================= */
+.kit-table-wrap {
+  background:
+    linear-gradient(to right, var(--color-surface) 30%, transparent) left center / 24px 100% no-repeat local,
+    linear-gradient(to left, var(--color-surface) 30%, transparent) right center / 24px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgb(16 24 40 / 0.18), transparent) left center / 10px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgb(16 24 40 / 0.18), transparent) right center / 10px 100% no-repeat scroll,
+    var(--color-surface);
+}
+.kit-table[data-zebra] tbody tr:nth-child(even) { background: color-mix(in srgb, var(--color-surface-subtle) 55%, transparent); }
+.kit-table[data-zebra] tbody tr:hover { background: var(--color-surface-subtle); }
+@media (max-width: 640px) {
+  .kit-table-wrap { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .kit-table-wrap > .kit-table:not([data-cards]) td { white-space: nowrap; }
 }
