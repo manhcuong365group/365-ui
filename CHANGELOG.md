@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.25.0 — chốt `KitTabs` là Tabs duy nhất (Owner 11/12)
+- Không breaking. `KitTabs` có `href` → `<nav>` + `aria-current="page"` (như cũ); không `href` → `role="tablist"`/`role="tab"` + `aria-selected`, roving tabindex (trước là `aria-pressed`). Thêm item `disabled`, `panelId` (→ `aria-controls`), export `type KitTabItem`.
+- Bàn phím cả hai kiểu: ←/→/Home/End (kiểu nút: chọn luôn). Tràn ngang: tab đang chọn tự cuộn vào giữa khung. Viền focus vào trong (không bị khung cuộn cắt). `.kit-tab:disabled` mờ.
+- **Nâng cấp app:** bỏ tab tự viết (`.ui-tabs`/`.ui-filter-tabs`/thanh nút tự làm) → `<KitTabs items label linkAs={Link}/>`. `Tabs` (nav.tsx, có panel) và `.ui-tabs`/`.ui-filter-tabs` giữ để không vỡ app cũ; sẽ bỏ khi các app đã chuyển.
+
 ## 0.24.0 — đồng bộ UI lô 1: ô tìm mobile 16px · tab icon + nền chọn · bảng cuộn ngang có bóng (Owner 11/12)
 - Không breaking. Sidebar/token nav giữ nguyên (mỗi app giữ màu riêng).
 - Ô tìm topbar (`.ui-search input`, `.ui-topbar__search > input`) cỡ 16px ở ≤ 767px → iOS không tự zoom khi focus.
