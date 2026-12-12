@@ -1,1 +1,1 @@
-{ "dirs": ["."], "ignore": ["docs/", "node_modules/"] }
+{"dirs": ["."], "ignore": ["docs/", "node_modules/", "components-demo.html", "patterns-demo.html"]}
