@@ -39,7 +39,7 @@ function walk(dir, out) {
     const p = join(dir, name);
     const st = statSync(p);
     if (st.isDirectory()) { if (existsSync(join(p, ".git"))) continue; walk(p, out); } // bỏ worktree/repo lồng (vd moray/)
-    else if (EXT.test(name) && !/\.(test|spec|stories)\./.test(name)) out.push(p);
+    else if (EXT.test(name) && !/\.(test|spec|stories|min)\./.test(name)) out.push(p);
   }
   return out;
 }
