@@ -8,6 +8,8 @@
  *   css-size     (file .css) font-size ngoài {12,13,14,16,20,24}px  (0.20.0)
  *   css-weight   (file .css) font-weight > 600 / bold            (0.20.0)
  *   raw-button   <button>/<a>/<Link> tự tô bg-* → dùng kit-btn / <Button>/<ButtonLink> (@365/ui)
+ *   0.25.0: phủ .vue/.svelte/.php/.html/.scss; mặc định tự dò thư mục theo stack (hoặc cả gốc); bỏ worktree lồng + thư mục ẩn;
+ *           --json (số lỗi theo luật, cho Quality Gate); --design-sync (mã màu DESIGN.md §2 phải có trong token css của code).
  * Dùng:   node node_modules/@365/ui/bin/ui-lint.mjs            (kiểm, exit 1 nếu có lỗi mới)
  *         node node_modules/@365/ui/bin/ui-lint.mjs --update   (ghi lại baseline = hiện trạng)
  * Cấu hình (tuỳ chọn) ui-lint.config.json ở gốc repo:
@@ -20,21 +22,24 @@ import { join, relative, sep } from "node:path";
 const root = process.cwd();
 const cfgPath = join(root, "ui-lint.config.json");
 const cfg = existsSync(cfgPath) ? JSON.parse(readFileSync(cfgPath, "utf8")) : {};
-const dirs = (cfg.dirs ?? ["src", "app", "components", "resources/views"]).filter((d) => existsSync(join(root, d)));
+// 0.25.0: mặc định phủ cả Laravel/Blade, PHP/HTML tĩnh, Vue; không có thư mục quen thuộc nào thì quét cả gốc repo.
+const DEFAULT_DIRS = ["src", "app", "components", "resources", "public/css", "public/assets", "assets", "css", "templates", "views", "pages"];
+let dirs = (cfg.dirs ?? DEFAULT_DIRS).filter((d) => existsSync(join(root, d)));
+if (!cfg.dirs && dirs.length === 0) dirs = ["."];
 const ignore = cfg.ignore ?? [];
 const allowBold = cfg.allowBold ?? [];
 const baselinePath = join(root, cfg.baseline ?? ".ui-lint-baseline.json");
-const EXT = /\.(tsx|jsx|blade\.php|css)$/;
+const EXT = /\.(tsx|jsx|vue|svelte|blade\.php|php|html?|s?css)$/;
 const SIZES = new Set([12, 13, 14, 16, 20, 24]); // thang chữ đã chốt (0.20.0)
-const SKIP_DIR = new Set(["node_modules", ".next", "vendor", "dist", "build", ".git", "storage"]);
+const SKIP_DIR = new Set(["node_modules", ".next", "vendor", "dist", "build", ".git", "storage", "coverage", "cache"]);
 
 function walk(dir, out) {
   for (const name of readdirSync(dir)) {
-    if (SKIP_DIR.has(name)) continue;
+    if (SKIP_DIR.has(name) || name.startsWith(".")) continue; // thư mục ẩn (.codegraph…)
     const p = join(dir, name);
     const st = statSync(p);
-    if (st.isDirectory()) walk(p, out);
-    else if (EXT.test(name) && !/\.(test|spec|stories)\./.test(name)) out.push(p);
+    if (st.isDirectory()) { if (existsSync(join(p, ".git"))) continue; walk(p, out); } // bỏ worktree/repo lồng (vd moray/)
+    else if (EXT.test(name) && !/\.(test|spec|stories|min)\./.test(name)) out.push(p);
   }
   return out;
 }
@@ -84,7 +89,7 @@ for (const abs of files) {
     if (/ui-lint-ignore/.test(lines[ln - 1] ?? "")) return;
     ((results[file] ??= {})[rule] ??= []).push({ line: ln, what });
   };
-  if (file.endsWith(".css")) {
+  if (/\.s?css$/.test(file)) {
     // Bỏ chú thích (kể cả nhiều dòng) nhưng giữ xuống dòng để số dòng đúng.
     const clean = text.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " ")).split("\n");
     const badSize = (num, unit) => { const px = unit === "rem" ? parseFloat(num) * 16 : parseFloat(num); return !SIZES.has(px); };
@@ -118,6 +123,22 @@ if (process.argv.includes("--update")) {
   process.exit(0);
 }
 
+if (process.argv.includes("--design-sync")) {
+  // DESIGN.md §2 (token) phải khớp token trong CODE: mọi mã màu ghi ở §2 phải có trong file css token. Nguồn UI duy nhất = code.
+  const dm = join(root, "DESIGN.md");
+  if (!existsSync(dm)) { console.log("design-sync: không có DESIGN.md — bỏ qua."); process.exit(0); }
+  const hexRe = /#(?:[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g;
+  const norm = (h) => { h = h.toLowerCase(); return h.length === 4 ? "#" + [...h.slice(1)].map((c) => c + c).join("") : h; };
+  const doc = readFileSync(dm, "utf8");
+  const sec = doc.match(/^## 2\.[\s\S]*?(?=^## 3\.)/m)?.[0] ?? "";
+  const design = new Set((sec.match(hexRe) ?? []).map(norm));
+  const code = new Set();
+  for (const abs of files) if (/\.s?css$/.test(abs)) for (const h of readFileSync(abs, "utf8").match(hexRe) ?? []) code.add(norm(h));
+  const drift = [...design].filter((h) => !code.has(h));
+  console.log(`design-sync: DESIGN.md §2 có ${design.size} mã màu, code có ${code.size}; ${sec ? "" : "KHÔNG thấy mục '## 2.' — "}lệch ${drift.length}${drift.length ? ": " + drift.join(", ") : ""}.`);
+  process.exit(drift.length || !sec ? 1 : 0);
+}
+
 const base = existsSync(baselinePath) ? JSON.parse(readFileSync(baselinePath, "utf8")) : {};
 let fail = 0, fixed = 0;
 for (const [file, rules] of Object.entries(results)) {
@@ -131,6 +152,10 @@ for (const [file, rules] of Object.entries(results)) {
   }
 }
 for (const [file, rules] of Object.entries(base)) for (const [rule, n] of Object.entries(rules)) if ((counts[file]?.[rule] ?? 0) < n) fixed += n - (counts[file]?.[rule] ?? 0);
+if (process.argv.includes("--json")) {
+  const tot = {}; for (const r of Object.values(counts)) for (const [k, v] of Object.entries(r)) tot[k] = (tot[k] ?? 0) + v;
+  console.log(JSON.stringify({ tool: "ui-lint", files: files.length, dirs, newErrors: fail, byRule: tot }));
+}
 console.log(`ui-lint: ${files.length} file, lỗi mới ${fail}${fixed ? `, đã bớt ${fixed} lỗi cũ (chạy --update để hạ baseline)` : ""}.`);
 if (fail) {
   console.error("Sửa theo @365/ui (DESIGN.md mục Mẫu trang chuẩn). Ngoại lệ có lý do: chú thích ui-lint-ignore trên dòng đó.");

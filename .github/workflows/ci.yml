@@ -21,3 +21,5 @@ jobs:
         run: npx tsc -p tsconfig.json
       - name: ui-lint
         run: node bin/ui-lint.mjs
+      - name: design-sync (DESIGN.md ↔ token code)
+        run: node bin/ui-lint.mjs --design-sync

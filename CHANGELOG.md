@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.26.0 — ui-lint phủ đúng stack + `--json` + `--design-sync` (12/12)
+- `bin/ui-lint.mjs`: phủ thêm `.vue/.svelte/.php/.html/.scss`; không đặt `dirs` thì tự dò (src, app, components, resources, public/css, assets…) hoặc quét cả gốc repo (trước đây Laravel chỉ thấy vài file, repo PHP/HTML tĩnh quét 0 file). Bỏ thư mục ẩn và worktree/repo lồng (trước đây worktree `moray/` bị quét → báo 2 lỗi ma ở 365-ui).
+- `--json`: một dòng JSON số lỗi theo luật (cho Quality Gate). `--design-sync`: mọi mã màu ở DESIGN.md mục 2 phải có trong css token của code (nguồn UI duy nhất = code); lệch → exit 1.
+- CI chạy thêm `--design-sync`. `ui-lint.config.json` bỏ qua 2 trang demo (`components-demo.html`, `patterns-demo.html`: swatch màu mẫu).
+- Không đổi component/CSS. Ghi nhận (backlog sản phẩm): `kit.css` `.kit-stat-icon[data-tone]` dùng màu cứng lệch token (info `#2563eb` vs `--color-info #0284c7`).
+
 ## 0.25.1 — `KitTabs` cuộn tab chọn đúng vị trí (11/12)
 - Đo live Điều hành /calendar 768px: thanh tab cuộn lệch 91px khi tab đầu đang chọn (`offsetLeft` tính theo khung định vị ngoài, không theo thanh tab). Sửa: tính bằng `getBoundingClientRect` so với thanh tab.
 - Lưu ý dùng: `linkAs={Link}` là hàm → chỉ truyền được từ client component. Trang server component: bọc `KitTabs` trong một file `"use client"` nhỏ, chỉ truyền `items`.
