@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.26.0 — kiểu mobile "thẻ trắng bo tròn trên nền xám nhạt" (`soft.css`)
+- Không breaking, file mới `soft.css` (export `@365/ui/soft.css`) + `src/soft.tsx`: `SoftPage/SoftSection/SoftList/SoftGrid/SoftChips/SoftStats/SoftTitle/SoftTabBar`. Mẫu: `soft-demo.html`.
+- Token mới (tokens.css): `--color-canvas-soft`, `--radius-soft`, `--shadow-soft`, `--shadow-float`. Màu nhấn = `--color-primary` của từng hệ thống.
+- Tab dưới viên thuốc kính mờ tối đa 5 mục, tự thêm `padding-bottom` qua `--soft-tabbar-h`.
+
 ## 0.25.1 — `KitTabs` cuộn tab chọn đúng vị trí (11/12)
 - Đo live Điều hành /calendar 768px: thanh tab cuộn lệch 91px khi tab đầu đang chọn (`offsetLeft` tính theo khung định vị ngoài, không theo thanh tab). Sửa: tính bằng `getBoundingClientRect` so với thanh tab.
 - Lưu ý dùng: `linkAs={Link}` là hàm → chỉ truyền được từ client component. Trang server component: bọc `KitTabs` trong một file `"use client"` nhỏ, chỉ truyền `items`.
