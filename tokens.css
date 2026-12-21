@@ -63,6 +63,12 @@
   --radius-pill: 999px;
   --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 12px rgba(16, 24, 40, 0.04);
   --shadow-dialog: 0 24px 64px rgb(12 43 47 / 22%);
+
+  /* Kiểu "thẻ mềm" mobile (soft.css, 0.26.0): nền xám rất nhạt + thẻ trắng bo lớn nổi nhẹ */
+  --color-canvas-soft: #f4f5f6;
+  --radius-soft: 20px;
+  --shadow-soft: 0 1px 2px rgb(16 24 40 / 4%), 0 6px 20px rgb(16 24 40 / 5%);
+  --shadow-float: 0 8px 28px rgb(16 24 40 / 14%);
 }
 
 /* Owner 06/11/2026: ô bảng gộp thông tin chính + phụ — chính cỡ thường nằm trên, phụ = 60% cỡ chính nằm dưới

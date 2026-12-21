@@ -1,0 +1,74 @@
+/*
+ * @365/ui — kiểu mobile "thẻ trắng bo tròn trên nền xám nhạt" (0.26.0). Lấy kiểu từ app Viettel Tammi, màu nhấn = --color-primary của từng hệ thống.
+ * Dùng: @import "@365/ui/soft.css"; (cần tokens.css/theme.css). Mẫu: soft-demo.html, component: src/soft.tsx.
+ * Token: --color-canvas-soft, --radius-soft, --shadow-soft, --shadow-float. Chữ >= 12px, vùng bấm >= 44px.
+ */
+@layer components {
+
+.soft-page { min-height: 100dvh; padding: 16px 16px calc(var(--soft-tabbar-h, 0px) + 24px); background: var(--color-canvas-soft); color: var(--color-fg); display: grid; gap: 20px; align-content: start; }
+
+/* Khối: tiêu đề nhóm chữ xám nhỏ phía trên thẻ */
+.soft-section > h2, .soft-heading { margin: 0 0 8px 4px; font-size: 14px; font-weight: 500; line-height: 20px; color: var(--color-fg-muted); }
+.soft-card { background: var(--color-surface); border-radius: var(--radius-soft); box-shadow: var(--shadow-soft); overflow: hidden; }
+.soft-card[data-pad] { padding: 16px; }
+
+/* Danh sách cài đặt: icon nét mảnh + chữ + ">" */
+.soft-list { margin: 0; padding: 0; list-style: none; }
+.soft-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 0 16px; border: 0; background: none; font: inherit; font-size: 16px; color: var(--color-fg); text-align: left; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.soft-list > li + li > .soft-row { box-shadow: inset 0 1px 0 var(--color-border); }
+.soft-row:active { background: var(--color-surface-subtle); }
+.soft-row:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+.soft-row > svg { flex-shrink: 0; width: 22px; height: 22px; stroke-width: 1.5; color: var(--color-fg-muted); }
+.soft-row__label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.soft-row__value { flex-shrink: 0; font-size: 14px; color: var(--color-fg-muted); }
+.soft-row__chev { margin-left: auto; width: 18px; height: 18px; color: var(--color-fg-subtle); }
+.soft-row[data-tone="danger"] { color: var(--color-danger); }
+.soft-row[data-tone="danger"] > svg { color: inherit; }
+
+/* Lưới menu 4 cột: ô icon bo tròn + tên ngắn. Các ô cùng hàng cao bằng nhau (grid stretch). */
+.soft-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 4px; padding: 16px 8px; margin: 0; list-style: none; }
+.soft-tile { display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; min-height: 44px; border: 0; background: none; font: inherit; font-size: 13px; line-height: 18px; color: var(--color-fg); text-align: center; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.soft-tile > span:last-child { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.soft-tile__icon { display: grid; place-items: center; flex-shrink: 0; width: 56px; height: 56px; border-radius: 18px; background: var(--color-primary-soft); color: var(--color-primary); }
+.soft-tile__icon > svg { width: 26px; height: 26px; stroke-width: 1.5; }
+.soft-tile:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; border-radius: 12px; }
+
+/* Chip lọc viên thuốc: chọn = tô màu nhấn, còn lại viền xám */
+.soft-chips { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding: 2px 16px; margin: 0 -16px; }
+.soft-chips::-webkit-scrollbar { display: none; }
+.soft-chip { display: inline-flex; flex-shrink: 0; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--color-border-strong); border-radius: var(--radius-pill); background: var(--color-surface); font: inherit; font-size: 14px; font-weight: 500; color: var(--color-fg); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.soft-chip[aria-pressed="true"] { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-primary-fg); }
+.soft-chip:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* Số đếm (chấm) */
+.soft-count { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--color-primary); color: var(--color-primary-fg); font-size: 12px; font-weight: 600; line-height: 1; }
+.soft-chip[aria-pressed="true"] .soft-count { background: var(--color-primary-fg); color: var(--color-primary); }
+
+/* Hàng số liệu 2 ô cạnh nhau (cao bằng nhau) */
+.soft-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.soft-stat { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0; padding: 16px; background: var(--color-surface); border-radius: var(--radius-soft); box-shadow: var(--shadow-soft); color: var(--color-fg); text-decoration: none; }
+.soft-stat__label { font-size: 14px; color: var(--color-fg-muted); }
+.soft-stat__value { font-size: 24px; font-weight: 600; line-height: 32px; color: var(--color-primary); }
+.soft-stat__hint { font-size: 13px; color: var(--color-fg-muted); }
+
+/* Khối tiêu đề có mũi tên ">" */
+.soft-title { display: flex; align-items: center; gap: 4px; margin: 0; font-size: 20px; font-weight: 600; line-height: 28px; color: var(--color-fg); }
+.soft-title > a, .soft-title > button { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; border: 0; background: none; padding: 0; font: inherit; color: inherit; text-decoration: none; cursor: pointer; }
+.soft-title svg { width: 20px; height: 20px; stroke-width: 2; }
+
+/* Giá: màu nhấn */
+.soft-price { font-size: 16px; font-weight: 600; color: var(--color-primary); }
+
+/* Thanh tab dưới: viên thuốc nổi, kính mờ, tối đa 5 mục */
+:root { --soft-tabbar-h: calc(72px + env(safe-area-inset-bottom)); }
+.soft-tabbar { position: fixed; z-index: 40; inset: auto 16px calc(8px + env(safe-area-inset-bottom)) 16px; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; max-width: 480px; margin: 0 auto; padding: 6px; border: 1px solid color-mix(in srgb, var(--color-surface) 60%, transparent); border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-surface) 72%, transparent); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); box-shadow: var(--shadow-float); }
+.soft-tabbar__item { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; min-height: 56px; padding: 4px 2px; border: 0; border-radius: var(--radius-pill); background: none; font: inherit; font-size: 12px; font-weight: 500; line-height: 16px; color: var(--color-fg-muted); text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.soft-tabbar__item > svg { width: 24px; height: 24px; stroke-width: 1.5; }
+.soft-tabbar__item > span:not(.soft-count) { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.soft-tabbar__item[aria-current="page"] { color: var(--color-primary); background: var(--color-primary-soft); font-weight: 600; }
+.soft-tabbar__item .soft-count { position: absolute; top: 2px; left: 50%; margin-left: 6px; }
+.soft-tabbar__item:focus-visible { outline: 2px solid var(--color-primary); outline-offset: -2px; }
+@media (min-width: 768px) { .soft-tabbar { max-width: 420px; } }
+
+}
