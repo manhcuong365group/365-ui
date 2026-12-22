@@ -76,7 +76,7 @@ export default function KhungUngDung({
         }
       }}
     >
-      <div className="app">
+      <div className="khung-app">
         <div className="phu-toi" onClick={dong} />
         <aside ref={ben}>
           <div className="hieu">
@@ -192,7 +192,7 @@ export default function KhungUngDung({
   --toi: var(--color-nav,#0c2b2f);
   height: 100%;
   min-height: 440px;
-  & .app { position: relative; display: flex; height: 100%; min-height: inherit; overflow: hidden; }
+  & .khung-app { position: relative; display: flex; height: 100%; min-height: inherit; overflow: hidden; }
   & button { display: grid; flex: none; place-items: center; width: 44px; height: 44px; border-radius: 12px; }
   & i { display: grid; flex: none; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--nut); color: var(--tren); font-size: 13px; font-style: normal; font-weight: 600; }
   & aside { display: flex; flex: none; flex-direction: column; width: 224px; background: var(--toi); color: #ffffff; transition: width .2s; }

@@ -279,7 +279,7 @@
   font-size: 13px;
 }
 .matNguon {
-  height: min(58vh, 600px);
+  height: min(52vh, 600px);
   overflow: hidden;
   border-radius: 14px;
   background: #fff;
@@ -367,6 +367,10 @@
 }
 .grid .t365-chon-ngay :is(.thang button, .o) {
   height: 32px;
+}
+.grid .t365-chon-ngay .o button {
+  height: 100%;
+  margin: 0;
 }
 .grid .t365-chon-ngay .ngay button {
   height: 25px;
@@ -461,4 +465,58 @@
 }
 .grid .t365-so-lieu a {
   min-height: 104px;
+}
+.grid
+  :is(
+    .t365-giai-thich,
+    .t365-chua-co,
+    .t365-tai-loi,
+    .t365-dang-tai,
+    .t365-dau-trang,
+    .t365-khung-app,
+    .t365-buoc,
+    .t365-lich-su,
+    .t365-tien-do,
+    .t365-hoi-dap,
+    .t365-bai-viet,
+    .t365-duong-dan-web,
+    .t365-cam-ket,
+    .t365-chan-trang
+  ) {
+  zoom: 0.85;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+.grid :is(.t365-menu-day, .t365-so-may, .t365-chan-trang) .may {
+  height: 272px;
+}
+.grid .t365-chan-trang {
+  padding: 12px;
+}
+.grid .t365-chan-trang img {
+  height: 112px;
+}
+.grid .t365-nhan .hai-cot {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.grid .t365-chua-co .chua-co,
+.grid .t365-tai-loi .tai-loi {
+  padding: 16px;
+}
+.grid .t365-buoc .buoc li:not(:last-child) {
+  min-height: 52px;
+}
+.grid .t365-dau-trang li:nth-child(n + 5),
+.grid .t365-khung-app .viec,
+.grid .t365-hoi-dap :is(.nut, details:nth-of-type(n + 3)),
+.grid .t365-dang-tai li:nth-child(n + 4),
+.grid .t365-buoc footer,
+.grid .t365-lich-su li:nth-child(n + 3),
+.grid .t365-lich-su li:nth-child(2)::before,
+.grid .t365-lich-su section > button,
+.grid .t365-bai-viet article:nth-child(n + 3),
+.grid .t365-bai-viet .phu time {
+  display: none;
 }

@@ -281,7 +281,7 @@ export default function ViDu({
   & .o:has(:disabled) { background: var(--mo); color: var(--phu); }
   & input { flex: 1; min-width: 0; padding: 0 12px; border: 0; outline: 0; background: none; font-variant-numeric: tabular-nums; }
   & input::placeholder { color: var(--phu); opacity: 1; }
-  & .o button { display: grid; place-items: center; width: 44px; height: 100%; border-radius: 12px; color: var(--phu); }
+  & .o button { display: grid; place-items: center; width: 44px; height: 44px; margin: -1px -1px -1px 0; border-radius: 12px; color: var(--phu); }
   & .o button:not(:disabled):hover { color: var(--dam); }
   & .loi { margin-top: 4px; color: var(--do); font-size: 13px; }
   & .lich { position: absolute; top: calc(100% + 4px); left: 0; z-index: 50; width: min(100%, 332px); padding: 8px; border: 1px solid var(--vien); border-radius: 12px; background: var(--the); box-shadow: 0 8px 24px #1018281f; }

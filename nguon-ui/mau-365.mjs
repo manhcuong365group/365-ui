@@ -4,7 +4,7 @@ import { nhanLoai } from "./loai.mjs";
 
 export const GOC = new URL("../", import.meta.url);
 const BO = new Set(["Tabs"]); // bản cũ, đã chốt KitTabs là Tabs duy nhất (0.25.0)
-const RIENG = { SearchSelect: ["o-chon", "tim-kiem"], TableToolbar: ["bang", "nhom-nut"], ConfirmProvider: ["hop-thoai"], SoftGrid: ["danh-sach", "dieu-huong"], SoftSection: ["the", "khung-trang"], KitEmpty: ["trong"] };
+const RIENG = { SearchSelect: ["o-chon", "tim-kiem"], TableToolbar: ["bang", "nhom-nut"], ConfirmProvider: ["hop-thoai"], SoftGrid: ["danh-sach", "dieu-huong"], SoftSection: ["the", "khung-trang"], KitEmpty: ["trong"], TaiLoi: ["trong", "trang-loi"] };
 
 // [tên, class gốc, file, loại]
 const CSS = [
@@ -73,7 +73,7 @@ function thuVien(chung) {
   const dong = readFileSync(DANH_MUC, "utf8").split("\n");
   const moi = MOI.map((m) => ({
     ...chung, ten: m.name, tuKhoa: m.tuKhoa, congNghe: ["react"], file: `fragma/src/365/pieces/${m.id}.tsx`, dong: 1,
-    component: MAU.filter((x) => m.thay?.includes(x.id)).flatMap((x) => x.exports), loai: nhanLoai(`${m.name} ${m.tuKhoa}`),
+    component: MAU.filter((x) => m.thay?.includes(x.id)).flatMap((x) => x.exports), loai: RIENG[m.id] ?? nhanLoai(`${m.name} ${m.tuKhoa}`),
   }));
   const cu = MAU.filter((m) => !DA_THAY.has(m.id)).map((m) => ({
     ...chung, ten: m.ten, tuKhoa: m.tuKhoa, component: m.exports, congNghe: ["react", "html"], file: "library/catalog.mjs",
