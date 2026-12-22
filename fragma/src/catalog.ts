@@ -26,10 +26,6 @@ const sources = import.meta.glob<string>("./pieces/*.tsx", {
   query: "?raw",
   import: "default",
 })
-const rustSources = import.meta.glob<string>("../rust/src/*.rs", {
-  query: "?raw",
-  import: "default",
-})
 export const pieces = registry.map((entry) => {
   const load = views["./pieces/" + entry.id + ".tsx"]
   return {
@@ -45,10 +41,7 @@ export const pieces = registry.map((entry) => {
 })
 export type Piece = (typeof pieces)[number]
 export async function loadPiece(piece: Piece) {
-  const [raw, rustSource] = await Promise.all([
-    sources["./pieces/" + piece.id + ".tsx"](),
-    piece.rust ? rustSources["../rust/src/" + piece.rust]() : undefined,
-  ])
+  const raw = await sources["./pieces/" + piece.id + ".tsx"]()
   let source = raw
   if (raw.includes("../fx/Snowfall")) {
     const { default: snow } = await import("./fx/Snowfall.tsx?raw")
@@ -76,6 +69,6 @@ export async function loadPiece(piece: Piece) {
   )
   const withNotice = (text: string) =>
     ("/*\n" + license.trim() + "\n*/\n" + text).replaceAll("\r\n", "\n")
-  return { ...piece, source: withNotice(source), rustSource: rustSource && withNotice(rustSource) }
+  return { ...piece, source: withNotice(source) }
 }
 export type LoadedPiece = Awaited<ReturnType<typeof loadPiece>>

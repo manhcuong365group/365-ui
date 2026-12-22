@@ -4,7 +4,7 @@ import assert from "node:assert/strict"
 const read = (file) => readFileSync(file, "utf8")
 const registry = JSON.parse(read("src/registry.json"))
 const taxonomy = JSON.parse(read("src/taxonomy.json"))
-const { name, version } = JSON.parse(read("package.json"))
+const { version } = JSON.parse(read("package.json"))
 const lock = JSON.parse(read("package-lock.json"))
 const readme = read("README.md")
 assert.equal(lock.version, version, "Stale lockfile version")
@@ -13,11 +13,6 @@ assert.equal(
   readme.match(/^(\d+) interactive interface examples/m)?.[1],
   String(registry.length),
   "Update the README count",
-)
-assert.deepEqual(
-  readme.match(/fragma-ui-[\w.-]+\.tgz/g),
-  [name + "-" + version + ".tgz"],
-  "Update the README CLI archive",
 )
 assert(read("CHANGELOG.md").includes("## " + version + "\n"), "Missing release notes")
 assert.deepEqual(
@@ -68,10 +63,6 @@ for (const p of registry) {
       !/\bon[A-Z]\w*=|\buse[A-Z]\w*\(|addEventListener|<Surface\b/.test(src),
       "Check CSS effects flag for " + p.id,
     )
-  if (p.rust !== undefined) {
-    assert.match(p.rust, /^[a-z][a-z0-9_]*\.rs$/)
-    assert.match(read("rust/src/" + p.rust), /pub fn /)
-  }
 }
 for (const [id, feature] of Object.entries(taxonomy.features)) {
   assert(feature.en && feature.vi, "Missing feature label for " + id)

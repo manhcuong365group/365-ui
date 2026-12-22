@@ -5,7 +5,6 @@ for (const dep of [
   "react-dom",
   "scheduler",
   "lucide-react",
-  "@vercel/analytics",
   "@fontsource-variable/fraunces",
   "@fontsource-variable/inter",
   "@fontsource-variable/jetbrains-mono",

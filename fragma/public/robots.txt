@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://fragmaui.io.vn/sitemap.xml

@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react"
 import { createRoot } from "react-dom/client"
-import { Analytics } from "@vercel/analytics/react"
 import {
   TreePine,
   Bookmark,
@@ -151,7 +150,6 @@ const keywords = new Map(
         p.part === "background" ? "motion vfx chuyển động nền" : "",
         p.webgl ? "webgl" : "",
         p.cssOnly ? "css only" : "",
-        p.rust ? "rust dioxus" : "",
       ].join(" "),
     ),
   ]),
@@ -403,7 +401,7 @@ function App() {
   const candidates = collection.filter(
     (p) =>
       (!technology ||
-        (technology === "rust" ? p.rust : technology === "webgl" ? p.webgl : p.cssOnly)) &&
+        (technology === "webgl" ? p.webgl : p.cssOnly)) &&
       (!device || p.devices.includes(device)) &&
       (!onlySaved || saved.includes(p.id)) &&
       (!part || part === p.part) &&
@@ -552,7 +550,6 @@ function App() {
                   onChange={(e) => setTechnology(e.target.value)}
                 >
                   <option value="">{vi ? "Công nghệ" : "Technology"}</option>
-                  <option value="rust">Rust ready</option>
                   <option value="webgl">WebGL</option>
                   <option value="css">{vi ? "Hiệu ứng CSS" : "CSS effects"}</option>
                 </select>
@@ -837,18 +834,4 @@ function App() {
     </div>
   )
 }
-createRoot(document.getElementById("root")!).render(
-  <>
-    <App />
-    {import.meta.env.PROD && location.origin === "https://fragmaui.io.vn" && (
-      <Analytics
-        beforeSend={(event) => {
-          const url = new URL(event.url)
-          url.search = ""
-          url.hash = ""
-          return { ...event, url: url.href }
-        }}
-      />
-    )}
-  </>,
-)
+createRoot(document.getElementById("root")!).render(<App />)

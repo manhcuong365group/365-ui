@@ -7,10 +7,7 @@
   "scripts": {
     "check:catalog": "node scripts/check-catalog.mjs",
     "dev": "vite",
-    "build": "node scripts/check-catalog.mjs && tsc --noEmit && node scripts/notices.mjs && vite build && node scripts/pages.mjs",
-    "offline": "node scripts/check-catalog.mjs && node scripts/notices.mjs && node scripts/offline.mjs",
-    "pack:cli": "node scripts/check-catalog.mjs && node scripts/package-cli.mjs && npm pack ./work/cli --pack-destination dist",
-    "verify": "npm run build && npm run offline && npm run pack:cli && npm test",
+    "build": "node scripts/check-catalog.mjs && tsc --noEmit && node scripts/notices.mjs && vite build",
     "preview": "vite preview",
     "test": "playwright test"
   },
@@ -18,7 +15,6 @@
     "@fontsource-variable/fraunces": "^5.3.2",
     "@fontsource-variable/inter": "^5.3.2",
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
-    "@vercel/analytics": "^2.0.1",
     "lucide-react": "^1.94.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

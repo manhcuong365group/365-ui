@@ -213,7 +213,6 @@ export default function Detail({
   const [short, compact] = useState(false)
   const code = useRef<HTMLPreElement>(null)
   const vi = lang === "vi"
-  const rust = !!piece.rustSource
   const link = location.protocol === "file:" ? "" : location.origin + piecePath(piece.slug)
   const linkLabel =
     copied === link ? (vi ? "Đã chép" : "Copied") : vi ? "Sao chép liên kết" : "Copy link"
@@ -221,7 +220,6 @@ export default function Detail({
     vi ? "Xem thử" : "Preview",
     "React",
     vi ? "Prompt AI" : "AI prompt",
-    ...(rust ? ["Rust"] : []),
     vi ? "Thông số" : "Design spec",
   ]
   const specTab = tab === tabs.length - 1
@@ -235,9 +233,9 @@ export default function Detail({
         ? short
           ? JSON.stringify(recipe, null, 2)
           : prompt(piece, settings, language === "vi", stack, include, reference)
-        : (piece.rustSource ?? "")
+        : ""
   const suffix =
-    specTab || (tab === 2 && short) ? ".json" : tab === 1 ? ".tsx" : tab === 2 ? ".txt" : ".rs"
+    specTab || (tab === 2 && short) ? ".json" : tab === 1 ? ".tsx" : ".txt"
   useEffect(() => {
     const element = dialog.current!
     element.showModal()
@@ -265,7 +263,7 @@ export default function Detail({
         ? short
           ? "JSON"
           : stack
-        : "Rust · Dioxus 0.7"
+        : ""
   const adjustable = Object.values(controls(piece)).some(Boolean)
   return (
     <dialog
@@ -485,7 +483,7 @@ export default function Detail({
                 aria-label="Download"
                 title="Download"
                 onClick={() =>
-                  download(tab === 3 && piece.rust ? piece.rust : piece.id + suffix, content)
+                  download(piece.id + suffix, content)
                 }
               >
                 <Download />
