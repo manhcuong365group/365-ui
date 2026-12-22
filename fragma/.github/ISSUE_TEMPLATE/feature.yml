@@ -1,0 +1,15 @@
+name: Feature request
+description: Propose a component or an improvement.
+title: "[Idea] "
+body:
+  - type: textarea
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Proposed behavior
+      description: Describe the device, interaction, keyboard support and reduced motion.
+    validations:
+      required: true

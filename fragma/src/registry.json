@@ -1,0 +1,5180 @@
+[
+  {
+    "id": "MidnightExpress",
+    "name": "Midnight Express",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "snow"
+    ],
+    "themes": [
+      "christmas",
+      "retro"
+    ],
+    "edition": 16,
+    "background": "immersive",
+    "behavior": "Switch between drifting snow and a blizzard as a steam train crosses the viaduct.",
+    "vi": "Chuyển từ tuyết nhẹ sang bão tuyết khi đoàn tàu hơi nước băng qua cầu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#191337",
+      "purple": "#56447f",
+      "pink": "#f9a79b",
+      "cream": "#ffefcc"
+    }
+  },
+  {
+    "id": "StockingDock",
+    "name": "Stocking Dock",
+    "part": "menu",
+    "kind": "dock",
+    "features": [
+      "bottom"
+    ],
+    "themes": [
+      "christmas",
+      "playful"
+    ],
+    "edition": 16,
+    "background": "immersive",
+    "behavior": "Choose a destination to swing its Christmas stocking beneath a snow-capped dock.",
+    "vi": "Chọn mục trên thanh dưới phủ tuyết để chiếc tất Giáng sinh đung đưa.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#184e49",
+      "red": "#d83343",
+      "white": "#fff8ef"
+    }
+  },
+  {
+    "id": "HollyMarket",
+    "name": "Holly Market",
+    "part": "header",
+    "kind": "site-header",
+    "features": [
+      "title",
+      "cart"
+    ],
+    "themes": [
+      "christmas",
+      "retro"
+    ],
+    "edition": 16,
+    "background": "immersive",
+    "behavior": "Open the gift bag under the snow and fairy lights, then adjust the number of presents.",
+    "vi": "Mở giỏ dưới dải đèn và tuyết, thêm hoặc bớt hộp quà.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#104434",
+      "cream": "#fff5dc",
+      "red": "#b31930"
+    }
+  },
+  {
+    "id": "SolsticeVale",
+    "name": "Solstice Vale",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "snow",
+      "aurora"
+    ],
+    "themes": [
+      "christmas",
+      "nature"
+    ],
+    "edition": 16,
+    "background": "immersive",
+    "behavior": "Change the northern lights from jade to rose above a snowy cabin and its reflection.",
+    "vi": "Đổi màu cực quang từ ngọc sang hồng trên mái nhà phủ tuyết và mặt hồ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#153765",
+      "teal": "#64e6e3",
+      "white": "#edf9ff"
+    }
+  },
+  {
+    "id": "GingerTabs",
+    "name": "Ginger Tabs",
+    "part": "menu",
+    "kind": "tabs",
+    "features": [
+      "tabs"
+    ],
+    "themes": [
+      "christmas",
+      "playful"
+    ],
+    "edition": 16,
+    "background": "immersive",
+    "behavior": "Slide vanilla icing between bakery sections on a snowy gingerbread menu.",
+    "vi": "Chuyển mục trên thanh bánh gừng phủ tuyết để lớp kem trượt theo.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#ca696e",
+      "brown": "#ac5629",
+      "cream": "#fff8e6"
+    }
+  },
+  {
+    "id": "SantaSearch",
+    "name": "Santa Search",
+    "part": "header",
+    "kind": "app-bar",
+    "features": [
+      "title",
+      "search"
+    ],
+    "themes": [
+      "christmas",
+      "playful"
+    ],
+    "edition": 16,
+    "background": "immersive",
+    "behavior": "Search a local North Pole address book under falling snow and select a recipient.",
+    "vi": "Tìm và chọn người nhận trong danh bạ Bắc Cực giữa những bông tuyết rơi.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#aa0826",
+      "cream": "#fff4db",
+      "green": "#106352"
+    }
+  },
+  {
+    "id": "BrassNoel",
+    "name": "Brass Noel",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "snow"
+    ],
+    "themes": [
+      "christmas",
+      "light"
+    ],
+    "edition": 16,
+    "background": "immersive",
+    "behavior": "Dim or relight the golden bokeh behind swinging ornaments and drifting snow.",
+    "vi": "Bật tắt ánh đèn vàng sau những quả châu đung đưa giữa tuyết.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#043936",
+      "yellow": "#efbc63",
+      "red": "#f04239"
+    }
+  },
+  {
+    "id": "BaubleBar",
+    "name": "Bauble Bar",
+    "part": "menu",
+    "kind": "tabs",
+    "features": [
+      "tabs"
+    ],
+    "themes": [
+      "christmas",
+      "light"
+    ],
+    "edition": 16,
+    "background": "immersive",
+    "behavior": "Choose a festival section to ring and light up its ornament under a snowy garland.",
+    "vi": "Chọn mục để quả châu lắc nhẹ và sáng lên dưới dây đèn phủ tuyết.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#231640",
+      "red": "#c01f44",
+      "yellow": "#ffe391"
+    }
+  },
+  {
+    "id": "AlpineHeader",
+    "name": "Alpine Header",
+    "part": "header",
+    "kind": "site-header",
+    "features": [
+      "title",
+      "menu"
+    ],
+    "themes": [
+      "christmas",
+      "glass",
+      "nature"
+    ],
+    "edition": 16,
+    "background": "immersive",
+    "behavior": "Open a frosted navigation menu above snowy mountains and choose a destination. Escape closes the menu.",
+    "vi": "Mở menu kính mờ trên dãy núi tuyết và chọn điểm đến. Nhấn Escape để đóng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#5778ae",
+      "white": "#edf9ff"
+    }
+  },
+  {
+    "id": "SnowGlobe",
+    "name": "Snow Globe",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "particles"
+    ],
+    "themes": [
+      "christmas",
+      "glass"
+    ],
+    "edition": 15,
+    "background": "immersive",
+    "behavior": "Shake the glass globe to whirl the snow over a moonlit cabin. Each shake restarts the storm.",
+    "vi": "Lắc quả cầu để tuyết xoáy quanh căn nhà dưới trăng. Lắc lại để tạo một cơn mưa tuyết mới.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#102c49",
+      "white": "#f8fcff",
+      "yellow": "#ffde92"
+    }
+  },
+  {
+    "id": "VelvetParcel",
+    "name": "Velvet Parcel",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons"
+    ],
+    "themes": [
+      "christmas",
+      "playful"
+    ],
+    "edition": 15,
+    "background": "immersive",
+    "behavior": "Open the ribboned gift to reveal a Christmas card, then wrap it again.",
+    "vi": "Mở hộp quà thắt nơ để xem thiệp Giáng sinh, bấm lần nữa để gói lại.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#ad1623",
+      "yellow": "#ffda67"
+    }
+  },
+  {
+    "id": "FirLights",
+    "name": "Fir Lights",
+    "part": "access",
+    "kind": "controls",
+    "features": [
+      "color"
+    ],
+    "themes": [
+      "christmas",
+      "light"
+    ],
+    "edition": 15,
+    "background": "immersive",
+    "behavior": "Switch a Christmas tree between gold, multicolored and frosty fairy lights.",
+    "vi": "Đổi màu đèn trên cây thông giữa vàng ấm, đa sắc và xanh băng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#052e26",
+      "yellow": "#ffe7a2"
+    }
+  },
+  {
+    "id": "AdventHouse",
+    "name": "Advent House",
+    "part": "content",
+    "kind": "card",
+    "features": [
+      "planner"
+    ],
+    "themes": [
+      "christmas",
+      "retro"
+    ],
+    "edition": 15,
+    "background": "immersive",
+    "behavior": "Open the twelve calendar doors for December 13–24. Reveal each illustration or reset the countdown.",
+    "vi": "Mở mười hai ô lịch từ 13 đến 24 tháng 12 để tìm hình minh họa, hoặc đóng tất cả để chơi lại.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fff2d3",
+      "red": "#c73532",
+      "green": "#165e52"
+    }
+  },
+  {
+    "id": "CocoaSwitch",
+    "name": "Cocoa Switch",
+    "part": "access",
+    "kind": "switch",
+    "features": [
+      "switches"
+    ],
+    "themes": [
+      "christmas",
+      "playful"
+    ],
+    "edition": 15,
+    "background": "immersive",
+    "behavior": "Slide a mug from iced to hot cocoa with a tap and watch the steam rise.",
+    "vi": "Chạm để chuyển cốc cacao từ lạnh sang nóng và xem hơi ấm bốc lên.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#e9a6b2",
+      "blue": "#6894b0",
+      "brown": "#622817"
+    }
+  },
+  {
+    "id": "PolarPost",
+    "name": "Polar Post",
+    "part": "content",
+    "kind": "interactive",
+    "features": [
+      "mail",
+      "compose"
+    ],
+    "themes": [
+      "christmas",
+      "editorial"
+    ],
+    "edition": 15,
+    "background": "immersive",
+    "behavior": "Write and stamp a North Pole postcard. This local preview sends nothing.",
+    "vi": "Viết lời chúc rồi đóng dấu bưu thiếp Bắc Cực. Bản xem thử không gửi thư thật.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#87bbda",
+      "cream": "#fff9ec",
+      "red": "#b22b2b"
+    }
+  },
+  {
+    "id": "CherryPop",
+    "name": "Cherry Pop",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons",
+      "like"
+    ],
+    "themes": [
+      "playful"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Like a post to scatter confetti. Tap again to remove the reaction.",
+    "vi": "Thả tim để bung pháo giấy, bấm lại để bỏ thích.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#ffb3b3",
+      "red": "#e5274c"
+    }
+  },
+  {
+    "id": "AlloyWave",
+    "name": "Alloy Wave",
+    "part": "background",
+    "kind": "texture",
+    "features": [
+      "metal"
+    ],
+    "themes": [
+      "minimal",
+      "light"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Tilt concentric machined metal rings. Swap polished silver for brushed bronze.",
+    "vi": "Nghiêng các vòng kim loại đồng tâm. Đổi sắc bạc sang đồng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "gray": "#969ba6",
+      "black": "#181c29"
+    }
+  },
+  {
+    "id": "MarketHeader",
+    "name": "Market Header",
+    "part": "header",
+    "kind": "site-header",
+    "features": [
+      "search",
+      "cart"
+    ],
+    "themes": [
+      "nature",
+      "minimal"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Filter fruit by name and adjust basket quantities in a local market header.",
+    "vi": "Tìm trái cây và chỉnh số lượng trong giỏ hàng mẫu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#cad9ae",
+      "cream": "#fffef2"
+    }
+  },
+  {
+    "id": "MagmaLock",
+    "name": "Magma Lock",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons",
+      "hold"
+    ],
+    "themes": [
+      "light",
+      "retro"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Hold with a pointer, Enter or Space until the progress fills. Release early to cancel. Demo only.",
+    "vi": "Nhấn giữ hoặc dùng Enter hay phím cách để xác nhận. Thả sớm để hủy. Chỉ mô phỏng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#f8682a",
+      "black": "#180f10"
+    }
+  },
+  {
+    "id": "PetalBar",
+    "name": "Petal Bar",
+    "part": "menu",
+    "kind": "dock",
+    "features": [
+      "bottom"
+    ],
+    "themes": [
+      "playful",
+      "minimal"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Change bottom tabs to move the petal and reveal the destination label.",
+    "vi": "Bấm thanh dưới để cánh hoa trượt theo mục được chọn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "pink": "#feb8c4",
+      "cream": "#fff3dd"
+    }
+  },
+  {
+    "id": "CarbonCopy",
+    "name": "Carbon Copy",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons",
+      "copy"
+    ],
+    "themes": [
+      "minimal",
+      "light"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Copy the page link. The two sheets slide together and show clipboard feedback.",
+    "vi": "Sao chép liên kết trang, hai lớp giấy trượt khớp nhau và hiện kết quả.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#327af6",
+      "teal": "#88f5eb"
+    }
+  },
+  {
+    "id": "BorealTide",
+    "name": "Boreal Tide",
+    "part": "background",
+    "kind": "scene",
+    "features": [
+      "aurora"
+    ],
+    "themes": [
+      "nature",
+      "light"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Switch between mint and violet aurora curtains above procedurally drawn mountain ridges.",
+    "vi": "Đổi dải cực quang từ xanh bạc hà sang tím trên các rặng núi.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#27a489",
+      "blue": "#0c2a45"
+    }
+  },
+  {
+    "id": "CrewSignup",
+    "name": "Crew Signup",
+    "part": "content",
+    "kind": "account",
+    "features": [
+      "register",
+      "invite"
+    ],
+    "themes": [
+      "playful",
+      "minimal"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Create a local demo profile with a name, then preview an invitation for a sample teammate. No mail is sent.",
+    "vi": "Tạo hồ sơ mẫu bằng tên hiển thị rồi xem trước thư mời đồng đội. Không gửi email thật.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#784ee9",
+      "white": "#f8f5ff"
+    }
+  },
+  {
+    "id": "StarVault",
+    "name": "Star Vault",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons",
+      "like"
+    ],
+    "themes": [
+      "cosmos",
+      "light"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Save a favorite in a starburst. Select again to undo.",
+    "vi": "Thả sao yêu thích rồi bấm lại để bỏ chọn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#a386cf",
+      "yellow": "#fcdb74"
+    }
+  },
+  {
+    "id": "GrooveHeader",
+    "name": "Groove Header",
+    "part": "header",
+    "kind": "site-header",
+    "features": [
+      "search",
+      "cart"
+    ],
+    "themes": [
+      "retro",
+      "editorial"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Search the record shop and add a sleeve to the shopping bag. Remove individual titles.",
+    "vi": "Tìm đĩa theo tên, thêm vào túi và gỡ từng đĩa.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#ff703e",
+      "black": "#231d1b"
+    }
+  },
+  {
+    "id": "LeafWindow",
+    "name": "Leaf Window",
+    "part": "content",
+    "kind": "app-shell",
+    "features": [
+      "reader",
+      "window"
+    ],
+    "themes": [
+      "editorial",
+      "minimal"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Turn pages in a reading window. Collapse or maximize the window while keeping the reading position.",
+    "vi": "Đổi trang sách. Thu nhỏ hoặc phóng to cửa sổ mà vẫn giữ vị trí đọc.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "cream": "#fff8e9",
+      "purple": "#9581b5"
+    }
+  },
+  {
+    "id": "MintCharge",
+    "name": "Mint Charge",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons",
+      "hold"
+    ],
+    "themes": [
+      "minimal",
+      "light"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Hold with a pointer, Enter or Space until the progress fills. Release early to cancel. Demo only.",
+    "vi": "Nhấn giữ hoặc dùng Enter hay phím cách để xác nhận. Thả sớm để hủy. Chỉ mô phỏng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#62ddb8",
+      "black": "#092523"
+    }
+  },
+  {
+    "id": "Velour",
+    "name": "Velour",
+    "part": "background",
+    "kind": "texture",
+    "features": [
+      "fabric"
+    ],
+    "themes": [
+      "editorial",
+      "light"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Pull pleated velvet into a tighter weave. Toggle again to release the folds.",
+    "vi": "Thu gọn những nếp nhung rồi bấm lần nữa để thả mềm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#851b2d",
+      "pink": "#d75164"
+    }
+  },
+  {
+    "id": "NightBell",
+    "name": "Night Bell",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons"
+    ],
+    "themes": [
+      "light",
+      "minimal"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Toggle a notification subscription with expanding sound rings. This sample only updates local state.",
+    "vi": "Bật tắt thông báo mô phỏng với sóng âm và chuông rung.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#566bc3",
+      "black": "#0c112a"
+    }
+  },
+  {
+    "id": "PocketPrint",
+    "name": "Pocket Print",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons"
+    ],
+    "themes": [
+      "editorial",
+      "playful"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Download a generated SVG postcard as the paper feeds out. Repeat to save another copy.",
+    "vi": "Tải bưu thiếp SVG khi giấy trượt ra. Bấm lại để lưu bản khác.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#ffa389",
+      "purple": "#47275a"
+    }
+  },
+  {
+    "id": "LunarBar",
+    "name": "Lunar Bar",
+    "part": "menu",
+    "kind": "dock",
+    "features": [
+      "bottom"
+    ],
+    "themes": [
+      "light",
+      "cosmos"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Select a mobile destination. The luminous crescent follows the selected icon.",
+    "vi": "Chọn mục trên thanh dưới để trăng khuyết trượt theo biểu tượng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#a6c5ff",
+      "purple": "#362e72"
+    }
+  },
+  {
+    "id": "SeatMeter",
+    "name": "Seat Meter",
+    "part": "content",
+    "kind": "section",
+    "features": [
+      "pricing"
+    ],
+    "themes": [
+      "minimal",
+      "playful"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Change the seat count and billing period to recalculate a team quote. No purchase.",
+    "vi": "Tăng giảm số chỗ và đổi kỳ thanh toán để tính giá nhóm. Không mua thật.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#bddd61",
+      "cream": "#fffbe6"
+    }
+  },
+  {
+    "id": "ClipTicket",
+    "name": "Clip Ticket",
+    "part": "access",
+    "kind": "button",
+    "features": [
+      "buttons",
+      "copy"
+    ],
+    "themes": [
+      "retro",
+      "editorial"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Tear a ticket to copy its link. Show a confirmation stamp only after clipboard success.",
+    "vi": "Xé vé để chép liên kết. Chỉ đóng dấu sau khi sao chép thành công.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "orange": "#e76328",
+      "cream": "#fff2be"
+    }
+  },
+  {
+    "id": "KeyReset",
+    "name": "Key Reset",
+    "part": "content",
+    "kind": "account",
+    "features": [
+      "reset-password"
+    ],
+    "themes": [
+      "light",
+      "minimal"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Match two local sample strings to preview a password reset. Use fictional text only.",
+    "vi": "So khớp hai chuỗi giả lập để xem hiệu ứng đổi mật khẩu. Không nhập mật khẩu thật.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#85cfff",
+      "black": "#0b1230"
+    }
+  },
+  {
+    "id": "WeekPlanner",
+    "name": "Week Planner",
+    "part": "content",
+    "kind": "app-shell",
+    "features": [
+      "planner"
+    ],
+    "themes": [
+      "minimal",
+      "nature"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Pick a weekday and check off sessions. Each day keeps a separate list while the demo is open.",
+    "vi": "Chọn ngày và đánh dấu công việc. Mỗi ngày có danh sách riêng trong phiên xem thử.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "white": "#f6f7ec",
+      "green": "#205842"
+    }
+  },
+  {
+    "id": "SummitHero",
+    "name": "Summit Hero",
+    "part": "content",
+    "kind": "section",
+    "features": [
+      "hero",
+      "faq"
+    ],
+    "themes": [
+      "nature",
+      "editorial"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Expand an expedition FAQ over layered alpine scenery. Switch questions or collapse the panel.",
+    "vi": "Mở phần hỏi đáp trên nền núi, đổi câu hỏi hoặc thu gọn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "green": "#577166",
+      "yellow": "#fed183"
+    }
+  },
+  {
+    "id": "RouteChart",
+    "name": "Route Chart",
+    "part": "content",
+    "kind": "section",
+    "features": [
+      "chart",
+      "tracking"
+    ],
+    "themes": [
+      "minimal",
+      "light"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Select a delivery checkpoint to inspect elapsed distance, location and parcel status.",
+    "vi": "Chọn mốc trên biểu đồ hành trình để xem quãng đường và trạng thái giao hàng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#38edab",
+      "black": "#08151f"
+    }
+  },
+  {
+    "id": "VocalRibbon",
+    "name": "Vocal Ribbon",
+    "part": "content",
+    "kind": "media",
+    "features": [
+      "visualizer"
+    ],
+    "themes": [
+      "light",
+      "cosmos"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Play or pause a simulated voice waveform. Pick a pitch pattern to bend the ribbons. No microphone.",
+    "vi": "Chạy hoặc dừng sóng giọng nói mô phỏng và đổi cao độ. Không dùng micro.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#9b79e3",
+      "pink": "#f871bc"
+    }
+  },
+  {
+    "id": "InkProof",
+    "name": "Ink Proof",
+    "part": "access",
+    "kind": "controls",
+    "features": [
+      "color"
+    ],
+    "themes": [
+      "minimal",
+      "editorial"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Change the paper shade and switch inks to compare the live WCAG contrast ratio.",
+    "vi": "Đổi màu giấy và mực để so tỷ lệ tương phản theo độ chói tương đối.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "yellow": "#d4bd7d",
+      "black": "#1b1920"
+    }
+  },
+  {
+    "id": "CutLoop",
+    "name": "Cut Loop",
+    "part": "access",
+    "kind": "controls",
+    "features": [
+      "trim",
+      "sliders"
+    ],
+    "themes": [
+      "minimal",
+      "light"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Trim a synthetic waveform with two range controls. Toggle a looping playhead between the cut points.",
+    "vi": "Cắt dải sóng mô phỏng bằng hai thanh trượt và chạy thử đoạn lặp.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#c89bfa",
+      "pink": "#ffc0ed"
+    }
+  },
+  {
+    "id": "HarborSheet",
+    "name": "Harbor Sheet",
+    "part": "access",
+    "kind": "overlay",
+    "features": [
+      "sheet"
+    ],
+    "themes": [
+      "nature",
+      "minimal"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Open the bottom sheet to select a ferry time. Confirm the local selection or close the sheet.",
+    "vi": "Mở bảng dưới chọn giờ phà và xác nhận lựa chọn mẫu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#349499",
+      "orange": "#fea78b"
+    }
+  },
+  {
+    "id": "TrailTree",
+    "name": "Trail Tree",
+    "part": "menu",
+    "kind": "sidebar",
+    "features": [
+      "tree",
+      "path"
+    ],
+    "themes": [
+      "minimal",
+      "retro"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Expand a file tree. Select a document and follow the breadcrumb links back to its folder or root.",
+    "vi": "Mở cây thư mục, chọn tệp và dùng đường dẫn để quay về thư mục cha.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "blue": "#b7cef9",
+      "white": "#eff6ff"
+    }
+  },
+  {
+    "id": "QuickAtlas",
+    "name": "Quick Atlas",
+    "part": "menu",
+    "kind": "action-menu",
+    "features": [
+      "mega",
+      "command"
+    ],
+    "themes": [
+      "minimal",
+      "editorial"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Open a two-column command menu. Filter destinations, press Enter for the first match or Escape to close.",
+    "vi": "Mở menu lệnh hai cột, tìm điểm đến, bấm Enter để chọn hoặc Escape để đóng.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "purple": "#d5b5ed",
+      "black": "#351945"
+    }
+  },
+  {
+    "id": "PostFooter",
+    "name": "Post Footer",
+    "part": "footer",
+    "kind": "site-footer",
+    "features": [
+      "newsletter",
+      "locale"
+    ],
+    "themes": [
+      "editorial",
+      "retro"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Switch the footer language. Try joining the simulated newsletter using a sample email address. No data is transmitted.",
+    "vi": "Đổi ngôn ngữ chân trang và thử đăng ký bản tin bằng địa chỉ mẫu. Không gửi dữ liệu.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "red": "#a3292b",
+      "cream": "#f6efdc"
+    }
+  },
+  {
+    "id": "NoteComposer",
+    "name": "Note Composer",
+    "part": "footer",
+    "kind": "chat-footer",
+    "features": [
+      "chat"
+    ],
+    "themes": [
+      "minimal",
+      "playful"
+    ],
+    "edition": 14,
+    "background": "immersive",
+    "behavior": "Type a note, add a quick reaction and post it to the local chat preview. Enter submits.",
+    "vi": "Gõ ghi chú, thêm biểu cảm và bấm Enter để đăng vào khung trò chuyện cục bộ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "palette": {
+      "teal": "#99d7d4",
+      "white": "#f5fffe"
+    }
+  },
+  {
+    "id": "ReelRoll",
+    "name": "Reel Roll",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "retro",
+      "playful"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "Press the sleeve. The label retracts into a vinyl disc that rolls off the edge and uncovers a record player. Back resets it.",
+    "vi": "Bấm nhãn đĩa để thu thành đĩa than, lăn qua mép và mở trình phát nhạc. Quay lại để thử lần nữa.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions"
+    ],
+    "palette": {
+      "yellow": "#ffd463",
+      "orange": "#f15e36"
+    }
+  },
+  {
+    "id": "IonBurst",
+    "name": "Ion Burst",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "cosmos",
+      "light"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "Ignite a compressed energy core. A shock wave grows from the button and reveals a solar observatory. Back returns to the core.",
+    "vi": "Nén lõi năng lượng rồi phóng sóng xung kích từ nút để mở đài quan sát. Bấm quay lại để thử tiếp.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions"
+    ],
+    "palette": {
+      "purple": "#ab77ff",
+      "black": "#060316"
+    }
+  },
+  {
+    "id": "ZipTrail",
+    "name": "Zip Trail",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "nature",
+      "playful"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "The zipper head races down the fabric and parts the two sides to reveal a mountain trail.",
+    "vi": "Khóa kéo trượt xuống, tách hai nửa vải để lộ đường lên núi.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions"
+    ],
+    "palette": {
+      "green": "#37624d",
+      "orange": "#f9862b"
+    }
+  },
+  {
+    "id": "GridShift",
+    "name": "Grid Shift",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "minimal",
+      "light"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "The four tiles leave the button and unfold into a live-looking project overview. Back rebuilds the launch pad.",
+    "vi": "Bốn ô tách khỏi nút rồi mở thành bảng tổng quan dự án. Quay lại để ghép nút.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions"
+    ],
+    "palette": {
+      "black": "#111319",
+      "gray": "#6a6b73"
+    }
+  },
+  {
+    "id": "VelvetCue",
+    "name": "Velvet Cue",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "editorial",
+      "retro"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "Break a gold theatre seal to draw back pleated curtains and reveal the evening programme.",
+    "vi": "Tách huy hiệu vàng để mở rèm nhung và xem chương trình biểu diễn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions"
+    ],
+    "palette": {
+      "red": "#a6263b",
+      "yellow": "#e5b768"
+    }
+  },
+  {
+    "id": "LemonPress",
+    "name": "Lemon Press",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "playful",
+      "nature"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "Squash a citrus button and spray droplets outward. Liquid rises into a drink recipe.",
+    "vi": "Ép nút chanh cho nước bắn thành giọt rồi dâng lên thành thẻ công thức.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions"
+    ],
+    "palette": {
+      "green": "#456a3a",
+      "yellow": "#ffe737"
+    }
+  },
+  {
+    "id": "PixelDive",
+    "name": "Pixel Dive",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "retro",
+      "playful"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "Punch the arcade key. Rows of pixel shutters cascade down into a tiny nighttime skyline.",
+    "vi": "Bấm phím máy game, các dải pixel rơi xuống để mở phố đêm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions"
+    ],
+    "palette": {
+      "purple": "#31135d",
+      "teal": "#92ffe2"
+    }
+  },
+  {
+    "id": "TideLens",
+    "name": "Tide Lens",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "glass",
+      "light"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "Expand a glass porthole into an underwater dive log. Ripples follow the circular reveal.",
+    "vi": "Mở rộng ô kính thành nhật ký lặn, các vòng nước lan theo viền kính.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions"
+    ],
+    "palette": {
+      "teal": "#12b7ca",
+      "blue": "#0a8aa5"
+    }
+  },
+  {
+    "id": "CarbonPrint",
+    "name": "Carbon Print",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "editorial",
+      "minimal"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "A mechanical key sinks into a slot and feeds a perforated paper receipt with an itemized total.",
+    "vi": "Nút cơ thụt vào khe, máy in đẩy ra hóa đơn giấy có viền răng cưa.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions"
+    ],
+    "palette": {
+      "gray": "#b8b5ab",
+      "white": "#f6f5e9"
+    }
+  },
+  {
+    "id": "AirSpring",
+    "name": "Air Spring",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "minimal",
+      "playful"
+    ],
+    "edition": 12,
+    "background": "immersive",
+    "behavior": "Compress a spring and launch a paper rocket upward. A cloud bank wipes into a flight summary.",
+    "vi": "Nén lò xo, phóng tên lửa giấy lên cao rồi xuyên qua mây để xem hành trình.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "buttons",
+      "transitions",
+      "launch"
+    ],
+    "palette": {
+      "blue": "#8ac2ff",
+      "white": "#fdfeff"
+    }
+  },
+  {
+    "id": "FusionOtp",
+    "name": "Fusion OTP",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "glass",
+      "light"
+    ],
+    "edition": 11,
+    "background": "immersive",
+    "behavior": "Type or paste the demo OTP. Each digit rises through glass. Six correct keys fuse into a single luminous seal. Resend swaps the local code.",
+    "vi": "Nhập hoặc dán OTP mẫu. Chữ số nổi lên qua kính, sáu ô đúng hợp thành một dấu sáng. Gửi lại để đổi mã tại chỗ.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "otp"
+    ],
+    "palette": {
+      "blue": "#5a8596",
+      "teal": "#86ffe2"
+    }
+  },
+  {
+    "id": "AirfoldMail",
+    "name": "Airfold Mail",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "playful",
+      "minimal"
+    ],
+    "edition": 11,
+    "background": "immersive",
+    "behavior": "Edit a sample postcard. Send it as a folding paper plane or undo the launch. Local preview only.",
+    "vi": "Viết bưu thiếp, gấp thành máy bay giấy rồi phóng đi. Có thể hoàn tác. Chỉ mô phỏng cục bộ.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "mail",
+      "compose"
+    ],
+    "palette": {
+      "blue": "#4b94da",
+      "white": "#fffbf2"
+    }
+  },
+  {
+    "id": "RunwayOtp",
+    "name": "Runway OTP",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "retro",
+      "minimal"
+    ],
+    "edition": 11,
+    "background": "immersive",
+    "behavior": "Enter the displayed OTP on a split-flap board. The digits turn into a boarding clearance and a plane takes off. Simulated only.",
+    "vi": "Gõ OTP trên bảng lật sân bay. Mã đúng lật thành chữ xác nhận và máy bay cất cánh. Chỉ mô phỏng.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "otp"
+    ],
+    "palette": {
+      "black": "#212325",
+      "yellow": "#feba40"
+    }
+  },
+  {
+    "id": "PorticoLogin",
+    "name": "Portico Login",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "editorial",
+      "retro"
+    ],
+    "edition": 11,
+    "background": "immersive",
+    "behavior": "Choose a guest profile and open a pair of Art Deco doors into a sunrise. Simulated login only.",
+    "vi": "Chọn hồ sơ khách, mở hai cánh cửa Art Deco đón bình minh. Đăng nhập mô phỏng.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "login",
+      "logout"
+    ],
+    "palette": {
+      "cream": "#ede4cf",
+      "green": "#16463c"
+    }
+  },
+  {
+    "id": "AsterOtp",
+    "name": "Aster OTP",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "cosmos",
+      "light"
+    ],
+    "edition": 11,
+    "background": "immersive",
+    "behavior": "Light up six stars by typing a sample OTP. Their paths close into a constellation when it matches.",
+    "vi": "Nhập OTP mẫu để thắp sáu ngôi sao. Khi đúng, các vệt sáng khép thành một chòm sao.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "otp"
+    ],
+    "palette": {
+      "purple": "#382d74",
+      "black": "#171437"
+    }
+  },
+  {
+    "id": "PulseLogin",
+    "name": "Pulse Login",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "light",
+      "minimal"
+    ],
+    "edition": 11,
+    "background": "immersive",
+    "behavior": "Hold to draw luminous rings into a central star. Release early to cancel, or play the demo. Sign out to reset the simulation.",
+    "vi": "Nhấn giữ để các vòng sáng hội tụ vào ngôi sao. Thả sớm để hủy hoặc xem thử tự động. Đăng xuất để trở về trạng thái đầu.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "login",
+      "logout"
+    ],
+    "palette": {
+      "blue": "#5689c6"
+    }
+  },
+  {
+    "id": "BloomOtp",
+    "name": "Bloom OTP",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "nature",
+      "playful"
+    ],
+    "edition": 11,
+    "background": "immersive",
+    "behavior": "Plant a number in each seed. The six filled keys unfold into a flower when the demo OTP matches.",
+    "vi": "Gieo số vào từng hạt. Khi đúng OTP mẫu, sáu ô chuyển thành sáu cánh hoa.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "otp"
+    ],
+    "palette": {
+      "white": "#fffbee",
+      "green": "#7aa74e"
+    }
+  },
+  {
+    "id": "TubeMail",
+    "name": "Tube Mail",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "retro",
+      "light"
+    ],
+    "edition": 11,
+    "background": "immersive",
+    "behavior": "Route a mock sign-in link through a pneumatic tube. Recall the capsule or open the delivered demo link.",
+    "vi": "Gửi liên kết đăng nhập mô phỏng qua ống khí nén. Thu hồi viên thư hoặc mở liên kết khi đến nơi.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "login",
+      "logout",
+      "mail",
+      "magic-link"
+    ],
+    "palette": {
+      "brown": "#3d2621",
+      "orange": "#ff7739"
+    }
+  },
+  {
+    "id": "EventHorizon",
+    "name": "Event Horizon",
+    "part": "background",
+    "kind": "scene",
+    "themes": [
+      "cosmos",
+      "light"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Tilt the accretion disk with the pointer. The far side follows concentric arcs around the black hole. Shift the lens to change the angle.",
+    "vi": "Di chuột để nghiêng đĩa sáng. Các sợi sáng phía sau ôm theo cung tròn đồng tâm với lỗ đen. Đổi góc nhìn bằng nút Lens shift.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "black-hole",
+      "space"
+    ],
+    "palette": {
+      "orange": "#fe863b",
+      "black": "#07060e"
+    }
+  },
+  {
+    "id": "NightLogin",
+    "name": "Night Login",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "cosmos",
+      "light"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Try the simulated sign-in with demo data. Toggle password visibility, submit and sign out. No account or network access.",
+    "vi": "Đăng nhập mô phỏng bằng dữ liệu mẫu, hiện mật khẩu rồi đăng xuất. Không kết nối máy chủ.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "login",
+      "logout"
+    ],
+    "palette": {
+      "purple": "#a677e9",
+      "black": "#181628"
+    }
+  },
+  {
+    "id": "PrismShift",
+    "name": "Prism Shift",
+    "part": "background",
+    "kind": "scene",
+    "themes": [
+      "light"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Switch between dispersion and recombination. Pointer height changes the incidence angle.",
+    "vi": "Đổi giữa tán sắc và hội tụ. Di chuột theo chiều dọc để thay góc tới.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "optics"
+    ],
+    "palette": {
+      "blue": "#767ab7",
+      "purple": "#535595"
+    }
+  },
+  {
+    "id": "StudioShell",
+    "name": "Studio Shell",
+    "part": "content",
+    "kind": "app-shell",
+    "themes": [
+      "editorial",
+      "retro"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Select an artboard, change the palette or hide the drawing tools in a vector studio.",
+    "vi": "Chọn bảng vẽ, đổi bảng màu hoặc thu gọn công cụ trong xưởng đồ họa.",
+    "size": "600 × 400",
+    "devices": [
+      "Desktop",
+      "Web"
+    ],
+    "features": [
+      "workspace",
+      "editor"
+    ],
+    "palette": {
+      "white": "#ffffff",
+      "purple": "#bbb4fa"
+    }
+  },
+  {
+    "id": "CipherOtp",
+    "name": "Cipher OTP",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "minimal"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Enter or paste the six-digit demo OTP, then verify. A scan joins the keys. Retry or resend locally.",
+    "vi": "Nhập hoặc dán sáu số OTP mẫu rồi xác nhận. Vệt quét nối các ô. Có thể thử lại và đổi mã tại chỗ.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "otp"
+    ],
+    "palette": {
+      "white": "#f6f8ff",
+      "blue": "#7895ff"
+    }
+  },
+  {
+    "id": "RingWorld",
+    "name": "Ring World",
+    "part": "background",
+    "kind": "scene",
+    "themes": [
+      "cosmos",
+      "nature"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Rotate the rings of a procedural gas giant and move the viewpoint with the pointer.",
+    "vi": "Đổi góc vành đai hành tinh khí và di chuyển góc nhìn bằng con trỏ.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "space"
+    ],
+    "palette": {
+      "brown": "#976548",
+      "cream": "#e6caa9"
+    }
+  },
+  {
+    "id": "PolarVeil",
+    "name": "Polar Veil",
+    "part": "background",
+    "kind": "scene",
+    "themes": [
+      "light",
+      "nature"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Switch the aurora palette and steer the curtains above a mirrored mountain lake.",
+    "vi": "Đổi sắc cực quang và điều khiển dải sáng phản chiếu trên hồ núi.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "aurora"
+    ],
+    "palette": {
+      "teal": "#27c8b8",
+      "green": "#27c858"
+    }
+  },
+  {
+    "id": "AirMail",
+    "name": "Air Mail",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "minimal"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Compose a local email preview, add a copy recipient, simulate sending or undo. No mail is transmitted.",
+    "vi": "Soạn thư, thêm người nhận bản sao, mô phỏng gửi email và hoàn tác tại chỗ.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "mail",
+      "compose"
+    ],
+    "palette": {
+      "white": "#ffffff",
+      "blue": "#9ab4f6"
+    }
+  },
+  {
+    "id": "EchoHero",
+    "name": "Echo Hero",
+    "part": "content",
+    "kind": "section",
+    "themes": [
+      "editorial",
+      "retro"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Advance the record sleeve in a music festival hero and unfold the running order.",
+    "vi": "Chuyển bìa đĩa trong phần mở đầu lễ hội âm nhạc và mở lịch diễn.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "hero"
+    ],
+    "palette": {
+      "orange": "#ff603a",
+      "black": "#141313"
+    }
+  },
+  {
+    "id": "SpiralAtlas",
+    "name": "Spiral Atlas",
+    "part": "background",
+    "kind": "scene",
+    "themes": [
+      "cosmos",
+      "light"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Open the spiral arms of a galaxy, then move the pointer to tilt the star field.",
+    "vi": "Mở rộng các nhánh thiên hà và di chuột để nghiêng trường sao.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "space"
+    ],
+    "palette": {
+      "blue": "#5875e7",
+      "purple": "#858aff"
+    }
+  },
+  {
+    "id": "PetalNav",
+    "name": "Petal Nav",
+    "part": "menu",
+    "kind": "action-menu",
+    "themes": [
+      "playful"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Open the floating action fan. Select a tool or dismiss with Escape.",
+    "vi": "Mở quạt thao tác nổi. Chọn công cụ hoặc đóng bằng Escape.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile"
+    ],
+    "features": [
+      "actions"
+    ],
+    "palette": {
+      "purple": "#a64ca9",
+      "pink": "#d764bb"
+    }
+  },
+  {
+    "id": "SeedSignup",
+    "name": "Seed Signup",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "playful",
+      "nature"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Register a sample profile in two steps. Choose a workspace type, edit the name or reset. Local demo only.",
+    "vi": "Đăng ký hồ sơ mẫu qua hai bước. Chọn loại không gian làm việc, sửa tên hoặc đặt lại. Chỉ mô phỏng.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "register"
+    ],
+    "palette": {
+      "green": "#85c773",
+      "white": "#fbfff3"
+    }
+  },
+  {
+    "id": "FocalPoint",
+    "name": "Focal Point",
+    "part": "background",
+    "kind": "scene",
+    "themes": [
+      "light"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Collapse hundreds of light rays to one focus, or let them fan out. Aim using the pointer.",
+    "vi": "Gom các tia sáng về một tiêu điểm hoặc xòe rộng. Di chuyển con trỏ để ngắm.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "optics"
+    ],
+    "palette": {
+      "teal": "#26feff",
+      "blue": "#1287b7"
+    }
+  },
+  {
+    "id": "MetroShell",
+    "name": "Metro Shell",
+    "part": "content",
+    "kind": "app-shell",
+    "themes": [
+      "retro",
+      "playful"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Pick a transit line and change direction. The route, stops and next departure update together.",
+    "vi": "Đổi tuyến và chiều di chuyển để xem đường đi, trạm và giờ khởi hành tương ứng.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "features": [
+      "map"
+    ],
+    "palette": {
+      "green": "#90c2ad",
+      "cream": "#e7c0aa"
+    }
+  },
+  {
+    "id": "PrintCarousel",
+    "name": "Print Carousel",
+    "part": "content",
+    "kind": "gallery",
+    "themes": [
+      "editorial",
+      "nature"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Browse three procedural art prints and save favorites independently in the current session.",
+    "vi": "Chuyển giữa ba bản in hình học và lưu yêu thích từng bản trong phiên hiện tại.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "carousel"
+    ],
+    "palette": {
+      "cream": "#fff1d4",
+      "yellow": "#ffd77b"
+    }
+  },
+  {
+    "id": "FluxGarden",
+    "name": "Flux Garden",
+    "part": "background",
+    "kind": "scene",
+    "themes": [
+      "light"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Change the harmonic ratio of light trails to weave a new luminous knot.",
+    "vi": "Đổi tỉ lệ dao động của vệt sáng để dệt nút ánh sáng mới.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "optics"
+    ],
+    "palette": {
+      "teal": "#35b8b6",
+      "blue": "#4988fa"
+    }
+  },
+  {
+    "id": "CodeCabin",
+    "name": "Code Cabin",
+    "part": "content",
+    "kind": "app-shell",
+    "themes": [
+      "minimal"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Switch files, edit a scratch buffer and inspect character counts in a collapsible console. Code stays local and never runs.",
+    "vi": "Đổi tệp, sửa văn bản trong bộ nhớ và xem số ký tự ở bảng điều khiển. Không chạy mã.",
+    "size": "600 × 400",
+    "devices": [
+      "Desktop"
+    ],
+    "features": [
+      "workspace",
+      "editor"
+    ],
+    "palette": {
+      "purple": "#ccb3ff",
+      "black": "#171623"
+    }
+  },
+  {
+    "id": "PostmarkLink",
+    "name": "Postmark Link",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "editorial",
+      "retro"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Preview a passwordless magic link. Edit the recipient or open the local envelope. No email is sent.",
+    "vi": "Thử đăng nhập bằng liên kết email mô phỏng. Đổi người nhận và mở thư tại chỗ, không gửi mail thật.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "login",
+      "mail",
+      "magic-link"
+    ],
+    "palette": {
+      "cream": "#e8dbc9",
+      "red": "#b63c22"
+    }
+  },
+  {
+    "id": "HelioFlare",
+    "name": "Helio Flare",
+    "part": "background",
+    "kind": "scene",
+    "themes": [
+      "cosmos",
+      "light"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Trigger a solar flare and change the curvature of the plasma loops.",
+    "vi": "Kích hoạt bùng sáng trên Mặt Trời và thay độ cong vòng plasma.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "space"
+    ],
+    "palette": {
+      "red": "#b72a08",
+      "orange": "#fb8828"
+    }
+  },
+  {
+    "id": "PlanSwitch",
+    "name": "Plan Switch",
+    "part": "content",
+    "kind": "section",
+    "themes": [
+      "playful"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Compare monthly and annual example pricing, select a plan or undo. No checkout.",
+    "vi": "So sánh giá theo tháng và năm, chọn gói rồi hoàn tác. Không có thanh toán.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "pricing"
+    ],
+    "palette": {
+      "purple": "#cdc3fa",
+      "white": "#fffeff"
+    }
+  },
+  {
+    "id": "BrowserShelf",
+    "name": "Browser Shelf",
+    "part": "menu",
+    "kind": "tabs",
+    "themes": [
+      "minimal"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Switch browser tabs, open a new blank tab or close the active page. The last tab stays open.",
+    "vi": "Chuyển thẻ trình duyệt, thêm thẻ trống hoặc đóng trang hiện tại. Giữ lại thẻ cuối cùng.",
+    "size": "600 × 400",
+    "devices": [
+      "Desktop",
+      "Web"
+    ],
+    "features": [
+      "tabs"
+    ],
+    "palette": {
+      "green": "#2a644b",
+      "cream": "#fbf9cd"
+    }
+  },
+  {
+    "id": "DispatchInbox",
+    "name": "Dispatch Inbox",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "editorial",
+      "retro"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Browse a split inbox, mark read or unread and switch to the unread list.",
+    "vi": "Đọc thư trong hộp thư hai cột, đánh dấu đã đọc hoặc chưa đọc và lọc theo trạng thái.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "mail",
+      "inbox"
+    ],
+    "palette": {
+      "cream": "#fff9eb",
+      "yellow": "#e7b870"
+    }
+  },
+  {
+    "id": "BranchPath",
+    "name": "Branch Path",
+    "part": "menu",
+    "kind": "tabs",
+    "themes": [
+      "minimal"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Navigate the project breadcrumb trail. Expand folders and jump to another file.",
+    "vi": "Điều hướng theo đường dẫn dự án. Mở từng thư mục và chuyển tệp.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "path"
+    ],
+    "palette": {
+      "white": "#ffffff",
+      "gray": "#989ca4"
+    }
+  },
+  {
+    "id": "ColumnDesk",
+    "name": "Column Desk",
+    "part": "content",
+    "kind": "app-shell",
+    "themes": [
+      "minimal",
+      "playful"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Move cards between three board lanes, filter your own tasks or reset the board.",
+    "vi": "Chuyển thẻ giữa ba cột, lọc việc cá nhân và khôi phục bảng.",
+    "size": "600 × 400",
+    "devices": [
+      "Desktop",
+      "Web"
+    ],
+    "features": [
+      "workspace",
+      "kanban"
+    ],
+    "palette": {
+      "white": "#f8f8f3",
+      "cream": "#ffd9cb"
+    }
+  },
+  {
+    "id": "TeamInvite",
+    "name": "Team Invite",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "playful"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Assign an invite role, preview the invitation and revise it. All recipients are simulated.",
+    "vi": "Chọn vai trò, xem trước lời mời qua email và chỉnh lại. Không gửi lời mời thật.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "mail",
+      "invite"
+    ],
+    "palette": {
+      "pink": "#d89cb7",
+      "white": "#fff6fb"
+    }
+  },
+  {
+    "id": "LoopStatus",
+    "name": "Loop Status",
+    "part": "access",
+    "kind": "widget",
+    "themes": [
+      "minimal"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Start a one-minute timer, fold the status strip into a compact display, pause or restart.",
+    "vi": "Bắt đầu bộ đếm một phút, thu gọn thanh trạng thái, tạm dừng hoặc đặt lại.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "timer"
+    ],
+    "palette": {
+      "black": "#101314",
+      "green": "#b1ffc9"
+    }
+  },
+  {
+    "id": "PageTurn",
+    "name": "Page Turn",
+    "part": "content",
+    "kind": "app-shell",
+    "themes": [
+      "editorial",
+      "nature"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Navigate chapters, fold the contents away or change the reading theme.",
+    "vi": "Chuyển chương, thu gọn mục lục và đổi nền đọc sách.",
+    "size": "600 × 400",
+    "devices": [
+      "Desktop",
+      "Mobile"
+    ],
+    "features": [
+      "reader"
+    ],
+    "palette": {
+      "cream": "#fff8e6",
+      "green": "#aab383"
+    }
+  },
+  {
+    "id": "VaultReset",
+    "name": "Vault Reset",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "minimal"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Try matching two sample passwords. View feedback and clear the demo. Never use a real password.",
+    "vi": "Thử nhập và xác nhận mật khẩu mẫu. Xem phản hồi rồi xóa nội dung. Không dùng mật khẩu thật.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "reset-password"
+    ],
+    "palette": {
+      "black": "#1c201b",
+      "green": "#c1fb65"
+    }
+  },
+  {
+    "id": "PulseReport",
+    "name": "Pulse Report",
+    "part": "content",
+    "kind": "section",
+    "themes": [
+      "minimal"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Switch between two weeks and inspect daily sample traffic by clicking a chart bar.",
+    "vi": "Chuyển tuần, bấm cột biểu đồ để xem lượt truy cập mẫu theo ngày.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "chart"
+    ],
+    "palette": {
+      "teal": "#417a6f",
+      "black": "#142927"
+    }
+  },
+  {
+    "id": "ChapterTrack",
+    "name": "Chapter Track",
+    "part": "menu",
+    "kind": "tabs",
+    "themes": [
+      "minimal"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Scrub a four-chapter timeline with arrow keys or jump to a chapter marker.",
+    "vi": "Kéo thanh thời gian bằng phím mũi tên hoặc nhảy đến mốc chương.",
+    "size": "600 × 400",
+    "devices": [
+      "Desktop",
+      "Mobile"
+    ],
+    "features": [
+      "tabs",
+      "steps"
+    ],
+    "palette": {
+      "black": "#171719",
+      "orange": "#ff784b"
+    }
+  },
+  {
+    "id": "DaybookShell",
+    "name": "Daybook Shell",
+    "part": "content",
+    "kind": "app-shell",
+    "themes": [
+      "editorial"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Pick a day or switch weeks and complete the tasks on your local agenda.",
+    "vi": "Chọn ngày, chuyển tuần và hoàn thành công việc trong lịch cá nhân.",
+    "size": "600 × 400",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "features": [
+      "workspace",
+      "planner"
+    ],
+    "palette": {
+      "cream": "#f5c7ba",
+      "white": "#fff7f1"
+    }
+  },
+  {
+    "id": "PaperFaq",
+    "name": "Paper FAQ",
+    "part": "content",
+    "kind": "section",
+    "themes": [
+      "editorial"
+    ],
+    "edition": 9,
+    "background": "immersive",
+    "behavior": "Open or close individual answers in an editorial accordion. Each question works from the keyboard.",
+    "vi": "Mở hoặc đóng từng câu trả lời trong mục hỏi đáp bằng chuột hoặc bàn phím.",
+    "size": "600 × 400",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "faq"
+    ],
+    "palette": {
+      "cream": "#fff7dc",
+      "orange": "#d95124"
+    }
+  },
+  {
+    "id": "LightConsole",
+    "name": "Light Console",
+    "part": "access",
+    "kind": "controls",
+    "themes": [
+      "glass",
+      "light"
+    ],
+    "background": "immersive",
+    "behavior": "Move five lights on a floor plan with a pointer or arrow keys. Adjust the selected intensity and white point, save a preset per room or recall it. Simulation only.",
+    "vi": "Kéo năm điểm sáng trên mặt bằng hoặc dùng phím mũi tên. Chỉnh cường độ từng đèn, đổi nhiệt độ màu, lưu và gọi lại cảnh từng phòng. Dữ liệu mô phỏng.",
+    "size": "540 × 360",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 7,
+    "features": [
+      "sliders",
+      "adjust"
+    ],
+    "palette": {
+      "black": "#151914",
+      "green": "#788768"
+    }
+  },
+  {
+    "id": "FrostTrace",
+    "name": "Frost Trace",
+    "part": "content",
+    "kind": "card",
+    "themes": [
+      "glass",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Scrub 24 sample readings on a temperature histogram to grow a six-arm ice crystal or reveal the sun. Tap the reading to switch units.",
+    "vi": "Kéo qua 24 cột nhiệt độ mẫu để nuôi tinh thể sáu nhánh hoặc làm lộ mặt trời. Chạm nhiệt độ để đổi đơn vị.",
+    "size": "540 × 360",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 7,
+    "features": [
+      "weather"
+    ],
+    "palette": {
+      "blue": "#256885",
+      "teal": "#78b7c7"
+    }
+  },
+  {
+    "id": "MorphRail",
+    "name": "Morph Rail",
+    "part": "menu",
+    "kind": "sidebar",
+    "themes": [
+      "glass",
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Move along five stations on a workspace rail using the arrow keys or tap. Fold the rail and watch the route diagram change.",
+    "vi": "Chọn một trong năm trạm bằng cách chạm hoặc dùng phím mũi tên. Thu gọn thanh bên và xem sơ đồ tuyến đổi theo mục đang chọn.",
+    "size": "540 × 360",
+    "devices": [
+      "Desktop",
+      "Web"
+    ],
+    "edition": 7,
+    "features": [
+      "sidebar"
+    ],
+    "palette": {
+      "blue": "#15225a",
+      "teal": "#86ebfa"
+    }
+  },
+  {
+    "id": "VoiceAtlas",
+    "name": "Voice Atlas",
+    "part": "content",
+    "kind": "media",
+    "themes": [
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Choose among eight numbered voice states on a polar scope, adjust gain or enlarge the moving contours. No microphone is used.",
+    "vi": "Chọn một trong tám trạng thái giọng nói trên mặt đo, chỉnh biên độ hoặc phóng to đường sóng. Không dùng micro.",
+    "size": "540 × 360",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 7,
+    "features": [
+      "visualizer"
+    ],
+    "palette": {
+      "black": "#07181e",
+      "yellow": "#edfe89"
+    }
+  },
+  {
+    "id": "FolioStack",
+    "name": "Folio Stack",
+    "part": "content",
+    "kind": "gallery",
+    "themes": [
+      "glass",
+      "editorial",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Browse three film collections. Select a thumbnail on the filmstrip, enlarge the slide, then use left and right arrows to change photos.",
+    "vi": "Duyệt ba bộ phim ảnh. Chọn ảnh trên dải phim, mở lớn rồi dùng phím mũi tên trái và phải để đổi ảnh.",
+    "size": "540 × 360",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "edition": 7,
+    "features": [
+      "carousel"
+    ],
+    "palette": {
+      "cream": "#e1dcce",
+      "brown": "#9c8676"
+    }
+  },
+  {
+    "id": "RakedSound",
+    "name": "Raked Sound",
+    "part": "content",
+    "kind": "media",
+    "themes": [
+      "glass",
+      "retro"
+    ],
+    "background": "immersive",
+    "behavior": "Start a twin-reel cassette to play three local synthesized loops. Switch tracks and adjust the volume.",
+    "vi": "Bật máy cassette hai cuộn để nghe ba bản nhạc tổng hợp cục bộ. Đổi bài và chỉnh âm lượng.",
+    "size": "540 × 360",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "edition": 7,
+    "features": [
+      "audio"
+    ],
+    "palette": {
+      "orange": "#fd723e",
+      "black": "#181818"
+    }
+  },
+  {
+    "id": "ReedGlass",
+    "name": "Reed Glass",
+    "part": "background",
+    "kind": "texture",
+    "themes": [
+      "glass",
+      "light",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Sweep across a photo to turn concentric prism rings in opposite directions. Tap to switch prints.",
+    "vi": "Rê hoặc kéo qua ảnh để xoay các vòng lăng kính đồng tâm theo hai chiều ngược nhau. Chạm để đổi ảnh.",
+    "size": "540 × 360",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "edition": 7,
+    "features": [
+      "optics"
+    ],
+    "palette": {
+      "brown": "#573716",
+      "cream": "#e2d7ca"
+    }
+  },
+  {
+    "id": "ParticleRelay",
+    "name": "Particle Relay",
+    "part": "content",
+    "kind": "interactive",
+    "themes": [
+      "editorial",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Morph 840 ink dots between a koi, a tide, a spiral shell and a lotus. Choose a shape or play the sequence.",
+    "vi": "Biến 840 chấm mực thành cá chép, sóng, vỏ ốc và hoa sen. Chọn một hình hoặc phát cả chuỗi.",
+    "size": "540 × 360",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "edition": 7,
+    "features": [
+      "particles"
+    ],
+    "palette": {
+      "cream": "#f8eedb",
+      "orange": "#d47558"
+    }
+  },
+  {
+    "id": "RippleType",
+    "name": "Ripple Type",
+    "part": "content",
+    "kind": "interactive",
+    "themes": [
+      "glass",
+      "editorial"
+    ],
+    "background": "immersive",
+    "behavior": "Tap or drag through a refracting water poster to launch waves. Use Enter for a center drop and switch between two prints.",
+    "vi": "Chạm hoặc kéo trên áp phích để tạo sóng khúc xạ chữ và ảnh. Nhấn Enter để thả giọt ở giữa và đổi giữa hai bản in.",
+    "size": "640 × 420",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "lettering",
+      "poster"
+    ],
+    "palette": {
+      "gray": "#889599",
+      "teal": "#598894"
+    }
+  },
+  {
+    "id": "LustreWallet",
+    "name": "Lustre Wallet",
+    "part": "content",
+    "kind": "card",
+    "themes": [
+      "glass",
+      "editorial"
+    ],
+    "background": "immersive",
+    "behavior": "Cycle through three sample passes in a holographic glass wallet. Tilt the foil with a pointer and flip a pass to read its details.",
+    "vi": "Chọn một trong ba thẻ mẫu. Rê để đổi góc phản chiếu trên lớp nhũ rồi lật thẻ xem thông tin.",
+    "size": "400 × 320",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "pass"
+    ],
+    "palette": {
+      "purple": "#857aa4",
+      "pink": "#fce6e7"
+    }
+  },
+  {
+    "id": "StarThread",
+    "name": "Star Thread",
+    "part": "content",
+    "kind": "interactive",
+    "themes": [
+      "cosmos",
+      "playful"
+    ],
+    "background": "immersive",
+    "behavior": "Link stars in any order with a pointer or keyboard. Complete the drawing, undo a connection or try another sky.",
+    "vi": "Nối các ngôi sao theo thứ tự bất kỳ bằng cách chạm hoặc dùng bàn phím. Hoàn thành hình, lùi một bước hoặc đổi bầu trời.",
+    "size": "520 × 350",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "particles"
+    ],
+    "palette": {
+      "blue": "#253776",
+      "black": "#0a0a29"
+    }
+  },
+  {
+    "id": "PearlBar",
+    "name": "Pearl Bar",
+    "part": "menu",
+    "kind": "dock",
+    "themes": [
+      "glass",
+      "playful"
+    ],
+    "background": "immersive",
+    "behavior": "Select a bottom tab to carry a refracting lens across the bar. Expand the plus bubble to create a photo, note or link.",
+    "vi": "Chọn tab dưới để di chuyển thấu kính. Bung nút cộng để tạo ảnh, ghi chú hoặc liên kết mẫu.",
+    "size": "440 × 300",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "edition": 6,
+    "features": [
+      "bottom"
+    ],
+    "palette": {
+      "blue": "#5888a6",
+      "gray": "#969799"
+    }
+  },
+  {
+    "id": "PlasmaKeys",
+    "name": "Plasma Keys",
+    "part": "access",
+    "kind": "controls",
+    "themes": [
+      "glass",
+      "light",
+      "playful"
+    ],
+    "background": "immersive",
+    "behavior": "Play eight glass keys by touch or the A S D F G H J K keys while focused. Switch between sine and triangle synthesis.",
+    "vi": "Chạm tám phím kính hoặc nhấn A S D F G H J K khi đang chọn đàn. Đổi giữa âm sóng sin và tam giác.",
+    "size": "510 × 320",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "instrument"
+    ],
+    "palette": {
+      "purple": "#ba63d6",
+      "pink": "#c865bb"
+    }
+  },
+  {
+    "id": "SilkTimer",
+    "name": "Silk Timer",
+    "part": "access",
+    "kind": "widget",
+    "themes": [
+      "glass",
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Start, pause or reset a glass hourglass countdown. Switch between 30, 60 and 180 seconds. Sand follows elapsed time.",
+    "vi": "Bắt đầu, tạm dừng hoặc lật lại đồng hồ cát. Chọn 30, 60 hoặc 180 giây. Mực cát thay đổi theo thời gian đã trôi.",
+    "size": "420 × 300",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "timer"
+    ],
+    "palette": {
+      "yellow": "#ffc668",
+      "brown": "#77452b"
+    }
+  },
+  {
+    "id": "MarbleSwitch",
+    "name": "Marble Switch",
+    "part": "access",
+    "kind": "switch",
+    "themes": [
+      "glass",
+      "playful",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Move a glass sun across a miniature landscape to select day, dusk or night. Tap the sky to cycle.",
+    "vi": "Trượt mặt trời kính trên tiểu cảnh bằng cách chọn ngày, hoàng hôn hoặc đêm. Chạm bầu trời để đổi cảnh.",
+    "size": "410 × 270",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "switches",
+      "picker"
+    ],
+    "palette": {
+      "purple": "#98649b",
+      "cream": "#fec997"
+    }
+  },
+  {
+    "id": "GlacierMap",
+    "name": "Glacier Map",
+    "part": "content",
+    "kind": "interactive",
+    "themes": [
+      "glass",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Select a mountain trail, zoom into its contour map and scrub the path to measure distance. Routes are illustrative.",
+    "vi": "Đổi đường leo núi, phóng to bản đồ địa hình và kéo dọc lộ trình để xem quãng đường. Dữ liệu minh hoạ.",
+    "size": "520 × 340",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "map"
+    ],
+    "palette": {
+      "green": "#557869",
+      "yellow": "#dcfe65"
+    }
+  },
+  {
+    "id": "VinylCrate",
+    "name": "Vinyl Crate",
+    "part": "content",
+    "kind": "gallery",
+    "themes": [
+      "editorial",
+      "retro"
+    ],
+    "background": "immersive",
+    "behavior": "Browse three original record sleeves with arrow keys or buttons. Slide out a record to reveal the track list.",
+    "vi": "Duyệt ba bìa đĩa bằng phím mũi tên hoặc các nút. Rút đĩa ra để xem danh sách bài.",
+    "size": "440 × 300",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "carousel"
+    ],
+    "palette": {
+      "orange": "#ff6738",
+      "cream": "#e3decf"
+    }
+  },
+  {
+    "id": "ArchiveLens",
+    "name": "Archive Lens",
+    "part": "content",
+    "kind": "gallery",
+    "themes": [
+      "glass",
+      "editorial"
+    ],
+    "background": "immersive",
+    "behavior": "Move the magnifier over a typesetting proof with a pointer or arrow keys. Change the letterform with a click.",
+    "vi": "Di chuyển kính lúp trên bản in bằng con trỏ hoặc các phím mũi tên. Chạm để thay kiểu chữ.",
+    "size": "480 × 320",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "inspect"
+    ],
+    "palette": {
+      "white": "#ebe9e2",
+      "black": "#211e20"
+    }
+  },
+  {
+    "id": "BeaconRail",
+    "name": "Beacon Rail",
+    "part": "menu",
+    "kind": "sidebar",
+    "themes": [
+      "glass",
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Open a frosted tool tray from a vertical launcher and pin shortcuts to Favorites. Close the tray with Escape.",
+    "vi": "Mở khay công cụ kính từ thanh dọc. Ghim lối tắt vào mục yêu thích. Nhấn Escape để đóng.",
+    "size": "440 × 310",
+    "devices": [
+      "Desktop",
+      "Web"
+    ],
+    "edition": 6,
+    "features": [
+      "sidebar",
+      "actions",
+      "tools"
+    ],
+    "palette": {
+      "purple": "#5a3baa",
+      "pink": "#fb577b"
+    }
+  },
+  {
+    "id": "NeonTrace",
+    "name": "Neon Trace",
+    "part": "content",
+    "kind": "interactive",
+    "themes": [
+      "light",
+      "retro"
+    ],
+    "background": "immersive",
+    "behavior": "Edit a neon inscription, select a tube color and toggle the power. Lettering lights up in sequence.",
+    "vi": "Đổi chữ trên biển neon, chọn màu ống đèn và bật tắt nguồn. Các chữ lần lượt sáng lên.",
+    "size": "500 × 320",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "lettering"
+    ],
+    "palette": {
+      "pink": "#ff97b6",
+      "black": "#16121c"
+    }
+  },
+  {
+    "id": "MosaicField",
+    "name": "Mosaic Field",
+    "part": "content",
+    "kind": "gallery",
+    "themes": [
+      "editorial",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Tap the print to assemble the next photograph in a diagonal tile cascade. Reverse the direction using the arrow.",
+    "vi": "Chạm để ghép ảnh mới bằng các mảnh xoay theo đường chéo. Đổi hướng bằng mũi tên.",
+    "size": "510 × 340",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "carousel"
+    ],
+    "palette": {
+      "blue": "#6699b9",
+      "green": "#4d5229"
+    }
+  },
+  {
+    "id": "WaxSeal",
+    "name": "Wax Seal",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "editorial",
+      "retro"
+    ],
+    "background": "immersive",
+    "behavior": "Press and hold the wax for a moment to seal a letter. Release early to cancel. Press again to break the seal.",
+    "vi": "Nhấn giữ con dấu để niêm phong thư. Thả sớm để hủy. Nhấn lần nữa để mở niêm phong.",
+    "size": "360 × 260",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "buttons",
+      "hold"
+    ],
+    "palette": {
+      "cream": "#ebd8be",
+      "red": "#a82524"
+    }
+  },
+  {
+    "id": "PourMeasure",
+    "name": "Pour Measure",
+    "part": "access",
+    "kind": "controls",
+    "themes": [
+      "glass",
+      "playful"
+    ],
+    "background": "immersive",
+    "behavior": "Pour three ingredients into a 300 ml glass. Adjust each layer with a range input. Reset the recipe to empty.",
+    "vi": "Rót ba nguyên liệu vào ly 300 ml. Kéo để chỉnh từng lớp và đặt lại để làm trống ly.",
+    "size": "400 × 300",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "sliders"
+    ],
+    "palette": {
+      "pink": "#f6a6ba",
+      "teal": "#64d9ad"
+    }
+  },
+  {
+    "id": "IndexHeader",
+    "name": "Index Header",
+    "part": "header",
+    "kind": "site-header",
+    "themes": [
+      "editorial"
+    ],
+    "background": "immersive",
+    "behavior": "Open a typography-led site menu. Pick a chapter to animate its number, color and name or close with Escape.",
+    "vi": "Mở menu trang tạp chí. Chọn chương để chuyển số, màu nền và tên chương. Nhấn Escape để đóng.",
+    "size": "510 × 330",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "edition": 6,
+    "features": [
+      "menu"
+    ],
+    "palette": {
+      "red": "#fc5934",
+      "black": "#151312"
+    }
+  },
+  {
+    "id": "SolarPlanner",
+    "name": "Solar Planner",
+    "part": "access",
+    "kind": "controls",
+    "themes": [
+      "glass",
+      "light",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Drag across the sky to plan a call between three cities. Change home city and compare times with fixed offsets.",
+    "vi": "Kéo thanh giờ để đổi sắc trời và so sánh giờ ba thành phố. Chọn thành phố gốc. Múi giờ cố định.",
+    "size": "420 × 280",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "time-zone"
+    ],
+    "palette": {
+      "purple": "#797396",
+      "cream": "#fff5cf"
+    }
+  },
+  {
+    "id": "TempoPad",
+    "name": "Tempo Pad",
+    "part": "access",
+    "kind": "controls",
+    "themes": [
+      "minimal",
+      "retro"
+    ],
+    "background": "immersive",
+    "behavior": "Program an eight-step three-tone loop. Edit steps as it plays, change tempo or clear the pattern. Audio starts on Play.",
+    "vi": "Lập vòng nhạc tám nhịp cho ba cao độ. Đổi tốc độ, sửa từng ô hoặc xóa mẫu. Âm thanh chỉ bắt đầu khi nhấn phát.",
+    "size": "470 × 300",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "instrument"
+    ],
+    "palette": {
+      "black": "#18171d",
+      "purple": "#cc91ff"
+    }
+  },
+  {
+    "id": "IrisCompare",
+    "name": "Iris Compare",
+    "part": "content",
+    "kind": "gallery",
+    "themes": [
+      "glass",
+      "editorial",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Scrub across a split photograph to compare three film looks with the original. Reverse the sides.",
+    "vi": "Kéo vạch trên ảnh để so sánh ba màu phim với bản gốc. Đảo vị trí hai bên.",
+    "size": "530 × 350",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "inspect"
+    ],
+    "palette": {
+      "cream": "#fce2cb",
+      "gray": "#b5b3a8"
+    }
+  },
+  {
+    "id": "PolarMenu",
+    "name": "Polar Menu",
+    "part": "menu",
+    "kind": "action-menu",
+    "themes": [
+      "playful"
+    ],
+    "background": "immersive",
+    "behavior": "Choose one of six radial tools. Rotate the selector using left and right arrows or collapse the ring from the center.",
+    "vi": "Chọn một trong sáu công cụ bằng phím mũi tên hoặc chạm vào vòng xoay. Thu gọn bằng nút giữa.",
+    "size": "360 × 300",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "actions"
+    ],
+    "palette": {
+      "gray": "#c5c6c4",
+      "black": "#242528"
+    }
+  },
+  {
+    "id": "RelayToggle",
+    "name": "Relay Toggle",
+    "part": "access",
+    "kind": "switch",
+    "themes": [
+      "light",
+      "playful"
+    ],
+    "background": "immersive",
+    "behavior": "Toggle two inputs on an animated circuit and switch logic gates to compare AND, OR and XOR.",
+    "vi": "Bật tắt hai tín hiệu, chọn cổng AND, OR hoặc XOR rồi xem xung điện chạy qua mạch.",
+    "size": "420 × 280",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "switches"
+    ],
+    "palette": {
+      "black": "#101716",
+      "green": "#77c794"
+    }
+  },
+  {
+    "id": "DriftInbox",
+    "name": "Drift Inbox",
+    "part": "content",
+    "kind": "account",
+    "themes": [
+      "glass",
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Swipe a message left or use the archive action. Undo restores the last message in order. Local sample data.",
+    "vi": "Vuốt thư sang trái hoặc nhấn nút lưu trữ. Hoàn tác để khôi phục đúng vị trí. Dữ liệu mẫu cục bộ.",
+    "size": "360 × 300",
+    "devices": [
+      "Mobile"
+    ],
+    "edition": 6,
+    "features": [
+      "mail",
+      "inbox"
+    ],
+    "palette": {
+      "purple": "#7875a3",
+      "pink": "#e8a69d"
+    }
+  },
+  {
+    "id": "StayHeader",
+    "name": "Stay Header",
+    "part": "access",
+    "kind": "overlay",
+    "themes": [
+      "glass",
+      "minimal",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Open a frosted booking picker. Choose a date, adjust party size and apply the selection. No booking is sent.",
+    "vi": "Mở thanh đặt chỗ kính mờ. Chọn ngày, chỉnh số khách rồi áp dụng. Mẫu không gửi yêu cầu đặt chỗ.",
+    "size": "520 × 300",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "edition": 6,
+    "features": [
+      "picker"
+    ],
+    "palette": {
+      "green": "#3e5147",
+      "gray": "#798587"
+    }
+  },
+  {
+    "id": "RibbonTrim",
+    "name": "Ribbon Trim",
+    "part": "access",
+    "kind": "controls",
+    "themes": [
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Adjust start and end handles on a sample 30-second filmstrip. Play the selected interval in a simulated preview.",
+    "vi": "Chỉnh điểm đầu và điểm cuối trên dải phim mẫu dài 30 giây. Phát thử khoảng đã cắt trên ảnh mô phỏng.",
+    "size": "540 × 310",
+    "devices": [
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "sliders",
+      "trim"
+    ],
+    "palette": {
+      "orange": "#fb9738",
+      "yellow": "#ffe363"
+    }
+  },
+  {
+    "id": "StackBoard",
+    "name": "Stack Board",
+    "part": "content",
+    "kind": "app-shell",
+    "themes": [
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Drag tasks between three columns or activate a card to advance it. Undo the most recent move.",
+    "vi": "Kéo thẻ qua ba cột hoặc chạm để chuyển sang cột tiếp theo. Hoàn tác lần di chuyển gần nhất.",
+    "size": "620 × 390",
+    "devices": [
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "workspace",
+      "kanban"
+    ],
+    "palette": {
+      "white": "#fcfcfa",
+      "gray": "#c3c1bb"
+    }
+  },
+  {
+    "id": "StampFooter",
+    "name": "Stamp Footer",
+    "part": "footer",
+    "kind": "site-footer",
+    "themes": [
+      "editorial",
+      "retro"
+    ],
+    "background": "immersive",
+    "behavior": "Choose a newsletter cadence, validate an email address and stamp the footer. Demo only, no subscription or network request.",
+    "vi": "Chọn tần suất bản tin, kiểm tra định dạng email và đóng dấu lên chân trang. Chỉ mô phỏng, không gửi dữ liệu.",
+    "size": "500 × 310",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "edition": 6,
+    "features": [
+      "newsletter"
+    ],
+    "palette": {
+      "red": "#9c2612",
+      "cream": "#ffefd1"
+    }
+  },
+  {
+    "id": "CrystalFiles",
+    "name": "Crystal Files",
+    "part": "access",
+    "kind": "overlay",
+    "themes": [
+      "glass",
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Browse three folders in a desktop file picker. Search by filename, toggle selection and confirm a list.",
+    "vi": "Duyệt ba thư mục trong cửa sổ chọn tệp. Lọc tên, chọn nhiều tệp rồi xác nhận danh sách.",
+    "size": "620 × 380",
+    "devices": [
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "picker"
+    ],
+    "palette": {
+      "pink": "#f8a8b8",
+      "blue": "#6b84ba"
+    }
+  },
+  {
+    "id": "CourierLane",
+    "name": "Courier Lane",
+    "part": "content",
+    "kind": "card",
+    "themes": [
+      "playful"
+    ],
+    "background": "immersive",
+    "behavior": "Step through a sample parcel journey. The truck follows the route. Open the receipt to see the order.",
+    "vi": "Chuyển từng bước trên hành trình giao hàng mẫu. Xe chạy theo tuyến. Mở biên nhận để xem đơn.",
+    "size": "430 × 300",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "edition": 6,
+    "features": [
+      "tracking"
+    ],
+    "palette": {
+      "cream": "#fff6df",
+      "orange": "#ee7741"
+    }
+  },
+  {
+    "id": "FocusRail",
+    "name": "Focus Rail",
+    "part": "menu",
+    "kind": "sidebar",
+    "themes": [
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Navigate a setup wizard with a vertical progress rail. Pick an option on each step and review the result.",
+    "vi": "Chuyển bước trên thanh tiến độ dọc. Chọn một tùy chọn ở mỗi bước rồi xem lại thiết lập.",
+    "size": "520 × 340",
+    "devices": [
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "sidebar",
+      "steps"
+    ],
+    "palette": {
+      "green": "#123427",
+      "cream": "#faf8eb"
+    }
+  },
+  {
+    "id": "ContrastBench",
+    "name": "Contrast Bench",
+    "part": "access",
+    "kind": "controls",
+    "themes": [
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Pick text and background colors. Read their sRGB contrast, swap them or select the higher contrast of black and white.",
+    "vi": "Chọn màu chữ và màu nền. Xem tỉ lệ tương phản sRGB, đổi chỗ hai màu hoặc tự chọn chữ đen hay trắng để tăng tương phản.",
+    "size": "430 × 290",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "color"
+    ],
+    "palette": {
+      "purple": "#e5bdff",
+      "black": "#121116"
+    }
+  },
+  {
+    "id": "IslandScore",
+    "name": "Island Score",
+    "part": "access",
+    "kind": "widget",
+    "themes": [
+      "glass",
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Expand the score widget. Scrub through 90 minutes to replay sample goals or jump to the final whistle.",
+    "vi": "Mở rộng thanh tỉ số. Tua trận đấu mẫu 90 phút để xem từng bàn thắng hoặc nhảy đến cuối trận.",
+    "size": "400 × 260",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "edition": 6,
+    "features": [
+      "status"
+    ],
+    "palette": {
+      "green": "#15583c"
+    }
+  },
+  {
+    "id": "AtlasFooter",
+    "name": "Atlas Footer",
+    "part": "footer",
+    "kind": "site-footer",
+    "themes": [
+      "editorial"
+    ],
+    "background": "immersive",
+    "behavior": "Select studio markers on a dotted globe footer to change the city and email link.",
+    "vi": "Chọn điểm trên bản đồ chấm ở chân trang để đổi thành phố và liên kết email.",
+    "size": "600 × 330",
+    "devices": [
+      "Web",
+      "Desktop"
+    ],
+    "edition": 6,
+    "features": [
+      "contact"
+    ],
+    "palette": {
+      "cream": "#f1efdf",
+      "green": "#71947e"
+    }
+  },
+  {
+    "id": "LagoonTabs",
+    "name": "Lagoon Tabs",
+    "part": "menu",
+    "kind": "tabs",
+    "themes": [
+      "glass",
+      "editorial",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Move a liquid highlight between three photo tabs, open the search lens and type a destination. Select a matching tab or press Escape.",
+    "vi": "Chạm để chuyển giữa ba album. Mở kính tìm kiếm, nhập tên album rồi chọn kết quả hoặc nhấn Escape.",
+    "size": "334 × 68",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "features": [
+      "tabs"
+    ],
+    "palette": {
+      "teal": "#98c5ca",
+      "cream": "#e8c7b5"
+    }
+  },
+  {
+    "id": "LumenClock",
+    "name": "Lumen Clock",
+    "part": "access",
+    "kind": "widget",
+    "themes": [
+      "glass",
+      "light",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Distort a landscape through oversized glass numerals. Tap the clock to cycle through three time zones with a live date.",
+    "vi": "Khúc xạ phong cảnh qua chữ số thủy tinh. Chạm đồng hồ để đổi giữa ba múi giờ và xem ngày hiện tại.",
+    "size": "380 × 240",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "clock",
+      "time-zone"
+    ],
+    "palette": {
+      "blue": "#6789a5",
+      "gray": "#959ca5"
+    }
+  },
+  {
+    "id": "HaloMixer",
+    "name": "Halo Mixer",
+    "part": "access",
+    "kind": "controls",
+    "themes": [
+      "glass",
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Toggle four simulated quick controls and drag two vertical sliders for brightness and sound. Keep changes local to the preview.",
+    "vi": "Bật tắt bốn nút điều khiển mô phỏng, kéo hai thanh dọc để chỉnh độ sáng và âm lượng riêng trong mẫu.",
+    "size": "302 × 156",
+    "devices": [
+      "Mobile",
+      "Desktop",
+      "Web"
+    ],
+    "features": [
+      "sliders",
+      "adjust"
+    ],
+    "palette": {
+      "pink": "#fe9789",
+      "purple": "#a549d2"
+    }
+  },
+  {
+    "id": "MercuryType",
+    "name": "Mercury Type",
+    "part": "content",
+    "kind": "interactive",
+    "themes": [
+      "glass",
+      "editorial"
+    ],
+    "webgl": true,
+    "background": "immersive",
+    "behavior": "Steer merging drops of liquid glass over a printed grid. Tap to invert the ink and change the surface tension.",
+    "vi": "Di chuyển các giọt thủy tinh trên lưới chữ. Chạm để đảo màu mực và thay đổi sức căng bề mặt.",
+    "size": "480 × 320",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "lettering",
+      "poster"
+    ],
+    "palette": {
+      "blue": "#1539e4",
+      "green": "#79883b"
+    }
+  },
+  {
+    "id": "SatinPalette",
+    "name": "Satin Palette",
+    "part": "access",
+    "kind": "controls",
+    "themes": [
+      "glass",
+      "playful"
+    ],
+    "background": "immersive",
+    "behavior": "Draw on the dotted canvas using three inks. Undo one stroke or clear the sketch from the floating toolbar.",
+    "vi": "Vẽ trên giấy chấm bằng ba màu mực. Dùng thanh công cụ nổi để hoàn tác hoặc xóa nét vẽ.",
+    "size": "275 × 58",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "drawing"
+    ],
+    "palette": {
+      "white": "#fdf6f4",
+      "red": "#fd423c"
+    }
+  },
+  {
+    "id": "LucentHeader",
+    "name": "Lucent Header",
+    "part": "header",
+    "kind": "site-header",
+    "themes": [
+      "glass",
+      "editorial",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Open a floating header menu over a travel journal and switch destinations. Collapse the title while scrolling.",
+    "vi": "Mở menu đầu trang trên nhật ký du lịch và đổi điểm đến. Thu gọn tiêu đề khi cuộn.",
+    "size": "350 × 54",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "title",
+      "menu",
+      "collapse"
+    ],
+    "palette": {
+      "cream": "#ecd7c4",
+      "green": "#67726a"
+    }
+  },
+  {
+    "id": "AeroIsland",
+    "name": "Aero Island",
+    "part": "access",
+    "kind": "widget",
+    "themes": [
+      "glass",
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Expand a flight capsule to see a route, gate and seat. Flip between departure and arrival details.",
+    "vi": "Mở viên kính chuyến bay để xem hành trình, cửa lên máy bay và số ghế. Đổi thông tin đi và đến.",
+    "size": "290 × 138",
+    "devices": [
+      "Mobile",
+      "Desktop",
+      "Web"
+    ],
+    "features": [
+      "status"
+    ],
+    "palette": {
+      "blue": "#3784e3",
+      "white": "#f8fcfd"
+    }
+  },
+  {
+    "id": "EchoThread",
+    "name": "Echo Thread",
+    "part": "footer",
+    "kind": "chat-footer",
+    "themes": [
+      "glass",
+      "playful"
+    ],
+    "background": "immersive",
+    "behavior": "Use the chat footer to insert reactions and submit a local message. Keep recent messages in view.",
+    "vi": "Chèn biểu cảm và gửi tin nhắn cục bộ từ thanh cuối màn hình. Giữ tin nhắn mới trong tầm nhìn.",
+    "size": "340 × 54",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "features": [
+      "chat"
+    ],
+    "palette": {
+      "pink": "#fccab6",
+      "purple": "#caa9ec"
+    }
+  },
+  {
+    "id": "IrisRail",
+    "name": "Iris Rail",
+    "part": "menu",
+    "kind": "sidebar",
+    "themes": [
+      "glass",
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Adjust photo exposure, color and contrast from a floating tool rail. Compare with the original and reset.",
+    "vi": "Chỉnh sáng, màu sắc và tương phản bằng thanh công cụ bên. So sánh với bản gốc và đặt lại.",
+    "size": "50 × 154",
+    "devices": [
+      "Desktop",
+      "Web"
+    ],
+    "features": [
+      "sidebar",
+      "tools"
+    ],
+    "palette": {
+      "gray": "#96969a",
+      "green": "#e4ffb9"
+    }
+  },
+  {
+    "id": "MeltMenu",
+    "name": "Melt Menu",
+    "part": "menu",
+    "kind": "action-menu",
+    "themes": [
+      "glass",
+      "playful"
+    ],
+    "background": "immersive",
+    "behavior": "Open a fluid cluster of shortcuts and pick a creation tool. Spring the droplets into a single action again.",
+    "vi": "Chạm để tách giọt kính thành các lối tắt. Chọn công cụ để các giọt nhập lại.",
+    "size": "230 × 66",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "actions"
+    ],
+    "palette": {
+      "blue": "#1d77e9",
+      "purple": "#a766f4"
+    }
+  },
+  {
+    "id": "RipplePass",
+    "name": "Ripple Pass",
+    "part": "content",
+    "kind": "card",
+    "themes": [
+      "glass",
+      "editorial"
+    ],
+    "background": "immersive",
+    "behavior": "Tilt a ribbed holographic entry pass with the pointer. Flip to reveal ticket details.",
+    "vi": "Nghiêng vé kính vân nổi theo con trỏ. Chạm để lật mặt sau và xem thông tin vé.",
+    "size": "294 × 166",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "pass"
+    ],
+    "palette": {
+      "purple": "#9788f7",
+      "pink": "#daa8cd"
+    }
+  },
+  {
+    "id": "ShutterDial",
+    "name": "Shutter Dial",
+    "part": "access",
+    "kind": "controls",
+    "themes": [
+      "light",
+      "minimal",
+      "retro"
+    ],
+    "background": "immersive",
+    "behavior": "Drag a knurled dial to change the focal length. Use arrow keys or cycle the focal length button.",
+    "vi": "Kéo núm xoay để đổi tiêu cự, dùng phím mũi tên hoặc nhấn nút chọn tiêu cự.",
+    "size": "300 × 158",
+    "devices": [
+      "Desktop",
+      "Web",
+      "Mobile"
+    ],
+    "features": [
+      "sliders"
+    ],
+    "palette": {
+      "black": "#151618",
+      "orange": "#fe631b"
+    }
+  },
+  {
+    "id": "PaperIndex",
+    "name": "Paper Index",
+    "part": "footer",
+    "kind": "site-footer",
+    "themes": [
+      "editorial"
+    ],
+    "background": "immersive",
+    "behavior": "Unfold a typographic footer to show editorial sections. Choose a section to update the index.",
+    "vi": "Mở chân trang giấy gấp, chọn một chuyên mục để cập nhật mục lục.",
+    "size": "358 × 172",
+    "devices": [
+      "Web",
+      "Mobile"
+    ],
+    "features": [
+      "links"
+    ],
+    "palette": {
+      "red": "#ff5439",
+      "cream": "#cac6bb"
+    }
+  },
+  {
+    "id": "PixelStamp",
+    "name": "Pixel Stamp",
+    "part": "access",
+    "kind": "controls",
+    "themes": [
+      "light",
+      "retro"
+    ],
+    "background": "immersive",
+    "behavior": "Paint or erase a pixel stamp on an LED matrix. Cycle presets or clear the matrix, with keyboard editing.",
+    "vi": "Vẽ hoặc xóa từng điểm trên ma trận LED. Chuyển mẫu, xóa bảng hoặc chỉnh bằng bàn phím.",
+    "size": "262 × 170",
+    "devices": [
+      "Web",
+      "Desktop",
+      "Mobile"
+    ],
+    "features": [
+      "drawing"
+    ],
+    "palette": {
+      "green": "#8bc349",
+      "black": "#272924"
+    }
+  },
+  {
+    "id": "VectorSpring",
+    "name": "Vector Spring",
+    "part": "content",
+    "kind": "card",
+    "themes": [
+      "playful"
+    ],
+    "background": "immersive",
+    "behavior": "Grab a suspended badge and release it to swing under gravity with damped motion. Tap or use the keyboard for an impulse.",
+    "vi": "Kéo và thả thẻ đeo để thẻ đung đưa rồi chậm dần theo trọng lực. Chạm hoặc dùng bàn phím để tạo đà.",
+    "size": "390 × 265",
+    "devices": [
+      "Web",
+      "Desktop",
+      "Mobile"
+    ],
+    "features": [
+      "pass"
+    ],
+    "palette": {
+      "blue": "#393de9",
+      "orange": "#ff5a34"
+    }
+  },
+  {
+    "id": "LiquidDock",
+    "name": "Liquid Dock",
+    "part": "menu",
+    "kind": "dock",
+    "themes": [
+      "glass",
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Drag the liquid glass lens between four destinations, or use the arrow keys. Magnify the selected icon and settle the lens with a spring.",
+    "vi": "Kéo thấu kính qua bốn mục hoặc dùng phím mũi tên. Phóng to biểu tượng được chọn và để kính nảy nhẹ khi thả.",
+    "size": "320 × 72 · Liquid glass",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "bottom"
+    ],
+    "palette": {
+      "blue": "#56a6f9",
+      "teal": "#26d5f9"
+    }
+  },
+  {
+    "id": "CrystalBloom",
+    "name": "Crystal Bloom",
+    "part": "content",
+    "kind": "interactive",
+    "themes": [
+      "glass",
+      "light",
+      "editorial",
+      "nature"
+    ],
+    "webgl": true,
+    "background": "immersive",
+    "behavior": "Steer a fluted glass flower over a graphic poster. Refract the type through its curved surface and tap to change the cut and palette.",
+    "vi": "Di chuyển hoa thủy tinh trên áp phích để bẻ cong chữ bên dưới. Chạm để đổi số cánh và bảng màu.",
+    "size": "480 × 320 · WebGL",
+    "devices": [
+      "Web",
+      "Desktop",
+      "Mobile"
+    ],
+    "features": [
+      "poster"
+    ],
+    "palette": {
+      "orange": "#f75b2a",
+      "cream": "#fdf7eb"
+    }
+  },
+  {
+    "id": "MistPlayer",
+    "name": "Mist Player",
+    "part": "content",
+    "kind": "media",
+    "themes": [
+      "glass",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Play a synthesized ambient loop from a frosted music panel. Switch tracks, pause and save a favorite. Begin audio only on explicit play.",
+    "vi": "Phát giai điệu tổng hợp trên bảng nhạc kính mờ. Đổi bài, tạm dừng hoặc đánh dấu yêu thích. Chỉ phát âm thanh khi nhấn phát.",
+    "size": "310 × 158 · Soft glass",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "audio"
+    ],
+    "palette": {
+      "pink": "#fec6d5",
+      "cream": "#fbd7c9"
+    }
+  },
+  {
+    "id": "VistaRail",
+    "name": "Vista Rail",
+    "part": "menu",
+    "kind": "sidebar",
+    "themes": [
+      "glass",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Expand the smoked glass sidebar, choose a landscape and crossfade between destinations while keeping the selection visible.",
+    "vi": "Mở rộng thanh bên kính khói, chọn phong cảnh và chuyển cảnh mượt trong khi giữ rõ mục đang chọn.",
+    "size": "56 × 188 · Smoked glass",
+    "devices": [
+      "Desktop",
+      "Web"
+    ],
+    "features": [
+      "sidebar"
+    ],
+    "palette": {
+      "green": "#4c635c",
+      "gray": "#9baab8"
+    }
+  },
+  {
+    "id": "DewSwitch",
+    "name": "Dew Switch",
+    "part": "access",
+    "kind": "switch",
+    "themes": [
+      "glass",
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Toggle a tactile glass switch by dragging or tapping. Magnify the ticks behind a clear knob, change the power state and let the knob settle.",
+    "vi": "Kéo hoặc chạm để bật tắt công tắc kính. Núm trong suốt phóng đại các vạch bên dưới và nảy nhẹ khi thả.",
+    "size": "192 × 88 · Optical glass",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "switches"
+    ],
+    "palette": {
+      "white": "#f8f8f9",
+      "orange": "#f97638"
+    }
+  },
+  {
+    "id": "TideGauge",
+    "name": "Tide Gauge",
+    "part": "access",
+    "kind": "controls",
+    "themes": [
+      "glass",
+      "light"
+    ],
+    "background": "immersive",
+    "behavior": "Adjust a spherical glass reservoir by dragging vertically, tapping a level, using arrow keys or pressing plus and minus. Animate two liquid surfaces and rising bubbles.",
+    "vi": "Kéo dọc, chạm, dùng phím mũi tên hoặc nút cộng trừ để điều chỉnh mực nước trong bình kính. Hai lớp sóng và bọt khí chuyển động theo mực nước.",
+    "size": "220 × 220 · Liquid level",
+    "devices": [
+      "Mobile",
+      "Web",
+      "Desktop"
+    ],
+    "features": [
+      "sliders"
+    ],
+    "palette": {
+      "teal": "#0bd7dc",
+      "blue": "#0888e4"
+    }
+  },
+  {
+    "id": "SolarLens",
+    "name": "Solar Lens",
+    "part": "background",
+    "kind": "scene",
+    "themes": [
+      "cosmos",
+      "light"
+    ],
+    "webgl": true,
+    "background": "immersive",
+    "behavior": "Render a luminous accretion disk with animated filaments, a bent far rim and a star field. Move the pointer to tilt it and tap to crossfade between amber and ice.",
+    "vi": "Nghiêng đĩa sáng bằng con trỏ. Chạm để chuyển giữa hai tông hổ phách và xanh băng. Giữ các sợi sáng xoáy và vành sáng phía sau.",
+    "size": "480 × 320 · WebGL",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "black-hole",
+      "space"
+    ],
+    "palette": {
+      "orange": "#f0bd72",
+      "brown": "#4e2112"
+    }
+  },
+  {
+    "id": "SignalFlag",
+    "name": "Signal Flag",
+    "part": "content",
+    "kind": "interactive",
+    "themes": [
+      "light",
+      "editorial"
+    ],
+    "webgl": true,
+    "background": "immersive",
+    "behavior": "Map a typographic print onto a subdivided 3D cloth. Move the pointer to steer the wind. Tap to change the fabric from cobalt to vermilion.",
+    "vi": "Di chuyển con trỏ để đổi hướng gió. Chạm đổi màu cờ từ xanh cobalt sang đỏ cam. Chữ, bóng đổ và ánh sáng đi theo từng nếp vải.",
+    "size": "480 × 320 · 128 × 64 mesh",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "lettering",
+      "poster"
+    ],
+    "palette": {
+      "blue": "#2c55ff",
+      "white": "#e7e9e9"
+    }
+  },
+  {
+    "id": "LiquidChrome",
+    "name": "Liquid Chrome",
+    "part": "background",
+    "kind": "texture",
+    "themes": [
+      "light"
+    ],
+    "webgl": true,
+    "background": "immersive",
+    "behavior": "Reflect studio lights on a revolving chrome surface. Move the pointer to rotate the mesh. Tap to morph the six-lobed form into three lobes.",
+    "vi": "Xoay khối kim loại theo con trỏ. Chạm để chuyển từ sáu cánh sang ba cánh. Dải phản chiếu bám theo mặt cong khi hình biến đổi.",
+    "size": "480 × 320 · 176 × 52 mesh",
+    "devices": [
+      "Web",
+      "Mobile",
+      "Desktop"
+    ],
+    "features": [
+      "metal"
+    ],
+    "palette": {
+      "green": "#b7f44b",
+      "gray": "#b8b6b8"
+    }
+  },
+  {
+    "id": "SilkField",
+    "name": "Silk Field",
+    "part": "background",
+    "kind": "texture",
+    "themes": [
+      "light"
+    ],
+    "webgl": true,
+    "background": "immersive",
+    "behavior": "Pointer bends silk folds. Tap to change violet and aqua palettes. Fall back to a gradient without WebGL.",
+    "vi": "Di chuyển để uốn lụa. Chạm đổi tím và xanh ngọc. Dùng nền chuyển màu khi thiếu WebGL.",
+    "size": "350 × 230 · WebGL 1",
+    "devices": [
+      "Web"
+    ],
+    "features": [
+      "fabric"
+    ],
+    "palette": {
+      "purple": "#a58afd",
+      "pink": "#d84bb7"
+    }
+  },
+  {
+    "id": "AtlasWorkspace",
+    "name": "Atlas Workspace",
+    "part": "content",
+    "kind": "app-shell",
+    "themes": [
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Toggle the sidebar, create tasks and mark each complete. Preserve each list when switching views.",
+    "vi": "Thu gọn thanh bên, thêm việc và đánh dấu hoàn tất. Giữ từng danh sách khi chuyển mục.",
+    "size": "720 × 420 · 43–164px",
+    "devices": [
+      "Desktop"
+    ],
+    "features": [
+      "workspace"
+    ],
+    "palette": {
+      "white": "#fefefe",
+      "purple": "#bbb7ed"
+    }
+  },
+  {
+    "id": "ReelDeck",
+    "name": "Reel Deck",
+    "part": "content",
+    "kind": "gallery",
+    "themes": [
+      "editorial"
+    ],
+    "background": "immersive",
+    "behavior": "Drag the 3D deck. Fast swipes skip two images. Support arrow keys and wrapping.",
+    "vi": "Kéo chồng ảnh 3D. Vuốt nhanh để bỏ qua một ảnh. Hỗ trợ phím mũi tên và cuộn vòng.",
+    "size": "350 × 240 · 5 prints",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "features": [
+      "carousel"
+    ],
+    "palette": {
+      "cream": "#f7d5b9",
+      "green": "#796b67"
+    }
+  },
+  {
+    "id": "DriftTabs",
+    "name": "Drift Tabs",
+    "part": "menu",
+    "kind": "dock",
+    "themes": [
+      "minimal",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Move the selection pill between four destinations, crossfade travel imagery and respect the bottom safe area.",
+    "vi": "Di chuyển nền chọn giữa bốn mục, đổi ảnh nền và chừa vùng an toàn dưới màn hình.",
+    "size": "360 × 640 · 44px",
+    "devices": [
+      "Mobile"
+    ],
+    "features": [
+      "tabs",
+      "bottom"
+    ],
+    "palette": {
+      "teal": "#67878b",
+      "cream": "#d5cbc6"
+    }
+  },
+  {
+    "id": "GravityWell",
+    "name": "Gravity Well",
+    "part": "content",
+    "kind": "interactive",
+    "themes": [
+      "playful"
+    ],
+    "background": "immersive",
+    "behavior": "Drag and release nine marbles. Reverse gravity with a button. Resolve circle collisions in small time steps.",
+    "vi": "Kéo thả chín viên bi. Nhấn nút để đảo trọng lực. Tính va chạm theo bước thời gian nhỏ.",
+    "size": "350 × 225 · 120 Hz",
+    "devices": [
+      "Mobile",
+      "Desktop",
+      "Web"
+    ],
+    "features": [
+      "particles"
+    ],
+    "palette": {
+      "cream": "#f3e6d8",
+      "orange": "#fe641c"
+    }
+  },
+  {
+    "id": "GlacierHeader",
+    "name": "Glacier Header",
+    "part": "header",
+    "kind": "site-header",
+    "themes": [
+      "glass",
+      "minimal",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Shrink a sticky glass navigation bar after 30px of scrolling. Cycle through three sections.",
+    "vi": "Thu gọn thanh kính khi cuộn qua 30px. Chuyển lần lượt qua ba phần.",
+    "size": "720 × 420 · 52→42px",
+    "devices": [
+      "Web"
+    ],
+    "features": [
+      "title",
+      "collapse",
+      "back-to-top"
+    ],
+    "palette": {
+      "cream": "#e8d4c1",
+      "green": "#99968b"
+    }
+  },
+  {
+    "id": "CommandDeck",
+    "name": "Command Deck",
+    "part": "menu",
+    "kind": "action-menu",
+    "themes": [
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Open quick commands with Ctrl or Cmd + K while focused. Filter, use arrows, Enter and Escape. Restore focus to the trigger.",
+    "vi": "Khi có tiêu điểm, dùng Ctrl hoặc Cmd + K để lọc lệnh. Dùng phím mũi tên, Enter và Escape. Trả tiêu điểm về nút mở.",
+    "size": "720 × 420 · Ctrl/⌘ K",
+    "devices": [
+      "Desktop"
+    ],
+    "features": [
+      "command"
+    ],
+    "palette": {
+      "black": "#12121a",
+      "purple": "#312c56"
+    }
+  },
+  {
+    "id": "WindowFrame",
+    "name": "Window Frame",
+    "part": "content",
+    "kind": "app-shell",
+    "themes": [
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Toggle macOS and Windows controls. Simulate minimize, maximize, close and restore. Connect the callback to the host window for native behavior.",
+    "vi": "Đổi kiểu macOS và Windows. Mô phỏng thu nhỏ, phóng to, đóng và khôi phục. Nối callback với cửa sổ thật khi tích hợp.",
+    "size": "720 × 420 · 32px",
+    "devices": [
+      "Desktop"
+    ],
+    "features": [
+      "window"
+    ],
+    "palette": {
+      "black": "#241a28",
+      "red": "#ff635d"
+    }
+  },
+  {
+    "id": "StudioMenu",
+    "name": "Studio Menu",
+    "part": "menu",
+    "kind": "action-menu",
+    "themes": [
+      "minimal"
+    ],
+    "background": "immersive",
+    "behavior": "Expand a three-column resource menu above 500px. Stack on narrow screens. Dismiss with Escape or focus out.",
+    "vi": "Mở menu tài nguyên ba cột từ 500px. Xếp dọc trên màn hình hẹp. Đóng bằng Escape hoặc khi mất tiêu điểm.",
+    "size": "720 × 420 · 500px",
+    "devices": [
+      "Web"
+    ],
+    "features": [
+      "mega"
+    ],
+    "palette": {
+      "pink": "#f4bbb6",
+      "purple": "#debdf8"
+    }
+  },
+  {
+    "id": "FolioFooter",
+    "name": "Folio Footer",
+    "part": "footer",
+    "kind": "site-footer",
+    "themes": [
+      "editorial"
+    ],
+    "background": "immersive",
+    "behavior": "Reveal two extra editorial footer links with the Index toggle. Wire links to actual routes.",
+    "vi": "Dùng nút Index để mở thêm hai liên kết cuối trang. Nối liên kết vào các trang thật.",
+    "size": "720 × 420 · 4 links",
+    "devices": [
+      "Web"
+    ],
+    "features": [
+      "links"
+    ],
+    "palette": {
+      "yellow": "#f6fa88",
+      "black": "#252517"
+    }
+  },
+  {
+    "id": "TideSheet",
+    "name": "Tide Sheet",
+    "part": "access",
+    "kind": "overlay",
+    "themes": [
+      "minimal",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Swipe the handle vertically past 22px or tap to open the trip sheet. Save a trip or dismiss with Escape.",
+    "vi": "Kéo tay nắm dọc quá 22px hoặc chạm để mở bảng chuyến đi. Lưu chuyến đi hoặc nhấn Escape để đóng.",
+    "size": "360 × 640 · 66→162px",
+    "devices": [
+      "Mobile"
+    ],
+    "features": [
+      "sheet"
+    ],
+    "palette": {
+      "white": "#f8f7f1",
+      "gray": "#989597"
+    }
+  },
+  {
+    "id": "SummitBar",
+    "name": "Summit Bar",
+    "part": "header",
+    "kind": "app-bar",
+    "themes": [
+      "minimal",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Collapse a trail title after 45px of scroll. Support saving and returning to the top.",
+    "vi": "Thu tiêu đề sau khi cuộn 45px. Cho phép lưu và quay về đầu trang.",
+    "size": "360 × 640 · 100→50px",
+    "devices": [
+      "Mobile"
+    ],
+    "features": [
+      "title",
+      "collapse",
+      "back-to-top"
+    ],
+    "palette": {
+      "white": "#f4f3ee",
+      "blue": "#6699b9"
+    }
+  },
+  {
+    "id": "FluxOrb",
+    "name": "Flux Orb",
+    "part": "access",
+    "kind": "switch",
+    "themes": [
+      "light"
+    ],
+    "background": "immersive",
+    "behavior": "Build a glowing particle orb as an activity switch. Deform the luminous ribbon around the pointer and intensify the waveform when toggled. Connect the pressed state to the app action. Give the parent a definite height.",
+    "vi": "Bật tắt nhịp sáng. Dải hạt uốn theo con trỏ và tăng biên độ khi bật.",
+    "size": "350 × 240",
+    "devices": [
+      "Mobile",
+      "Desktop",
+      "Web"
+    ],
+    "features": [
+      "switches"
+    ],
+    "palette": {
+      "purple": "#8875f7",
+      "blue": "#54d8e9"
+    }
+  },
+  {
+    "id": "PrismPass",
+    "name": "Prism Pass",
+    "part": "content",
+    "kind": "card",
+    "themes": [
+      "light"
+    ],
+    "background": "immersive",
+    "behavior": "Build a holographic membership card that tilts with pointer movement. Project a metallic knot on the front, shift the specular highlight and flip to reveal the member details on tap. Supply a parent with a definite height.",
+    "vi": "Nghiêng thẻ theo con trỏ, dịch vùng phản quang. Chạm để lật mặt sau.",
+    "size": "350 × 240 · 1.64:1",
+    "devices": [
+      "Mobile",
+      "Desktop",
+      "Web"
+    ],
+    "features": [
+      "pass"
+    ],
+    "palette": {
+      "pink": "#c99bc7",
+      "teal": "#adfafa"
+    }
+  },
+  {
+    "id": "SliceGallery",
+    "name": "Slice Gallery",
+    "part": "content",
+    "kind": "gallery",
+    "themes": [
+      "editorial",
+      "nature"
+    ],
+    "background": "immersive",
+    "behavior": "Transition between landscape photos in seven staggered alternating vertical strips. Support horizontal swipe, arrows and keyboard navigation. Replace images with local assets and set an explicit parent height.",
+    "vi": "Vuốt ngang hoặc dùng phím mũi tên để đổi ảnh theo bảy dải trượt xen kẽ.",
+    "size": "350 × 240 · 7",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "features": [
+      "carousel"
+    ],
+    "palette": {
+      "blue": "#5888a6",
+      "green": "#545838"
+    }
+  },
+  {
+    "id": "SpringMenu",
+    "name": "Spring Menu",
+    "part": "menu",
+    "kind": "action-menu",
+    "themes": [
+      "playful"
+    ],
+    "background": "immersive",
+    "behavior": "Fan out five quick actions in a semicircle with staggered spring motion, then fold them back on selection. Connect the selection callback to real creation tools. Give the parent a definite height.",
+    "vi": "Bung năm nút theo hình quạt khi chạm. Thu lại sau khi chọn và gọi tác vụ tương ứng.",
+    "size": "350 × 240 · 5",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "features": [
+      "actions"
+    ],
+    "palette": {
+      "cream": "#f9e7db",
+      "purple": "#9867fe"
+    }
+  },
+  {
+    "id": "WarpDrive",
+    "name": "Warp Drive",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "cosmos",
+      "light"
+    ],
+    "background": "immersive",
+    "behavior": "Use a pointer-responsive radial star field for a launch button. Accelerate the particle streaks on activation and run the action once per launch. Give the parent a definite height.",
+    "vi": "Nhấn để tăng tốc các vệt sáng và gọi hành động một lần. Khóa nút trong lúc chạy.",
+    "size": "350 × 240",
+    "devices": [
+      "Desktop",
+      "Web"
+    ],
+    "features": [
+      "buttons",
+      "launch"
+    ],
+    "palette": {
+      "green": "#bdfd55",
+      "black": "#0d1308"
+    }
+  },
+  {
+    "id": "FlipClock",
+    "name": "Flip Clock",
+    "part": "access",
+    "kind": "widget",
+    "themes": [
+      "retro"
+    ],
+    "background": "immersive",
+    "behavior": "Display the user's current local time with physically hinged split-flap digits. Flip only changed digits, align to the second, and let the user switch 12/24 hour formats. Give the parent a definite height.",
+    "vi": "Lật các chữ số thay đổi theo giờ địa phương. Nhấn đổi định dạng 12 và 24 giờ.",
+    "size": "350 × 240",
+    "devices": [
+      "Desktop",
+      "Web"
+    ],
+    "features": [
+      "clock"
+    ],
+    "palette": {
+      "brown": "#443b36",
+      "orange": "#fe8d43"
+    }
+  },
+  {
+    "id": "OrbitDock",
+    "name": "Orbit Dock",
+    "part": "menu",
+    "kind": "dock",
+    "themes": [
+      "minimal"
+    ],
+    "background": "dot",
+    "behavior": "Slide the lime pill and expand only the active label. Connect each destination to the existing router.",
+    "vi": "Thanh điều hướng năm mục. Mở rộng nhãn đang chọn, nối mỗi mục vào bộ định tuyến.",
+    "size": "290 × 57 · 7px",
+    "devices": [
+      "Mobile"
+    ],
+    "features": [
+      "bottom"
+    ],
+    "palette": {
+      "black": "#1a1a1c",
+      "green": "#c3fa68"
+    }
+  },
+  {
+    "id": "PhotoStack",
+    "name": "Photo Stack",
+    "part": "content",
+    "kind": "gallery",
+    "themes": [
+      "editorial"
+    ],
+    "background": "paper",
+    "behavior": "Fan out three tilted white photo prints on hover. Cycle on tap, swipe or arrow keys and use the project's own images.",
+    "vi": "Ba ảnh xếp lệch, bung khi rê chuột. Chuyển ảnh bằng vuốt, chạm hoặc phím mũi tên.",
+    "size": "188 × 154 · 6px",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "features": [
+      "carousel"
+    ],
+    "palette": {
+      "cream": "#ebe4d9",
+      "white": "#fdfdfd"
+    }
+  },
+  {
+    "id": "CopyLink",
+    "name": "Copy Link",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "minimal"
+    ],
+    "background": "blue",
+    "behavior": "Build a raised white key with a press shadow, copy the current URL and confirm success with a green check. Support clipboard denial.",
+    "vi": "Sao chép liên kết hiện tại. Báo thành công bằng dấu tích, hỗ trợ sao chép thủ công.",
+    "size": "154 × 54 · 16px",
+    "devices": [
+      "Mobile",
+      "Desktop",
+      "Web"
+    ],
+    "features": [
+      "buttons",
+      "copy"
+    ],
+    "palette": {
+      "blue": "#5678f9",
+      "white": "#fefeff"
+    }
+  },
+  {
+    "id": "StudioRail",
+    "name": "Studio Sidebar",
+    "part": "menu",
+    "kind": "sidebar",
+    "themes": [
+      "minimal"
+    ],
+    "background": "mist",
+    "behavior": "Collapse a white dashboard sidebar into icons. Keep the purple active row and route choices to the existing pages.",
+    "vi": "Thu gọn menu thành cột biểu tượng. Giữ dấu chọn màu tím khi đổi trang.",
+    "size": "190→62px · 10px",
+    "devices": [
+      "Desktop",
+      "Web"
+    ],
+    "features": [
+      "sidebar"
+    ],
+    "palette": {
+      "white": "#ffffff",
+      "purple": "#8979e9"
+    }
+  },
+  {
+    "id": "FrostForecast",
+    "name": "Glass Weather",
+    "part": "content",
+    "kind": "card",
+    "themes": [
+      "glass",
+      "nature"
+    ],
+    "background": "sunset",
+    "behavior": "Show location and conditions on a frosted card. Toggle Celsius and Fahrenheit on tap and use the existing weather data.",
+    "vi": "Thẻ thời tiết kính mờ. Chạm đổi độ C và F. Dùng dữ liệu thời tiết của ứng dụng.",
+    "size": "215px · 22px",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "features": [
+      "weather"
+    ],
+    "palette": {
+      "orange": "#c58c6a",
+      "purple": "#665c77"
+    }
+  },
+  {
+    "id": "NovaHeader",
+    "name": "Nova Header",
+    "part": "header",
+    "kind": "site-header",
+    "themes": [
+      "minimal"
+    ],
+    "background": "violet",
+    "behavior": "Open a dark rounded header into a vertical list of internal links and close it on selection.",
+    "vi": "Mở danh sách liên kết dọc, tự đóng sau khi chọn. Hiển thị ngang từ 650px.",
+    "size": "306→500px",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "features": [
+      "menu"
+    ],
+    "palette": {
+      "purple": "#9a85c6",
+      "black": "#191527"
+    }
+  },
+  {
+    "id": "SegmentTabs",
+    "name": "Sliding Tabs",
+    "part": "access",
+    "kind": "switch",
+    "themes": [
+      "minimal"
+    ],
+    "rust": "sliding_tabs.rs",
+    "background": "sand",
+    "behavior": "Select a time range with a click or the arrow keys. The white indicator follows the selection.",
+    "vi": "Chọn khoảng thời gian bằng chuột hoặc phím mũi tên. Nền trắng trượt theo lựa chọn.",
+    "size": "262 × 46 · 5px",
+    "devices": [
+      "Mobile",
+      "Desktop",
+      "Web"
+    ],
+    "features": [
+      "picker"
+    ],
+    "palette": {
+      "cream": "#f6ecda",
+      "white": "#ffffff"
+    }
+  },
+  {
+    "id": "PulseLike",
+    "name": "Pulse Like",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "playful"
+    ],
+    "background": "rose",
+    "behavior": "Toggle a heart with a short scale animation. Update the count and connect to the existing favorites state.",
+    "vi": "Nhấn để đổi trạng thái yêu thích. Phóng nhẹ hình tim, cập nhật bộ đếm và đồng bộ dữ liệu.",
+    "size": "16px × 26px padding",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "features": [
+      "buttons",
+      "like"
+    ],
+    "palette": {
+      "pink": "#ffaab8",
+      "white": "#ffffff"
+    }
+  },
+  {
+    "id": "IndexFooter",
+    "name": "Index Footer",
+    "part": "footer",
+    "kind": "site-footer",
+    "themes": [
+      "editorial"
+    ],
+    "background": "mesh",
+    "behavior": "Expand one footer group at a time, with plus and minus indicators and links from the site's sitemap.",
+    "vi": "Mở một nhóm liên kết mỗi lần. Thay đổi dấu cộng trừ và dùng liên kết thực tế.",
+    "size": "295px · 22px",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "features": [
+      "links"
+    ],
+    "palette": {
+      "black": "#151518",
+      "gray": "#a4a4a6"
+    }
+  },
+  {
+    "id": "PassCard",
+    "name": "Boarding Pass",
+    "part": "content",
+    "kind": "card",
+    "themes": [
+      "editorial",
+      "nature"
+    ],
+    "background": "sky",
+    "behavior": "Reveal flight details on demand. Show a dashed divider, gate, boarding time and seat.",
+    "vi": "Chạm mở chi tiết chuyến bay, hiện cửa khởi hành, ghế, giờ và đường đứt nét.",
+    "size": "258px · 24px",
+    "devices": [
+      "Mobile"
+    ],
+    "features": [
+      "pass"
+    ],
+    "palette": {
+      "white": "#ffffff",
+      "blue": "#669ac5"
+    }
+  },
+  {
+    "id": "IconRail",
+    "name": "Icon Rail",
+    "part": "menu",
+    "kind": "sidebar",
+    "themes": [
+      "minimal"
+    ],
+    "background": "peach",
+    "behavior": "Show an orange active icon and reveal compact dark labels on hover and keyboard focus.",
+    "vi": "Hiện nhãn khi rê chuột hoặc dùng bàn phím. Đánh dấu mục hiện tại bằng màu cam.",
+    "size": "58px · 12px",
+    "devices": [
+      "Desktop"
+    ],
+    "features": [
+      "sidebar"
+    ],
+    "palette": {
+      "orange": "#ffaf90",
+      "black": "#191b23"
+    }
+  },
+  {
+    "id": "SearchHeader",
+    "name": "Archive Search",
+    "part": "header",
+    "kind": "site-header",
+    "themes": [
+      "minimal"
+    ],
+    "background": "paper",
+    "behavior": "Replace the header brand with a focused inline search field. Connect submission to the project's search and support closing.",
+    "vi": "Mở ô tìm kiếm ngay trong thanh đầu, tự đặt tiêu điểm và gửi truy vấn bằng Enter.",
+    "size": "300px · 16px",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "features": [
+      "search"
+    ],
+    "palette": {
+      "white": "#ffffff",
+      "cream": "#ece4da"
+    }
+  },
+  {
+    "id": "ContactFooter",
+    "name": "Studio Contact",
+    "part": "footer",
+    "kind": "site-footer",
+    "themes": [
+      "editorial"
+    ],
+    "cssOnly": true,
+    "background": "sand",
+    "behavior": "Use a bold orange contact footer with a prominent mailto action and the project's email address.",
+    "vi": "Khối liên hệ màu cam với liên kết mở thư điện tử của dự án.",
+    "size": "285px · 24px",
+    "devices": [
+      "Web"
+    ],
+    "features": [
+      "contact"
+    ],
+    "palette": {
+      "orange": "#ee552e",
+      "cream": "#f6ecda"
+    }
+  },
+  {
+    "id": "BubbleNav",
+    "name": "Bubble Nav",
+    "part": "menu",
+    "kind": "dock",
+    "themes": [
+      "playful"
+    ],
+    "background": "lavender",
+    "behavior": "Lift the active purple icon and reveal its label below the icon. Use the music app routes.",
+    "vi": "Nâng biểu tượng tím và hiện nhãn bên dưới khi chọn mục âm nhạc.",
+    "size": "260px · 8px",
+    "devices": [
+      "Mobile"
+    ],
+    "features": [
+      "bottom"
+    ],
+    "palette": {
+      "purple": "#b7abfc",
+      "white": "#fefeff"
+    }
+  },
+  {
+    "id": "LaunchButton",
+    "name": "Launch Button",
+    "part": "access",
+    "kind": "button",
+    "themes": [
+      "minimal"
+    ],
+    "cssOnly": true,
+    "background": "dot",
+    "behavior": "Rotate the arrow on hover or focus and navigate to the work section using a lime pill link.",
+    "vi": "Xoay mũi tên trên nút xanh khi rê chuột, chuyển đến phần dự án khi nhấn.",
+    "size": "40px icon",
+    "devices": [
+      "Desktop",
+      "Web"
+    ],
+    "features": [
+      "buttons",
+      "launch"
+    ],
+    "palette": {
+      "green": "#cdfe67",
+      "black": "#1b1b1d"
+    }
+  },
+  {
+    "id": "ShopHeader",
+    "name": "Flora Header",
+    "part": "header",
+    "kind": "site-header",
+    "themes": [
+      "editorial"
+    ],
+    "background": "sage",
+    "behavior": "Reveal a compact bag summary with the live item count and an empty state.",
+    "vi": "Mở tóm tắt giỏ hàng, hiện số món hoặc thông báo giỏ trống.",
+    "size": "300px · 16px",
+    "devices": [
+      "Mobile",
+      "Web"
+    ],
+    "features": [
+      "cart"
+    ],
+    "palette": {
+      "green": "#91ae9a",
+      "cream": "#fffaec"
+    }
+  },
+  {
+    "id": "LocaleFooter",
+    "name": "Locale Footer",
+    "part": "footer",
+    "kind": "site-footer",
+    "themes": [
+      "minimal"
+    ],
+    "background": "mist",
+    "behavior": "Switch footer link text between Vietnamese and English. Connect the selector to the app locale.",
+    "vi": "Chuyển ngôn ngữ liên kết giữa tiếng Việt và tiếng Anh, đồng bộ với ứng dụng.",
+    "size": "300px · 20px",
+    "devices": [
+      "Web"
+    ],
+    "features": [
+      "links",
+      "locale"
+    ],
+    "palette": {
+      "white": "#ffffff",
+      "gray": "#9b9ba7"
+    }
+  },
+  {
+    "id": "FolderTree",
+    "name": "Folder Tree",
+    "part": "menu",
+    "kind": "sidebar",
+    "themes": [
+      "minimal"
+    ],
+    "background": "sage",
+    "behavior": "Expand one project folder at a time and link the file rows to the corresponding documents.",
+    "vi": "Mở một thư mục mỗi lần. Nối các hàng tệp với tài liệu tương ứng.",
+    "size": "217px · 12px",
+    "devices": [
+      "Desktop"
+    ],
+    "features": [
+      "sidebar",
+      "tree"
+    ],
+    "palette": {
+      "green": "#7ba48e",
+      "black": "#222728"
+    }
+  }
+]

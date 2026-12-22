@@ -1,0 +1,24 @@
+name: Bug report
+description: Report a broken preview, export or interaction.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: For security issues, use SECURITY.md. Remove personal data and tokens.
+  - type: input
+    attributes:
+      label: Component or page URL
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Reproduction steps
+      description: Include what you expected and what happened instead.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Browser, OS and screen size
+  - type: textarea
+    attributes:
+      label: Screenshots or console output
