@@ -6,11 +6,9 @@ const registry: { part: string }[] = JSON.parse(readFileSync("src/registry.json"
 test("Footer links work after filtering and on saved items", async ({ page }) => {
   await page.goto("/?theme=christmas")
   const foot = page.locator(".siteFoot")
-  await expect(foot.locator(".footContact")).toHaveAttribute(
-    "href",
-    "https://theoceandev.com/feedback",
-  )
-  await expect(foot.getByText("The Ocean Dev")).toHaveAttribute("href", "https://theoceandev.com/")
+  // Bản 365 bỏ form góp ý, giữ link ghi công về repo và tác giả.
+  await expect(foot.locator(".footContact")).toHaveCount(0)
+  await expect(foot.locator('a[href="https://github.com/minh-kendo25/Fragma-UI"]')).toHaveCount(1)
   await foot.getByText("Header", { exact: true }).click()
   await expect(page).toHaveURL(/\?part=header$/)
   await expect(page.locator("article")).toHaveCount(
@@ -27,7 +25,7 @@ test("Footer links work after filtering and on saved items", async ({ page }) =>
     await page.setViewportSize({ width, height: 750 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
   }
-  await foot.getByText("Giấy phép MIT").click()
+  await foot.getByText("Giấy phép MIT", { exact: true }).click()
   await expect(page.locator(".mitText")).toContainText("Copyright (c) 2026 Fragma UI contributors")
   await foot.getByText("Bộ sưu tập Giáng sinh").click()
   await expect(page.locator("article")).toHaveCount(15)

@@ -64,7 +64,8 @@ test("technology choices combine with platform, search and category filters", as
   await page.getByText("Browse all").click()
   await expect(tech).toHaveValue("")
   await page.getByLabel("Platform", { exact: true }).selectOption("Mobile")
-  await tech.selectOption("rust")
+  // Bản 365 không có mã Rust.
+  await page.locator(".search input").fill("sliding tabs")
   await expect(cards).toHaveCount(1)
   const day = page.getByRole("radio", { name: "Day" })
   await day.focus()
@@ -72,9 +73,6 @@ test("technology choices combine with platform, search and category filters", as
   await expect(page.getByRole("radio", { name: "Week" })).toBeChecked()
   await page.keyboard.press("ArrowLeft")
   await expect(day).toBeChecked()
-  await page.locator(".source").click()
-  await page.locator("dialog .tools").getByText("Rust").click()
-  await expect(page.locator("pre")).toContainText('r#type: "radio"')
 })
 
 test("links open directly, support history and avoid leaking query strings", async ({ page }) => {

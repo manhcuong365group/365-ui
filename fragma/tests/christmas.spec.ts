@@ -42,10 +42,6 @@ test("Project links and keyboard navigation on a narrow screen", async ({ page }
   await page.setViewportSize({ width: 320, height: 780 })
   await page.goto("/")
   await page.locator(".locale").click()
-  await expect(page.locator(".repoLink")).toHaveAttribute(
-    "href",
-    "https://github.com/minh-kendo25/Fragma-UI",
-  )
   await page.getByRole("button", { name: "Giới thiệu" }).click()
   const panel = page.locator(".projectInfo")
   await expect(panel).toBeVisible()

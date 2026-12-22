@@ -98,7 +98,7 @@ export default function ViDu({
   color: var(--chu);
   font: 400 14px/20px var(--font-inter, "Inter Variable"), Inter, system-ui, sans-serif;
   text-align: left;
-  & *, & *::before, & *::after { box-sizing: border-box; }
+  &, & *, & *::before, & *::after { box-sizing: border-box; }
   & h2, & h3, & p, & ul, & dl, & dd, & fieldset { margin: 0; padding: 0; border: 0; color: inherit; font: inherit; letter-spacing: 0; list-style: none; }
   & button, & input, & select, & textarea { margin: 0; color: inherit; font: inherit; }
   & button { padding: 0; border: 0; background: none; cursor: pointer; }

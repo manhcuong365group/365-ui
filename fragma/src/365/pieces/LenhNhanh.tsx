@@ -173,7 +173,7 @@ export default function LenhNhanh({
   background: var(--nen);
   color: var(--chu);
   font: 400 14px/20px var(--font-inter, "Inter Variable"), Inter, system-ui, sans-serif;
-  & *, & *::before { box-sizing: border-box; }
+  &, & *, & *::before { box-sizing: border-box; }
   & button, & input { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; }
   & button { cursor: pointer; }
   & :focus-visible { outline: 2px solid var(--dam); outline-offset: 2px; }

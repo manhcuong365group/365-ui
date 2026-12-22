@@ -265,12 +265,11 @@ test("every code sample and prompt copies, mobile and desktop previews open", as
     const expected = mapping[name]
     await expect(card.locator(".demo > div")).toHaveClass("fg-" + expected.toLowerCase())
     await card.locator(".source").click()
-    for (const tab of name === "Sliding Tabs" ? [1, 2, 3, 4] : [1, 2, 3]) {
+    for (const tab of [1, 2, 3]) {
       await dialog.locator(".tools button").nth(tab).click()
       const content = await dialog.locator("pre").innerText()
       if (tab === 1) expect(content).toContain("export default function " + expected)
       else if (tab === 2) expect(content).toContain("Implement " + name + " in React")
-      else if (tab === 3 && name === "Sliding Tabs") expect(content).toContain("pub fn SlidingTabs")
       else expect(JSON.parse(content).name).toEqual(name)
       await dialog.locator(".cta").click()
       const clipboard = await page.evaluate(() => navigator.clipboard.readText())

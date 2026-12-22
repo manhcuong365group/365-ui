@@ -9,8 +9,11 @@ Mục tiêu: trang thư viện trên nền Fragma, đủ mẫu 365 theo kiểu �
 
 Còn lại
 - D. Bản Laravel Blade và PHP/HTML cho mẫu web, bộ lọc Công nghệ (PR riêng).
-- Test gốc của Fragma: 9 hỏng, 3 bỏ qua, cần xử lý từng cái kèm lý do.
 - PR vào `feat/thu-vien-mau`.
+
+Test gốc của Fragma (66 bài chạy, 3 bỏ qua)
+- Bỏ khỏi test vì trang 365 đã bỏ phần đó: nút GitHub trên thanh đầu trang, link góp ý, bộ lọc và tab mã Rust.
+- 3 bài bỏ qua kiểm bản tĩnh và bản chạy không mạng của trang Fragma gốc, repo này không dựng hai bản đó.
 
 Quyết định
 - Owner duyệt cài thư viện chỉ để xem thử, chỉ trong `fragma/`, ghim phiên bản, tắt script cài đặt.
