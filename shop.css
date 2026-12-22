@@ -1,0 +1,90 @@
+@import "./form-controls.css";
+/*
+ * @365/ui — mẫu cho web bán hàng (0.27.0). Dùng: @import "@365/ui/shop.css"; (cần tokens.css/theme.css). Component: src/shop.tsx.
+ * Màu thương hiệu: ghi đè --color-primary, -hover, -soft, -fg. Chữ và icon dùng -hover (đậm hơn) để đủ tương phản trên nền trắng.
+ * Không đặt trong @layer: web bán hàng dùng Bootstrap/CSS cũ không có layer, đặt trong layer sẽ bị đè.
+ * --shop-price: màu giá (mặc định --color-primary-hover). Vùng bấm >= 44px, ô nhập 16px trên điện thoại.
+ */
+.shop-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 1px solid var(--color-primary); border-radius: 8px;
+  background: var(--color-primary); color: var(--color-primary-fg, #fff); font: inherit; font-size: 16px; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color .15s; }
+.shop-btn:hover { background: var(--color-primary-hover); border-color: var(--color-primary-hover); color: #fff; text-decoration: none; }
+.shop-btn:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.shop-btn[aria-disabled="true"] { opacity: .6; cursor: progress; }
+.shop-btn[data-variant="zalo"] { background: #0068ff; border-color: #0068ff; color: #fff; }
+.shop-btn[data-variant="zalo"]:hover { background: #0054cc; border-color: #0054cc; }
+.shop-btn[data-size="sm"] { min-height: 44px; padding: 0 12px; font-size: 14px; }
+.shop-btn > svg { flex: none; width: 20px; height: 20px; }
+
+/* Lưới thẻ: 2 cột điện thoại, 4 cột máy tính */
+.shop-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (min-width: 768px) { .shop-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; } }
+.shop-grid[data-cols="3"] { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 768px) { .shop-grid[data-cols="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Thẻ: cả thẻ bấm được qua link tiêu đề */
+.shop-card { position: relative; display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; color: var(--color-fg); transition: border-color .15s; }
+.shop-card:hover { border-color: var(--color-primary); }
+.shop-card:has(a:focus-visible) { outline: 2px solid var(--color-primary-hover); outline-offset: 2px; }
+.shop-card__body { display: flex; flex: 1; flex-direction: column; gap: 8px; padding: 12px; }
+.shop-card__title { margin: 0; font-size: 16px; font-weight: 600; line-height: 24px; overflow-wrap: anywhere; }
+.shop-card__title > a { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; color: inherit; text-decoration: none; outline: none; }
+.shop-card__title > a::after { content: ""; position: absolute; inset: 0; }
+.shop-card__text { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 0; font-size: 14px; line-height: 20px; color: var(--color-fg-muted); }
+.shop-thumb { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--color-surface-subtle); color: var(--color-fg-muted); }
+.shop-thumb > img { width: 100%; height: 100%; object-fit: cover; }
+.shop-thumb > svg { width: 32px; height: 32px; }
+
+/* Sản phẩm */
+.shop-product__badge { position: absolute; top: 8px; left: 8px; padding: 2px 8px; border-radius: 6px; background: var(--color-primary); color: var(--color-primary-fg, #fff); font-size: 13px; font-weight: 600; line-height: 20px; }
+.shop-product__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin: auto 0 0; font-variant-numeric: tabular-nums; }
+.shop-price { font-size: 16px; font-weight: 600; line-height: 24px; color: var(--shop-price, var(--color-primary-hover)); }
+.shop-product__price > s { font-size: 13px; color: var(--color-fg-muted); }
+
+/* Bài viết */
+.shop-post__meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; font-size: 13px; line-height: 20px; color: var(--color-fg-muted); }
+.shop-post__meta > span { font-weight: 600; color: var(--color-primary-hover); }
+
+/* Gọi / Zalo */
+.shop-contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 20px; background: var(--color-primary-soft); border-radius: 12px; color: var(--color-fg); }
+.shop-contact__text { flex: 1 1 280px; min-width: 0; }
+.shop-contact h2, .shop-quote h2 { margin: 0; font-size: 20px; font-weight: 600; line-height: 28px; }
+.shop-contact p, .shop-quote > p { margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--color-fg-muted); }
+.shop-contact__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 767px) { .shop-contact__actions { width: 100%; } .shop-contact__actions > .shop-btn { flex: 1 1 100%; } }
+
+/* Báo giá */
+.shop-quote { display: grid; gap: 16px; max-width: 640px; padding: 20px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; color: var(--color-fg); }
+.shop-quote > p { margin-top: -12px; }
+.shop-quote a { color: var(--color-primary-hover); font-weight: 600; }
+.shop-quote > .kit-error { margin: 0; color: var(--color-danger); }
+.shop-quote__grid { display: grid; gap: 12px 16px; }
+@media (min-width: 640px) { .shop-quote__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .shop-quote__grid > [data-wide] { grid-column: 1 / -1; } }
+.shop-quote .kit-input { width: 100%; min-width: 0; min-height: 44px; }
+.shop-quote textarea.kit-input { min-height: 88px; }
+@media (max-width: 767px) { .shop-quote .kit-input { font-size: 16px; } .shop-quote > .shop-btn { width: 100%; } }
+
+/* Đường dẫn và hỏi đáp: bọc component chung để vùng bấm đủ 44px trên điện thoại */
+@media (max-width: 767px) { .shop-crumbs .ui-breadcrumbs a { min-height: 44px; } }
+
+/* Cam kết */
+.shop-promises { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { .shop-promises { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); } }
+.shop-promises > li { display: flex; align-items: flex-start; gap: 12px; padding: 12px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 12px; }
+.shop-promises svg { flex: none; width: 24px; height: 24px; color: var(--color-primary-hover); }
+.shop-promises b { display: block; font-size: 14px; font-weight: 600; line-height: 20px; color: var(--color-fg); }
+.shop-promises span { display: block; margin-top: 2px; font-size: 13px; line-height: 20px; color: var(--color-fg-muted); }
+@media (max-width: 479px) { .shop-promises > li { flex-direction: column; gap: 8px; } }
+
+/* Menu đáy điện thoại. Chừa chỗ cuối trang: body { padding-bottom: var(--shop-bottombar-h) } */
+:root { --shop-bottombar-h: 0px; }
+.shop-bottombar { display: none; }
+@media (max-width: 767px) {
+  :root:has(.shop-bottombar) { --shop-bottombar-h: calc(60px + env(safe-area-inset-bottom)); }
+  .shop-bottombar { position: fixed; inset: auto 0 0; z-index: 40; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); height: var(--shop-bottombar-h); padding-bottom: env(safe-area-inset-bottom);
+    background: var(--color-surface); border-top: 1px solid var(--color-border); }
+  .shop-bottombar > a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; color: var(--color-fg); font-size: 12px; font-weight: 500; line-height: 16px; text-decoration: none; }
+  .shop-bottombar > a > svg { width: 22px; height: 22px; }
+  .shop-bottombar > a > span { max-width: 100%; padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .shop-bottombar > a[data-primary] { background: var(--color-primary); color: var(--color-primary-fg, #fff); font-weight: 600; }
+  .shop-bottombar > a:focus-visible { outline: 2px solid var(--color-fg); outline-offset: -4px; }
+}

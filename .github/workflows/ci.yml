@@ -21,3 +21,5 @@ jobs:
         run: npx tsc -p tsconfig.json
       - name: ui-lint
         run: node bin/ui-lint.mjs
+      - name: Thư viện mẫu (đủ component, mã chép dựng được)
+        run: npm test

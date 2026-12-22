@@ -1,6 +1,6 @@
 {
   "name": "@365/ui",
-  "version": "0.26.0",
+  "version": "0.27.0",
   "description": "Giao diện chung các hệ thống 365 Group (Tailwind v4)",
   "license": "UNLICENSED",
   "files": [
@@ -20,6 +20,7 @@
     "row-menu.css",
     "form-controls.css",
     "soft.css",
+    "shop.css",
     "bin"
   ],
   "exports": {
@@ -39,6 +40,7 @@
     "./row-menu.css": "./row-menu.css",
     "./form-controls.css": "./form-controls.css",
     "./soft.css": "./soft.css",
+    "./shop.css": "./shop.css",
     "./bin/ui-lint.mjs": "./bin/ui-lint.mjs"
   },
   "peerDependencies": {
@@ -50,6 +52,8 @@
     "ui-lint": "bin/ui-lint.mjs"
   },
   "scripts": {
-    "lint:ui": "node bin/ui-lint.mjs"
+    "lint:ui": "node bin/ui-lint.mjs",
+    "test": "node --test library/library.test.mjs",
+    "thu-vien": "node library/build.mjs"
   }
 }
