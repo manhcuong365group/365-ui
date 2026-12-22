@@ -329,3 +329,136 @@
     line-height: 16px;
   }
 }
+/* Đợt 2: phần còn lại của @365/ui. */
+.grid
+  :is(
+    .t365-link,
+    .t365-nhom-nut,
+    .t365-chon-tim,
+    .t365-chon-ngay,
+    .t365-cong-tac,
+    .t365-tick,
+    .t365-loc,
+    .t365-trang,
+    .t365-tab,
+    .t365-duong-dan,
+    .t365-menu-dong
+  ) {
+  zoom: 0.85;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px;
+}
+.grid .t365-link :is(li + li, footer .nut:not([data-kieu="chinh"])),
+.grid .t365-nhom-nut :is(footer, header p),
+.grid .t365-chon-tim h2,
+.grid .t365-chon-ngay :is(h2, .hom-nay),
+.grid .t365-cong-tac :is(.dong-cai:nth-of-type(n + 4), [role="status"]),
+.grid .t365-tick :is(.kho, label:nth-of-type(n + 4)),
+.grid .t365-loc li + li,
+.grid .t365-trang :is(li:nth-child(n + 4), label),
+.grid .t365-menu-dong :is(h2, section > p),
+.grid .t365-he-thong :is(.tha p, .cong, main) {
+  display: none;
+}
+.grid .t365-chon-ngay .chon-ngay {
+  margin: -8px;
+}
+.grid .t365-chon-ngay :is(.thang button, .o) {
+  height: 32px;
+}
+.grid .t365-chon-ngay .ngay button {
+  height: 25px;
+}
+.grid .t365-chon-ngay .lich {
+  padding: 4px 8px;
+}
+.grid .t365-chon-ngay .thu {
+  padding: 0;
+}
+.grid .t365-menu-dong {
+  align-content: start;
+}
+.grid .t365-menu-dong [role="menuitem"] {
+  min-height: 34px;
+}
+.grid .t365-he-thong {
+  zoom: 0.85;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+.grid .t365-chon-tim .tha ul {
+  max-height: 184px;
+}
+.grid
+  :is(
+    .t365-menu-day,
+    .t365-luoi-menu,
+    .t365-muc-bam,
+    .t365-dong-mo,
+    .t365-the,
+    .t365-so-lieu,
+    .t365-so-may,
+    .t365-nguoi,
+    .t365-xem-anh,
+    .t365-khung-bao,
+    .t365-ghi-chu,
+    .t365-nhan,
+    .t365-ngan-keo,
+    .t365-bao-nhanh
+  ) {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px;
+}
+.grid
+  :is(
+    .t365-menu-day,
+    .t365-luoi-menu,
+    .t365-muc-bam,
+    .t365-dong-mo,
+    .t365-the,
+    .t365-so-lieu,
+    .t365-so-may,
+    .t365-nguoi,
+    .t365-khung-bao,
+    .t365-ghi-chu,
+    .t365-nhan
+  ) {
+  zoom: 0.85;
+}
+.grid [class^="t365-"] .may {
+  height: 280px;
+}
+.grid .t365-luoi-menu section > button,
+.grid .t365-muc-bam section > div + div,
+.grid .t365-the section + section,
+.grid .t365-the header p,
+.grid .t365-so-may li:nth-child(n + 2),
+.grid .t365-khung-bao .bao:nth-child(n + 4),
+.grid .t365-khung-bao .bao .nut {
+  display: none;
+}
+.grid .t365-nguoi .khung {
+  margin: 0;
+}
+.grid .t365-ngan-keo :is(dt, dd):nth-child(n + 5),
+.grid .t365-xem-anh section,
+.grid .t365-bao-nhanh .nuts {
+  display: none;
+}
+.grid .t365-bao-nhanh {
+  align-content: start;
+}
+.grid .t365-xem-anh figure {
+  padding: 12px 56px;
+}
+.grid .t365-xem-anh :is(.truoc, .sau) {
+  top: calc(50% - 22px);
+}
+.grid .t365-so-lieu a {
+  min-height: 104px;
+}

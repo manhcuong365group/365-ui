@@ -204,6 +204,868 @@
     "lo": 1
   },
   {
+    "id": "LinkTrang",
+    "name": "Nút dẫn trang và link chữ",
+    "slug": "365-nut-dan-trang",
+    "thay": ["nut-dan-trang"],
+    "nguonMau": "shadcn-ui: button",
+    "dungCho": "noi-bo",
+    "part": "access",
+    "kind": "button",
+    "features": ["buttons"],
+    "vi": "Link dáng nút và link chữ ở cuối trang phiếu. Bấm vào thì sang trang khác, có loại mở thẻ mới.",
+    "behavior": "Links styled as buttons and as text. They open another page, or a new tab with a clear hint.",
+    "tuKhoa": "link liên kết chuyển trang anchor href",
+    "lo": 2
+  },
+  {
+    "id": "NhomNut",
+    "name": "Nhóm nút chọn một",
+    "slug": "365-nhom-nut-chon",
+    "thay": ["nhom-nut-chon"],
+    "nguonMau": "shadcn-ui: toggle-group",
+    "dungCho": "noi-bo",
+    "part": "access",
+    "kind": "controls",
+    "features": ["picker"],
+    "vi": "Ba nút dính nhau để xem theo ngày, tuần hoặc tháng. Bấm hoặc dùng phím mũi tên, số bên dưới đổi theo.",
+    "behavior": "Joined buttons that pick one view. Click or use the arrow keys.",
+    "tuKhoa": "toggle group segmented control ngày tuần tháng",
+    "trangThai": [
+      {
+        "ten": "Đang khoá",
+        "props": {
+          "khoa": true
+        }
+      }
+    ],
+    "lo": 2
+  },
+  {
+    "id": "ChonTim",
+    "name": "Ô chọn có tìm kiếm",
+    "slug": "365-o-chon-tim",
+    "thay": ["o-chon-tim"],
+    "nguonMau": "shadcn-ui: combobox",
+    "dungCho": "noi-bo",
+    "part": "access",
+    "kind": "form",
+    "features": ["form"],
+    "vi": "Gõ mã hoặc tên, không cần dấu, để tìm nhà cung cấp trong danh sách dài. Phím mũi tên chọn, Enter lấy.",
+    "behavior": "Type a code or name to search a long list. Arrow keys and Enter work.",
+    "tuKhoa": "combobox autocomplete select gõ để tìm",
+    "trangThai": [
+      {
+        "ten": "Đang tải",
+        "props": {
+          "dangTai": true,
+          "moSan": true
+        }
+      },
+      {
+        "ten": "Báo lỗi",
+        "props": {
+          "loi": "Chọn nhà cung cấp"
+        }
+      },
+      {
+        "ten": "Đang khoá",
+        "props": {
+          "khoa": true
+        }
+      }
+    ],
+    "the": {
+      "moSan": true
+    },
+    "lo": 2
+  },
+  {
+    "id": "ChonNgay",
+    "name": "Ô chọn ngày",
+    "slug": "365-o-ngay",
+    "thay": ["o-ngay"],
+    "nguonMau": "shadcn-ui: calendar, date-picker",
+    "dungCho": "noi-bo",
+    "part": "access",
+    "kind": "form",
+    "features": ["form"],
+    "vi": "Gõ ngày hoặc chọn trên lịch, tuần bắt đầu thứ Hai. Ngày sai có câu báo ngay dưới ô.",
+    "behavior": "Type a date or pick it from the calendar. Wrong dates show a message.",
+    "tuKhoa": "date picker calendar lịch dd/mm/yyyy",
+    "trangThai": [
+      {
+        "ten": "Chưa chọn",
+        "props": {
+          "ngay": ""
+        }
+      },
+      {
+        "ten": "Đang khoá",
+        "props": {
+          "khoa": true
+        }
+      }
+    ],
+    "the": {
+      "moSan": true
+    },
+    "lo": 2
+  },
+  {
+    "id": "CongTac",
+    "name": "Công tắc bật tắt",
+    "slug": "365-cong-tac",
+    "thay": ["cong-tac"],
+    "nguonMau": "shadcn-ui: switch",
+    "dungCho": "noi-bo",
+    "part": "access",
+    "kind": "switch",
+    "features": ["switches"],
+    "vi": "Danh sách cài đặt, gạt là lưu ngay. Lưu lỗi thì công tắc tự về như cũ và có câu báo.",
+    "behavior": "Settings that save as soon as you flip them. A failed save flips back.",
+    "tuKhoa": "switch toggle bật tắt cài đặt thông báo",
+    "trangThai": [
+      {
+        "ten": "Lưu bị lỗi",
+        "props": {
+          "hong": "onDoi"
+        }
+      }
+    ],
+    "lo": 2
+  },
+  {
+    "id": "OTick",
+    "name": "Ô tick và ô chọn tròn",
+    "slug": "365-o-tick",
+    "thay": ["o-tick"],
+    "nguonMau": "shadcn-ui: checkbox, radio-group",
+    "dungCho": "noi-bo",
+    "part": "access",
+    "kind": "form",
+    "features": ["form"],
+    "vi": "Chọn nhiều phiếu bằng ô vuông, chọn một khổ giấy bằng ô tròn. Có Chọn tất cả và dòng bị khoá.",
+    "behavior": "Pick many with checkboxes and one with radio buttons. Includes select all.",
+    "tuKhoa": "checkbox radio tick chọn nhiều chọn tất cả",
+    "lo": 2
+  },
+  {
+    "id": "BoLoc",
+    "name": "Hàng lọc danh sách",
+    "slug": "365-bo-loc",
+    "thay": ["bo-loc"],
+    "nguonMau": "shadcn-ui: input-group, native-select",
+    "dungCho": "noi-bo",
+    "part": "access",
+    "kind": "form",
+    "features": ["form"],
+    "vi": "Ô tìm, hai bộ lọc hay dùng và nút Lọc thêm. Lọc đang bật hiện thành thẻ, bấm để gỡ.",
+    "behavior": "Search, two common filters and a button for more. Active filters show as removable tags.",
+    "tuKhoa": "filter lọc tìm kiếm bộ lọc danh sách",
+    "trangThai": [
+      {
+        "ten": "Không có kết quả",
+        "props": {
+          "locSan": {
+            "kho": "Đà Nẵng",
+            "tt": "Đã nhập"
+          }
+        }
+      }
+    ],
+    "lo": 2
+  },
+  {
+    "id": "PhanTrang",
+    "name": "Phân trang",
+    "slug": "365-phan-trang",
+    "thay": ["phan-trang"],
+    "nguonMau": "shadcn-ui: pagination",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "table",
+    "features": ["table"],
+    "vi": "Đang xem dòng nào trong bao nhiêu, số dòng mỗi trang và các trang. Điện thoại chỉ còn hai nút và số trang.",
+    "behavior": "Current range, rows per page and page numbers. Phones show previous, next and the page number.",
+    "tuKhoa": "pagination pager trang sau trang trước",
+    "trangThai": [
+      {
+        "ten": "Đang tải trang",
+        "props": {
+          "khoa": true
+        }
+      },
+      {
+        "ten": "Chỉ một trang",
+        "props": {
+          "tongDong": 3
+        }
+      }
+    ],
+    "lo": 2
+  },
+  {
+    "id": "HangTab",
+    "name": "Hàng tab",
+    "slug": "365-tab",
+    "thay": ["tab", "tab-kem-noi-dung"],
+    "nguonMau": "shadcn-ui: tabs",
+    "dungCho": "noi-bo",
+    "part": "menu",
+    "kind": "tabs",
+    "features": ["tabs"],
+    "vi": "Tab gạch chân có số đếm, kèm nội dung bên dưới. Phím mũi tên đổi tab, nhiều tab thì cuộn ngang.",
+    "behavior": "Underlined tabs with counts and their content. Arrow keys switch tabs.",
+    "tuKhoa": "tabs thẻ chuyển phần",
+    "lo": 2
+  },
+  {
+    "id": "DuongDan",
+    "name": "Đường dẫn trang",
+    "slug": "365-duong-dan-trang",
+    "thay": ["duong-dan-trang"],
+    "nguonMau": "shadcn-ui: breadcrumb",
+    "dungCho": "noi-bo",
+    "part": "menu",
+    "kind": "tabs",
+    "features": ["path"],
+    "vi": "Cho biết đang ở đâu và bấm để về cấp trên. Nhiều cấp hoặc điện thoại thì gom vào nút ba chấm.",
+    "behavior": "Shows where you are and links to the levels above. Extra levels fold into a menu.",
+    "tuKhoa": "breadcrumb quay lại cấp trên",
+    "trangThai": [
+      {
+        "ten": "Nhiều cấp, tên dài",
+        "props": {
+          "cap": [
+            {
+              "ten": "Kho",
+              "href": "#kho"
+            },
+            {
+              "ten": "Hà Nội",
+              "href": "#ha-noi"
+            },
+            {
+              "ten": "Phiếu nhập",
+              "href": "#phieu"
+            },
+            {
+              "ten": "Tháng 12/2026",
+              "href": "#thang-12"
+            },
+            {
+              "ten": "Phiếu nhập vật tư điện và phụ tùng thay thế cho xưởng dịch vụ quý 4"
+            }
+          ]
+        }
+      }
+    ],
+    "lo": 2
+  },
+  {
+    "id": "MenuDong",
+    "name": "Menu thao tác của một dòng",
+    "slug": "365-menu-thao-tac",
+    "thay": ["menu-thao-tac"],
+    "nguonMau": "shadcn-ui: dropdown-menu",
+    "dungCho": "noi-bo",
+    "part": "menu",
+    "kind": "action-menu",
+    "features": ["actions"],
+    "vi": "Nút ba chấm cuối dòng mở các việc làm được. Việc xoá có màu đỏ và luôn nằm cuối.",
+    "behavior": "A three-dot button opens the actions for a row. Delete is red and always last.",
+    "tuKhoa": "dropdown menu ba chấm kebab context",
+    "the": {
+      "moSan": true
+    },
+    "lo": 2
+  },
+  {
+    "id": "DoiHeThong",
+    "name": "Nút đổi hệ thống",
+    "slug": "365-doi-he-thong",
+    "thay": ["doi-he-thong"],
+    "nguonMau": "shadcn-ui: khối sidebar-07 (team switcher)",
+    "dungCho": "noi-bo",
+    "part": "menu",
+    "kind": "action-menu",
+    "features": ["mega"],
+    "vi": "Nút trên thanh đầu trang, bấm để sang hệ thống 365 khác. Hệ thống đang mở có dấu tick.",
+    "behavior": "A top bar button that switches between 365 systems.",
+    "tuKhoa": "system switcher app launcher chuyển hệ thống cổng",
+    "the": {
+      "moSan": true
+    },
+    "lo": 2
+  },
+  {
+    "id": "MenuDay",
+    "name": "Menu đáy điện thoại",
+    "slug": "365-menu-day-dien-thoai",
+    "thay": ["menu-day-dien-thoai"],
+    "nguonMau": "flowbite: bottom-navigation/default",
+    "dungCho": "noi-bo",
+    "part": "menu",
+    "kind": "dock",
+    "features": ["bottom"],
+    "vi": "Thanh dưới đáy với tối đa 5 mục, có số việc chờ và một mục chính tô màu. Bấm mục để đổi trang.",
+    "behavior": "Bottom bar with up to five items, a count and one main action.",
+    "tuKhoa": "tab bar bottom navigation thanh dưới điện thoại",
+    "lo": 2
+  },
+  {
+    "id": "LuoiMenu",
+    "name": "Lưới menu điện thoại",
+    "slug": "365-luoi-menu",
+    "thay": ["luoi-menu"],
+    "nguonMau": "shadcn-ui: item",
+    "dungCho": "noi-bo",
+    "part": "menu",
+    "kind": "dock",
+    "features": ["bottom"],
+    "vi": "Các ô icon bốn cột để mở nhanh chức năng, có số việc chờ. Nhiều hơn 8 ô thì có nút Xem thêm.",
+    "behavior": "Four-column icon grid for quick access. More than eight items fold behind a button.",
+    "tuKhoa": "app grid lưới icon chức năng",
+    "lo": 2
+  },
+  {
+    "id": "MucBam",
+    "name": "Danh sách mục bấm vào",
+    "slug": "365-danh-sach-cai-dat",
+    "thay": ["danh-sach-cai-dat"],
+    "nguonMau": "shadcn-ui: item",
+    "dungCho": "noi-bo",
+    "part": "menu",
+    "kind": "sidebar",
+    "features": ["tree"],
+    "vi": "Từng dòng có icon, tên, giá trị đang đặt và mũi tên. Việc nguy hiểm như đăng xuất có màu đỏ.",
+    "behavior": "Tappable rows with an icon, the current value and an arrow.",
+    "tuKhoa": "list item settings cài đặt tài khoản hồ sơ",
+    "lo": 2
+  },
+  {
+    "id": "MucDongMo",
+    "name": "Mục đóng mở",
+    "slug": "365-muc-dong-mo",
+    "thay": ["muc-dong-mo"],
+    "nguonMau": "shadcn-ui: accordion",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "section",
+    "features": ["faq"],
+    "vi": "Bấm tiêu đề để mở phần phụ của phiếu. Tóm tắt hiện sẵn bên phải nên không cần mở cũng biết ý chính.",
+    "behavior": "Click a heading to open its details. A short summary stays visible.",
+    "tuKhoa": "accordion collapsible gấp mở rộng",
+    "lo": 2
+  },
+  {
+    "id": "TheKhung",
+    "name": "Thẻ khung nội dung",
+    "slug": "365-the-khung",
+    "thay": ["the-khung"],
+    "nguonMau": "shadcn-ui: card",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "card",
+    "features": ["cards"],
+    "vi": "Khung trắng gom một nhóm thông tin, có đầu thẻ, nút sửa và chân thẻ ghi số tổng.",
+    "behavior": "White cards that group details, with a header action and a footer total.",
+    "tuKhoa": "card thẻ khối thông tin",
+    "lo": 2
+  },
+  {
+    "id": "TheSoLieu",
+    "name": "Thẻ số liệu",
+    "slug": "365-the-so-lieu",
+    "thay": ["the-so-lieu"],
+    "nguonMau": "shadcn-ui: khối dashboard-01 (section cards)",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "card",
+    "features": ["chart"],
+    "vi": "Các con số chính ở đầu trang, có so với kỳ trước. Bấm vào mở danh sách gốc, rê chuột xem số đầy đủ.",
+    "behavior": "Key figures with change against the last period. Click one to open its list.",
+    "tuKhoa": "kpi stat thống kê dashboard tổng quan",
+    "trangThai": [
+      {
+        "ten": "Đang tải",
+        "props": {
+          "dangTai": true
+        }
+      },
+      {
+        "ten": "Lỗi tải",
+        "props": {
+          "loi": "Không tải được số liệu. Tải lại trang để thử lại."
+        }
+      }
+    ],
+    "lo": 2
+  },
+  {
+    "id": "SoLieuMay",
+    "name": "Số liệu và chip lọc điện thoại",
+    "slug": "365-so-lieu-dien-thoai",
+    "thay": ["so-lieu-dien-thoai"],
+    "nguonMau": "shadcn-ui: toggle-group, card",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "card",
+    "features": ["cards"],
+    "vi": "Đầu màn hình điện thoại: hai con số, hàng chip lọc cuộn ngang và danh sách phiếu.",
+    "behavior": "Phone screen with two figures, scrolling filter chips and a list.",
+    "tuKhoa": "chip filter mobile số liệu điện thoại",
+    "trangThai": [
+      {
+        "ten": "Chưa có phiếu",
+        "props": {
+          "phieu": []
+        }
+      }
+    ],
+    "lo": 2
+  },
+  {
+    "id": "NhomNguoi",
+    "name": "Nhóm người tham gia",
+    "slug": "365-nhom-nguoi",
+    "thay": ["nhom-nguoi"],
+    "nguonMau": "shadcn-ui: avatar (avatar group)",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "card",
+    "features": ["cards"],
+    "vi": "Hình tròn chữ cái đầu xếp chồng, tối đa ba người rồi ghi +N. Bấm để xem đủ tên và vai trò.",
+    "behavior": "Overlapping initials for up to three people, then +N. Click to see names.",
+    "tuKhoa": "avatar group ảnh đại diện người phụ trách",
+    "lo": 2
+  },
+  {
+    "id": "NganKeo",
+    "name": "Ngăn kéo cạnh màn hình",
+    "slug": "365-ngan-keo",
+    "thay": ["ngan-keo"],
+    "nguonMau": "shadcn-ui: sheet",
+    "dungCho": "noi-bo",
+    "part": "access",
+    "kind": "overlay",
+    "features": ["sheet"],
+    "vi": "Bấm một phiếu để xem nhanh ở tấm bên phải. Điện thoại trượt từ dưới lên. Esc đóng, về đúng dòng vừa bấm.",
+    "behavior": "Click a row for a quick look in a side panel. On phones it slides up.",
+    "tuKhoa": "drawer sheet side panel xem nhanh bảng trượt",
+    "the": {
+      "moSan": true
+    },
+    "lo": 2
+  },
+  {
+    "id": "XemAnh",
+    "name": "Xem ảnh phóng to",
+    "slug": "365-xem-anh",
+    "thay": ["xem-anh"],
+    "nguonMau": "flowbite: gallery/default",
+    "dungCho": "noi-bo",
+    "part": "access",
+    "kind": "overlay",
+    "features": ["sheet"],
+    "vi": "Bấm ảnh nhỏ để xem to trên nền tối. Phím mũi tên chuyển ảnh, Esc đóng. Ảnh hỏng có câu báo.",
+    "behavior": "Click a thumbnail for the large view. Arrow keys move, Escape closes.",
+    "tuKhoa": "lightbox gallery ảnh hình chứng từ",
+    "trangThai": [
+      {
+        "ten": "Một ảnh hỏng",
+        "props": {
+          "anh": [
+            {
+              "src": "/anh365/bi-led-v30-ultra.webp",
+              "alt": "Bi LED V30 Ultra"
+            },
+            {
+              "src": "data:image/webp;base64,AA",
+              "alt": "Ảnh ví dụ bị hỏng"
+            }
+          ]
+        }
+      },
+      {
+        "ten": "Chưa có ảnh",
+        "props": {
+          "anh": []
+        }
+      }
+    ],
+    "the": {
+      "moSan": true
+    },
+    "lo": 2
+  },
+  {
+    "id": "BaoNhanh",
+    "name": "Thông báo nhanh ở góc",
+    "slug": "365-thong-bao-nhanh",
+    "thay": ["thong-bao-nhanh"],
+    "nguonMau": "shadcn-ui: sonner",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "notice",
+    "features": ["notice"],
+    "vi": "Hiện ở góc màn hình 5 giây rồi tự tắt, rê chuột thì dừng. Báo lỗi không tự tắt, có loại kèm nút Hoàn tác.",
+    "behavior": "Corner messages that close after five seconds. Errors stay until dismissed.",
+    "tuKhoa": "toast snackbar sonner thông báo góc hoàn tác",
+    "the": {
+      "moSan": true
+    },
+    "lo": 2
+  },
+  {
+    "id": "KhungBao",
+    "name": "Khung thông báo trong trang",
+    "slug": "365-khung-thong-bao",
+    "thay": ["khung-thong-bao"],
+    "nguonMau": "shadcn-ui: alert",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "notice",
+    "features": ["notice"],
+    "vi": "Bốn mức: lỗi, cảnh báo, đã xong, tin. Mỗi khung nói rõ việc cần làm tiếp, có nút khi cần.",
+    "behavior": "Four levels of inline message, each saying what to do next.",
+    "tuKhoa": "alert banner cảnh báo lỗi thành công",
+    "lo": 2
+  },
+  {
+    "id": "GhiChu",
+    "name": "Ghi chú bên cạnh nội dung",
+    "slug": "365-ghi-chu",
+    "thay": ["ghi-chu"],
+    "nguonMau": "shadcn-ui: item (nền muted)",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "notice",
+    "features": ["notice"],
+    "vi": "Lưu ý thêm nằm dưới phần hướng dẫn, nền nhạt để tách khỏi nội dung chính.",
+    "behavior": "A side note under the instructions, on a light background.",
+    "tuKhoa": "callout note lưu ý mẹo",
+    "lo": 2
+  },
+  {
+    "id": "NhanTrangThai",
+    "name": "Nhãn trạng thái",
+    "slug": "365-nhan-trang-thai",
+    "thay": ["nhan-trang-thai"],
+    "nguonMau": "shadcn-ui: badge",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "notice",
+    "features": ["notice"],
+    "vi": "Chấm màu kèm chữ cho năm mức: xong, chờ, lỗi, tin và nháp. Có số đếm cạnh tên mục.",
+    "behavior": "A colored dot with text for five states, plus count badges.",
+    "tuKhoa": "badge tag status trạng thái nhãn chấm màu",
+    "lo": 2
+  },
+  {
+    "id": "ChuGiaiThich",
+    "name": "Chữ giải thích khi rê chuột",
+    "slug": "365-chu-giai-thich",
+    "thay": ["chu-giai-thich"],
+    "nguonMau": "shadcn-ui: tooltip",
+    "dungCho": "noi-bo",
+    "part": "access",
+    "kind": "controls",
+    "features": ["adjust"],
+    "vi": "Rê chuột hoặc dùng phím Tab vào nút chỉ có icon thì hiện tên và phím tắt. Esc ẩn đi.",
+    "behavior": "Hover or tab to an icon button to see its name and shortcut.",
+    "tuKhoa": "tooltip gợi ý chú thích rê chuột",
+    "the": {
+      "moSan": true
+    },
+    "lo": 2
+  },
+  {
+    "id": "ChuaCoDuLieu",
+    "name": "Khi chưa có dữ liệu",
+    "slug": "365-chua-co-du-lieu",
+    "thay": ["chua-co-du-lieu"],
+    "nguonMau": "shadcn-ui: empty",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "notice",
+    "features": ["states"],
+    "vi": "Danh sách trống thì nói rõ chưa có gì và có nút làm việc tiếp. Có bản cho lúc tìm không ra.",
+    "behavior": "An empty list says what is missing and offers the next step.",
+    "tuKhoa": "empty state trống rỗng không có kết quả",
+    "trangThai": [
+      {
+        "ten": "Tìm không ra",
+        "props": {
+          "timKhongRa": true
+        }
+      }
+    ],
+    "lo": 2
+  },
+  {
+    "id": "TaiLoi",
+    "name": "Khi không tải được",
+    "slug": "365-tai-loi",
+    "thay": ["tai-loi"],
+    "nguonMau": "shadcn-ui: empty",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "notice",
+    "features": ["states"],
+    "vi": "Một phần của trang không tải được thì nói lý do, có nút Thử lại và mã lỗi để báo kỹ thuật.",
+    "behavior": "When part of a page fails, it says why and offers a retry.",
+    "tuKhoa": "error state lỗi mạng thử lại",
+    "trangThai": [
+      {
+        "ten": "Thử lại vẫn lỗi",
+        "props": {
+          "hong": "onThuLai"
+        }
+      }
+    ],
+    "lo": 2
+  },
+  {
+    "id": "DangTai",
+    "name": "Khi đang tải",
+    "slug": "365-dang-tai",
+    "thay": ["dang-tai"],
+    "nguonMau": "shadcn-ui: skeleton, spinner",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "notice",
+    "features": ["states"],
+    "vi": "Khung xám giữ đúng chỗ của danh sách sắp hiện, vòng quay có chữ cho chỗ nhỏ.",
+    "behavior": "Grey shapes hold the place of a list while it loads.",
+    "tuKhoa": "loading skeleton spinner khung xám vòng quay chờ",
+    "lo": 2
+  },
+  {
+    "id": "DauTrang",
+    "name": "Đầu trang và đầu trang dính",
+    "slug": "365-dau-trang",
+    "thay": ["dau-trang", "dau-trang-dinh"],
+    "nguonMau": "hyperui: page-headers/1",
+    "dungCho": "noi-bo",
+    "part": "header",
+    "kind": "app-bar",
+    "features": ["title"],
+    "vi": "Nút quay về, tiêu đề, một câu mô tả và nút bên phải. Cuộn trang thì đầu trang đứng yên, điện thoại gom nút phụ.",
+    "behavior": "Back link, title and actions. It stays on top while you scroll.",
+    "tuKhoa": "page header sticky tiêu đề trang quay về",
+    "trangThai": [
+      {
+        "ten": "Không dính",
+        "props": {
+          "dinh": false
+        }
+      }
+    ],
+    "lo": 2
+  },
+  {
+    "id": "KhungUngDung",
+    "name": "Khung hệ thống: menu trái và thanh trên",
+    "slug": "365-khung-ung-dung",
+    "thay": ["khung-ung-dung"],
+    "nguonMau": "shadcn-ui: khối sidebar-07",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "app-shell",
+    "features": ["workspace"],
+    "vi": "Khung chung của hệ thống nội bộ. Máy tính thu menu còn icon, điện thoại mở menu thành ngăn kéo.",
+    "behavior": "Shared app frame. The menu shrinks to icons on desktop and slides in on phones.",
+    "tuKhoa": "sidebar layout app shell menu trái thanh trên",
+    "lo": 2
+  },
+  {
+    "id": "CacBuoc",
+    "name": "Các bước",
+    "slug": "365-cac-buoc",
+    "thay": ["cac-buoc"],
+    "nguonMau": "hyperui: steps/1",
+    "dungCho": "noi-bo",
+    "part": "menu",
+    "kind": "tabs",
+    "features": ["steps"],
+    "vi": "Phiếu đang ở bước mấy, bước trước xong lúc nào. Có bước bị trả lại. Điện thoại xếp dọc.",
+    "behavior": "Shows the current step and when earlier ones finished. Stacks on phones.",
+    "tuKhoa": "steps stepper quy trình tiến trình",
+    "trangThai": [
+      {
+        "ten": "Bước bị trả lại",
+        "props": {
+          "hong": "Thiếu ảnh thùng số 3"
+        }
+      },
+      {
+        "ten": "Đã xong hết",
+        "props": {
+          "dau": 4
+        }
+      }
+    ],
+    "lo": 2
+  },
+  {
+    "id": "LichSu",
+    "name": "Lịch sử thay đổi",
+    "slug": "365-lich-su",
+    "thay": ["lich-su"],
+    "nguonMau": "hyperui: timelines/1",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "section",
+    "features": ["tracking"],
+    "vi": "Ai làm gì, lúc nào, giá trị trước và sau, lý do. Mới nhất ở trên, dài thì có nút Xem thêm.",
+    "behavior": "Who did what and when, with values before and after.",
+    "tuKhoa": "timeline activity log nhật ký lịch sử",
+    "trangThai": [
+      {
+        "ten": "Chưa có thay đổi",
+        "props": {
+          "lan": []
+        }
+      }
+    ],
+    "lo": 2
+  },
+  {
+    "id": "TienDo",
+    "name": "Thanh tiến độ",
+    "slug": "365-thanh-tien-do",
+    "thay": ["thanh-tien-do"],
+    "nguonMau": "shadcn-ui: progress",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "notice",
+    "features": ["states"],
+    "vi": "Nhập file Excel đang tới dòng mấy, có tạm dừng. Xong thì báo đủ hoặc báo số dòng lỗi.",
+    "behavior": "Import progress by row, with pause, and a clear result at the end.",
+    "tuKhoa": "progress bar phần trăm nhập excel tiến độ",
+    "trangThai": [
+      {
+        "ten": "Đang chạy",
+        "props": {
+          "chaySan": true
+        }
+      },
+      {
+        "ten": "Xong",
+        "props": {
+          "dau": 240
+        }
+      },
+      {
+        "ten": "Xong, có dòng lỗi",
+        "props": {
+          "dau": 240,
+          "dongLoi": 3
+        }
+      }
+    ],
+    "lo": 2
+  },
+  {
+    "id": "HoiDap",
+    "name": "Hỏi đáp",
+    "slug": "365-web-hoi-dap",
+    "thay": ["web-hoi-dap"],
+    "nguonMau": "hyperui: faqs/1",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "section",
+    "features": ["faq"],
+    "vi": "Bấm câu hỏi để mở câu trả lời, có nút nhắn Zalo. Dữ liệu mẫu: câu hỏi trên auto365.vn ngày 22/12/2026.",
+    "behavior": "Click a question to read the answer. Sample questions from auto365.vn.",
+    "tuKhoa": "faq accordion câu hỏi thường gặp",
+    "lo": 2
+  },
+  {
+    "id": "TheBaiViet",
+    "name": "Thẻ bài viết",
+    "slug": "365-web-the-bai-viet",
+    "thay": ["web-the-bai-viet"],
+    "nguonMau": "hyperui: blog-cards/1",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "card",
+    "features": ["cards"],
+    "vi": "Ảnh, chuyên mục, ngày, tiêu đề và tóm tắt. Dữ liệu mẫu: ba bài trên auto365.vn ngày 22/12/2026.",
+    "behavior": "Photo, topic, date, title and summary. Sample posts from auto365.vn.",
+    "tuKhoa": "blog card tin tức news bài viết",
+    "trangThai": [
+      {
+        "ten": "Thiếu ảnh, tên dài",
+        "props": {
+          "bai": [
+            {
+              "ten": "Bài viết ví dụ có tiêu đề rất dài để xem chữ xuống ba dòng rồi tự cắt bớt phần còn lại mà thẻ vẫn cao đều nhau trên mọi cỡ màn hình",
+              "href": "/vi-du-1",
+              "muc": "Kinh nghiệm",
+              "ngay": "2026-12-20",
+              "tomTat": "Tóm tắt ví dụ."
+            },
+            {
+              "ten": "Bài viết ví dụ",
+              "href": "/vi-du-2",
+              "muc": "Tin tức",
+              "ngay": "2026-12-18"
+            }
+          ]
+        }
+      }
+    ],
+    "lo": 2
+  },
+  {
+    "id": "DuongDanWeb",
+    "name": "Đường dẫn trang (breadcrumb)",
+    "slug": "365-web-duong-dan",
+    "thay": ["web-duong-dan"],
+    "nguonMau": "hyperui: breadcrumbs/3",
+    "dungCho": "web",
+    "part": "menu",
+    "kind": "tabs",
+    "features": ["path"],
+    "vi": "Trang chủ, danh mục, sản phẩm. Điện thoại chỉ còn link về cấp trên. Dữ liệu mẫu theo auto365.vn.",
+    "behavior": "Home, category, product. Phones keep one link to the level above.",
+    "tuKhoa": "breadcrumb đường dẫn trang danh mục",
+    "lo": 2
+  },
+  {
+    "id": "CamKet",
+    "name": "Dải cam kết",
+    "slug": "365-web-cam-ket",
+    "thay": ["web-cam-ket"],
+    "nguonMau": "hyperui: feature-grids/1",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "section",
+    "features": ["cards"],
+    "vi": "Bốn điều cửa hàng cam kết, mỗi điều một icon và một câu. Dữ liệu mẫu theo trang chủ auto365.vn.",
+    "behavior": "Four store promises, each with an icon and one line. Sample text from auto365.vn.",
+    "tuKhoa": "usp trust uy tín bảo hành chính hãng",
+    "lo": 2
+  },
+  {
+    "id": "MenuChanTrang",
+    "name": "Menu chân trang điện thoại",
+    "slug": "365-web-menu-chan-trang",
+    "thay": ["web-menu-chan-trang"],
+    "nguonMau": "flowbite: bottom-navigation/default",
+    "dungCho": "web",
+    "part": "menu",
+    "kind": "dock",
+    "features": ["bottom"],
+    "vi": "Thanh dính đáy điện thoại: gọi, Zalo, chỉ đường, báo giá. Số máy đổi theo thương hiệu đang chọn.",
+    "behavior": "Bottom bar on phones with call, Zalo, directions and quote.",
+    "tuKhoa": "sticky bottom bar nút gọi zalo chỉ đường điện thoại",
+    "lo": 2
+  },
+  {
     "id": "SoSanhDanPhim",
     "name": "So sánh dán phim",
     "tu": "IrisCompare",
