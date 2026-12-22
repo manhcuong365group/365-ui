@@ -102,7 +102,10 @@ test("bộ mở: đúng số mẫu trong mục lục, tìm được, mở đư�
   await page.locator("[data-nguon] .title").first().click()
   const hop = page.locator("dialog[open]")
   await expect(hop.locator(".ghiCong")).toContainText("MIT")
-  await expect(hop.getByRole("link", { name: "Trang gốc" })).toHaveAttribute("href", /^https:/)
+  await expect(hop.getByRole("link", { name: "Trang gốc" }).first()).toHaveAttribute(
+    "href",
+    /^https:/,
+  )
   await page.keyboard.press("Escape")
   await expect(hop).toHaveCount(0)
   await expect(page.locator("[data-nguon] .title").first()).toBeFocused()
