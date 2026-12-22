@@ -23,6 +23,8 @@ import {
 import { parts, kinds, themes, type LoadedPiece as Piece } from "./catalog"
 import { piecePath } from "./Site"
 import { Stage } from "./Stage"
+import { ChonMau } from "./365/Khung"
+import { noiDung, useMau } from "./365/mau"
 import {
   platforms,
   options,
@@ -213,6 +215,18 @@ export default function Detail({
   const [short, compact] = useState(false)
   const code = useRef<HTMLPreElement>(null)
   const vi = lang === "vi"
+  const m365 = piece.mau365
+  const mau = useMau(piece.dungCho ?? "web")
+  const [ban365, dat365] = useState<Awaited<ReturnType<typeof noiDung>>>()
+  useEffect(() => {
+    if (!m365) return
+    let con = true
+    dat365(undefined)
+    noiDung(m365, mau).then((x) => con && dat365(x))
+    return () => {
+      con = false
+    }
+  }, [m365, mau])
   const link = location.protocol === "file:" ? "" : location.origin + piecePath(piece.slug)
   const linkLabel =
     copied === link ? (vi ? "Đã chép" : "Copied") : vi ? "Sao chép liên kết" : "Copy link"
@@ -220,22 +234,34 @@ export default function Detail({
     vi ? "Xem thử" : "Preview",
     "React",
     vi ? "Prompt AI" : "AI prompt",
-    vi ? "Thông số" : "Design spec",
+    m365 ? "HTML/Blade" : vi ? "Thông số" : "Design spec",
   ]
-  const specTab = tab === tabs.length - 1
+  const specTab = !m365 && tab === tabs.length - 1
   const spec = design(piece, settings, vi)
   const recipe = design(piece, settings, language === "vi")
-  const content = specTab
-    ? JSON.stringify(spec, null, 2)
-    : tab === 1
-      ? tuned(piece, settings)
-      : tab === 2
-        ? short
-          ? JSON.stringify(recipe, null, 2)
-          : prompt(piece, settings, language === "vi", stack, include, reference)
-        : ""
+  const content = m365
+    ? ban365
+      ? [ban365.react, ban365.react, ban365.ai, ban365.html][tab]
+      : vi
+        ? "Đang tải…"
+        : "Loading…"
+    : specTab
+      ? JSON.stringify(spec, null, 2)
+      : tab === 1
+        ? tuned(piece, settings)
+        : tab === 2
+          ? short
+            ? JSON.stringify(recipe, null, 2)
+            : prompt(piece, settings, language === "vi", stack, include, reference)
+          : ""
   const suffix =
-    specTab || (tab === 2 && short) ? ".json" : tab === 1 ? ".tsx" : ".txt"
+    m365 && tab === 3
+      ? ".html"
+      : specTab || (tab === 2 && short)
+        ? ".json"
+        : tab === 1
+          ? ".tsx"
+          : ".txt"
   useEffect(() => {
     const element = dialog.current!
     element.showModal()
@@ -255,15 +281,17 @@ export default function Detail({
       window.prompt(vi ? "Sao chép thủ công" : "Copy manually", value)
     }
   }
-  const hint = specTab
-    ? piece.size
-    : tab === 1
-      ? piece.id + ".tsx" + (piece.source.includes("lucide-react") ? " · npm i lucide-react" : "")
-      : tab === 2
-        ? short
-          ? "JSON"
-          : stack
-        : ""
+  const hint = m365
+    ? "@365/ui · " + mau.ten
+    : specTab
+      ? piece.size
+      : tab === 1
+        ? piece.id + ".tsx" + (piece.source.includes("lucide-react") ? " · npm i lucide-react" : "")
+        : tab === 2
+          ? short
+            ? "JSON"
+            : stack
+          : ""
   const adjustable = Object.values(controls(piece)).some(Boolean)
   return (
     <dialog
@@ -360,6 +388,7 @@ export default function Detail({
                 )
               })}
               <small>{sizes[device]}px</small>
+              {piece.dungCho && <ChonMau phamVi={piece.dungCho} vi={vi} />}
               {piece.background === "immersive" && (
                 <button
                   className="icon cinemaSwitch"
@@ -417,11 +446,14 @@ export default function Detail({
                 device={device}
               />
             </div>
-            <div className="usage">{spec.behavior}</div>
+            <div className="usage">
+              {spec.behavior}
+              {piece.dungCho && (vi ? " Nguồn màu: " : " Color source: ") + mau.nguon}
+            </div>
           </div>
         ) : (
           <>
-            {tab === 2 && (
+            {tab === 2 && !m365 && (
               <div className="promptSetup">
                 <select
                   aria-label="Framework"
@@ -478,17 +510,16 @@ export default function Detail({
             )}
             <div className="line hint">
               <span>{hint}</span>
+              {piece.dungCho && <ChonMau phamVi={piece.dungCho} vi={vi} />}
               <button
                 className="icon"
                 aria-label="Download"
                 title="Download"
-                onClick={() =>
-                  download(piece.id + suffix, content)
-                }
+                onClick={() => download(piece.id + suffix, content)}
               >
                 <Download />
               </button>
-              <button className="cta" onClick={() => copy()}>
+              <button className="cta" disabled={!!m365 && !ban365} onClick={() => copy()}>
                 {copied === content ? <Check /> : <Copy />}
                 {copied === content ? (vi ? "Đã chép" : "Copied") : vi ? "Sao chép" : "Copy"}
               </button>

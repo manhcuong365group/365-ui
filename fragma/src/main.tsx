@@ -57,6 +57,8 @@ import "./style.css"
 import "./studio.css"
 import { Footer, InfoPage, PiecePage, infoName, home, piecePath } from "./Site"
 import "./site.css"
+import "./365/365.css"
+import { ChonMau } from "./365/Khung"
 
 const offline = location.protocol === "file:"
 const normalizedPath = location.pathname.endsWith("/") ? location.pathname : location.pathname + "/"
@@ -149,11 +151,14 @@ const keywords = new Map(
         p.themes.includes("glass") ? "liquid soft chất lỏng" : "",
         p.part === "background" ? "motion vfx chuyển động nền" : "",
         p.webgl ? "webgl" : "",
+        p.nguon,
+        p.tuKhoa ?? "",
         p.cssOnly ? "css only" : "",
       ].join(" "),
     ),
   ]),
 )
+type Nguon = "365" | "fragma" | "de-xuat"
 type Selection = { piece: Piece; tab: number }
 function currentSelection(): Selection | null {
   const slug =
@@ -262,7 +267,7 @@ function mixGallery() {
 
 function App() {
   const [discovery] = useState(mixGallery)
-  const [lang, localize] = useStored<Language>("fragma.lang", "en")
+  const [lang, localize] = useStored<Language>("fragma.lang", "vi")
   const [light, theme] = useStored("fragma.light", false)
   const [saved, save] = useStored<string[]>("fragma.saved", [])
   const [info, setInfo] = useState(() => infoName(route()))
@@ -285,6 +290,19 @@ function App() {
     const url = new URL(location.href)
     if (next) url.searchParams.set("theme", next)
     else url.searchParams.delete("theme")
+    history.replaceState(history.state, "", url)
+  }
+  const [nguon, chonNguon] = useState<Nguon | "">(() => {
+    const dau = new URL(location.href).searchParams.get("nguon")
+    return (["365", "fragma", "de-xuat"] as const).find((x) => x === dau) ?? ""
+  })
+  const [dungCho, chonDungCho] = useState<"noi-bo" | "web" | "">("")
+  function setNguon(next: Nguon | "") {
+    chonNguon(next)
+    if (next !== "365") chonDungCho("")
+    const url = new URL(location.href)
+    if (next) url.searchParams.set("nguon", next)
+    else url.searchParams.delete("nguon")
     history.replaceState(history.state, "", url)
   }
   const [query, search] = useState("")
@@ -391,17 +409,19 @@ function App() {
     choosePart("")
     setColor("")
     setStyle("")
+    setNguon("")
     search("")
   }
   const normalized = normalize(query.trim())
   const buttonQuery = ["button", "buttons", "butom", "nut bam"].includes(normalized)
   const words = normalized.split(/\s+/)
-  const active = !!(part || style || color || device || technology || query)
+  const active = !!(part || style || color || device || technology || nguon || query)
   const collection = active || onlySaved ? pieces : discovery
   const candidates = collection.filter(
     (p) =>
-      (!technology ||
-        (technology === "webgl" ? p.webgl : p.cssOnly)) &&
+      (!technology || (technology === "webgl" ? p.webgl : p.cssOnly)) &&
+      (!nguon || (nguon === "de-xuat" ? p.deXuat : p.nguon === nguon)) &&
+      (!dungCho || p.dungCho === dungCho) &&
       (!device || p.devices.includes(device)) &&
       (!onlySaved || saved.includes(p.id)) &&
       (!part || part === p.part) &&
@@ -445,9 +465,13 @@ function App() {
     <div className={"app" + (light ? " light" : "")}>
       <header className="bar">
         <div className="wrap">
-          <button className="brand" aria-label="Fragma UI" onClick={() => goHome(false)}>
+          <button
+            className="brand"
+            aria-label="Thư viện giao diện 365"
+            onClick={() => goHome(false)}
+          >
             <img src="/mark.svg" alt="" />
-            Fragma <span>UI</span>
+            Thư viện <span>giao diện 365</span>
           </button>
           <nav>
             <button aria-pressed={!direct && !info && !onlySaved} onClick={() => goHome(false)}>
@@ -570,6 +594,61 @@ function App() {
             </div>
           </div>
           <div className="browsePanel">
+            {!import.meta.env.VITE_CHI_FRAGMA && (
+              <div className="filterRow">
+                <b id="nguonLabel">{vi ? "Nguồn" : "Source"}</b>
+                <div
+                  className="filters themeFilters nguon365"
+                  role="group"
+                  aria-labelledby="nguonLabel"
+                >
+                  {(
+                    [
+                      ["", vi ? "Tất cả" : "All"],
+                      ["365", "365"],
+                      ["fragma", "Fragma"],
+                      ["de-xuat", vi ? "Nên dùng cho 365" : "Picked for 365"],
+                    ] as const
+                  ).map(([id, ten]) => (
+                    <button
+                      key={id}
+                      aria-pressed={nguon === id}
+                      onClick={() => setNguon(id === nguon ? "" : id)}
+                    >
+                      {ten}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+            {nguon === "365" && (
+              <div className="filterRow">
+                <b id="dungChoLabel">{vi ? "Dùng cho" : "Used in"}</b>
+                <div
+                  className="filters themeFilters dungCho365"
+                  role="group"
+                  aria-labelledby="dungChoLabel"
+                >
+                  {(
+                    [
+                      ["", vi ? "Tất cả" : "All"],
+                      ["noi-bo", vi ? "Nội bộ" : "Internal"],
+                      ["web", vi ? "Web bán hàng" : "Shop sites"],
+                    ] as const
+                  ).map(([id, ten]) => (
+                    <button
+                      key={id}
+                      aria-pressed={dungCho === id}
+                      onClick={() => chonDungCho(id === dungCho ? "" : id)}
+                    >
+                      {ten}
+                    </button>
+                  ))}
+                  {dungCho !== "web" && <ChonMau phamVi="noi-bo" vi={vi} />}
+                  {dungCho !== "noi-bo" && <ChonMau phamVi="web" vi={vi} />}
+                </div>
+              </div>
+            )}
             <div className="filterRow">
               <b id="partLabel">{vi ? "Phần giao diện" : "UI part"}</b>
               <div className="filters partFilters" role="group" aria-labelledby="partLabel">
@@ -763,7 +842,18 @@ function App() {
                             />
                           ))}
                         </span>
-                        {themes[style || piece.themes[0]][lang]}
+                        {piece.nguon === "365"
+                          ? piece.dungCho === "web"
+                            ? vi
+                              ? "365, web bán hàng"
+                              : "365, shop sites"
+                            : vi
+                              ? "365, nội bộ"
+                              : "365, internal"
+                          : themes[style || piece.themes[0]][lang]}
+                        {piece.deXuat && (
+                          <span className="nen365">{vi ? "Nên dùng" : "Picked"}</span>
+                        )}
                       </small>
                     </div>
                     {piece.edition !== undefined && enlarge}

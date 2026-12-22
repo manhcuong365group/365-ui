@@ -1,5 +1,6 @@
 import { Component, type ReactNode, Suspense, useState, useRef, useEffect } from "react"
 import type { Piece } from "./catalog"
+import { Khung } from "./365/Khung"
 // A failed preview chunk should not unmount the rest of the gallery.
 class PreviewBoundary extends Component<{ children: ReactNode }> {
   state = { failed: false }
@@ -86,7 +87,8 @@ export function Stage({
       <div className="demo">
         <PreviewBoundary>
           <Suspense fallback={<span aria-busy="true" />}>
-            {ready && (
+            {ready && piece.mau365 && <Khung m={piece.mau365} wide={wide} />}
+            {ready && !piece.mau365 && (
               <piece.View
                 key={String(startSignedIn)}
                 startSignedIn={startSignedIn}

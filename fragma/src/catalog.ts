@@ -2,13 +2,25 @@ import license from "../LICENSE?raw"
 import registry from "./registry.json"
 import { lazy, type ComponentType } from "react"
 import taxonomy from "./taxonomy.json"
+import { features365, kinds365, muc365, type DungCho, type Mau } from "./365/mau"
+import deXuat from "./365/de-xuat.json"
+
+// Bộ test gốc của Fragma chạy với VITE_CHI_FRAGMA=1: chỉ còn 195 mẫu như bản gốc.
+const them365 = !import.meta.env.VITE_CHI_FRAGMA
 
 export type Part = keyof typeof taxonomy.parts
 export type Theme = keyof typeof taxonomy.themes
-export type Kind = keyof typeof taxonomy.kinds
-export type Feature = keyof typeof taxonomy.features
+export type Kind = keyof typeof taxonomy.kinds | keyof typeof kinds365
+export type Feature = keyof typeof taxonomy.features | keyof typeof features365
 export type Color = keyof typeof taxonomy.colors
-export const { parts, themes, kinds, features, colors } = taxonomy
+export const { parts, themes, colors } = taxonomy
+export const kinds = (them365 ? { ...taxonomy.kinds, ...kinds365 } : taxonomy.kinds) as Record<
+  Kind,
+  { part: string; en: string; vi: string }
+>
+export const features = (
+  them365 ? { ...taxonomy.features, ...features365 } : taxonomy.features
+) as Record<Feature, { part: string; en: string; vi: string }>
 
 const views = import.meta.glob<
   ComponentType<{
@@ -26,7 +38,14 @@ const sources = import.meta.glob<string>("./pieces/*.tsx", {
   query: "?raw",
   import: "default",
 })
-export const pieces = registry.map((entry) => {
+type Them = {
+  nguon: "365" | "fragma"
+  dungCho?: DungCho
+  tuKhoa?: string
+  mau365?: Mau
+  deXuat?: boolean
+}
+const fragma = registry.map((entry) => {
   const load = views["./pieces/" + entry.id + ".tsx"]
   return {
     ...entry,
@@ -37,10 +56,19 @@ export const pieces = registry.map((entry) => {
     themes: entry.themes as Theme[],
     slug: entry.name.toLowerCase().replaceAll(" ", "-"),
     View: lazy(async () => ({ default: await load() })),
-  }
+    nguon: "fragma",
+    deXuat: them365 && deXuat.includes(entry.id),
+  } as const
 })
-export type Piece = (typeof pieces)[number]
+type Goc = Omit<(typeof fragma)[number], keyof Them>
+export type Piece = Goc & Them
+export const pieces: Piece[] = [
+  ...(them365 ? (muc365 as unknown as Piece[]) : []),
+  ...(fragma as unknown as Piece[]),
+]
 export async function loadPiece(piece: Piece) {
+  // Mã của mẫu @365/ui đổi theo màu nên Detail tự lấy (365/mau.ts).
+  if (piece.mau365) return { ...piece, source: "" }
   const raw = await sources["./pieces/" + piece.id + ".tsx"]()
   let source = raw
   if (raw.includes("../fx/Snowfall")) {

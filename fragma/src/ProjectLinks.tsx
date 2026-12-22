@@ -1,28 +1,10 @@
 import { useRef, useState, useEffect } from "react"
-import { ArrowUpRight, CodeXml, Globe, BookOpen, Star, LockKeyhole, X } from "lucide-react"
+import { ArrowUpRight, CodeXml, Globe, BookOpen, X } from "lucide-react"
 import { pieces, parts, themes } from "./catalog"
-import { author, repo, ocean } from "./Site"
+import { author, repo, ocean, pagePath, ten } from "./Site"
 
 export function ProjectLinks({ vi }: { vi: boolean }) {
-  const [stars, setStars] = useState<number | null>(null)
-  useEffect(() => {
-    if (location.hostname !== "fragmaui.io.vn" && !location.hostname.endsWith(".vercel.app")) return
-    const controller = new AbortController()
-    fetch("/api/repository", {
-      credentials: "omit",
-      referrerPolicy: "no-referrer",
-      signal: controller.signal,
-    })
-      .then(async (response) => {
-        if (!response.ok) return
-        const info = await response.json()
-        if (Number.isSafeInteger(info.stars)) setStars(info.stars)
-      })
-      .catch(() => {}) // A private repository or unavailable API has no public count.
-    return () => controller.abort()
-  }, [])
   const panel = useRef<HTMLDialogElement>(null)
-  const [portrait, setPortrait] = useState(location.protocol !== "file:")
   const [visible, show] = useState(false)
   useEffect(() => {
     if (visible) panel.current?.showModal()
@@ -38,32 +20,6 @@ export function ProjectLinks({ vi }: { vi: boolean }) {
         <BookOpen aria-hidden="true" />
         <span>{vi ? "Giới thiệu" : "About"}</span>
       </button>
-      <a
-        className="repoLink"
-        href={repo}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={
-          stars !== null ? "GitHub" : vi ? "GitHub · Kho riêng tư" : "GitHub · Private repository"
-        }
-        title={
-          stars !== null
-            ? "Fragma UI"
-            : vi
-              ? "Repo riêng tư, cần quyền truy cập"
-              : "Private repository · access required"
-        }
-      >
-        GitHub{" "}
-        {stars === null ? (
-          <LockKeyhole aria-hidden="true" />
-        ) : (
-          <>
-            <Star aria-hidden="true" />
-            {stars}
-          </>
-        )}
-      </a>
       {visible && (
         <dialog
           onClose={() => show(false)}
@@ -86,17 +42,18 @@ export function ProjectLinks({ vi }: { vi: boolean }) {
             <section className="aboutCopy">
               <div className="aboutTitle">
                 <img className="aboutLogo" src="/mark.svg" alt="" />
-                <h2 id="projectHeading">{vi ? "Về Fragma UI" : "About Fragma UI"}</h2>
+                <h2 id="projectHeading">{ten}</h2>
               </div>
               <p>
                 {vi
-                  ? "Fragma UI là thư viện các thành phần giao diện tương tác, từ thanh điều hướng đến những hiệu ứng phủ toàn màn hình."
-                  : "Fragma UI is a library of interactive interface components, from navigation bars to full-screen effects."}
+                  ? "Mẫu giao diện dùng chung của 365 Group: mẫu @365/ui đang chạy trên hệ thống nội bộ và web bán hàng, cùng toàn bộ mẫu của Fragma UI."
+                  : "Shared interface examples for 365 Group: the @365/ui components used in our systems and shop sites, plus every Fragma UI example."}
               </p>
               <p>
                 {vi
-                  ? "Xem thử trên từng thiết bị, chỉnh chuyển động rồi sao chép mã React hoặc prompt AI cho dự án của bạn."
-                  : "Try each piece at different screen sizes, tune the motion and copy the React code or AI prompt for your project."}
+                  ? "Trang này dựng trên mã nguồn Fragma UI của Pham Hoang Bao Minh, dùng theo giấy phép MIT. "
+                  : "This site is built on Fragma UI by Pham Hoang Bao Minh, used under the MIT license. "}
+                <a href={pagePath("license")}>{vi ? "Xem giấy phép" : "Read the license"}</a>
               </p>
               <dl>
                 {[
@@ -111,17 +68,8 @@ export function ProjectLinks({ vi }: { vi: boolean }) {
                 ))}
               </dl>
               <a href={repo} target="_blank" rel="noopener noreferrer" className="repoNote">
-                {stars !== null ? (
-                  <>
-                    <Star aria-hidden="true" />
-                    Fragma-UI · {stars}
-                  </>
-                ) : (
-                  <>
-                    <LockKeyhole aria-hidden="true" />
-                    {vi ? "Fragma-UI · Repo riêng tư" : "Fragma-UI · Private repository"}
-                  </>
-                )}
+                <CodeXml aria-hidden="true" />
+                {vi ? "Mã nguồn Fragma UI" : "Fragma UI source"}
                 <ArrowUpRight aria-hidden="true" />
               </a>
             </section>
@@ -137,19 +85,8 @@ export function ProjectLinks({ vi }: { vi: boolean }) {
                 </svg>
               </div>
               <div className="authorBio">
-                <div className="avatar">
-                  {portrait ? (
-                    <img
-                      src="https://avatars.githubusercontent.com/u/67198466?v=4&s=192"
-                      referrerPolicy="no-referrer"
-                      onError={() => setPortrait(false)}
-                      alt=""
-                    />
-                  ) : (
-                    "PM"
-                  )}
-                </div>
-                <small>{vi ? "Tác giả và người duy trì" : "Creator & maintainer"}</small>
+                <div className="avatar">PM</div>
+                <small>{vi ? "Tác giả Fragma UI" : "Creator of Fragma UI"}</small>
                 <h3 id="authorName">Pham Hoang Bao Minh</h3>
                 <a href={author} className="authorHandle" target="_blank" rel="noopener noreferrer">
                   @minh-kendo25
