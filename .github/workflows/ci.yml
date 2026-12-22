@@ -21,3 +21,5 @@ jobs:
         run: npx tsc -p tsconfig.json
       - name: ui-lint
         run: node bin/ui-lint.mjs
+      - name: Tìm mẫu (nguồn ngoài không có trên CI nên phần đó tự bỏ qua)
+        run: node --test nguon-ui/tim-mau.test.mjs

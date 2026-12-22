@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.28.0 — nguồn UI tham chiếu cho agent: lệnh `tim-mau`
+- Không breaking, không đổi CSS hay component. `node bin/tim-mau.mjs "hộp thoại" [--loai form] [--cong-nghe html]`: mẫu 365 trước, rồi 2.547 mẫu của 11 kho mở (MIT, riêng react-spectrum Apache-2.0), kèm đường dẫn file và dòng ghi công.
+- `nguon-ui/tai.mjs` tải các kho về `~/nguon-ui` (khoảng 55 MB, ghim commit trong `nguon.json`). Mục lục `nguon-ui/muc-luc.json`. Cách dùng và luật chuyển đổi: `nguon-ui/README.md`.
+
 ## 0.26.0 — kiểu mobile "thẻ trắng bo tròn trên nền xám nhạt" (`soft.css`)
 - Không breaking, file mới `soft.css` (export `@365/ui/soft.css`) + `src/soft.tsx`: `SoftPage/SoftSection/SoftList/SoftGrid/SoftChips/SoftStats/SoftTitle/SoftTabBar`. Mẫu: `soft-demo.html`.
 - Token mới (tokens.css): `--color-canvas-soft`, `--radius-soft`, `--shadow-soft`, `--shadow-float`. Màu nhấn = `--color-primary` của từng hệ thống.
