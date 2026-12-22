@@ -11,6 +11,7 @@ import { dirname, extname, join, resolve, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import vm from "node:vm";
 import { cssCanNap, MAU, MAU_SAC, theoMau } from "./catalog.mjs";
+import { gonHtml } from "./html.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const root = resolve(here, "..");
@@ -76,20 +77,6 @@ export function css(file) {
   return read(join(root, file)).replace(/@import "\.\/([^"]+)";/g, (_, f) => css(f)).replace(/@source [^;]+;/g, "").replace(/@theme\b/g, ":root");
 }
 
-const BLOCK = "div|section|article|header|footer|main|nav|aside|ul|ol|li|table|caption|thead|tbody|tr|th|td|form|fieldset|legend|label|button|p|h1|h2|h3|details|summary";
-/** Xuống dòng quanh thẻ khối để người đọc được; không thêm khoảng trắng giữa chữ và thẻ trong dòng. */
-export function pretty(html) {
-  const lines = html.replace(new RegExp(`(<(?:${BLOCK})\\b[^>]*>)(?=<)`, "g"), "$1\n").replace(new RegExp(`>(?=<(?:${BLOCK})\\b)`, "g"), ">\n").replace(new RegExp(`>(?=</(?:${BLOCK})>)`, "g"), ">\n").replace(new RegExp(`(</(?:${BLOCK})>)(?=<)`, "g"), "$1\n").split("\n");
-  let depth = 0;
-  return lines.map((l) => {
-    const open = (l.match(new RegExp(`<(?:${BLOCK})\\b`, "g")) ?? []).length, close = (l.match(new RegExp(`</(?:${BLOCK})>`, "g")) ?? []).length;
-    if (l.startsWith("</")) depth -= 1;
-    const out = "  ".repeat(Math.max(0, depth)) + l;
-    depth += open - close + (l.startsWith("</") ? 1 : 0);
-    return out;
-  }).join("\n");
-}
-
 /** Nạp @365/ui và các mẫu trong Node: dùng cho sinh HTML và cho test. Dùng chung React của Node để react-dom/server chạy được. */
 export function loadUi() {
   const code = bundle([["@365/ui", join(root, "src/index.ts")]]);
@@ -105,9 +92,7 @@ export function staticHtml(m, run) {
   const { createElement } = need("react");
   const { renderToStaticMarkup } = need("react-dom/server");
   const one = (mau) => {
-    const seen = new Map();
-    const html = renderToStaticMarkup(createElement(run(compile(theoMau(m.code, mau))).default));
-    return pretty(html.replace(/_R_\w*?_(?![A-Za-z0-9])/g, (id) => { if (!seen.has(id)) seen.set(id, `${m.id}-${seen.size + 1}`); return seen.get(id); }));
+    return gonHtml(renderToStaticMarkup(createElement(run(compile(theoMau(m.code, mau))).default)), m.id);
   };
   if (!/__(HOTLINE|ZALO)__/.test(m.code)) return one(MAU_SAC[0]);
   return Object.fromEntries(MAU_SAC.filter((x) => x.phamVi === m.phamVi).map((x) => [x.id, one(x)]));

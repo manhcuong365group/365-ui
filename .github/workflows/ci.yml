@@ -25,3 +25,20 @@ jobs:
         run: npm test
       - name: Tìm mẫu (nguồn ngoài không có trên CI nên phần đó tự bỏ qua)
         run: node --test nguon-ui/tim-mau.test.mjs
+  thu-vien-fragma:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: fragma
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - name: Danh mục, kiểu, dựng trang
+        run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Trang và mẫu 365 trên trình duyệt
+        run: npx playwright test --project=365

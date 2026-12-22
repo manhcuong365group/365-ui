@@ -1,0 +1,702 @@
+/* Phần thêm của 365 vào giao diện Fragma. */
+.khung365 {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+.khung365 iframe {
+  position: absolute;
+  top: 0;
+  border: 0;
+  transform-origin: 0 0;
+}
+.chonMau365 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+.chonMau365 i {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+.chonMau365 select {
+  min-width: 0;
+  max-width: 190px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.chonMau365 option {
+  background: var(--surface);
+  color: var(--text);
+}
+.chonMau365:focus-within {
+  border-color: var(--accent);
+}
+.themeFilters.nguon365 small {
+  font: 500 11px/1.4 var(--mono);
+  color: var(--sub);
+}
+.nen365 {
+  color: var(--accent);
+}
+@media (max-width: 640px) {
+  .themeFilters.nguon365,
+  .themeFilters.dungCho365 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .themeFilters.dungCho365 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .themeFilters.nguon365 button:not(:first-child),
+  .themeFilters.dungCho365 button:not(:first-child) {
+    flex-direction: row;
+    height: 40px;
+  }
+  .chonMau365 {
+    height: 40px;
+  }
+  .chonMau365 select {
+    flex: 1;
+    max-width: none;
+  }
+}
+/* Hai hộp chọn (trạng thái, màu) trên điện thoại xuống hàng riêng cho đủ chỗ đọc. */
+@media (max-width: 640px) {
+  .devices:has(.chonMau365 + .chonMau365) {
+    flex-wrap: wrap;
+  }
+  .devices .chonMau365:has(+ .chonMau365),
+  .devices .chonMau365 + .chonMau365 {
+    order: 1;
+    flex: 1 1 40%;
+  }
+}
+/* Cảnh thu gọn của mẫu 365 trong ô nhỏ ở lưới. Mã chép ra không có phần này. */
+.grid .t365-nut,
+.grid .t365-phieu,
+.grid .t365-bang-dl,
+.grid .t365-hop,
+.grid .t365-san-pham,
+.grid .t365-goi-zalo,
+.grid .t365-bao-gia,
+.grid .t365-goi {
+  height: 100%;
+  overflow: hidden;
+  padding: 12px;
+}
+.grid .t365-nut,
+.grid .t365-phieu,
+.grid .t365-bang-dl,
+.grid .t365-san-pham,
+.grid .t365-goi-zalo,
+.grid .t365-bao-gia {
+  zoom: 0.85;
+}
+.grid .t365-nut {
+  align-content: center;
+  gap: 12px;
+}
+.grid .t365-nut .bang-kieu,
+.grid .t365-nut dl div:nth-child(n + 3),
+.grid .t365-phieu .truong:is(:nth-child(1), :nth-child(4)),
+.grid .t365-phieu .rong,
+.grid .t365-phieu header p,
+.grid .t365-phieu footer [type="reset"],
+.grid .t365-bang-dl header .tim,
+.grid .t365-bang-dl tr:nth-child(n + 3),
+.grid .t365-bang-dl .ngay,
+.grid .t365-hop article:nth-child(n + 3),
+.grid .t365-san-pham article:nth-child(n + 3),
+.grid .t365-san-pham header,
+.grid .t365-bao-gia :is(header p, .nhu-cau, .ghi-chu),
+.grid .t365-goi :is(ul, article .nut, .ghi-chu, h2) {
+  display: none;
+}
+.grid .t365-phieu,
+.grid .t365-bao-gia {
+  display: grid;
+  align-content: center;
+}
+.grid .t365-phieu header {
+  padding: 12px 16px 0;
+}
+.grid .t365-phieu fieldset {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  padding: 4px 16px 12px;
+}
+.grid .t365-phieu footer {
+  padding: 8px 16px;
+}
+.grid .t365-phieu footer p {
+  display: grid;
+  flex: 1;
+  gap: 0;
+}
+.grid .t365-bang-dl {
+  display: grid;
+  align-content: center;
+}
+.grid .t365-bang-dl header {
+  padding: 8px 16px 0;
+}
+.grid .t365-bang-dl .loc button {
+  min-height: 36px;
+}
+.grid .t365-bang-dl footer {
+  padding: 4px 16px;
+}
+.grid .t365-san-pham .anh {
+  aspect-ratio: 1.45;
+}
+.grid .t365-san-pham .anh img {
+  object-fit: contain;
+}
+.grid .t365-goi-zalo section {
+  grid-template-columns: 2fr 1fr;
+}
+.grid .t365-goi-zalo .chu {
+  padding: 16px;
+}
+.grid .t365-goi-zalo .chu p {
+  font-size: 14px;
+  line-height: 20px;
+}
+.grid .t365-goi-zalo .nuts {
+  margin-top: 16px;
+}
+.grid .t365-goi-zalo img {
+  grid-row: auto;
+  height: 100%;
+}
+.grid .t365-bao-gia section {
+  gap: 8px;
+  padding: 12px 16px 16px;
+}
+.grid .t365-bao-gia form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid .t365-goi .cac-goi {
+  gap: 4px;
+  margin-top: 8px;
+}
+.grid .t365-goi article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 4px 12px;
+}
+.grid .t365-goi article .gia {
+  grid-area: 1 / 2 / span 2;
+  margin: 0;
+  font-size: 16px;
+}
+/* Bộ mở (Flowbite, HyperUI…): mẫu tham chiếu. */
+.nguon365 button small {
+  opacity: 0.65;
+}
+[data-bo-mo] .filterRow:has(.partFilters, .paletteFilters),
+[data-bo-mo] .filterRow:has(.themeFilters:not(.nguon365)) {
+  display: none;
+}
+.nguonMo {
+  margin-top: 8px;
+}
+.grid:not(:empty) + .nguonMo {
+  margin-top: 56px;
+}
+.nguonDau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 20px;
+}
+.nguonDau h2 {
+  margin: 0 0 4px;
+  font-size: 24px;
+}
+.nguonDau p,
+.ghiCong {
+  margin: 0;
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+.nguonDau a,
+.ghiCong a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ghiCong {
+  margin-top: 12px;
+}
+.nguonMo .cardName .title {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.chuaXem {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #17181c;
+  color: #a5adba;
+}
+.chuaXem pre {
+  margin: 0;
+  padding: 16px;
+  font: 11px/17px var(--mono);
+  white-space: pre-wrap;
+}
+.chuaXem p {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 40px 16px 14px;
+  background: linear-gradient(transparent, #17181c 60%);
+  color: #e6e9ef;
+  font-size: 13px;
+}
+.matNguon {
+  height: min(52vh, 600px);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  color: #14282b;
+}
+.matNguon > p {
+  padding: 24px;
+}
+.coKhung {
+  height: 100%;
+}
+.coKhung > div {
+  margin-inline: auto;
+  transform-origin: 0 0;
+}
+.lyDo {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+}
+.lyDo h3,
+.lyDo p {
+  max-width: 46ch;
+  margin: 0;
+}
+.lyDo > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.lyDo a {
+  text-decoration: none;
+}
+.lyDo p {
+  color: #475569;
+}
+@media (max-width: 640px) {
+  .nguon365 button:not(:first-child) {
+    flex-wrap: wrap;
+    gap: 0 4px;
+    padding-inline: 4px;
+    line-height: 16px;
+  }
+}
+/* Đợt 2: phần còn lại của @365/ui. */
+.grid
+  :is(
+    .t365-link,
+    .t365-nhom-nut,
+    .t365-chon-tim,
+    .t365-chon-ngay,
+    .t365-cong-tac,
+    .t365-tick,
+    .t365-loc,
+    .t365-trang,
+    .t365-tab,
+    .t365-duong-dan,
+    .t365-menu-dong
+  ) {
+  zoom: 0.85;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px;
+}
+.grid .t365-link :is(li + li, footer .nut:not([data-kieu="chinh"])),
+.grid .t365-nhom-nut :is(footer, header p),
+.grid .t365-chon-tim h2,
+.grid .t365-chon-ngay :is(h2, .hom-nay),
+.grid .t365-cong-tac :is(.dong-cai:nth-of-type(n + 4), [role="status"]),
+.grid .t365-tick :is(.kho, label:nth-of-type(n + 4)),
+.grid .t365-loc li + li,
+.grid .t365-trang :is(li:nth-child(n + 4), label),
+.grid .t365-menu-dong :is(h2, section > p),
+.grid .t365-he-thong :is(.tha p, .cong, main) {
+  display: none;
+}
+.grid .t365-chon-ngay .chon-ngay {
+  margin: -8px;
+}
+.grid .t365-chon-ngay :is(.thang button, .o) {
+  height: 32px;
+}
+.grid .t365-chon-ngay .o button {
+  height: 100%;
+  margin: 0;
+}
+.grid .t365-chon-ngay .ngay button {
+  height: 25px;
+}
+.grid .t365-chon-ngay .lich {
+  padding: 4px 8px;
+}
+.grid .t365-chon-ngay .thu {
+  padding: 0;
+}
+.grid .t365-menu-dong {
+  align-content: start;
+}
+.grid .t365-menu-dong [role="menuitem"] {
+  min-height: 34px;
+}
+.grid .t365-he-thong {
+  zoom: 0.85;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+.grid .t365-chon-tim .tha ul {
+  max-height: 184px;
+}
+.grid
+  :is(
+    .t365-menu-day,
+    .t365-luoi-menu,
+    .t365-muc-bam,
+    .t365-dong-mo,
+    .t365-the,
+    .t365-so-lieu,
+    .t365-so-may,
+    .t365-nguoi,
+    .t365-xem-anh,
+    .t365-khung-bao,
+    .t365-ghi-chu,
+    .t365-nhan,
+    .t365-ngan-keo,
+    .t365-bao-nhanh
+  ) {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px;
+}
+.grid
+  :is(
+    .t365-menu-day,
+    .t365-luoi-menu,
+    .t365-muc-bam,
+    .t365-dong-mo,
+    .t365-the,
+    .t365-so-lieu,
+    .t365-so-may,
+    .t365-nguoi,
+    .t365-khung-bao,
+    .t365-ghi-chu,
+    .t365-nhan
+  ) {
+  zoom: 0.85;
+}
+.grid [class^="t365-"] .may {
+  height: 280px;
+}
+.grid .t365-luoi-menu section > button,
+.grid .t365-muc-bam section > div + div,
+.grid .t365-the section + section,
+.grid .t365-the header p,
+.grid .t365-so-may li:nth-child(n + 2),
+.grid .t365-khung-bao .bao:nth-child(n + 4),
+.grid .t365-khung-bao .bao .nut {
+  display: none;
+}
+.grid .t365-nguoi .khung {
+  margin: 0;
+}
+.grid .t365-ngan-keo :is(dt, dd):nth-child(n + 5),
+.grid .t365-xem-anh section,
+.grid .t365-bao-nhanh .nuts {
+  display: none;
+}
+.grid .t365-bao-nhanh {
+  align-content: start;
+}
+.grid .t365-xem-anh figure {
+  padding: 12px 56px;
+}
+.grid .t365-xem-anh :is(.truoc, .sau) {
+  top: calc(50% - 22px);
+}
+.grid .t365-so-lieu a {
+  min-height: 104px;
+}
+.grid
+  :is(
+    .t365-giai-thich,
+    .t365-chua-co,
+    .t365-tai-loi,
+    .t365-dang-tai,
+    .t365-dau-trang,
+    .t365-khung-app,
+    .t365-buoc,
+    .t365-lich-su,
+    .t365-tien-do,
+    .t365-hoi-dap,
+    .t365-bai-viet,
+    .t365-duong-dan-web,
+    .t365-cam-ket,
+    .t365-chan-trang
+  ) {
+  zoom: 0.85;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+.grid :is(.t365-menu-day, .t365-so-may, .t365-chan-trang) .may {
+  height: 272px;
+}
+.grid .t365-chan-trang {
+  padding: 12px;
+}
+.grid .t365-chan-trang img {
+  height: 112px;
+}
+.grid .t365-nhan .hai-cot {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.grid .t365-chua-co .chua-co,
+.grid .t365-tai-loi .tai-loi {
+  padding: 16px;
+}
+.grid .t365-buoc .buoc li:not(:last-child) {
+  min-height: 52px;
+}
+.grid .t365-dau-trang li:nth-child(n + 5),
+.grid .t365-khung-app .viec,
+.grid .t365-hoi-dap :is(.nut, details:nth-of-type(n + 3)),
+.grid .t365-dang-tai li:nth-child(n + 4),
+.grid .t365-buoc footer,
+.grid .t365-lich-su li:nth-child(n + 3),
+.grid .t365-lich-su li:nth-child(2)::before,
+.grid .t365-lich-su section > button,
+.grid .t365-bai-viet article:nth-child(n + 3),
+.grid .t365-bai-viet .phu time {
+  display: none;
+}
+.tenGoi {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.tenGoi article {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.tenGoi h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.tenGoi p {
+  margin: 0;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 20px;
+}
+.tenGoi .goiKhac {
+  color: var(--sub);
+  font-size: 13px;
+}
+.tenGoi div,
+.tenGoi .mauTen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tenGoi button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.tenGoi button:hover {
+  border-color: var(--accent);
+}
+.tenGoi svg {
+  width: 14px;
+  height: 14px;
+  color: var(--sub);
+}
+.nutTuDien {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 0;
+  background: transparent;
+  color: var(--sub);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.nutTuDien:hover {
+  color: var(--text);
+}
+.nutTuDien svg {
+  width: 16px;
+  height: 16px;
+}
+.tuDien {
+  width: min(720px, calc(100vw - 24px));
+  height: min(760px, calc(100dvh - 24px));
+  margin: auto;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+}
+.tuDien::backdrop {
+  background: #000000a6;
+}
+.tuDienKhung {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.tuDien header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.tuDien h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.tuDien input {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 16px;
+}
+.tuDien ul {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 8px;
+  overflow-y: auto;
+  list-style: none;
+}
+.tuDien li button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px 16px;
+  width: 100%;
+  padding: 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  text-align: left;
+  cursor: pointer;
+}
+.tuDien li button:hover {
+  background: color-mix(in srgb, var(--text) 8%, transparent);
+}
+.tuDien li b {
+  font-weight: 600;
+}
+.tuDien li small {
+  font-family: inherit;
+  grid-column: 1 / -1;
+  color: var(--sub);
+  font-size: 13px;
+}
+.tuDien p {
+  margin: 0;
+  padding: 24px;
+  color: var(--sub);
+}
+@media (max-width: 1100px) and (min-width: 531px) {
+  .nutTuDien span {
+    display: none;
+  }
+}
+@media (max-width: 530px) {
+  .nutTuDien {
+    grid-area: 2/3/3/5;
+    justify-self: end;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+  .nutTuDien svg {
+    display: none;
+  }
+  .tenGoi button {
+    min-height: 44px;
+  }
+}

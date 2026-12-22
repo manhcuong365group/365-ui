@@ -1,0 +1,16 @@
+node_modules
+dist
+releases/
+playwright-report
+test-results
+.env*
+*.pem
+*.key
+*.pfx
+*.bundle
+.vercel/
+*.log
+*.local
+work/
+rust/target/
+public/nguon/

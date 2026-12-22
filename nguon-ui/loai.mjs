@@ -85,3 +85,13 @@ export const LOAI = Object.keys(BANG);
 export const tenLoai = (k) => BANG[k][0];
 /** Loại + loại cha (ô nhập cũng là form). */
 export const kemCha = (k) => (BANG[k][3] ? [k, BANG[k][3]] : [k]);
+
+/** Điểm khớp của một mẫu với câu tìm, dùng chung cho lệnh tim-mau và trang thư viện. */
+export function diem(e, loaiTim, tuTim) {
+  const ten = tachTu(e.ten), khoa = tachTu(e.tuKhoa ?? "");
+  const trung = tuTim.reduce((s, t) => s + (ten.includes(t) ? 2 : khoa.includes(t) ? 1 : 0), 0);
+  let d = 0;
+  for (const l of loaiTim) d += e.loai[0] === l ? 10 : e.loai.includes(l) ? 5 : e.loai.some((x) => kemCha(x).includes(l)) ? 3 : 0;
+  // Câu có loại thì phải đúng loại; câu không nhận ra loại thì tìm theo tên.
+  return loaiTim.length && !d ? 0 : d + trung;
+}

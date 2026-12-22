@@ -1,0 +1,637 @@
+{
+  "parts": {
+    "header": {
+      "en": "Header",
+      "vi": "Đầu trang"
+    },
+    "content": {
+      "en": "Content",
+      "vi": "Nội dung"
+    },
+    "footer": {
+      "en": "Footer",
+      "vi": "Chân trang"
+    },
+    "menu": {
+      "en": "Menu Bar",
+      "vi": "Thanh menu"
+    },
+    "access": {
+      "en": "Access",
+      "vi": "Tiện ích"
+    },
+    "background": {
+      "en": "Background",
+      "vi": "Hình nền"
+    }
+  },
+  "themes": {
+    "christmas": {
+      "en": "Christmas",
+      "vi": "Giáng sinh"
+    },
+    "glass": {
+      "en": "Glass",
+      "vi": "Kính"
+    },
+    "cosmos": {
+      "en": "Cosmos",
+      "vi": "Vũ trụ"
+    },
+    "light": {
+      "en": "Light",
+      "vi": "Ánh sáng"
+    },
+    "minimal": {
+      "en": "Minimal",
+      "vi": "Tối giản"
+    },
+    "editorial": {
+      "en": "Editorial",
+      "vi": "Tạp chí"
+    },
+    "retro": {
+      "en": "Retro",
+      "vi": "Hoài cổ"
+    },
+    "playful": {
+      "en": "Playful",
+      "vi": "Vui nhộn"
+    },
+    "nature": {
+      "en": "Nature",
+      "vi": "Thiên nhiên"
+    }
+  },
+  "kinds": {
+    "site-header": {
+      "part": "header",
+      "en": "Site header",
+      "vi": "Đầu trang web"
+    },
+    "app-bar": {
+      "part": "header",
+      "en": "App bar",
+      "vi": "Thanh ứng dụng"
+    },
+    "app-shell": {
+      "part": "content",
+      "en": "App shells",
+      "vi": "Khung ứng dụng"
+    },
+    "account": {
+      "part": "content",
+      "en": "Account & mail",
+      "vi": "Tài khoản & email"
+    },
+    "section": {
+      "part": "content",
+      "en": "Page sections",
+      "vi": "Khối nội dung"
+    },
+    "gallery": {
+      "part": "content",
+      "en": "Gallery",
+      "vi": "Thư viện ảnh"
+    },
+    "card": {
+      "part": "content",
+      "en": "Cards",
+      "vi": "Thẻ"
+    },
+    "media": {
+      "part": "content",
+      "en": "Media",
+      "vi": "Đa phương tiện"
+    },
+    "interactive": {
+      "part": "content",
+      "en": "Interactive exhibits",
+      "vi": "Trải nghiệm tương tác"
+    },
+    "site-footer": {
+      "part": "footer",
+      "en": "Site footer",
+      "vi": "Chân trang web"
+    },
+    "chat-footer": {
+      "part": "footer",
+      "en": "Chat composer",
+      "vi": "Thanh soạn tin"
+    },
+    "sidebar": {
+      "part": "menu",
+      "en": "Sidebar",
+      "vi": "Menu bên"
+    },
+    "dock": {
+      "part": "menu",
+      "en": "Dock & bottom bar",
+      "vi": "Dock & thanh dưới"
+    },
+    "tabs": {
+      "part": "menu",
+      "en": "Tabs & paths",
+      "vi": "Tab & đường dẫn"
+    },
+    "action-menu": {
+      "part": "menu",
+      "en": "Action menus",
+      "vi": "Menu thao tác"
+    },
+    "button": {
+      "part": "access",
+      "en": "Buttons",
+      "vi": "Nút bấm"
+    },
+    "switch": {
+      "part": "access",
+      "en": "Switches & selectors",
+      "vi": "Công tắc & lựa chọn"
+    },
+    "controls": {
+      "part": "access",
+      "en": "Controls",
+      "vi": "Bộ điều khiển"
+    },
+    "overlay": {
+      "part": "access",
+      "en": "Sheets & pickers",
+      "vi": "Bảng nổi & bộ chọn"
+    },
+    "scene": {
+      "part": "background",
+      "en": "Animated scenes",
+      "vi": "Cảnh chuyển động"
+    },
+    "texture": {
+      "part": "background",
+      "en": "Textures",
+      "vi": "Chất liệu"
+    },
+    "widget": {
+      "part": "access",
+      "en": "Status & time",
+      "vi": "Trạng thái & đồng hồ"
+    }
+  },
+  "features": {
+    "search": {
+      "part": "header",
+      "en": "Search",
+      "vi": "Tìm kiếm"
+    },
+    "title": {
+      "part": "header",
+      "en": "Title",
+      "vi": "Tiêu đề"
+    },
+    "menu": {
+      "part": "header",
+      "en": "Show menu",
+      "vi": "Mở menu"
+    },
+    "collapse": {
+      "part": "header",
+      "en": "Shrink on scroll",
+      "vi": "Thu khi cuộn"
+    },
+    "cart": {
+      "part": "header",
+      "en": "Shopping bag",
+      "vi": "Giỏ hàng"
+    },
+    "back-to-top": {
+      "part": "header",
+      "en": "Back to top",
+      "vi": "Về đầu trang"
+    },
+    "login": {
+      "part": "content",
+      "en": "Login",
+      "vi": "Đăng nhập"
+    },
+    "logout": {
+      "part": "content",
+      "en": "Logout",
+      "vi": "Đăng xuất"
+    },
+    "otp": {
+      "part": "content",
+      "en": "OTP code",
+      "vi": "Mã OTP"
+    },
+    "mail": {
+      "part": "content",
+      "en": "Mail",
+      "vi": "Thư điện tử"
+    },
+    "register": {
+      "part": "content",
+      "en": "Sign up",
+      "vi": "Đăng ký"
+    },
+    "reset-password": {
+      "part": "content",
+      "en": "Reset password",
+      "vi": "Đổi mật khẩu"
+    },
+    "magic-link": {
+      "part": "content",
+      "en": "Magic link",
+      "vi": "Link đăng nhập"
+    },
+    "compose": {
+      "part": "content",
+      "en": "Compose",
+      "vi": "Soạn thư"
+    },
+    "inbox": {
+      "part": "content",
+      "en": "Inbox",
+      "vi": "Hộp thư"
+    },
+    "invite": {
+      "part": "content",
+      "en": "Invite",
+      "vi": "Mời thành viên"
+    },
+    "workspace": {
+      "part": "content",
+      "en": "Workspace",
+      "vi": "Không gian làm việc"
+    },
+    "kanban": {
+      "part": "content",
+      "en": "Task board",
+      "vi": "Bảng việc"
+    },
+    "editor": {
+      "part": "content",
+      "en": "Editor",
+      "vi": "Trình chỉnh sửa"
+    },
+    "reader": {
+      "part": "content",
+      "en": "Reader",
+      "vi": "Đọc sách"
+    },
+    "planner": {
+      "part": "content",
+      "en": "Planner",
+      "vi": "Lịch cá nhân"
+    },
+    "map": {
+      "part": "content",
+      "en": "Maps & routes",
+      "vi": "Bản đồ"
+    },
+    "window": {
+      "part": "content",
+      "en": "Window controls",
+      "vi": "Cửa sổ"
+    },
+    "hero": {
+      "part": "content",
+      "en": "Hero",
+      "vi": "Mở đầu trang"
+    },
+    "pricing": {
+      "part": "content",
+      "en": "Pricing",
+      "vi": "Bảng giá"
+    },
+    "chart": {
+      "part": "content",
+      "en": "Analytics",
+      "vi": "Thống kê"
+    },
+    "faq": {
+      "part": "content",
+      "en": "FAQ",
+      "vi": "Hỏi đáp"
+    },
+    "carousel": {
+      "part": "content",
+      "en": "Carousel",
+      "vi": "Trình chiếu"
+    },
+    "inspect": {
+      "part": "content",
+      "en": "Zoom & compare",
+      "vi": "Soi & so sánh"
+    },
+    "weather": {
+      "part": "content",
+      "en": "Weather",
+      "vi": "Thời tiết"
+    },
+    "pass": {
+      "part": "content",
+      "en": "Tickets & passes",
+      "vi": "Vé & thẻ"
+    },
+    "tracking": {
+      "part": "content",
+      "en": "Shipment tracking",
+      "vi": "Theo dõi đơn"
+    },
+    "audio": {
+      "part": "content",
+      "en": "Audio player",
+      "vi": "Phát nhạc"
+    },
+    "visualizer": {
+      "part": "content",
+      "en": "Voice visualizer",
+      "vi": "Hiển thị giọng nói"
+    },
+    "lettering": {
+      "part": "content",
+      "en": "Typography",
+      "vi": "Chữ động"
+    },
+    "particles": {
+      "part": "content",
+      "en": "Particles & physics",
+      "vi": "Hạt & vật lý"
+    },
+    "poster": {
+      "part": "content",
+      "en": "Interactive poster",
+      "vi": "Áp phích"
+    },
+    "buttons": {
+      "part": "access",
+      "en": "Buttons",
+      "vi": "Nút bấm"
+    },
+    "switches": {
+      "part": "access",
+      "en": "Switches",
+      "vi": "Công tắc"
+    },
+    "clock": {
+      "part": "access",
+      "en": "Clock",
+      "vi": "Đồng hồ"
+    },
+    "timer": {
+      "part": "access",
+      "en": "Timer",
+      "vi": "Đếm ngược"
+    },
+    "status": {
+      "part": "access",
+      "en": "Live status",
+      "vi": "Trạng thái"
+    },
+    "picker": {
+      "part": "access",
+      "en": "Pickers",
+      "vi": "Bộ chọn"
+    },
+    "transitions": {
+      "part": "access",
+      "en": "Open a screen",
+      "vi": "Chuyển cảnh"
+    },
+    "launch": {
+      "part": "access",
+      "en": "Launch",
+      "vi": "Khởi chạy"
+    },
+    "copy": {
+      "part": "access",
+      "en": "Copy link",
+      "vi": "Sao chép link"
+    },
+    "like": {
+      "part": "access",
+      "en": "Like",
+      "vi": "Thả tim"
+    },
+    "hold": {
+      "part": "access",
+      "en": "Press & hold",
+      "vi": "Nhấn giữ"
+    },
+    "sliders": {
+      "part": "access",
+      "en": "Sliders & dials",
+      "vi": "Thanh trượt & núm"
+    },
+    "adjust": {
+      "part": "access",
+      "en": "Quick settings",
+      "vi": "Cài đặt nhanh"
+    },
+    "instrument": {
+      "part": "access",
+      "en": "Music tools",
+      "vi": "Tạo nhạc"
+    },
+    "drawing": {
+      "part": "access",
+      "en": "Drawing",
+      "vi": "Vẽ"
+    },
+    "color": {
+      "part": "access",
+      "en": "Contrast",
+      "vi": "Độ tương phản"
+    },
+    "time-zone": {
+      "part": "access",
+      "en": "Time zones",
+      "vi": "Múi giờ"
+    },
+    "trim": {
+      "part": "access",
+      "en": "Trim video",
+      "vi": "Cắt video"
+    },
+    "sheet": {
+      "part": "access",
+      "en": "Bottom sheet",
+      "vi": "Bảng trượt"
+    },
+    "tabs": {
+      "part": "menu",
+      "en": "Tabs",
+      "vi": "Thẻ điều hướng"
+    },
+    "bottom": {
+      "part": "menu",
+      "en": "Bottom navigation",
+      "vi": "Thanh dưới"
+    },
+    "sidebar": {
+      "part": "menu",
+      "en": "Sidebar",
+      "vi": "Menu bên"
+    },
+    "actions": {
+      "part": "menu",
+      "en": "Quick actions",
+      "vi": "Thao tác nhanh"
+    },
+    "command": {
+      "part": "menu",
+      "en": "Command palette",
+      "vi": "Bảng lệnh"
+    },
+    "path": {
+      "part": "menu",
+      "en": "Breadcrumbs",
+      "vi": "Đường dẫn"
+    },
+    "tree": {
+      "part": "menu",
+      "en": "File tree",
+      "vi": "Cây thư mục"
+    },
+    "mega": {
+      "part": "menu",
+      "en": "Mega menu",
+      "vi": "Menu mở rộng"
+    },
+    "steps": {
+      "part": "menu",
+      "en": "Step tracker",
+      "vi": "Các bước"
+    },
+    "tools": {
+      "part": "menu",
+      "en": "Tool rail",
+      "vi": "Thanh công cụ"
+    },
+    "links": {
+      "part": "footer",
+      "en": "Link groups",
+      "vi": "Nhóm liên kết"
+    },
+    "contact": {
+      "part": "footer",
+      "en": "Contact",
+      "vi": "Liên hệ"
+    },
+    "newsletter": {
+      "part": "footer",
+      "en": "Newsletter",
+      "vi": "Đăng ký nhận tin"
+    },
+    "locale": {
+      "part": "footer",
+      "en": "Language",
+      "vi": "Ngôn ngữ"
+    },
+    "chat": {
+      "part": "footer",
+      "en": "Chat input",
+      "vi": "Nhập tin nhắn"
+    },
+    "black-hole": {
+      "part": "background",
+      "en": "Black hole",
+      "vi": "Lỗ đen"
+    },
+    "space": {
+      "part": "background",
+      "en": "Space scenes",
+      "vi": "Cảnh vũ trụ"
+    },
+    "aurora": {
+      "part": "background",
+      "en": "Aurora",
+      "vi": "Cực quang"
+    },
+    "optics": {
+      "part": "background",
+      "en": "Light paths",
+      "vi": "Đường sáng"
+    },
+    "fabric": {
+      "part": "background",
+      "en": "Fabric",
+      "vi": "Vải"
+    },
+    "metal": {
+      "part": "background",
+      "en": "Metal",
+      "vi": "Kim loại"
+    },
+    "snow": {
+      "part": "background",
+      "en": "Snowfall",
+      "vi": "Tuyết rơi"
+    }
+  },
+  "colors": {
+    "red": {
+      "en": "Red",
+      "vi": "Đỏ",
+      "hex": "#e3413c"
+    },
+    "orange": {
+      "en": "Orange",
+      "vi": "Cam",
+      "hex": "#ff873e"
+    },
+    "yellow": {
+      "en": "Yellow",
+      "vi": "Vàng",
+      "hex": "#ffda55"
+    },
+    "green": {
+      "en": "Green",
+      "vi": "Xanh lá",
+      "hex": "#80c747"
+    },
+    "teal": {
+      "en": "Teal",
+      "vi": "Xanh ngọc",
+      "hex": "#39d7c8"
+    },
+    "blue": {
+      "en": "Blue",
+      "vi": "Xanh dương",
+      "hex": "#4a86ed"
+    },
+    "purple": {
+      "en": "Purple",
+      "vi": "Tím",
+      "hex": "#ab76ef"
+    },
+    "pink": {
+      "en": "Pink",
+      "vi": "Hồng",
+      "hex": "#ff8bbb"
+    },
+    "brown": {
+      "en": "Brown",
+      "vi": "Nâu",
+      "hex": "#9c674e"
+    },
+    "cream": {
+      "en": "Cream",
+      "vi": "Kem",
+      "hex": "#f0dfbc"
+    },
+    "white": {
+      "en": "White",
+      "vi": "Trắng",
+      "hex": "#fbfbff"
+    },
+    "gray": {
+      "en": "Gray",
+      "vi": "Xám",
+      "hex": "#989ba6"
+    },
+    "black": {
+      "en": "Black",
+      "vi": "Đen",
+      "hex": "#1b1b20"
+    }
+  }
+}

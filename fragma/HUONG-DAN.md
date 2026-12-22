@@ -1,0 +1,72 @@
+# Thư viện giao diện 365: chạy và thêm mẫu
+
+Trang này là [Fragma UI](https://github.com/minh-kendo25/Fragma-UI) (commit `07b1b1a`, giấy phép MIT) giữ nguyên giao diện, cộng thêm mẫu của 365. Không nằm trong gói cài `@365/ui` về các app.
+
+```sh
+cd fragma
+npm ci --ignore-scripts
+npm run build
+npm run preview    # mở http://127.0.0.1:3651
+```
+
+Đang sửa mẫu thì dùng `npm run dev` (cùng cổng, tự nạp lại). Vite chỉ cho mở một bản `dev` và một bản `preview` cùng lúc.
+
+## Thêm mẫu
+
+| Muốn thêm | Sửa file nào |
+| --- | --- |
+| Mẫu dùng component `@365/ui` | Một mục trong `MAU` của `library/catalog.mjs`. Nhóm lọc lấy theo `loai`, muốn khác thì ghi ở bảng `CHO` trong `src/365/mau.ts` |
+| Mẫu tự viết hoặc dựng từ một mẫu Fragma | File `src/365/pieces/Ten.tsx` và một mục trong `src/365/moi.json` (xem bảng trường bên dưới) |
+| Đánh dấu "Nên dùng" cho mẫu Fragma | `src/365/de-xuat.json` |
+| Màu hệ thống, màu thương hiệu, hotline | `MAU_SAC` trong `library/catalog.mjs` |
+
+Quy ước cho file trong `src/365/pieces`:
+
+- Một file chạy độc lập, chỉ cần `react` và `lucide-react`. CSS nằm trong file, mọi class nằm dưới một lớp gốc `t365-...`.
+- Dữ liệu và hành động đi qua props, có dữ liệu ví dụ ghi rõ là ví dụ.
+- Màu viết `var(--color-primary,#d0161d)` liền nhau, không có dấu cách. Mã chép ra tự thay màu dự phòng theo màu đang chọn.
+- Dùng được bằng bàn phím, nút trên điện thoại cao ít nhất 44px.
+
+Các trường không bắt buộc trong `moi.json`:
+
+| Trường | Ý nghĩa |
+| --- | --- |
+| `tu` | Tên mẫu Fragma gốc |
+| `nguonMau` | Mẫu gốc ở thư viện khác, ví dụ `shadcn-ui: button`. Dòng bản quyền tự ghi vào đầu mã chép ra; thư viện mới thì khai thêm trong `src/365/mau.ts` và `THIRD_PARTY.md` |
+| `thay` | Các mã trong `library/catalog.mjs` mà mẫu này thay. Mẫu cũ ẩn khỏi trang, đường dẫn cũ vẫn mở được |
+| `trangThai` | Danh sách `{ ten, props }` cho ô chọn trạng thái: đang tải, trống, lỗi, chữ dài |
+| `the` | Props chỉ dùng trong ô nhỏ ở lưới. CSS thu gọn của ô nhỏ nằm ở cuối `src/365/365.css` |
+| `lo` | Số lô làm lại. Mẫu có `lo` hiện khi lọc "365 bản mới" (`?nguon=365-moi`) |
+
+Ảnh thật của công ty nằm trong `public/anh365`, lấy từ auto365.vn. Không dùng ảnh có mặt khách hoặc đọc được biển số.
+
+Không sửa file trong `src/pieces`: đó là mẫu gốc của Fragma.
+
+## Mẫu tham chiếu của các bộ mở
+
+Bộ lọc Nguồn có thêm Flowbite, HyperUI, daisyUI, shadcn/ui, Tabler, Bootstrap, Radix, Headless UI, React Spectrum, Tailwind CSS. Tên mẫu và số mẫu lấy từ `nguon-ui/muc-luc.json`, cùng mục lục với lệnh `tim-mau`.
+
+- Mã nguồn các bộ nằm ở `~/nguon-ui`, không commit. Tải: `node nguon-ui/tai.mjs`. Lệnh `npm run build` đóng gói vào `public/nguon` (`scripts/nguon.mjs`). Chưa tải thì trang vẫn mở, chỉ có tên và link gốc.
+- Thư viện để xem thử (React Aria, Radix, Headless UI, Tabler, Astro, Tailwind…) nằm trong `devDependencies`, ghim đúng phiên bản. Cài: `npm ci --ignore-scripts`, không gói nào cần script cài đặt. Trang chính không tải các thư viện này, chỉ khung xem thử tải khi mở.
+- Xem thử chạy trong iframe sandbox, không gọi mạng. Ảnh của mẫu gốc thay bằng ảnh có sẵn; mã chép giữ đường dẫn gốc và có dòng ghi công.
+- `scripts/nguon-react.mjs` dựng mẫu React, `scripts/nguon-tabler.mjs` dựng Tabler. Xem thử được 2.361/2.401 mẫu; mẫu còn lại trang ghi lý do, có mã nguồn và link gốc.
+- ApexCharts giữ ở 4.7.0: từ 5.3.5 không còn giấy phép MIT. Trình soạn thảo của Tabler hiện ô nhập thường, bản đồ và danh sách lấy từ mạng để trống.
+
+## Từ điển tên gọi
+
+`nguon-ui/ten-goi.mjs`: 125 tên, mỗi dòng gồm tên tiếng Anh, tên Việt, tên hay gọi, loại, dùng khi nào, mẫu 365. Trang và lệnh `tim-mau` đọc cùng file. Thêm tên thì thêm một dòng rồi chạy `node --test nguon-ui/tim-mau.test.mjs`: test báo khi một tên trỏ hai nơi hoặc mẫu không có thật.
+
+## Kiểm
+
+```sh
+npm run build                         # danh mục, kiểu, dựng trang
+npx playwright install chromium       # lần đầu, hoặc đặt CHROME_PATH tới Chromium có sẵn
+npx playwright test --project=365     # trang và mẫu 365, chạy trên bản đã build
+npx playwright test --project=fragma  # bộ test gốc của Fragma, lâu, chỉ cần khi sửa phần chung
+```
+
+## Đã bỏ so với bản gốc
+
+- `api/`, `rust/`, `.github/`, lệnh CLI, bản offline một file, trang tĩnh và sitemap.
+- `@vercel/analytics`, nút GitHub đếm sao, ảnh đại diện GitHub: trang không gửi gì ra ngoài.
+- Logo và tên Fragma ở đầu trang. Trang Giới thiệu vẫn ghi nguồn và giấy phép; `LICENSE`, `THIRD_PARTY.md` và `NOTICE.txt` giữ nguyên.
