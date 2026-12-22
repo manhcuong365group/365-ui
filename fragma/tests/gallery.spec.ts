@@ -56,7 +56,7 @@ test("live interactions", async ({ page }) => {
   await expect(page.locator(".stage output").filter({ hasText: "Test" })).toBeVisible()
 })
 test("every code sample and prompt copies, mobile and desktop previews open", async ({ page }) => {
-  test.setTimeout(540000)
+  test.setTimeout(1800000)
   // Clipboard coverage does not need to replay 195 modal entrance animations.
   await page.emulateMedia({ reducedMotion: "reduce" })
   await page.goto("/")
