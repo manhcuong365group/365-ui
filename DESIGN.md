@@ -69,6 +69,7 @@ Import theo thứ tự: `tailwindcss` → `theme.css` (hoặc `tokens.css` + tok
 | Thông báo | `.ui-toaster .ui-toast`, `.ui-alert` (`--ok/warn/danger/info`), `.ui-callout`, `.ui-banner` | `Toaster`+`toast`, `Alert`, `Callout` | patterns.css |
 | Khác | `.ui-switch .ui-check`, `.ui-accordion`, `.ui-steps`, `.ui-timeline`, `.ui-avatar(-group)`, `.ui-lightbox`, `.ui-divider` | `Switch`, `Accordion`, `Steps`, `Timeline`, `Lightbox` | patterns.css |
 | Điện thoại | `.app-tabbar` + `__item` `__fab` (tab dưới, < 768), `.ui-bottomnav`, `.m-chip .m-card .m-stats .m-rows .m-largetitle` | — | tabbar.css, mobile.css |
+| Web bán hàng | `.shop-btn .shop-card .shop-grid .shop-contact .shop-quote .shop-promises .shop-bottombar` | `ShopProductCard`, `ShopContact`, `ShopQuoteForm`, `ShopPostCard`, `ShopPromises`, `ShopBottomBar` | shop.css, src/shop.tsx |
 | Vùng chạm | `.ui-touch-scope`, `.ui-touch`, `.ui-touch-link`; `touch.css` cho `pointer: coarse`; bỏ qua: `data-ui-plain` | — | patterns.css, touch.css |
 
 Tên component tra theo namethatui (bảng trong README). Không tự đặt tên mới cho thứ đã có tên chuẩn.

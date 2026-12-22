@@ -59,6 +59,20 @@ const TRANG = [ // không nằm trong gói cài, chỉ hiện khi chạy trong r
   ["Trang mẫu: điện thoại thẻ trắng", "soft-demo.html", ["khung-trang", "menu-di-dong", "danh-sach"]],
 ];
 
+// Danh mục trang thư viện, không nằm trong gói cài nên chỉ có khi chạy trong repo 365-ui.
+const DANH_MUC = new URL("library/catalog.mjs", GOC);
+const MAU = existsSync(DANH_MUC) ? (await import(DANH_MUC)).MAU : [];
+
+function thuVien(chung) {
+  if (!MAU.length) return [];
+  const dong = readFileSync(DANH_MUC, "utf8").split("\n");
+  return MAU.map((m) => ({
+    ...chung, ten: m.ten, tuKhoa: m.tuKhoa, component: m.exports, congNghe: ["react", "html"], file: "library/catalog.mjs",
+    loai: [...new Set([...nhanLoai(m.ten), m.loai === "trang-thai" ? "trong" : m.loai])],
+    dong: dong.findIndex((d) => d.includes(`id: "${m.id}"`)) + 1,
+  }));
+}
+
 export function mau365() {
   const chung = { nguon: "365", giayPhep: "nội bộ 365", link: "DESIGN.md" };
   const react = readdirSync(new URL("src/", GOC)).filter((f) => f.endsWith(".tsx")).flatMap((f) =>
@@ -70,5 +84,5 @@ export function mau365() {
     const dong = readFileSync(new URL(file, GOC), "utf8").split("\n").findIndex((d) => d.includes(lop)) + 1;
     return { ...chung, ten: `${ten} (${lop})`, loai, file, dong, congNghe: ["html"] };
   });
-  return [...react, ...css, ...TRANG.filter(([, file]) => existsSync(new URL(file, GOC))).map(([ten, file, loai]) => ({ ...chung, ten, loai, file, dong: 1, congNghe: ["html"] }))];
+  return [...react, ...css, ...thuVien(chung), ...TRANG.filter(([, file]) => existsSync(new URL(file, GOC))).map(([ten, file, loai]) => ({ ...chung, ten, loai, file, dong: 1, congNghe: ["html"] }))];
 }

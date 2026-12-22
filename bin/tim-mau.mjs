@@ -13,12 +13,12 @@ const docJson = (f) => JSON.parse(readFileSync(new URL(`../nguon-ui/${f}`, impor
 const TOI_DA_365 = 6, TOI_DA_NGOAI = 12;
 
 function diem(e, loaiTim, tuTim) {
-  const ten = tachTu(e.ten);
-  const trungTen = tuTim.filter((t) => ten.includes(t)).length;
+  const ten = tachTu(e.ten), khoa = tachTu(e.tuKhoa ?? "");
+  const trung = tuTim.reduce((s, t) => s + (ten.includes(t) ? 2 : khoa.includes(t) ? 1 : 0), 0);
   let d = 0;
   for (const l of loaiTim) d += e.loai[0] === l ? 10 : e.loai.includes(l) ? 5 : e.loai.some((x) => kemCha(x).includes(l)) ? 3 : 0;
   // Câu có loại thì phải đúng loại; câu không nhận ra loại thì tìm theo tên.
-  return loaiTim.length && !d ? 0 : d + trungTen * 2;
+  return loaiTim.length && !d ? 0 : d + trung;
 }
 
 /** → { loaiTim, trong365, ngoai }, mỗi danh sách đã xếp hạng (chưa cắt). */
@@ -63,7 +63,7 @@ function main() {
   console.log(loaiTim.length ? `Hiểu là: ${loaiTim.map(tenLoai).join(", ")}` : "Không nhận ra loại mẫu, tìm theo tên");
   console.log("\nMẪU 365 (dùng trước)");
   if (!trong365.length) console.log("   Chưa có mẫu 365 phù hợp.");
-  trong365.slice(0, TOI_DA_365).forEach((e, i) => console.log(`${i + 1}. ${e.ten} ${nhan(e)}\n   ${fileURLToPath(new URL(e.file, GOC))}:${e.dong}`));
+  trong365.slice(0, TOI_DA_365).forEach((e, i) => console.log(`${i + 1}. ${e.ten}${e.component?.length ? ` · ${e.component.join(", ")}` : ""} ${nhan(e)}\n   ${fileURLToPath(new URL(e.file, GOC))}:${e.dong}`));
   con(trong365, TOI_DA_365);
   console.log("\nNGUỒN NGOÀI (chỉ tham chiếu; chép thì đổi sang token 365 và giữ dòng ghi công)");
   if (!existsSync(goc)) console.log(`   ! Chưa tải nguồn về máy: node ${fileURLToPath(new URL("nguon-ui/tai.mjs", GOC))}`);

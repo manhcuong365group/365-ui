@@ -8,3 +8,4 @@ export { RowActionsMenu, nextMenuIndex, type RowMenuItem, type RowActionsMenuPro
 export { Button, ButtonLink, TextLink, StickyPageHeader, FilterBar, KitTabs, type KitTabItem, TableToolbar, RowActions, type ButtonVariant, type ButtonSize } from "./page";
 export { SearchSelect, DateInput, DataTable, foldVi, todayVN, formatDateVN, parseDateVN, type SearchSelectOption, type SearchSelectProps, type DateInputProps, type DataColumn, type DataTableProps, type SortDir } from "./data-controls";
 export { SoftPage, SoftSection, SoftList, SoftGrid, SoftChips, SoftStats, SoftTitle, SoftTabBar, type SoftItem } from "./soft";
+export { ShopProductCard, ShopContact, ShopQuoteForm, ShopPostCard, ShopPromises, ShopBottomBar, type ShopQuote } from "./shop";

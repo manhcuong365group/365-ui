@@ -15,6 +15,12 @@ Cài: `"@365/ui": "github:manhcuong365group/365-ui#v0.23.1"` (ghim tag mới nh�
 Màu: dùng bảng màu Tailwind, đặt tên theo công dụng (primary, nav, danger…), không tự chế mã màu.
 Đổi gì ở đây → tăng version + tag, rồi nâng từng app bằng PR riêng.
 
+## Thư viện mẫu (0.27.0)
+`npm run thu-vien` rồi mở http://localhost:3650: tìm mẫu, xem component thật, chép mã React, HTML/Blade hoặc lệnh cho AI. Cách cài và thêm mẫu: [library/README.md](library/README.md).
+
+## Web bán hàng (0.27.0)
+`@import "@365/ui/shop.css";` sau tokens.css. Component `Shop*` trong `src/shop.tsx`; hỏi đáp dùng `Accordion`, đường dẫn dùng `Breadcrumbs`. Mỗi web ghi đè `--color-primary`, `-hover`, `-soft`, `-fg` (giá trị từng web: `MAU_SAC` trong `library/catalog.mjs`). Web không có Tailwind v4: chép biến trong tokens.css vào `:root`.
+
 ## Component React (Kho, Nhân sự, CRM)
 `next.config`: `transpilePackages: ["@365/ui"]`. Dùng: `import { SystemSwitcher } from "@365/ui"`.
 

@@ -43,9 +43,14 @@ for (const [cau, loai, ten365, nguonCo] of CAU) {
     for (const e of [...dau.slice(0, 3), ...r.trong365.slice(0, 1)]) assert.equal(e.loai[0], loai, e.ten);
     for (const e of dau) assert.ok(e.loai.includes(loai), e.ten);
     assert.ok(dau.some((e) => e.nguon === nguonCo), `thiếu ${nguonCo}`);
-    if (ten365) assert.ok(r.trong365.slice(0, 3).some((e) => e.ten === ten365), `thiếu ${ten365}`);
+    if (ten365) assert.ok(r.trong365.slice(0, 3).some((e) => e.ten === ten365 || e.component?.includes(ten365)), `thiếu ${ten365}`);
   });
 }
+
+test("mẫu trong trang thư viện cũng tìm được", () => {
+  assert.equal(tim("nút gọi").trong365[0].ten, "Khối nút gọi và Zalo");
+  assert.equal(tim("lightbox").trong365[0].loai.includes("anh"), true);
+});
 
 test("--loai và --cong-nghe chỉ giữ mẫu khớp", () => {
   const { trong365, ngoai } = tim("hộp thoại", { loai: "form", congNghe: "html" });
