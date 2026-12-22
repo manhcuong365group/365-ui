@@ -1,9 +1,14 @@
 # Changelog
 
-## 0.27.0 — trang thư viện mẫu + mẫu cho web bán hàng (`shop.css`)
+## 0.29.0 — trang thư viện mẫu + mẫu cho web bán hàng (`shop.css`)
 - Không breaking, chỉ thêm. Trang thư viện chạy trên máy: `npm run thu-vien`, 50 mẫu (42 nội bộ, 8 web bán hàng), xem component thật, đổi cỡ 1366/390, đổi màu, chép mã React, HTML/Blade và lệnh cho AI. Xem `library/README.md`. Không nằm trong gói cài.
 - File mới `shop.css` (export `@365/ui/shop.css`) + `src/shop.tsx`: `ShopProductCard`, `ShopContact`, `ShopQuoteForm`, `ShopPostCard`, `ShopPromises`, `ShopBottomBar`. Không đặt trong `@layer` để dùng được trên web có Bootstrap.
 - `npm test` (CI chạy): component export nào chưa có trong `library/catalog.mjs` thì báo lỗi.
+- `tim-mau` tìm thêm trong danh mục thư viện (`library/catalog.mjs`): tìm "nút gọi" ra Khối nút gọi và Zalo. Danh mục không nằm trong gói cài nên phần này chỉ có khi chạy trong repo 365-ui.
+
+## 0.28.0 — nguồn UI tham chiếu cho agent: lệnh `tim-mau`
+- Không breaking, không đổi CSS hay component. `node bin/tim-mau.mjs "hộp thoại" [--loai form] [--cong-nghe html]`: mẫu 365 trước, rồi 2.547 mẫu của 11 kho mở (MIT, riêng react-spectrum Apache-2.0), kèm đường dẫn file và dòng ghi công.
+- `nguon-ui/tai.mjs` tải các kho về `~/nguon-ui` (khoảng 55 MB, ghim commit trong `nguon.json`). Mục lục `nguon-ui/muc-luc.json`. Cách dùng và luật chuyển đổi: `nguon-ui/README.md`.
 
 ## 0.26.0 — kiểu mobile "thẻ trắng bo tròn trên nền xám nhạt" (`soft.css`)
 - Không breaking, file mới `soft.css` (export `@365/ui/soft.css`) + `src/soft.tsx`: `SoftPage/SoftSection/SoftList/SoftGrid/SoftChips/SoftStats/SoftTitle/SoftTabBar`. Mẫu: `soft-demo.html`.

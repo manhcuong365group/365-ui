@@ -23,3 +23,5 @@ jobs:
         run: node bin/ui-lint.mjs
       - name: Thư viện mẫu (đủ component, mã chép dựng được)
         run: npm test
+      - name: Tìm mẫu (nguồn ngoài không có trên CI nên phần đó tự bỏ qua)
+        run: node --test nguon-ui/tim-mau.test.mjs

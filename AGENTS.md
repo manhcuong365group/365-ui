@@ -5,4 +5,5 @@
 4. Goal-driven: đặt tiêu chí xong kiểm được (test/ảnh live), lặp tới khi đạt.
 Trả lời tiếng Việt; không in secret, không push --force, không xoá/ghi DB production khi chưa hỏi Owner.
 
-- Kiểm (= CI): `npx tsc -p tsconfig.json && node bin/ui-lint.mjs && npm test`. Thêm component thì thêm mẫu vào `library/catalog.mjs`. Mỗi thay đổi: tăng `version` + `CHANGELOG.md`, tag `vX.Y.Z` sau khi gộp.
+- Làm UI: chạy `node bin/tim-mau.mjs "<mẫu cần>"` trước khi viết. Thứ tự: 365 có sẵn → sửa mẫu 365 → tham chiếu nguồn ngoài. Luật chuyển đổi, ghi công: `nguon-ui/README.md`.
+- Kiểm (= CI): `npx tsc -p tsconfig.json && node bin/ui-lint.mjs && npm test && node --test nguon-ui/tim-mau.test.mjs`. Thêm component thì thêm mẫu vào `library/catalog.mjs`. Mỗi thay đổi: tăng `version` + `CHANGELOG.md`, tag `vX.Y.Z` sau khi gộp.
