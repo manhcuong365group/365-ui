@@ -251,7 +251,7 @@ export default function HangLoc() {
   {
     id: "bang-du-lieu", rongThe: 860, ten: "Bảng dữ liệu", loai: "bang", phamVi: "noi-bo", exports: ["DataTable", "TableToolbar", "RowActions"], css: KIT,
     moTa: "Bảng có sắp xếp cột, số căn phải. Trên điện thoại mỗi dòng thành một thẻ.",
-    khiNao: "Mọi danh sách nhiều cột: phiếu, đơn hàng, nhân viên, khách.",
+    khiNao: "Mọi danh sách nhiều cột: phiếu, đơn hàng, nhân viên, khách, bảng giá.",
     luat: ["Hàng cao 44px, chữ 14px, số căn phải (mục 4c).", "Nút công cụ ở hàng riêng trên bảng, không đè lên bảng (mục 4b).", "Cột đầu của thẻ điện thoại đặt mobile: \"title\" (mục 4c)."],
     js: "sắp xếp cột", tuKhoa: "table danh sách sắp xếp",
     code: `import { useState } from "react";
@@ -1143,6 +1143,18 @@ export default function MenuChanTrang() {
 }`,
   },
 ];
+
+/** Ví dụ gợi ý trong ô tìm → id mẫu phải ra đầu tiên (library.test.mjs kiểm). */
+export const GOI_Y_TIM = { "bang gia": "bang-du-lieu", "nút xoá": "nut" };
+
+/** Lọc mẫu khớp mọi từ trong `q`; `fold` là foldVi của @365/ui (bỏ dấu, chữ thường). */
+export const timMau = (ds, q, fold) => {
+  const tu = fold(q).split(/\s+/).filter(Boolean);
+  return ds.filter((m) => {
+    const chu = fold([m.ten, m.moTa, m.khiNao, m.tuKhoa, LOAI[m.loai], PHAM_VI[m.phamVi], ...m.exports].join(" "));
+    return tu.every((t) => chu.includes(t));
+  });
+};
 
 /* ------------------------------ Nội dung các nút chép ------------------------------ */
 

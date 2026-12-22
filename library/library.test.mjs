@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 import { test } from "node:test";
 import { css, loadUi, root, staticHtml } from "./build.mjs";
-import { cssCanNap, lenhAI, LOAI, maHtml, maReact, MAU, MAU_SAC, PHAM_VI } from "./catalog.mjs";
+import { cssCanNap, GOI_Y_TIM, lenhAI, LOAI, maHtml, maReact, MAU, MAU_SAC, PHAM_VI, timMau } from "./catalog.mjs";
 
 const ts = createRequire(import.meta.url)("typescript");
 const { ui, run } = loadUi();
@@ -78,4 +78,8 @@ test("tailwind-mini.css đủ lớp Tailwind mà src/ đang dùng", () => {
   for (const f of readdirSync(join(root, "src")).filter((x) => x.endsWith(".tsx"))) gom(ts.createSourceFile(f, readFileSync(join(root, "src", f), "utf8"), 99, true), false);
   assert.ok(lop.has("inline-flex") && lop.has("sm:absolute"));
   assert.deepEqual([...lop].filter((x) => !MINI.has(x) && !rieng.has(x) && !/^(ui|kit|soft|shop)-|^(neutral|primary|actions|md)$/.test(x)), []);
+});
+
+test("ví dụ gợi ý trong ô tìm ra đúng mẫu ở vị trí đầu", () => {
+  for (const [q, id] of Object.entries(GOI_Y_TIM)) assert.equal(timMau(MAU, q, ui.foldVi)[0]?.id, id, q);
 });

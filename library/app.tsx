@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Button, foldVi, KitEmpty, KitTabs, PageHeader, Toaster, toast, ToggleGroup } from "@365/ui";
 import { ArrowLeft, Bot, Braces, Check, Code, Monitor, Search, SearchX, Smartphone } from "lucide-react";
-import { lenhAI, LOAI, LUAT_CHUNG, maHtml, maReact, MAU_SAC, PHAM_VI } from "./catalog.mjs";
+import { GOI_Y_TIM, lenhAI, LOAI, LUAT_CHUNG, maHtml, maReact, MAU_SAC, PHAM_VI, timMau } from "./catalog.mjs";
 import type { Mau } from "./kieu";
 
 type MauSac = (typeof MAU_SAC)[number];
@@ -20,8 +20,6 @@ const LOAI_MA = {
 };
 type LoaiMa = keyof typeof LOAI_MA;
 const CAC_MA = Object.keys(LOAI_MA) as LoaiMa[];
-
-const CHU_TIM = new Map(DU_LIEU.map((m) => [m.id, foldVi([m.ten, m.moTa, m.khiNao, m.tuKhoa, tenLoai[m.loai], PHAM_VI[m.phamVi], ...m.exports].join(" "))]));
 
 async function chep(loai: LoaiMa, m: Mau, c: MauSac) {
   try {
@@ -118,15 +116,14 @@ function DanhSach({ an, chon, doiMau }: { an: boolean; chon: ChonMau; doiMau: (p
   const [q, setQ] = useState("");
   const [phamVi, setPhamVi] = useState<PhamVi | "">("");
   const [loai, setLoai] = useState("");
-  const tu = foldVi(q).split(/\s+/).filter(Boolean);
-  const theoTim = DU_LIEU.filter((m) => (!phamVi || m.phamVi === phamVi) && tu.every((t) => CHU_TIM.get(m.id)!.includes(t)));
+  const theoTim: Mau[] = timMau(DU_LIEU, q, foldVi).filter((m: Mau) => !phamVi || m.phamVi === phamVi);
   const hien = theoTim.filter((m) => !loai || m.loai === loai);
   const boLoc = () => { setQ(""); setPhamVi(""); setLoai(""); };
   return (
     <div hidden={an}>
       <header className="tv-dau">
         <div><h1>Thư viện giao diện 365</h1><p>{DU_LIEU.length} mẫu dùng chung cho hệ thống nội bộ và web bán hàng. Tìm, xem thử, rồi chép về dùng.</p></div>
-        <label className="tv-tim"><span className="sr-only">Tìm mẫu</span><Search aria-hidden /><input className="kit-input" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Tìm mẫu, ví dụ: bang gia, nút xoá" /></label>
+        <label className="tv-tim"><span className="sr-only">Tìm mẫu</span><Search aria-hidden /><input className="kit-input" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={`Tìm mẫu, ví dụ: ${Object.keys(GOI_Y_TIM).join(", ")}`} /></label>
       </header>
       <div className="tv-loc">
         <div className="tv-thanh">
