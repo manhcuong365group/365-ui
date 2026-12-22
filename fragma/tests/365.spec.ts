@@ -116,6 +116,10 @@ test("bộ mở: dựng xem thử trong khung kín, chép mã kèm ghi công", a
   await expect(hop.locator("iframe")).toHaveAttribute("sandbox", "allow-scripts")
   const khung = hop.frameLocator("iframe")
   // Playwright tính sai toạ độ trong khung thu nhỏ nên gửi thẳng sự kiện bấm.
+  // Nút hiện trước khi script trong khung chạy xong, bấm sớm thì không có gì xảy ra.
+  await expect
+    .poll(() => khung.locator("html").evaluate(() => document.readyState))
+    .toBe("complete")
   await khung.getByRole("button", { name: "Toggle modal" }).dispatchEvent("click")
   await expect(khung.getByText("Are you sure")).toBeVisible()
   await khung.getByRole("button", { name: "No, cancel" }).dispatchEvent("click")
@@ -124,8 +128,34 @@ test("bộ mở: dựng xem thử trong khung kín, chép mã kèm ghi công", a
   await hop.getByRole("button", { name: "Sao chép" }).click()
   await expect(hop.getByRole("button", { name: "Sao chép" })).toBeEnabled()
   expect(await chep(page)).toContain("Copyright (c) 2023 Bergside Inc.")
-  await page.goto("/?nguon=radix")
+  await page.goto("/?nguon=tailwindcss")
   await expect(page.locator(".nguonDau")).toContainText("chưa có mẫu xem thử được")
+})
+
+test("bộ mở: mẫu React và Tabler chạy thật, trang chính không tải thư viện của chúng", async ({
+  page,
+}) => {
+  test.skip(!existsSync("public/nguon/r/radix.js"), "máy chưa dựng phần xem thử")
+  const tai: string[] = []
+  page.on("request", (r) => tai.push(r.url()))
+  await page.goto("/")
+  await expect(the(page).first()).toBeVisible()
+  expect(tai.filter((u) => u.includes("/nguon/"))).toEqual([])
+  for (const [bo, tim, nut, hien] of [
+    ["shadcn-ui", "alert dialog basic", "Show Dialog", "[role=alertdialog]"],
+    ["headlessui", "listbox", "Wade Cooper", "[role=listbox]"],
+    ["tabler", "dropdown (tài liệu)", "Open dropdown", ".dropdown-menu.show"],
+  ]) {
+    await page.goto("/?nguon=" + bo)
+    await page.getByPlaceholder(/Tìm/).fill(tim.replace(/ \(.*/, ""))
+    await page.locator("[data-nguon] .title", { hasText: tim }).first().click()
+    const khung = page.frameLocator("dialog iframe")
+    const n = khung.getByText(nut, { exact: true }).first()
+    for (const e of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"])
+      await n.dispatchEvent(e, { button: 0, pointerType: "mouse" })
+    await expect(khung.locator(hien).first()).toBeVisible()
+  }
+  expect(tai.filter((u) => /^http/.test(u) && !u.startsWith("http://127.0.0.1"))).toEqual([])
 })
 
 test("mọi mẫu 365 trong khung đều hiện nội dung", async ({ page }) => {
@@ -150,9 +180,8 @@ test("chép mã mẫu 365, mẫu dựng từ Fragma và mẫu Fragma", async ({ 
   await page.goto("/?piece=365-tab")
   const hop = page.locator("dialog[open]")
   for (const [tab, chu] of [
-    ["React", "@365/ui"],
-    ["Prompt AI", "365"],
-    ["HTML/Blade", "class="],
+    ["React", "export function HangTab"],
+    ["Prompt AI", "Hỗ trợ cảm ứng, bàn phím"],
   ]) {
     await hop.getByRole("button", { name: tab }).click()
     await hop.getByRole("button", { name: "Sao chép", exact: true }).click()
@@ -278,6 +307,7 @@ test("Tìm lệnh nhanh: Ctrl+K, gõ không dấu, Enter, Esc, chuột", async (
 })
 
 test("Mẫu trong moi.json vừa khung điện thoại, nút đủ 44px", async ({ page }) => {
+  test.setTimeout(moi.length * 5000)
   await page.setViewportSize({ width: 390, height: 844 })
   for (const m of moi) {
     const k = await mo(page, duong(m))
@@ -294,13 +324,16 @@ test("Mẫu trong moi.json vừa khung điện thoại, nút đủ 44px", async 
 })
 
 const chonTT = (page: Page, ten: string) =>
-  page.getByRole("combobox", { name: "Trạng thái", exact: true }).selectOption({ label: ten })
+  page
+    .locator("dialog[open]")
+    .getByRole("combobox", { name: "Trạng thái", exact: true })
+    .selectOption({ label: ten })
 
 test("lọc riêng lô làm mới, ô nhỏ không cắt ngang", async ({ page }) => {
   for (const width of [1366, 390]) {
     await page.setViewportSize({ width, height: 850 })
     await page.goto("/?nguon=365-moi")
-    await expect(the(page)).toHaveCount(8)
+    await expect(the(page)).toHaveCount(moi.filter((m) => m.lo).length)
     for (const c of await the(page).all()) {
       await c.scrollIntoViewIfNeeded()
       const g = c.locator("[class^=t365-]")

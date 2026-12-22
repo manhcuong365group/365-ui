@@ -47,9 +47,10 @@ Không sửa file trong `src/pieces`: đó là mẫu gốc của Fragma.
 Bộ lọc Nguồn có thêm Flowbite, HyperUI, daisyUI, shadcn/ui, Tabler, Bootstrap, Radix, Headless UI, React Spectrum, Tailwind CSS. Tên mẫu và số mẫu lấy từ `nguon-ui/muc-luc.json`, cùng mục lục với lệnh `tim-mau`.
 
 - Mã nguồn các bộ nằm ở `~/nguon-ui`, không commit. Tải: `node nguon-ui/tai.mjs`. Lệnh `npm run build` đóng gói vào `public/nguon` (`scripts/nguon.mjs`). Chưa tải thì trang vẫn mở, chỉ có tên và link gốc.
-- Flowbite và daisyUI cần Tailwind để dựng CSS: `npm i -g tailwindcss`, hoặc đặt `TAILWIND_GOI` tới thư mục gói `tailwindcss` có sẵn.
+- Thư viện để xem thử (React Aria, Radix, Headless UI, Tabler, Astro, Tailwind…) nằm trong `devDependencies`, ghim đúng phiên bản. Cài: `npm ci --ignore-scripts`, không gói nào cần script cài đặt. Trang chính không tải các thư viện này, chỉ khung xem thử tải khi mở.
 - Xem thử chạy trong iframe sandbox, không gọi mạng. Ảnh của mẫu gốc thay bằng ảnh có sẵn; mã chép giữ đường dẫn gốc và có dòng ghi công.
-- Mẫu React, Tabler (repo chỉ có SCSS) và biểu đồ chưa xem thử được, trang ghi rõ và có mã nguồn, link gốc.
+- `scripts/nguon-react.mjs` dựng mẫu React, `scripts/nguon-tabler.mjs` dựng Tabler. Xem thử được 2.361/2.401 mẫu; mẫu còn lại trang ghi lý do, có mã nguồn và link gốc.
+- ApexCharts giữ ở 4.7.0: từ 5.3.5 không còn giấy phép MIT. Trình soạn thảo của Tabler hiện ô nhập thường, bản đồ và danh sách lấy từ mạng để trống.
 
 ## Kiểm
 

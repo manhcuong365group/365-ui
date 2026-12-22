@@ -24,7 +24,9 @@ export type Muc = {
   congNghe: string[]
   link: string
 }
-type Goi = Record<string, { ma: string; vi?: string }>
+/* js: vẽ bằng React trong khung; trang: tệp HTML dựng sẵn; qua: tên ví dụ mượn; bo: số ví dụ phải bỏ. */
+type Mau = { ma: string; vi?: string; js?: 1; trang?: string; qua?: string; bo?: number }
+type Goi = Record<string, Mau>
 
 const goi = new Map<string, Promise<Goi>>()
 // Máy chưa tải nguồn thì không có gói, trang vẫn hiện tên và link.
@@ -116,6 +118,10 @@ document.addEventListener("click", (e) => {
   if (x) { const d = document.getElementById((x.dataset.modalHide || x.dataset.dismissTarget || x.dataset.drawerHide || x.dataset.toastDismiss || "").replace("#", "")); if (d) dong(d); }
 });
 document.addEventListener("submit", (e) => e.preventDefault());
+if (window.Datepicker) {
+  for (const n of document.querySelectorAll("[date-rangepicker]")) new DateRangePicker(n, { inputs: [...n.querySelectorAll("input")] });
+  for (const n of document.querySelectorAll("[datepicker],[inline-datepicker]")) new Datepicker(n, { format: n.getAttribute("datepicker-format") || "mm/dd/yyyy", autohide: n.hasAttribute("datepicker-autohide"), todayBtn: n.hasAttribute("datepicker-buttons"), clearBtn: n.hasAttribute("datepicker-buttons"), title: n.getAttribute("datepicker-title") || undefined });
+}
 if (the) { const n = nut.find((n) => an(dich(n)) && !n.hasAttribute("data-collapse-toggle")); if (n) { document.body.style.alignContent = "start"; mo(dich(n), n); } }
 })()`
 // Thẻ riêng của Flowbite mặc định là inline, bản gốc cho thành khối bằng JS.
@@ -127,28 +133,108 @@ const KHOI = [
     .split(" ")
     .map((t) => "ui-" + t),
 ].join()
-function khungTrang(bo: string, ma: string, the: boolean) {
-  const o = location.origin
-  const than = ma
-    .replace(/<!-- § (.*?) -->/g, '<p class="ten-vi-du">$1</p>')
-    .replace(/<script[^>]+src=[^>]*><\/script>/g, "")
-    // Đoạn mã trong tài liệu daisyUI gọi thư viện ngoài (lịch) mà trang không có.
-    .replace(bo === "daisyui" ? /<script[\s\S]*?<\/script>/g : /$^/, "")
-    .replace(/<iframe[^>]*>/g, (s) => s.replace(/src="[^"]*"/, ""))
+// Khung kín không có bộ nhớ trang và không ra mạng: cho bản tạm trong bộ nhớ, ảnh ngoài đổi thành ảnh có sẵn.
+const nenKin = (o: string, the: boolean) => `<script>(() => {
+const O = ${JSON.stringify(o)}, NGUOI = ${JSON.stringify(NGUOI)}, LOGO = ${JSON.stringify(LOGO)}, ANH = ${JSON.stringify(ANH)};
+for (const k of ["localStorage", "sessionStorage"]) {
+  const m = {}, an = (n, value) => Object.defineProperty(m, n, { value });
+  an("getItem", (k) => m[k] ?? null); an("setItem", (k, v) => { m[k] = String(v); }); an("removeItem", (k) => { delete m[k]; }); an("clear", () => {});
+  Object.defineProperty(window, k, { value: m });
+}
+Object.defineProperty(document, "cookie", { get: () => "", set() {} });
+window.alert = window.confirm = window.prompt = window.open = () => null;
+history.pushState = history.replaceState = () => {};
+const doi = (u) => {
+  u = String(u);
+  if (!u || /^(data|blob):/.test(u) || u.startsWith(O) || u.startsWith("/nguon/")) return u;
+  if (/people|avatar|profile|face|user|github.com\\/|\\.png$/i.test(u) && !/logo/i.test(u)) return NGUOI;
+  if (/logo|brand|\\.svg|icon/i.test(u)) return LOGO;
+  let so = 0; for (const c of u) so = (so * 31 + c.charCodeAt(0)) >>> 0;
+  return O + "/images/" + ANH[so % ANH.length] + ".webp";
+};
+const P = HTMLImageElement.prototype, src = Object.getOwnPropertyDescriptor(P, "src"), dat = Element.prototype.setAttribute;
+Object.defineProperty(P, "src", { ...src, set(v) { src.set.call(this, doi(v)); } });
+Object.defineProperty(P, "srcset", { get: () => "", set() {} });
+P.setAttribute = function (k, v) { if (/^srcset$/i.test(k)) return; dat.call(this, k, k === "src" ? doi(v) : v); };
+window.addEventListener("click", (e) => { if (e.target.closest && e.target.closest("a[href]")) e.preventDefault(); });
+window.addEventListener("submit", (e) => e.preventDefault());
+// Ví dụ tải danh sách từ mạng: trả danh sách rỗng, không gọi ra ngoài.
+window.fetch = async (u) => new Response(/unsplash/.test(u) ? "[]" : '{"results":[]}');
+// Trình soạn thảo hugeRTE của Tabler cần khung con không kín: để nguyên ô nhập thường.
+window.hugeRTE = { init() {} };
+// Menu và cửa sổ mà ví dụ của Flowbite gọi bằng tên chung.
+window.Dropdown = class { show() {} hide() {} toggle() {} };
+window.FlowbiteInstances = { getInstance: (_, id) => ({ show: () => document.getElementById(id)?.classList.remove("hidden"), hide: () => document.getElementById(id)?.classList.add("hidden"), updateOnCopyCallback() {} }) };
+${the ? "HTMLElement.prototype.focus = () => {};" : ""}
+})()</script>`
+// Thư viện mẫu gọi từ mạng, bản đã cài nằm trong public/nguon/lib.
+const taiCho = (s: string, o: string) =>
+  s
+    .replace(
+      /https:\/\/cdn\.jsdelivr\.net\/npm\/([\w.-]+)@[^"']*/g,
+      (_, g) => `${o}/nguon/lib/${g}.js`,
+    )
+    .replace(
+      /https:\/\/esm\.sh\/@tiptap\/([\w-]+)@[\d.]+/g,
+      (_, g) => `${o}/nguon/lib/tiptap-${g}.js`,
+    )
+const thayAnhThe = (s: string) =>
+  s
     .replace(/\ssrcset="[^"]*"/g, "")
     .replace(
       /\s(src|poster|data-src)=(["'])((?:https?:)?\/[^"']*|\.[^"']*|[\w-]+\.(?:png|jpe?g|webp|svg))\2/g,
       (_, k, __, u) => (thayAnh(u) ? " " + k + '="' + thayAnh(u) + '"' : ""),
     )
+// Thẻ mở, trừ script và link; dấu > trong thuộc tính không tính là hết thẻ.
+const THE_MO = /<(?!script|link)[a-z](?:"[^"]*"|'[^']*'|[^'">])*>/g
+
+export function khungTrang(m: Muc, mau: Mau, trangSan: string, the: boolean) {
+  const o = location.origin
+  const bo = m.nguon
+  const csp = `default-src 'none'; img-src data: blob: ${o}; style-src 'unsafe-inline' ${o}; font-src data: ${o}; script-src 'unsafe-inline' ${o}; form-action 'none'; base-uri 'none'`
+  const dau = `<meta http-equiv="Content-Security-Policy" content="${csp}">`
+  const tenVd =
+    ".ten-vi-du{margin:28px 0 10px;font:600 13px/18px Inter,system-ui,sans-serif;color:#475569}.ten-vi-du:first-child{margin-top:0}" +
+    (the ? "html{overflow:hidden}" : "") +
+    // Nút tùy chỉnh màu của trang mẫu Tabler, không thuộc mẫu.
+    '[data-bs-target="#offcanvas-settings"]{display:none!important}'
+  if (mau.trang)
+    return trangSan
+      .replace(/<meta http-equiv="refresh"[^>]*>/g, "")
+      .replace(/<link rel="(shortcut )?icon"[^>]*>/g, "")
+      .replace(/<iframe[^>]*>/g, (s) => s.replace(/src="[^"]*"/, ""))
+      .replace(THE_MO, thayAnhThe)
+      .replace(
+        /url\((['"]?|&#39;|&quot;)(?:https?:|\/|\.)[^)]*\)/g,
+        (s) => "url(" + thayAnh(s) + ")",
+      )
+      .replace("<head>", `<head>${dau}${nenKin(o, the)}<style>${tenVd}</style>`)
+  if (mau.js) {
+    // Khối nguyên trang của shadcn/ui và trang thử của Headless UI tự lo lề, cần trọn khung.
+    const day = bo === "headlessui" || m.file.includes("/blocks/")
+    const giua = bo === "shadcn-ui" || bo === "react-spectrum"
+    return `<!doctype html><html lang="en" data-mau="${m.file}" data-the="${the ? 1 : 0}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">${dau}${nenKin(o, the)}<style>html{background:#fff;color-scheme:light;font-family:Inter,system-ui,sans-serif}body{margin:0;min-height:100vh;box-sizing:border-box;${day ? "} #goc,#goc>section:only-child{height:100vh" : "padding:20px;display:grid;grid-template-columns:minmax(0,1fr);align-content:safe center"}}${giua && !day ? "#goc>section{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}#goc .ten-vi-du{justify-self:start}#goc>section:has([data-slot=chart]){justify-items:stretch}" : ""}${tenVd}</style></head><body><div id="goc"></div><script type="module" crossorigin src="${o}/nguon/r/${bo}.js"></script></body></html>`
+  }
+  const than = taiCho(mau.ma, o)
+    .replace(/<!-- § (.*?) -->/g, '<p class="ten-vi-du">$1</p>')
+    .replace(/<script[^>]+src=[^>]*><\/script>/g, (s) => (s.includes("/nguon/lib/") ? s : ""))
+    // Đoạn mã trong tài liệu daisyUI gọi thư viện ngoài (lịch) mà trang không có.
+    .replace(bo === "daisyui" ? /<script[\s\S]*?<\/script>/g : /$^/, "")
+    // Nhiều ví dụ Flowbite chung một trang khai báo trùng tên biến.
+    .replace(/<script>\n([\s\S]*?)<\/script>/g, (s, js) =>
+      bo === "flowbite" ? `<script>{${js}}</script>` : s,
+    )
+    .replace(/<iframe[^>]*>/g, (s) => s.replace(/src="[^"]*"/, ""))
+    .replace(THE_MO, thayAnhThe)
     .replace(/url\((['"]?)(?:https?:|\/)[^)]*\)/g, (s) => "url(" + thayAnh(s) + ")")
     .replaceAll("autofocus", "")
-  const csp = `default-src 'none'; img-src data: ${o}; style-src 'unsafe-inline' ${o}; script-src 'unsafe-inline' ${o}; form-action 'none'; base-uri 'none'`
-  return `<!doctype html><html lang="en" data-theme="light" data-bs-theme="light" data-the="${the ? 1 : 0}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="Content-Security-Policy" content="${csp}"><link rel="stylesheet" href="${o}/nguon/${bo}.css"><style>html{background:#fff;font-family:Inter,system-ui,sans-serif}body{margin:0;padding:20px;min-height:100vh;box-sizing:border-box;background:#fff;color:#111827;display:grid;grid-template-columns:minmax(0,1fr);align-content:safe center}.ten-vi-du{margin:28px 0 10px;font:600 13px/18px Inter,system-ui,sans-serif;color:#475569}.ten-vi-du:first-child{margin-top:0}:where(${KHOI}){display:block}${the ? "html{overflow:hidden}" : ""}</style>${the ? "<script>HTMLElement.prototype.focus=()=>{}</script>" : ""}</head><body><div>${than}</div>${bo === "bootstrap" ? `<script src="${o}/nguon/bootstrap.js"></script>` : ""}<script>${KICH}</script></body></html>`
+  return `<!doctype html><html lang="en" data-theme="light" data-bs-theme="light" data-the="${the ? 1 : 0}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">${dau}<link rel="stylesheet" href="${o}/nguon/${bo}.css"><style>html{background:#fff;font-family:Inter,system-ui,sans-serif}body{margin:0;padding:20px;min-height:100vh;box-sizing:border-box;background:#fff;color:#111827;display:grid;grid-template-columns:minmax(0,1fr);align-content:safe center}:where(${KHOI}){display:block}${tenVd}</style>${/\/nguon\/lib\/|FlowbiteInstances/.test(than) ? nenKin(o, the) : the ? "<script>HTMLElement.prototype.focus=()=>{}</script>" : ""}</head><body><div>${than}</div>${bo === "bootstrap" ? `<script src="${o}/nguon/bootstrap.js"></script>` : ""}<script>${KICH}</script></body></html>`
 }
 
-function KhungNguon({ m, ma, the }: { m: Muc; ma: string; the: boolean }) {
+function KhungNguon({ m, mau, the }: { m: Muc; mau: Mau; the: boolean }) {
   const o = useRef<HTMLDivElement>(null)
   const [co, dat] = useState({ width: 0, height: 0 })
+  const [san, datSan] = useState<string>()
   useEffect(() => {
     const ro = new ResizeObserver(([e]) => {
       const { width, height } = e.contentRect
@@ -157,20 +243,34 @@ function KhungNguon({ m, ma, the }: { m: Muc; ma: string; the: boolean }) {
     ro.observe(o.current!)
     return () => ro.disconnect()
   }, [])
-  const trang = useMemo(() => khungTrang(m.nguon, ma, the), [m, ma, the])
-  const nen = !the
-    ? 0
-    : /marketing|assets\/examples|navbar|footer|app-shells|pages\/|tables|side-menu|sidebar/.test(
+  useEffect(() => {
+    if (!mau.trang) return
+    const huy = new AbortController()
+    fetch("/nguon/t/" + mau.trang, { signal: huy.signal })
+      .then((r) => r.text())
+      .then(datSan, () => {})
+    return () => huy.abort()
+  }, [mau.trang])
+  const trang = useMemo(
+    () => (mau.trang && !san ? "" : khungTrang(m, mau, san ?? "", the)),
+    [m, mau, san, the],
+  )
+  // Bề rộng giả của ô lưới: trang và khối lớn cần rộng, thành phần lẻ thì hẹp cho dễ nhìn.
+  const lon = mau.trang
+    ? /pages\/|layouts\//.test(m.file) || !!mau.qua?.startsWith("trang ")
+    : mau.js
+      ? /\/blocks\/|full-page/.test(m.file)
+      : /marketing|assets\/examples|navbar|footer|app-shells|pages\/|tables|side-menu|sidebar/.test(
           m.file,
         )
-      ? 1100
-      : 640
+  const nen = !the ? 0 : lon ? 1100 : mau.js ? 480 : 640
   const tyLe = nen ? Math.min(1, co.width / nen) : 1
   return (
     <div ref={o} className="khung365" inert={the}>
-      {co.width > 0 && (
+      {co.width > 0 && trang && (
         <iframe
           sandbox="allow-scripts"
+          allow="focus-without-user-activation *"
           srcDoc={trang}
           title={"Xem thử " + m.ten}
           tabIndex={the ? -1 : 0}
@@ -320,7 +420,7 @@ function TheNguon({ m, mo }: { m: Muc; mo: (m: Muc, tab: number) => void }) {
     <article ref={o} data-nguon={maMuc(m)}>
       <div className="frame">
         {mau && !mau.vi ? (
-          <KhungNguon m={m} ma={mau.ma} the />
+          <KhungNguon m={m} mau={mau} the />
         ) : (
           <div className="chuaXem">
             {mau && <pre aria-hidden="true">{mau.ma.trim().slice(0, 700)}</pre>}
@@ -359,7 +459,7 @@ const CO = [
 export function HopNguon({ m, tab: dau, dong }: { m: Muc; tab: number; dong: () => void }) {
   const hop = useRef<HTMLDialogElement>(null)
   const goi = useGoi(m.nguon)
-  const mau = goi && (goi[m.file] ?? { ma: "", vi: CHUA_TAI })
+  const mau: Mau | undefined = goi && (goi[m.file] ?? { ma: "", vi: CHUA_TAI })
   const [tab, chonTab] = useState(dau)
   const [co, chonCo] = useState<number>(innerWidth < 640 ? 360 : 1024)
   const [chep, bao] = useState("")
@@ -457,7 +557,7 @@ export function HopNguon({ m, tab: dau, dong }: { m: Muc; tab: number; dong: () 
                 </div>
               ) : (
                 <CoKhung rong={co}>
-                  <KhungNguon key={co} m={m} ma={mau.ma} the={false} />
+                  <KhungNguon key={co} m={m} mau={mau} the={false} />
                 </CoKhung>
               )}
             </div>
@@ -480,6 +580,10 @@ export function HopNguon({ m, tab: dau, dong }: { m: Muc; tab: number; dong: () 
             Trang gốc
           </a>
           {mau && !mau.vi && " · Ảnh trong bản xem thử là ảnh thay thế, mã chép giữ đường dẫn gốc."}
+          {mau?.qua &&
+            !mau.vi &&
+            " · Tệp này là mã thành phần, đang xem qua ví dụ gốc " + mau.qua + "."}
+          {!!mau?.bo && " · Bỏ " + mau.bo + " ví dụ cần gói ngoài bộ này."}
         </p>
       </section>
     </dialog>

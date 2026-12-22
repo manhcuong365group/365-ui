@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import { createRequire } from "node:module"
 import { homedir } from "node:os"
 import { dirname, join } from "node:path"
-import { pathToFileURL } from "node:url"
+import { fileURLToPath, pathToFileURL } from "node:url"
 
 const goc = join(homedir(), "nguon-ui")
 const ra = new URL("../public/nguon/", import.meta.url)
@@ -98,27 +98,47 @@ function viDuBs(s, file) {
   )
 }
 
-const CAN_BIEU_DO = "Mẫu này cần thư viện biểu đồ tải từ ngoài nên chưa xem thử được."
-const REACT = "Mẫu React của bộ này cần thư viện riêng, trang chưa cài, nên chưa xem thử được."
+// Biểu đồ và lịch của Flowbite: HTML và JS nằm trong trang tài liệu, thư viện ghi đúng địa chỉ trang gốc dùng.
+const CDN = "https://cdn.jsdelivr.net/npm/"
+const THU_VIEN = {
+  charts: CDN + "apexcharts@3.46.0/dist/apexcharts.min.js",
+  datatables: CDN + "simple-datatables@9.0.3",
+  datepicker: CDN + "flowbite-datepicker@2.0.0/dist/js/datepicker-full.min.js",
+}
+const theJs = (url) => (url ? `<script src="${url}"></script>\n` : "")
+function viDuFlowbite(s) {
+  return [...s.matchAll(/\{\{< example([\s\S]*?)>\}\}\n([\s\S]*?)\{\{< \/example >\}\}/g)]
+    .filter((m) => !m[2].includes("{{<"))
+    .map((m) => {
+      const js = m[1].match(/javascript=`([\s\S]*?)`/)?.[1]
+      const loai = /script_module=true/.test(m[1]) ? ' type="module"' : ""
+      return {
+        id: m[1].match(/agentic="([^"]+)"/)?.[1],
+        ten: deCuoi(s, m.index),
+        ma: m[2].trim() + (js ? `\n<script${loai}>\n${js.trim()}\n</script>` : ""),
+      }
+    })
+}
 // Trả { ma: mã để chép, vi?: lý do chưa xem thử được }.
 const LAY = {
-  hyperui(s) {
-    const ma = s
+  hyperui: (s) => ({
+    ma: s
       .match(/<body[^>]*>([\s\S]*)<\/body>/)[1]
       .replace(/^ {4}/gm, "")
-      .trim()
-    return /<script[^>]+src="https?:/.test(ma) ? { ma, vi: CAN_BIEU_DO } : { ma }
-  },
+      .trim(),
+  }),
   flowbite(s, file) {
-    if (/datepicker\/inline/.test(file))
-      return { ma: s, vi: "Mẫu này cần thư viện lịch của Flowbite nên chưa xem thử được." }
-    if (file.endsWith(".html")) return /chart/.test(file) ? { ma: s, vi: CAN_BIEU_DO } : { ma: s }
-    const ds = [...s.matchAll(/\{\{< example[^>]*>\}\}\n([\s\S]*?)\{\{< \/example >\}\}/g)].filter(
-      (m) => !m[1].includes("{{<"),
-    )
-    if (!ds.length || /plugins\/(charts|datatables|wysiwyg)/.test(file))
-      return { ma: s, vi: "Trang tài liệu này cần thư viện ngoài nên chỉ xem được mã." }
-    return { ma: ghep(ds.map((m) => [deCuoi(s, m.index), m[1]])) }
+    const loai = file.match(/(charts|datepicker|datatables|wysiwyg)/)?.[1]
+    const dau = theJs(THU_VIEN[loai])
+    if (file.endsWith(".html")) {
+      if (loai !== "charts") return { ma: dau + s }
+      const id = file.match(/agentic\/(.+)\.html/)[1]
+      const v = viDuFlowbite(doc("flowbite/content/plugins/charts.md")).find((x) => x.id === id)
+      return v ? { ma: dau + v.ma } : { ma: s, vi: "Trang gốc không kèm mã vẽ biểu đồ này." }
+    }
+    const ds = viDuFlowbite(s)
+    if (!ds.length) return { ma: s, vi: "Trang tài liệu này không có ví dụ HTML." }
+    return { ma: dau + ghep(ds.map((v) => [v.ten, v.ma])) }
   },
   daisyui(s) {
     const ds = [...s.matchAll(/```html\n([\s\S]*?)```/g)].map((m) => [
@@ -131,10 +151,6 @@ const LAY = {
     const ma = file.endsWith(".astro") ? viDuBs(s, file) : docsBs(s)
     return ma ? { ma } : { ma: s, vi: "Ví dụ này sinh từ mã Astro nên chỉ xem được mã." }
   },
-  tabler: (ma) => ({
-    ma,
-    vi: "Repo của Tabler chỉ có SCSS, máy chưa có công cụ dựng, nên chưa xem thử được.",
-  }),
   tailwindcss: (ma) => ({
     ma,
     vi: "Tailwind CSS là công cụ và bảng class, repo không có mẫu giao diện để xem.",
@@ -145,8 +161,37 @@ const goi = {}
 for (const e of muc) {
   if (e.nguon === "fragma-ui") continue
   const s = doc(e.nguon + "/" + e.file)
-  ;(goi[e.nguon] ??= {})[e.file] = LAY[e.nguon]?.(s, e.file) ?? { ma: s, vi: REACT }
+  ;(goi[e.nguon] ??= {})[e.file] = LAY[e.nguon]?.(s, e.file) ?? { ma: s }
 }
+
+// Bộ React và Tabler: dựng riêng, trang chỉ tải khi mở mẫu.
+const CHUA_CAI = "Máy này chưa cài thư viện của bộ này (npm ci trong fragma) nên chưa xem thử được."
+const cua = (bo) => muc.filter((m) => m.nguon === bo).map((m) => m.file)
+const gan = (bo, kq, kieu) => {
+  for (const [file, m] of Object.entries(goi[bo])) {
+    const x = kq?.[file]
+    if (!x || x.vi) m.vi = x?.vi ?? CHUA_CAI
+    else {
+      Object.assign(m, kieu === "js" ? { js: 1 } : { trang: x.trang })
+      if (x.qua) m.qua = x.qua
+      if (x.boQua?.length) m.bo = x.boQua.length
+    }
+  }
+}
+const coCai = existsSync(new URL("../node_modules/radix-ui", import.meta.url))
+const [react, tabler] = coCai
+  ? await Promise.all([
+      import("./nguon-react.mjs").then((m) => m.dungReact(muc)),
+      import("./nguon-tabler.mjs").then((m) => m.dungTabler(cua("tabler"))),
+      import("./nguon-react.mjs").then((m) => m.dungThuVien()),
+    ])
+  : []
+for (const bo of ["shadcn-ui", "radix", "headlessui", "react-spectrum"])
+  gan(bo, react?.kho[bo], "js")
+gan("tabler", tabler)
+if (!coCai)
+  for (const m of Object.values({ ...goi.flowbite, ...goi.hyperui }))
+    if (/<script src="https/.test(m.ma)) m.vi = CHUA_CAI
 
 // CSS: HyperUI và Bootstrap có sẵn bản dựng trong repo; Flowbite và daisyUI dựng bằng Tailwind trên máy.
 const boMang = (s) => s.replace(/@import\s*(url\()?["']?https?:[^;]*;/g, "")
@@ -157,6 +202,7 @@ ghi("bootstrap.js", doc("bootstrap/dist/js/bootstrap.bundle.min.js").replace(/\/
 
 const tw = [
   process.env.TAILWIND_GOI,
+  fileURLToPath(new URL("../node_modules/tailwindcss", import.meta.url)),
   join(process.env.APPDATA ?? "", "npm/node_modules/tailwindcss"),
 ].find((d) => d && existsSync(join(d, "dist/lib.mjs")))
 const can = createRequire(import.meta.url)
@@ -171,6 +217,13 @@ async function dungCss(bo, css, plugin) {
     loadModule: async (id) => ({ path: id, base: goc, module: plugin }),
   })
   const tu = new Set(Object.values(goi[bo]).flatMap((m) => (m.vi ? [] : m.ma.split(/[\s"'`<>=]+/))))
+  // Lịch của Flowbite giữ class trong thư viện JS.
+  const lich = new URL(
+    "../node_modules/flowbite-datepicker/dist/js/datepicker-full.js",
+    import.meta.url,
+  )
+  if (bo === "flowbite" && existsSync(lich))
+    for (const c of readFileSync(lich, "utf8").split(/[\s"'`<>=]+/)) tu.add(c)
   ghi(bo + ".css", build([...tu]))
 }
 if (tw) {

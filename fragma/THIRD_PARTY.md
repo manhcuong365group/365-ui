@@ -15,6 +15,10 @@ The gallery includes the applicable library and font notices in `NOTICE.txt`. So
 - [Sunrise](https://images.unsplash.com/photo-1470252649378-9c29740c9fa8)
 - [Mountain](https://images.unsplash.com/photo-1464822759023-fed622ff2c3b)
 
+## Preview libraries
+
+Reference previews run the original libraries, listed with exact versions in `package.json` and `package-lock.json`. They are development dependencies, load only inside a preview frame and are not part of `@365/ui`. Nearly all are MIT, ISC, Apache-2.0 or BSD. Exceptions: `simple-datatables` and `diff-dom` (LGPL-3.0, unmodified), `lightningcss` (MPL-2.0, build tool), `libvips` in `sharp` (LGPL-3.0, build tool).
+
 ## 365 patterns
 
 Eight patterns in `src/365/pieces` follow the structure of patterns from the libraries below. Colours, text and data are 365's own.

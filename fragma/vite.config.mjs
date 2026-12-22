@@ -83,9 +83,18 @@ const nguonMo = {
   },
 }
 
+// Khung xem thử là nguồn kín (origin null), nên tệp mẫu phải cho phép đọc chéo. Chỉ mở thư mục /nguon/.
+const choDoc = (s) => {
+  s.middlewares.use((req, res, next) => {
+    if (req.url.startsWith("/nguon/")) res.setHeader("Access-Control-Allow-Origin", "*")
+    next()
+  })
+}
+const docCheo = { name: "doc-cheo", configureServer: choDoc, configurePreviewServer: choDoc }
+
 const trang = (f) => fileURLToPath(new URL(f, import.meta.url))
 export default defineConfig({
-  plugins: [mau365, nguonMo],
+  plugins: [mau365, nguonMo, docCheo],
   resolve: {
     alias: { "@365/ui": join(goc, "src/index.ts") },
     dedupe: ["react", "react-dom", "lucide-react"],
