@@ -700,3 +700,30 @@
     min-height: 44px;
   }
 }
+.chiReact {
+  align-self: center;
+  margin-left: auto;
+  color: var(--sub);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.tepWeb {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0 16px;
+}
+.tepWeb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  color: var(--accent);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 640px) {
+  .tepWeb a {
+    min-height: 44px;
+  }
+}

@@ -6,10 +6,10 @@ Mục tiêu: trang thư viện trên nền Fragma, đủ mẫu 365 theo kiểu �
 - A. 11 bộ nguồn trên bộ lọc, 2.361/2.401 mẫu tham chiếu xem thử được.
 - B. 48 mẫu 365 làm lại, thay hết 50 mẫu cũ trên trang.
 - C. Từ điển 125 tên giao diện tiếng Việt, tìm được trên trang và trong `tim-mau`.
+- D. 11 mẫu web có bản Laravel Blade và HTML, nhánh `feat/blade-html-20261222`.
 
 Còn lại
-- D. Bản Laravel Blade và PHP/HTML cho mẫu web, bộ lọc Công nghệ (PR riêng).
-- PR vào `feat/thu-vien-mau`.
+- Owner duyệt PR 48 (thư viện mẫu), PR 50 (nền Fragma), rồi PR bản Blade.
 
 Test gốc của Fragma (66 bài chạy, 3 bỏ qua)
 - Bỏ khỏi test vì trang 365 đã bỏ phần đó: nút GitHub trên thanh đầu trang, link góp ý, bộ lọc và tab mã Rust.

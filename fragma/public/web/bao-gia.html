@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form nhận báo giá, bản HTML</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/web/365-web.css">
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <!-- mẫu -->
+  <div class="t365-bao-gia">
+    <section>
+      <header>
+        <h2>Nhận báo giá theo xe</h2>
+        <p>Điền thông tin xe, nhân viên gọi lại báo giá.</p>
+        <p class="t365__gap">Cần gấp, gọi <a class="t365__goi" href="tel:0365365911"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>0365 365 911 </a></p>
+      </header>
+      <form novalidate method="post">
+        <div class="t365__truong">
+          <label for="bao-giat">Họ tên <i aria-hidden="true">*</i></label>
+          <input id="bao-giat" class="t365__o" name="ten" autocomplete="name" required aria-invalid="false">
+        </div>
+        <div class="t365__truong">
+          <label for="bao-gias">Số điện thoại <i aria-hidden="true">*</i></label>
+          <input id="bao-gias" class="t365__o" name="sdt" type="tel" autocomplete="tel" required aria-invalid="false">
+        </div>
+        <div class="t365__truong t365__rong">
+          <label for="bao-giax">Dòng xe, đời xe</label>
+          <input id="bao-giax" class="t365__o" name="xe" placeholder="Ví dụ: Mazda CX-5 2025">
+        </div>
+        <fieldset class="t365__rong t365__nhu-cau">
+          <legend class="t365__nhan">Bạn cần làm gì?</legend>
+          <div>
+            <label><input type="radio" name="nhuCau" value="Nâng cấp đèn" checked>Nâng cấp đèn</label>
+            <label><input type="radio" name="nhuCau" value="Dán phim">Dán phim</label>
+            <label><input type="radio" name="nhuCau" value="Dán PPF">Dán PPF</label>
+            <label><input type="radio" name="nhuCau" value="Camera">Camera</label>
+          </div>
+        </fieldset>
+        <div class="t365__truong t365__rong t365__ghi-chu">
+          <label for="bao-giag">Ghi chú</label>
+          <textarea id="bao-giag" class="t365__o" name="ghiChu" rows="2" maxlength="500"></textarea>
+        </div>
+        <button type="submit" class="t365__nut t365__rong" data-kieu="chinh" aria-disabled="false">Nhận báo giá</button>
+      </form>
+    </section>
+  </div>
+  <!-- hết mẫu -->
+  <script src="/web/365-web.js" defer></script>
+</body>
+</html>

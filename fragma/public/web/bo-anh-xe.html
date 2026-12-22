@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bộ ảnh xe thực tế, bản HTML</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/web/365-web.css">
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <!-- mẫu -->
+  <div class="t365-bo-anh" data-bo="[{&quot;ten&quot;:&quot;Xe ví dụ A&quot;,&quot;anh&quot;:[{&quot;src&quot;:&quot;/web/anh/xe-2.svg&quot;,&quot;alt&quot;:&quot;Xe ví dụ A, bên hông&quot;},{&quot;src&quot;:&quot;/web/anh/xe-3.svg&quot;,&quot;alt&quot;:&quot;Xe ví dụ A, ngoài trời&quot;},{&quot;src&quot;:&quot;/web/anh/xe-4.svg&quot;,&quot;alt&quot;:&quot;Xe ví dụ A, trong xưởng&quot;}]},{&quot;ten&quot;:&quot;Xe ví dụ B&quot;,&quot;anh&quot;:[{&quot;src&quot;:&quot;/web/anh/xe-5.svg&quot;,&quot;alt&quot;:&quot;Xe ví dụ B, trước khi làm&quot;},{&quot;src&quot;:&quot;/web/anh/xe-6.svg&quot;,&quot;alt&quot;:&quot;Xe ví dụ B, sau khi làm&quot;}]}]">
+    <section>
+      <nav aria-label="Chọn xe">
+        <button type="button" aria-pressed="true">Xe ví dụ A</button>
+        <button type="button" aria-pressed="false">Xe ví dụ B</button>
+      </nav>
+      <button type="button" class="t365__lon" aria-label="Xem to: Xe ví dụ A, bên hông"><img src="/web/anh/xe-2.svg" alt=""><span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-expand" aria-hidden="true"><path d="m15 15 6 6"></path><path d="m15 9 6-6"></path><path d="M21 16v5h-5"></path><path d="M21 8V3h-5"></path><path d="M3 16v5h5"></path><path d="m3 21 6-6"></path><path d="M3 8V3h5"></path><path d="M9 9 3 3"></path></svg>1/3</span></button>
+      <div class="t365__nho">
+        <button type="button" aria-label="Ảnh 1: Xe ví dụ A, bên hông" aria-pressed="true"><img src="/web/anh/xe-2.svg" alt=""></button>
+        <button type="button" aria-label="Ảnh 2: Xe ví dụ A, ngoài trời" aria-pressed="false"><img src="/web/anh/xe-3.svg" alt=""></button>
+        <button type="button" aria-label="Ảnh 3: Xe ví dụ A, trong xưởng" aria-pressed="false"><img src="/web/anh/xe-4.svg" alt=""></button>
+      </div>
+    </section>
+  </div>
+  <!-- hết mẫu -->
+  <script src="/web/365-web.js" defer></script>
+</body>
+</html>

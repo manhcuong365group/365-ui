@@ -24,6 +24,7 @@ import { parts, kinds, themes, type LoadedPiece as Piece } from "./catalog"
 import { piecePath } from "./Site"
 import { Stage } from "./Stage"
 import { ChonMau } from "./365/Khung"
+import { banWeb, coBanWeb } from "./365/web"
 import { doiMau, noiDung, useMau, type TrangThai } from "./365/mau"
 import {
   platforms,
@@ -232,6 +233,17 @@ export default function Detail({
       con = false
     }
   }, [m365, mau])
+  // Mẫu web 365 có thêm bản Laravel Blade và HTML.
+  const coWeb = !!goc.dungCho && !m365 && coBanWeb(goc.id)
+  const [web, datWeb] = useState<Awaited<ReturnType<typeof banWeb>>>()
+  useEffect(() => {
+    if (!coWeb) return
+    let con = true
+    banWeb(goc.id, mau).then((x) => con && datWeb(x))
+    return () => {
+      con = false
+    }
+  }, [coWeb, goc.id, mau])
   const link = location.protocol === "file:" ? "" : location.origin + piecePath(piece.slug)
   const linkLabel =
     copied === link ? (vi ? "Đã chép" : "Copied") : vi ? "Sao chép liên kết" : "Copy link"
@@ -240,8 +252,10 @@ export default function Detail({
     "React",
     vi ? "Prompt AI" : "AI prompt",
     m365 ? "HTML/Blade" : vi ? "Thông số" : "Design spec",
+    ...(coWeb ? ["Laravel Blade", "HTML, PHP"] : []),
   ]
-  const specTab = !m365 && tab === tabs.length - 1
+  const specTab = !m365 && tab === 3
+  const webTab = tab > 3
   const spec = design(piece, settings, vi)
   const recipe = design(piece, settings, language === "vi")
   const content = m365
@@ -250,17 +264,22 @@ export default function Detail({
       : vi
         ? "Đang tải…"
         : "Loading…"
-    : specTab
-      ? JSON.stringify(spec, null, 2)
-      : tab === 1
-        ? tuned(piece, settings)
-        : tab === 2
-          ? short
-            ? JSON.stringify(recipe, null, 2)
-            : prompt(piece, settings, language === "vi", stack, include, reference)
-          : ""
-  const suffix =
-    m365 && tab === 3
+    : webTab
+      ? (web?.[tab === 4 ? "blade" : "html"] ?? (vi ? "Đang tải…" : "Loading…"))
+      : specTab
+        ? JSON.stringify(spec, null, 2)
+        : tab === 1
+          ? tuned(piece, settings)
+          : tab === 2
+            ? short
+              ? JSON.stringify(recipe, null, 2)
+              : prompt(piece, settings, language === "vi", stack, include, reference)
+            : ""
+  const suffix = webTab
+    ? tab === 4
+      ? ".blade.php"
+      : ".html"
+    : m365 && tab === 3
       ? ".html"
       : specTab || (tab === 2 && short)
         ? ".json"
@@ -346,7 +365,7 @@ export default function Detail({
         </div>
         <div className="tools">
           {tabs.map((label, i) => {
-            const Icon = i === tabs.length - 1 ? ScanLine : [Eye, CodeXml, Sparkles, CodeXml][i]
+            const Icon = i === 3 ? ScanLine : ([Eye, CodeXml, Sparkles][i] ?? CodeXml)
             return (
               <button
                 key={i}
@@ -361,6 +380,9 @@ export default function Detail({
               </button>
             )
           })}
+          {goc.dungCho && !m365 && !coWeb && (
+            <small className="chiReact">{vi ? "Chỉ React" : "React only"}</small>
+          )}
         </div>
         {tab === 0 ? (
           <div className="viewer">
@@ -530,6 +552,22 @@ export default function Detail({
                 <span>{spec.devices.join(" · ")}</span>
               </div>
             )}
+            {webTab && web && (
+              <div className="line hint tepWeb">
+                <a href="/web/365-web.css" download>
+                  365-web.css
+                </a>
+                <a href="/web/365-web.js" download>
+                  365-web.js
+                </a>
+                <a href={web.trang} target="_blank" rel="noopener">
+                  {vi ? "Mở trang HTML" : "Open the HTML page"}
+                </a>
+                {tab === 4 && (
+                  <span>{vi ? "Đã thử trên Laravel 8 và 13" : "Tested on Laravel 8 and 13"}</span>
+                )}
+              </div>
+            )}
             <div className="line hint">
               <span>{hint}</span>
               {piece.dungCho && <ChonMau phamVi={piece.dungCho} vi={vi} />}
@@ -541,7 +579,11 @@ export default function Detail({
               >
                 <Download />
               </button>
-              <button className="cta" disabled={!!m365 && !ban365} onClick={() => copy()}>
+              <button
+                className="cta"
+                disabled={(!!m365 && !ban365) || (webTab && !web)}
+                onClick={() => copy()}
+              >
                 {copied === content ? <Check /> : <Copy />}
                 {copied === content ? (vi ? "Đã chép" : "Copied") : vi ? "Sao chép" : "Copy"}
               </button>

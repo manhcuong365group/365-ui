@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>So sánh dán phim, bản HTML</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/web/365-web.css">
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <!-- mẫu -->
+  <div class="t365-so-sanh">
+    <section>
+      <img src="/web/anh/xe-2.svg" alt="Xe ví dụ, kính đã dán phim" draggable="false">
+      <img src="/web/anh/xe-1.svg" alt="Xe ví dụ, kính chưa dán phim" draggable="false" style="clip-path:inset(0 50% 0 0)">
+      <span class="t365__nhan">Chưa dán</span>
+      <span class="t365__nhan t365__phai">Đã dán phim</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Vạch so sánh trước và sau" aria-valuetext="Chưa dán 50%, Đã dán phim 50%">
+      <div class="t365__vach" style="left:50%" aria-hidden="true"><i><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-left-right" aria-hidden="true"><path d="m9 7-5 5 5 5"></path><path d="m15 7 5 5-5 5"></path></svg></i></div>
+      <button type="button" aria-label="Đảo hai bên" aria-pressed="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left-right" aria-hidden="true"><path d="M8 3 4 7l4 4"></path><path d="M4 7h16"></path><path d="m16 21 4-4-4-4"></path><path d="M20 17H4"></path></svg></button>
+    </section>
+  </div>
+  <!-- hết mẫu -->
+  <script src="/web/365-web.js" defer></script>
+</body>
+</html>

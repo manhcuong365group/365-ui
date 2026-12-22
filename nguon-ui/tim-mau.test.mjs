@@ -86,6 +86,12 @@ test("--loai và --cong-nghe chỉ giữ mẫu khớp", () => {
   for (const e of [...trong365, ...ngoai]) assert.ok(e.congNghe.includes("html") && e.loai.includes("hop-thoai"), e.ten);
 });
 
+test("--cong-nghe blade ra mẫu web có bản Blade", () => {
+  const ds = tim("nút gọi", { congNghe: "blade" }).trong365;
+  assert.equal(ds[0].ten, "Khối nút gọi và Zalo");
+  assert.ok(ds.every((e) => e.congNghe.includes("blade")));
+});
+
 test("lệnh in 365 trước nguồn ngoài, có đường dẫn và ghi công; sai tham số thì thoát 2", () => {
   const ra = lenh("hộp thoại", "--loai", "biểu mẫu");
   assert.ok(ra.indexOf("MẪU 365") < ra.indexOf("NGUỒN NGOÀI"));

@@ -68,11 +68,14 @@ const TEP_MOI = new URL("fragma/src/365/moi.json", GOC);
 const MOI = existsSync(TEP_MOI) ? JSON.parse(readFileSync(TEP_MOI, "utf8")) : [];
 const DA_THAY = new Set(MOI.flatMap((m) => m.thay ?? []));
 
+// Mẫu web có thêm bản Laravel Blade và HTML.
+const coBlade = (id) => existsSync(new URL(`fragma/web/blade/x365/${id.replace(/\B[A-Z]/g, "-$&").toLowerCase()}.blade.php`, GOC));
+
 function thuVien(chung) {
   if (!MAU.length) return [];
   const dong = readFileSync(DANH_MUC, "utf8").split("\n");
   const moi = MOI.map((m) => ({
-    ...chung, id: m.id, ten: m.name, tuKhoa: m.tuKhoa, congNghe: ["react"], file: `fragma/src/365/pieces/${m.id}.tsx`, dong: 1,
+    ...chung, id: m.id, ten: m.name, tuKhoa: m.tuKhoa, congNghe: coBlade(m.id) ? ["react", "html", "blade"] : ["react"], file: `fragma/src/365/pieces/${m.id}.tsx`, dong: 1,
     component: MAU.filter((x) => m.thay?.includes(x.id)).flatMap((x) => x.exports), loai: RIENG[m.id] ?? nhanLoai(`${m.name} ${m.tuKhoa}`),
   }));
   const cu = MAU.filter((m) => !DA_THAY.has(m.id)).map((m) => ({

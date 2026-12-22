@@ -5,7 +5,7 @@
 ```sh
 node nguon-ui/tai.mjs                      # một lần mỗi máy: tải về ~/nguon-ui (khoảng 55 MB, không cài, không chạy mã của họ)
 node bin/tim-mau.mjs "hộp thoại"           # có dấu, không dấu hoặc tiếng Anh
-node bin/tim-mau.mjs "bảng" --loai bo-loc --cong-nghe html    # công nghệ: react | html | tailwind | bootstrap
+node bin/tim-mau.mjs "bảng" --loai bo-loc --cong-nghe html    # công nghệ: react | html | blade | tailwind | bootstrap
 ```
 Ở repo app đã cài gói từ 0.28.0: `node node_modules/@365/ui/bin/tim-mau.mjs "…"`.
 
