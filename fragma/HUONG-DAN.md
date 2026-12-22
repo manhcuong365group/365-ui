@@ -16,7 +16,7 @@ npm run preview    # mở http://127.0.0.1:3651
 | Muốn thêm | Sửa file nào |
 | --- | --- |
 | Mẫu dùng component `@365/ui` | Một mục trong `MAU` của `library/catalog.mjs`. Nhóm lọc lấy theo `loai`, muốn khác thì ghi ở bảng `CHO` trong `src/365/mau.ts` |
-| Mẫu tự viết hoặc dựng từ một mẫu Fragma | File `src/365/pieces/Ten.tsx` và một mục trong `src/365/moi.json` (`tu` là tên mẫu Fragma gốc) |
+| Mẫu tự viết hoặc dựng từ một mẫu Fragma | File `src/365/pieces/Ten.tsx` và một mục trong `src/365/moi.json` (xem bảng trường bên dưới) |
 | Đánh dấu "Nên dùng" cho mẫu Fragma | `src/365/de-xuat.json` |
 | Màu hệ thống, màu thương hiệu, hotline | `MAU_SAC` trong `library/catalog.mjs` |
 
@@ -26,6 +26,19 @@ Quy ước cho file trong `src/365/pieces`:
 - Dữ liệu và hành động đi qua props, có dữ liệu ví dụ ghi rõ là ví dụ.
 - Màu viết `var(--color-primary,#d0161d)` liền nhau, không có dấu cách. Mã chép ra tự thay màu dự phòng theo màu đang chọn.
 - Dùng được bằng bàn phím, nút trên điện thoại cao ít nhất 44px.
+
+Các trường không bắt buộc trong `moi.json`:
+
+| Trường | Ý nghĩa |
+| --- | --- |
+| `tu` | Tên mẫu Fragma gốc |
+| `nguonMau` | Mẫu gốc ở thư viện khác, ví dụ `shadcn-ui: button`. Dòng bản quyền tự ghi vào đầu mã chép ra; thư viện mới thì khai thêm trong `src/365/mau.ts` và `THIRD_PARTY.md` |
+| `thay` | Các mã trong `library/catalog.mjs` mà mẫu này thay. Mẫu cũ ẩn khỏi trang, đường dẫn cũ vẫn mở được |
+| `trangThai` | Danh sách `{ ten, props }` cho ô chọn trạng thái: đang tải, trống, lỗi, chữ dài |
+| `the` | Props chỉ dùng trong ô nhỏ ở lưới. CSS thu gọn của ô nhỏ nằm ở cuối `src/365/365.css` |
+| `lo` | Số lô làm lại. Mẫu có `lo` hiện khi lọc "365 bản mới" (`?nguon=365-moi`) |
+
+Ảnh thật của công ty nằm trong `public/anh365`, lấy từ auto365.vn. Không dùng ảnh có mặt khách hoặc đọc được biển số.
 
 Không sửa file trong `src/pieces`: đó là mẫu gốc của Fragma.
 

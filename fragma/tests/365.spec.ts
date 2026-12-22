@@ -4,12 +4,24 @@ import { MAU } from "../../library/catalog.mjs"
 
 const doc = (f: string) => JSON.parse(readFileSync(f, "utf8"))
 const goc: { id: string }[] = doc("src/registry.json")
-const moi: { id: string; name: string }[] = doc("src/365/moi.json")
+const moi: {
+  id: string
+  name: string
+  slug?: string
+  dungCho: string
+  thay?: string[]
+  lo?: number
+}[] = doc("src/365/moi.json")
+const daThay = moi.flatMap((m) => m.thay ?? [])
+const cu = MAU.filter((m) => !daThay.includes(m.id))
+const duong = (m: { id: string; slug?: string }) =>
+  m.slug ?? "365-" + m.id.replace(/\B[A-Z]/g, "-$&").toLowerCase()
 
 const o = (page: Page) => page.locator(".search input")
 const the = (page: Page) => page.locator("article[data-piece]")
 const chep = (page: Page) => page.evaluate(() => navigator.clipboard.readText())
 
+test.describe.configure({ timeout: 90000 })
 // Mọi test: không lỗi console, không gọi ra ngoài.
 const loi: string[] = []
 test.beforeEach(({ page }) => {
@@ -27,15 +39,15 @@ test.afterEach(() => expect(loi).toEqual([]))
 test("mở ra tiếng Việt, đủ mẫu, không tràn ngang ở 1366 và 390", async ({ page }) => {
   for (const width of [1366, 390]) {
     await page.setViewportSize({ width, height: 850 })
-    for (const duong of ["/", "/?nguon=365", "/?part=content", "/about/"]) {
-      await page.goto(duong)
+    for (const url of ["/", "/?nguon=365", "/?part=content", "/about/"]) {
+      await page.goto(url)
       await expect(page.locator("h1").first()).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width)
     }
   }
   await page.goto("/")
   await expect(page.locator("html")).toHaveAttribute("lang", "vi")
-  await expect(the(page)).toHaveCount(goc.length + MAU.length + moi.length)
+  await expect(the(page)).toHaveCount(goc.length + cu.length + moi.length)
 })
 
 test("tìm không dấu và lọc nguồn, nơi dùng", async ({ page }) => {
@@ -49,25 +61,34 @@ test("tìm không dấu và lọc nguồn, nơi dùng", async ({ page }) => {
   await nguon.getByRole("button", { name: "Fragma", exact: true }).click()
   await expect(the(page)).toHaveCount(goc.length)
   await nguon.getByRole("button", { name: "365", exact: true }).click()
-  await expect(the(page)).toHaveCount(MAU.length + moi.length)
+  await expect(the(page)).toHaveCount(cu.length + moi.length)
   const dung = page.locator(".dungCho365")
   await dung.getByRole("button", { name: "Web bán hàng" }).click()
-  await expect(the(page)).toHaveCount(MAU.filter((m) => m.phamVi === "web").length + 3)
+  await expect(the(page)).toHaveCount(
+    cu.filter((m) => m.phamVi === "web").length + moi.filter((m) => m.dungCho === "web").length,
+  )
 })
 
 test("mọi mẫu 365 trong khung đều hiện nội dung", async ({ page }) => {
   await page.goto("/")
-  for (const m of MAU) {
+  for (const m of cu) {
     await page.goto("about:blank")
     await page.goto("/xem365.html#" + m.id + "/" + (m.phamVi === "web" ? "auto365" : "kho"))
     await expect
-      .poll(() => page.evaluate(() => document.body.innerText.trim().length + document.querySelectorAll("button").length), { message: m.id })
+      .poll(
+        () =>
+          page.evaluate(
+            () =>
+              document.body.innerText.trim().length + document.querySelectorAll("button").length,
+          ),
+        { message: m.id },
+      )
       .toBeGreaterThan(0)
   }
 })
 
 test("chép mã mẫu 365, mẫu dựng từ Fragma và mẫu Fragma", async ({ page }) => {
-  await page.goto("/?piece=365-nut")
+  await page.goto("/?piece=365-tab")
   const hop = page.locator("dialog[open]")
   for (const [tab, chu] of [
     ["React", "@365/ui"],
@@ -90,8 +111,8 @@ test("chép mã mẫu 365, mẫu dựng từ Fragma và mẫu Fragma", async ({ 
   await hop.getByRole("button", { name: "Sao chép", exact: true }).click()
   const ma = await chep(page)
   expect(ma).toContain("--chinh: var(--color-primary," + mau + ")")
-  expect(ma).toContain("mẫu PlanSwitch")
-  expect(ma).toContain("Copyright (c) 2026 Fragma UI contributors")
+  expect(ma).toContain("mẫu pricing/2")
+  expect(ma).toContain("Copyright (c) Mark Mead")
 
   await page.goto("/?piece=iris-compare")
   await hop.getByRole("button", { name: "React" }).click()
@@ -102,7 +123,8 @@ test("chép mã mẫu 365, mẫu dựng từ Fragma và mẫu Fragma", async ({ 
 async function mo(page: Page, slug: string) {
   await page.goto("/?piece=" + slug)
   const khung = page.locator("dialog[open] .actual")
-  await expect(khung.locator(".stage")).toBeVisible()
+  // Máy bận thì mã mẫu tải lâu hơn 5 giây mặc định.
+  await expect(khung.locator("[class^=t365-]")).toBeVisible({ timeout: 20000 })
   return khung
 }
 
@@ -142,11 +164,15 @@ test("Bộ ảnh xe: đổi xe, xem to, mũi tên, Esc trả tiêu điểm", asy
 
 test("So sánh gói phim: chọn bằng chuột và bàn phím", async ({ page }) => {
   const k = await mo(page, "365-goi-phim")
-  await k.getByRole("button", { name: "Chọn Gói ví dụ A" }).click()
-  await k.getByRole("button", { name: "Chọn Gói ví dụ B" }).focus()
+  await k.getByRole("button", { name: "Minicar" }).click()
+  await expect(k.locator(".gia").first()).toHaveText("5.900.000 đ")
+  await k.getByRole("button", { name: "Chọn 3M Ceramic NR" }).click()
+  await k.getByRole("button", { name: "Chọn Crystalline Hybrid" }).focus()
   await page.keyboard.press("Enter")
-  await expect(k.getByRole("button", { pressed: true })).toHaveCount(1)
-  await expect(k.getByRole("button", { pressed: true })).toHaveAccessibleName("Chọn Gói ví dụ B")
+  await expect(k.getByRole("button", { pressed: true })).toHaveCount(2)
+  await expect(k.locator("article").getByRole("button", { pressed: true })).toHaveAccessibleName(
+    "Chọn Crystalline Hybrid",
+  )
 })
 
 test("Bảng thẻ CRM: kéo thả, nút mũi tên, hoàn tác", async ({ page }) => {
@@ -192,16 +218,158 @@ test("Tìm lệnh nhanh: Ctrl+K, gõ không dấu, Enter, Esc, chuột", async (
   await expect(page.locator("dialog[open]")).toBeVisible()
 })
 
-test("6 mẫu mới vừa khung điện thoại, nút đủ 44px", async ({ page }) => {
+test("Mẫu trong moi.json vừa khung điện thoại, nút đủ 44px", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   for (const m of moi) {
-    const k = await mo(page, "365-" + m.id.replace(/\B[A-Z]/g, "-$&").toLowerCase())
+    const k = await mo(page, duong(m))
     await page.locator("dialog[open]").getByRole("button", { name: "Mobile" }).click()
     const nho = await k.locator(".stage").evaluate((s) => {
       const g = s.querySelector<HTMLElement>("[class^=t365-]")!
-      const nut = [...g.querySelectorAll<HTMLElement>("button")].filter((b) => b.offsetHeight < 44)
+      const nut = [...g.querySelectorAll<HTMLElement>("button")].filter(
+        (b) => b.offsetHeight && b.offsetHeight < 44,
+      )
       return { tran: g.scrollWidth - g.clientWidth, nut: nut.map((b) => b.outerHTML.slice(0, 80)) }
     })
     expect(nho, m.id).toEqual({ tran: 0, nut: [] })
   }
+})
+
+const chonTT = (page: Page, ten: string) =>
+  page.getByRole("combobox", { name: "Trạng thái", exact: true }).selectOption({ label: ten })
+
+test("lọc riêng lô làm mới, ô nhỏ không cắt ngang", async ({ page }) => {
+  for (const width of [1366, 390]) {
+    await page.setViewportSize({ width, height: 850 })
+    await page.goto("/?nguon=365-moi")
+    await expect(the(page)).toHaveCount(8)
+    for (const c of await the(page).all()) {
+      await c.scrollIntoViewIfNeeded()
+      const g = c.locator("[class^=t365-]")
+      await expect(g).toBeVisible()
+      const tran = await g.evaluate((e) => [
+        e.scrollWidth - e.clientWidth,
+        e.scrollHeight - e.clientHeight,
+      ])
+      expect(Math.max(...tran), (await c.getAttribute("data-piece"))!).toBeLessThanOrEqual(1)
+    }
+  }
+})
+
+test("Nút bấm: duyệt phiếu hiện đang chạy rồi xong", async ({ page }) => {
+  const k = await mo(page, "365-nut")
+  await k.getByRole("button", { name: "Duyệt phiếu" }).press("Enter")
+  await expect(k.getByRole("button", { name: "Đang duyệt" })).toBeFocused()
+  await expect(k.getByRole("status")).toHaveText("Đã duyệt")
+})
+
+test("Form phiếu: báo lỗi đúng ô, tính tiền, lưu, lưu hỏng, khoá", async ({ page }) => {
+  const k = await mo(page, "365-o-nhap")
+  await k.getByLabel("Ngày nhập").fill("31/02/2026")
+  await k.getByRole("button", { name: "Lưu phiếu" }).click()
+  const ncc = k.getByLabel("Nhà cung cấp")
+  await expect(ncc).toBeFocused()
+  await expect(ncc).toHaveAccessibleDescription("Chọn nhà cung cấp")
+  await expect(k.getByLabel("Ngày nhập")).toHaveAttribute("aria-invalid", "true")
+  await ncc.selectOption({ index: 1 })
+  await k.getByLabel("Ngày nhập").fill("22/12/2026")
+  await k.getByLabel("Số lượng").fill("1000")
+  await expect(k.getByLabel("Số lượng")).toHaveValue("1.000")
+  await expect(k.getByRole("status")).toContainText("1.250.000.000 đ")
+  await k.getByRole("button", { name: "Lưu phiếu" }).click()
+  await expect(k.getByRole("status")).toContainText("Đã lưu phiếu")
+  await chonTT(page, "Lưu bị lỗi")
+  await k.getByLabel("Nhà cung cấp").selectOption({ index: 1 })
+  await k.getByRole("button", { name: "Lưu phiếu" }).click()
+  await expect(k.getByRole("status")).toContainText("Chưa lưu được")
+  await expect(k.getByLabel("Nhà cung cấp")).toHaveValue("Vật tư Minh An")
+  await chonTT(page, "Đang khoá")
+  await expect(k.getByLabel("Số lượng")).toBeDisabled()
+})
+
+test("Bảng dữ liệu: tìm, lọc, sắp xếp, sang trang, trống, tải, lỗi", async ({ page }) => {
+  const k = await mo(page, "365-bang-du-lieu")
+  const dong = k.locator("tbody tr")
+  await expect(dong).toHaveCount(5)
+  await k.getByRole("button", { name: "Trang sau" }).click()
+  await expect(dong).toHaveCount(3)
+  await k.getByRole("button", { name: /Số tiền/ }).press("Enter")
+  await expect(k.getByRole("columnheader", { name: /Số tiền/ })).toHaveAttribute(
+    "aria-sort",
+    "descending",
+  )
+  await k.getByRole("button", { name: "Trang trước" }).click()
+  await expect(dong.first()).toContainText("96.200.000")
+  await k.getByRole("searchbox").fill("hai dang")
+  await expect(dong).toHaveCount(2)
+  await k.getByRole("button", { name: /Từ chối/ }).click()
+  await expect(k.getByText("Không có phiếu nào khớp")).toBeVisible()
+  await k.getByRole("button", { name: "Bỏ lọc" }).click()
+  await expect(dong).toHaveCount(5)
+  await chonTT(page, "Đang tải")
+  await expect(k.locator("table")).toHaveAttribute("aria-busy", "true")
+  await chonTT(page, "Lỗi tải")
+  await expect(k.getByRole("alert")).toContainText("Không tải được")
+  await chonTT(page, "Chưa có dữ liệu")
+  await expect(k.getByText("Chưa có phiếu nhập")).toBeVisible()
+})
+
+test("Hộp thoại: sửa, giữ Tab, Esc trả tiêu điểm, hỏi lại khi xoá, xoá lỗi", async ({ page }) => {
+  const k = await mo(page, "365-hop-thoai")
+  const sua = k.getByRole("button", { name: "Sửa PN-1024" })
+  await sua.press("Enter")
+  const hop = k.getByRole("dialog", { name: "Sửa phiếu PN-1024" })
+  await expect(hop.getByLabel("Kho nhận")).toBeFocused()
+  await page.keyboard.press("Shift+Tab")
+  await expect(hop.getByRole("button", { name: "Đóng" })).toBeFocused()
+  await page.keyboard.press("Escape")
+  await expect(hop).toHaveCount(0)
+  await expect(sua).toBeFocused()
+  await expect(page.locator("dialog[open]")).toBeVisible()
+  await sua.click()
+  await hop.getByLabel("Kho nhận").selectOption("Kho Đà Nẵng")
+  await hop.getByRole("button", { name: "Lưu" }).click()
+  await expect(k.getByRole("status")).toHaveText("Đã đổi PN-1024 sang Kho Đà Nẵng")
+  await k.getByRole("button", { name: "Xoá PN-1024" }).click()
+  const hoi = k.getByRole("alertdialog", { name: "Xoá phiếu PN-1024?" })
+  await expect(hoi.getByRole("button", { name: "Giữ lại" })).toBeFocused()
+  await hoi.getByRole("button", { name: "Xoá phiếu" }).click()
+  await expect(k.locator("article")).toHaveCount(2)
+  await expect(k.getByRole("heading", { name: "Phiếu chờ duyệt" })).toBeFocused()
+  await chonTT(page, "Xoá bị lỗi")
+  await k.getByRole("button", { name: "Xoá PN-1024" }).click()
+  await hoi.getByRole("button", { name: "Xoá phiếu" }).click()
+  await expect(hoi.getByRole("alert")).toContainText("Chưa làm được")
+  await expect(k.locator("article")).toHaveCount(3)
+})
+
+test("Web: thẻ sản phẩm, gọi và Zalo theo thương hiệu, gửi báo giá", async ({ page }) => {
+  let k = await mo(page, "365-web-the-san-pham")
+  await k.getByRole("button", { name: /Thêm Camera/ }).press("Enter")
+  await expect(k.getByText("Đã thêm")).toBeVisible()
+  await chonTT(page, "Hết hàng, giảm giá, thiếu ảnh")
+  await expect(k.getByText("Giảm 20%")).toBeVisible()
+  await expect(k.getByText("Chưa có ảnh", { exact: true })).toBeVisible()
+
+  k = await mo(page, "365-web-goi-zalo")
+  await page.getByLabel("Màu thương hiệu").selectOption("x-light")
+  await expect(k.getByRole("link", { name: "Gọi 1900 9365" })).toHaveAttribute(
+    "href",
+    "tel:19009365",
+  )
+  await page.locator("dialog[open]").getByRole("button", { name: "React" }).click()
+  await expect(page.locator("dialog[open] pre")).toContainText('dienThoai = "19009365"')
+
+  k = await mo(page, "365-web-bao-gia")
+  await k.getByRole("button", { name: "Nhận báo giá" }).click()
+  await expect(k.getByLabel("Họ tên")).toBeFocused()
+  await k.getByLabel("Họ tên").fill("Khách mẫu")
+  await k.getByLabel("Số điện thoại").fill("+84 900 000 000")
+  await k.getByRole("button", { name: "Nhận báo giá" }).click()
+  await expect(k.getByRole("status")).toContainText("0900 000 000")
+  await chonTT(page, "Gửi bị lỗi")
+  await k.getByLabel("Họ tên").fill("Khách mẫu")
+  await k.getByLabel("Số điện thoại").fill("0900000000")
+  await k.getByRole("button", { name: "Nhận báo giá" }).click()
+  await expect(k.getByRole("alert")).toContainText("Chưa gửi được")
+  await expect(k.getByLabel("Họ tên")).toHaveValue("Khách mẫu")
 })

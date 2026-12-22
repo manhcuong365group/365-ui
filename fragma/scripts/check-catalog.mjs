@@ -30,7 +30,7 @@ assert.deepEqual(
 )
 const deXuat = JSON.parse(read("src/365/de-xuat.json"))
 for (const id of [
-  ...moi.map((m) => m.tu),
+  ...moi.flatMap((m) => m.tu ?? []),
   ...(Array.isArray(deXuat) ? deXuat : Object.keys(deXuat)),
 ])
   assert(

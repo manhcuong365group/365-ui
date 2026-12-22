@@ -158,7 +158,7 @@ const keywords = new Map(
     ),
   ]),
 )
-type Nguon = "365" | "fragma" | "de-xuat"
+type Nguon = "365" | "365-moi" | "fragma" | "de-xuat"
 type Selection = { piece: Piece; tab: number }
 function currentSelection(): Selection | null {
   const slug =
@@ -294,12 +294,12 @@ function App() {
   }
   const [nguon, chonNguon] = useState<Nguon | "">(() => {
     const dau = new URL(location.href).searchParams.get("nguon")
-    return (["365", "fragma", "de-xuat"] as const).find((x) => x === dau) ?? ""
+    return (["365", "365-moi", "fragma", "de-xuat"] as const).find((x) => x === dau) ?? ""
   })
   const [dungCho, chonDungCho] = useState<"noi-bo" | "web" | "">("")
   function setNguon(next: Nguon | "") {
     chonNguon(next)
-    if (next !== "365") chonDungCho("")
+    if (!next.startsWith("365")) chonDungCho("")
     const url = new URL(location.href)
     if (next) url.searchParams.set("nguon", next)
     else url.searchParams.delete("nguon")
@@ -420,7 +420,8 @@ function App() {
   const candidates = collection.filter(
     (p) =>
       (!technology || (technology === "webgl" ? p.webgl : p.cssOnly)) &&
-      (!nguon || (nguon === "de-xuat" ? p.deXuat : p.nguon === nguon)) &&
+      (!nguon ||
+        (nguon === "de-xuat" ? p.deXuat : nguon === "365-moi" ? p.lo : p.nguon === nguon)) &&
       (!dungCho || p.dungCho === dungCho) &&
       (!device || p.devices.includes(device)) &&
       (!onlySaved || saved.includes(p.id)) &&
@@ -606,6 +607,7 @@ function App() {
                     [
                       ["", vi ? "Tất cả" : "All"],
                       ["365", "365"],
+                      ["365-moi", vi ? "365 bản mới" : "365 new"],
                       ["fragma", "Fragma"],
                       ["de-xuat", vi ? "Nên dùng cho 365" : "Picked for 365"],
                     ] as const
@@ -621,7 +623,7 @@ function App() {
                 </div>
               </div>
             )}
-            {nguon === "365" && (
+            {nguon.startsWith("365") && (
               <div className="filterRow">
                 <b id="dungChoLabel">{vi ? "Dùng cho" : "Used in"}</b>
                 <div

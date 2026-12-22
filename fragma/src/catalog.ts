@@ -2,7 +2,15 @@ import license from "../LICENSE?raw"
 import registry from "./registry.json"
 import { lazy, type ComponentType } from "react"
 import taxonomy from "./taxonomy.json"
-import { features365, kinds365, muc365, mucMoi, type DungCho, type Mau } from "./365/mau"
+import {
+  features365,
+  kinds365,
+  muc365,
+  mucMoi,
+  type DungCho,
+  type Mau,
+  type TrangThai,
+} from "./365/mau"
 import deXuat from "./365/de-xuat.json"
 
 // Bộ test gốc của Fragma chạy với VITE_CHI_FRAGMA=1: chỉ còn 195 mẫu như bản gốc.
@@ -45,6 +53,21 @@ type Them = {
   mau365?: Mau
   deXuat?: boolean
   tu?: string
+  nguonMau?: string
+  lo?: number
+  the?: Record<string, unknown>
+  trangThai?: TrangThai[]
+}
+// Mẫu 365 dựng theo thư viện khác Fragma: giấy phép MIT, dòng bản quyền của thư viện đó.
+const THU_VIEN: Record<string, { banQuyen: string; link: string }> = {
+  "shadcn-ui": {
+    banQuyen: "Copyright (c) 2023 shadcn",
+    link: "https://github.com/shadcn-ui/ui, commit b37b8de86a",
+  },
+  hyperui: {
+    banQuyen: "Copyright (c) Mark Mead",
+    link: "https://github.com/markmead/hyperui, commit 9c22b89476",
+  },
 }
 const file = (p: { id: string; nguon?: string }) =>
   (p.nguon === "365" ? "./365/pieces/" : "./pieces/") + p.id + ".tsx"
@@ -106,12 +129,18 @@ export async function loadPiece(piece: Piece) {
     /\/images\/([\w-]+)\.webp/g,
     "https://images.unsplash.com/photo-$1?w=900&q=85&fit=crop&fm=jpg",
   )
+  const [ten, mau] = piece.nguonMau?.split(": ") ?? []
+  const goc = THU_VIEN[ten]
+  const notice = goc ? license.replace(/^Copyright .*$/m, goc.banQuyen) : license
+  const link = goc?.link ?? "https://github.com/minh-kendo25/Fragma-UI, commit 07b1b1a"
   const withNotice = (text: string) =>
     (
       "/*\n" +
-      license.trim() +
-      "\n\nNguồn: https://github.com/minh-kendo25/Fragma-UI, commit 07b1b1a, mẫu " +
-      (piece.tu ?? piece.id) +
+      notice.trim() +
+      "\n\nNguồn: " +
+      link +
+      ", mẫu " +
+      (mau ?? piece.tu ?? piece.id) +
       "\n*/\n" +
       text
     ).replaceAll("\r\n", "\n")

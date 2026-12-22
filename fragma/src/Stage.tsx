@@ -9,7 +9,7 @@ import {
 } from "react"
 import type { Piece } from "./catalog"
 import { Khung } from "./365/Khung"
-import { useMau } from "./365/mau"
+import { propsTrangThai, useMau, type TrangThai } from "./365/mau"
 // A failed preview chunk should not unmount the rest of the gallery.
 class PreviewBoundary extends Component<{ children: ReactNode }> {
   state = { failed: false }
@@ -37,6 +37,7 @@ export function Stage({
   bounce = 0.82,
   intensity = 1,
   wordmark,
+  trangThai,
 }: {
   piece: Piece
   startSignedIn?: boolean
@@ -47,6 +48,7 @@ export function Stage({
   bounce?: number
   intensity?: number
   wordmark?: string
+  trangThai?: TrangThai
 }) {
   const [ready, mount] = useState(wide || typeof IntersectionObserver === "undefined")
   const [event, report] = useState("")
@@ -82,6 +84,11 @@ export function Stage({
   }, [event])
   const props =
     piece.id === "SearchHeader" ? { onSearch: (q: string) => report("Search · " + q) } : {}
+  const props365 = {
+    ...(piece.nguonMau && mau.hotline ? { dienThoai: mau.hotline, zalo: mau.zalo } : {}),
+    ...(wide ? {} : piece.the),
+    ...(trangThai ? propsTrangThai(trangThai.props) : {}),
+  }
   return (
     <div
       ref={canvas}
@@ -104,6 +111,7 @@ export function Stage({
                 key={String(startSignedIn)}
                 startSignedIn={startSignedIn}
                 {...props}
+                {...props365}
                 paused={paused}
                 speed={speed}
                 bend={bend}

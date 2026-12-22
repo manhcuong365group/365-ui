@@ -1,5 +1,209 @@
 [
   {
+    "id": "NutBam",
+    "name": "Nút bấm",
+    "slug": "365-nut",
+    "thay": ["nut"],
+    "nguonMau": "shadcn-ui: button",
+    "dungCho": "noi-bo",
+    "part": "access",
+    "kind": "button",
+    "features": ["buttons"],
+    "vi": "Nút trong đầu trang phiếu và đủ bốn kiểu: chính, thường, chìm, xoá. Có lúc đang khoá và đang lưu. Mỗi màn hình chỉ một nút chính.",
+    "behavior": "Buttons in a document header, in four styles with disabled and loading states.",
+    "tuKhoa": "button bấm duyệt lưu xoá đang tải",
+    "lo": 1
+  },
+  {
+    "id": "FormPhieu",
+    "name": "Ô nhập và form phiếu",
+    "slug": "365-o-nhap",
+    "thay": ["o-nhap"],
+    "nguonMau": "shadcn-ui: field, input",
+    "dungCho": "noi-bo",
+    "part": "access",
+    "kind": "form",
+    "features": ["form"],
+    "vi": "Form tạo phiếu nhập: nhãn, ô bắt buộc, câu lỗi ngay dưới ô, tự tính thành tiền. Bấm Lưu phiếu khi còn thiếu để xem báo lỗi.",
+    "behavior": "Goods receipt form with labels, required fields, inline errors and a running total.",
+    "tuKhoa": "input field ô nhập textarea select phiếu biểu mẫu",
+    "trangThai": [
+      {
+        "ten": "Lưu bị lỗi",
+        "props": {
+          "hong": "onLuu"
+        }
+      },
+      {
+        "ten": "Đang khoá",
+        "props": {
+          "khoa": true
+        }
+      }
+    ],
+    "lo": 1
+  },
+  {
+    "id": "BangDuLieu",
+    "name": "Bảng dữ liệu",
+    "slug": "365-bang-du-lieu",
+    "thay": ["bang-du-lieu"],
+    "nguonMau": "shadcn-ui: table, khối dashboard-01",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "table",
+    "features": ["table"],
+    "vi": "Danh sách phiếu: tìm không dấu, lọc theo trạng thái, sắp xếp ba cột, phân trang. Trên điện thoại mỗi dòng thành một thẻ.",
+    "behavior": "Receipt list with search, status filter, sorting and pagination. Rows become cards on phones.",
+    "tuKhoa": "table danh sách sắp xếp phân trang bộ lọc bảng giá",
+    "trangThai": [
+      {
+        "ten": "Đang tải",
+        "props": {
+          "dangTai": true
+        }
+      },
+      {
+        "ten": "Chưa có dữ liệu",
+        "props": {
+          "dong": []
+        }
+      },
+      {
+        "ten": "Lỗi tải",
+        "props": {
+          "loi": "Không tải được danh sách phiếu"
+        }
+      }
+    ],
+    "lo": 1
+  },
+  {
+    "id": "HopThoai",
+    "name": "Hộp thoại",
+    "slug": "365-hop-thoai",
+    "thay": ["hop-thoai", "hoi-lai"],
+    "nguonMau": "shadcn-ui: dialog, alert-dialog",
+    "dungCho": "noi-bo",
+    "part": "access",
+    "kind": "overlay",
+    "features": ["sheet"],
+    "vi": "Bấm Sửa để mở hộp sửa, bấm Xoá để xem hộp hỏi lại. Esc đóng, phím Tab đi trong hộp. Trên điện thoại hộp trượt từ dưới lên.",
+    "behavior": "An edit dialog and a delete confirmation. Escape closes, Tab stays inside. Bottom sheet on phones.",
+    "tuKhoa": "dialog modal popup hỏi lại trước khi xoá xác nhận bảng trượt từ dưới lên",
+    "the": {
+      "moSan": true
+    },
+    "trangThai": [
+      {
+        "ten": "Xoá bị lỗi",
+        "props": {
+          "hong": "onXoa"
+        }
+      }
+    ],
+    "lo": 1
+  },
+  {
+    "id": "TheSanPham",
+    "name": "Thẻ sản phẩm có giá",
+    "slug": "365-web-the-san-pham",
+    "thay": ["web-the-san-pham"],
+    "nguonMau": "hyperui: product-cards/5",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "card",
+    "features": ["cards"],
+    "vi": "Lưới thẻ sản phẩm: ảnh, tên tối đa hai dòng, giá, nút thêm vào giỏ. Dữ liệu mẫu: ảnh, tên và giá theo auto365.vn ngày 22/12/2026.",
+    "behavior": "Product grid with photo, name, price and add to cart. Sample data from auto365.vn.",
+    "tuKhoa": "product card giá bán hàng giỏ hàng",
+    "trangThai": [
+      {
+        "ten": "Hết hàng, giảm giá, thiếu ảnh",
+        "props": {
+          "sanPham": [
+            {
+              "ten": "Đèn ví dụ có tên rất dài để xem chữ xuống hai dòng rồi tự cắt bớt phần còn lại",
+              "href": "/vi-du-1",
+              "anh": "/anh365/bi-led-v30-ultra.webp",
+              "gia": 2000000,
+              "giaCu": 2500000
+            },
+            {
+              "ten": "Camera ví dụ đang hết hàng",
+              "href": "/vi-du-2",
+              "anh": "/anh365/camera-70mai-a810s.webp",
+              "gia": 3000000,
+              "hetHang": true
+            },
+            {
+              "ten": "Đèn ví dụ chưa có giá",
+              "href": "/vi-du-3",
+              "anh": "/anh365/den-gam-f30-ultra.webp"
+            },
+            {
+              "ten": "Đèn ví dụ chưa có ảnh",
+              "href": "/vi-du-4",
+              "gia": 1000000
+            }
+          ]
+        }
+      }
+    ],
+    "lo": 1
+  },
+  {
+    "id": "GoiZalo",
+    "name": "Khối nút gọi và Zalo",
+    "slug": "365-web-goi-zalo",
+    "thay": ["web-goi-zalo"],
+    "nguonMau": "hyperui: ctas/4",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "section",
+    "features": ["cards"],
+    "vi": "Lời mời ngắn, nút gọi hotline và nút nhắn Zalo cạnh ảnh xưởng. Số máy và Zalo đổi theo thương hiệu đang chọn.",
+    "behavior": "Short invitation with call and Zalo buttons beside a workshop photo.",
+    "tuKhoa": "nút gọi hotline điện thoại liên hệ zalo cta",
+    "lo": 1
+  },
+  {
+    "id": "BaoGia",
+    "name": "Form nhận báo giá",
+    "slug": "365-web-bao-gia",
+    "thay": ["web-bao-gia"],
+    "nguonMau": "hyperui: contact-forms/3",
+    "dungCho": "web",
+    "part": "access",
+    "kind": "form",
+    "features": ["form"],
+    "vi": "Khách để lại tên, số điện thoại, dòng xe và việc cần làm. Bản xem thử không gửi đi đâu. Bấm gửi khi còn trống để xem báo lỗi.",
+    "behavior": "Quote request form with inline errors, sending, sent and failed states. The preview sends nothing.",
+    "tuKhoa": "báo giá tư vấn liên hệ để lại số",
+    "trangThai": [
+      {
+        "ten": "Gửi bị lỗi",
+        "props": {
+          "hong": "onGui"
+        }
+      }
+    ],
+    "lo": 1
+  },
+  {
+    "id": "GoiPhim",
+    "name": "So sánh gói phim",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "section",
+    "features": ["pricing"],
+    "vi": "Ba gói phim cạnh nhau. Chọn nhóm xe thì giá đổi theo. Dữ liệu mẫu: cấu hình và giá tham khảo theo auto365.vn ngày 22/12/2026.",
+    "behavior": "Three film packages side by side. Prices follow the chosen car size. Sample data from auto365.vn.",
+    "tuKhoa": "bảng giá pricing ppf",
+    "nguonMau": "hyperui: pricing/2",
+    "lo": 1
+  },
+  {
     "id": "SoSanhDanPhim",
     "name": "So sánh dán phim",
     "tu": "IrisCompare",
@@ -22,18 +226,6 @@
     "vi": "Ảnh lớn và hàng ảnh nhỏ, chia theo từng xe. Bấm ảnh lớn để xem to, phím mũi tên chuyển ảnh, Esc đóng.",
     "behavior": "Browse photos grouped by car. Open the large view, use the arrow keys and press Escape to close.",
     "tuKhoa": "gallery album hình công trình"
-  },
-  {
-    "id": "GoiPhim",
-    "name": "So sánh gói phim",
-    "tu": "PlanSwitch",
-    "dungCho": "web",
-    "part": "content",
-    "kind": "section",
-    "features": ["pricing"],
-    "vi": "Mỗi gói một thẻ: giá, có gì, không có gì. Bấm để chọn gói. Giá trong mẫu là giá ví dụ.",
-    "behavior": "Compare film packages by price and coverage, then pick one. Prices are sample data.",
-    "tuKhoa": "bảng giá pricing ppf"
   },
   {
     "id": "BangTheCrm",

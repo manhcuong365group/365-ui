@@ -24,7 +24,7 @@ import { parts, kinds, themes, type LoadedPiece as Piece } from "./catalog"
 import { piecePath } from "./Site"
 import { Stage } from "./Stage"
 import { ChonMau } from "./365/Khung"
-import { doiMau, noiDung, useMau } from "./365/mau"
+import { doiMau, noiDung, useMau, type TrangThai } from "./365/mau"
 import {
   platforms,
   options,
@@ -46,12 +46,14 @@ function Viewport({
   paused = false,
   device,
   settings,
+  trangThai,
 }: {
   piece: Piece
   startSignedIn: boolean
   paused?: boolean
   device: Device
   settings: Settings
+  trangThai?: TrangThai
 }) {
   const frame = useRef<HTMLDivElement>(null)
   useEffect(() => {
@@ -86,6 +88,7 @@ function Viewport({
           bounce={settings.bounce}
           intensity={settings.intensity}
           wordmark={settings.wordmark}
+          trangThai={trangThai}
         />
       </div>
     </div>
@@ -206,6 +209,7 @@ export default function Detail({
   const [tab, setTab] = useState(initial)
   const [device, view] = useState<Device>(piece.devices[0] === "Mobile" ? "Mobile" : "Desktop")
   const [reset, restart] = useState(0)
+  const [trangThai, chonTrangThai] = useState(-1)
   const [light, theme] = useState(false)
   const [settings, adjust] = useState(defaults)
   const [play, configure] = useState(false)
@@ -389,6 +393,22 @@ export default function Detail({
                 )
               })}
               <small>{sizes[device]}px</small>
+              {piece.trangThai && (
+                <label className="chonMau365">
+                  <select
+                    aria-label={vi ? "Trạng thái" : "State"}
+                    value={trangThai}
+                    onChange={(e) => chonTrangThai(Number(e.target.value))}
+                  >
+                    <option value={-1}>{vi ? "Bình thường" : "Default"}</option>
+                    {piece.trangThai.map((t, i) => (
+                      <option key={t.ten} value={i}>
+                        {t.ten}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
               {piece.dungCho && <ChonMau phamVi={piece.dungCho} vi={vi} />}
               {piece.background === "immersive" && (
                 <button
@@ -441,7 +461,8 @@ export default function Detail({
             <div className="mat" data-light={light}>
               <Viewport
                 startSignedIn={startSignedIn}
-                key={reset}
+                key={reset + "/" + trangThai}
+                trangThai={piece.trangThai?.[trangThai]}
                 piece={piece}
                 settings={settings}
                 device={device}

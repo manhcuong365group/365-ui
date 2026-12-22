@@ -74,3 +74,134 @@
     max-width: none;
   }
 }
+/* Hai hộp chọn (trạng thái, màu) trên điện thoại xuống hàng riêng cho đủ chỗ đọc. */
+@media (max-width: 640px) {
+  .devices:has(.chonMau365 + .chonMau365) {
+    flex-wrap: wrap;
+  }
+  .devices .chonMau365:has(+ .chonMau365),
+  .devices .chonMau365 + .chonMau365 {
+    order: 1;
+    flex: 1 1 40%;
+  }
+}
+/* Cảnh thu gọn của mẫu 365 trong ô nhỏ ở lưới. Mã chép ra không có phần này. */
+.grid .t365-nut,
+.grid .t365-phieu,
+.grid .t365-bang-dl,
+.grid .t365-hop,
+.grid .t365-san-pham,
+.grid .t365-goi-zalo,
+.grid .t365-bao-gia,
+.grid .t365-goi {
+  height: 100%;
+  overflow: hidden;
+  padding: 12px;
+}
+.grid .t365-nut,
+.grid .t365-phieu,
+.grid .t365-bang-dl,
+.grid .t365-san-pham,
+.grid .t365-goi-zalo,
+.grid .t365-bao-gia {
+  zoom: 0.85;
+}
+.grid .t365-nut {
+  align-content: center;
+  gap: 12px;
+}
+.grid .t365-nut .bang-kieu,
+.grid .t365-nut dl div:nth-child(n + 3),
+.grid .t365-phieu .truong:is(:nth-child(1), :nth-child(4)),
+.grid .t365-phieu .rong,
+.grid .t365-phieu header p,
+.grid .t365-phieu footer [type="reset"],
+.grid .t365-bang-dl header .tim,
+.grid .t365-bang-dl tr:nth-child(n + 3),
+.grid .t365-bang-dl .ngay,
+.grid .t365-hop article:nth-child(n + 3),
+.grid .t365-san-pham article:nth-child(n + 3),
+.grid .t365-san-pham header,
+.grid .t365-bao-gia :is(header p, .nhu-cau, .ghi-chu),
+.grid .t365-goi :is(ul, article .nut, .ghi-chu, h2) {
+  display: none;
+}
+.grid .t365-phieu,
+.grid .t365-bao-gia {
+  display: grid;
+  align-content: center;
+}
+.grid .t365-phieu header {
+  padding: 12px 16px 0;
+}
+.grid .t365-phieu fieldset {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 12px;
+  padding: 4px 16px 12px;
+}
+.grid .t365-phieu footer {
+  padding: 8px 16px;
+}
+.grid .t365-phieu footer p {
+  display: grid;
+  flex: 1;
+  gap: 0;
+}
+.grid .t365-bang-dl {
+  display: grid;
+  align-content: center;
+}
+.grid .t365-bang-dl header {
+  padding: 8px 16px 0;
+}
+.grid .t365-bang-dl .loc button {
+  min-height: 36px;
+}
+.grid .t365-bang-dl footer {
+  padding: 4px 16px;
+}
+.grid .t365-san-pham .anh {
+  aspect-ratio: 1.45;
+}
+.grid .t365-san-pham .anh img {
+  object-fit: contain;
+}
+.grid .t365-goi-zalo section {
+  grid-template-columns: 2fr 1fr;
+}
+.grid .t365-goi-zalo .chu {
+  padding: 16px;
+}
+.grid .t365-goi-zalo .chu p {
+  font-size: 14px;
+  line-height: 20px;
+}
+.grid .t365-goi-zalo .nuts {
+  margin-top: 16px;
+}
+.grid .t365-goi-zalo img {
+  grid-row: auto;
+  height: 100%;
+}
+.grid .t365-bao-gia section {
+  gap: 8px;
+  padding: 12px 16px 16px;
+}
+.grid .t365-bao-gia form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.grid .t365-goi .cac-goi {
+  gap: 4px;
+  margin-top: 8px;
+}
+.grid .t365-goi article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 4px 12px;
+}
+.grid .t365-goi article .gia {
+  grid-area: 1 / 2 / span 2;
+  margin: 0;
+  font-size: 16px;
+}

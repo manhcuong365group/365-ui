@@ -21,6 +21,8 @@ export type MauSac = {
   ten: string
   phamVi: DungCho
   vars: Record<string, string>
+  hotline?: string
+  zalo?: string
   nguon: string
 }
 export type Mau = {
@@ -84,7 +86,9 @@ const CHO = {
 const bangMau = (dungCho: DungCho): Record<string, string> =>
   dungCho === "web" ? { red: "#d0161d", white: "#ffffff" } : { teal: "#0d9488", white: "#ffffff" }
 
-export const muc365 = MAU.map((m) => {
+// Mẫu cũ đã có bản làm lại trong moi.json thì không hiện nữa.
+const daThay = new Set(moi.flatMap((m) => m.thay ?? []))
+export const muc365 = MAU.filter((m) => !daThay.has(m.id)).map((m) => {
   const [part, kind, feature] = CHO[m.id] ?? CHO[m.loai]
   return {
     id: "365-" + m.id,
@@ -108,10 +112,10 @@ export const muc365 = MAU.map((m) => {
   }
 })
 
-/** Mẫu 365 dựng từ mẫu Fragma: src/365/pieces/<id>.tsx, khai báo trong moi.json. */
+/** Mẫu 365 dựng từ Fragma hoặc thư viện lớn: src/365/pieces/<id>.tsx, khai báo trong moi.json. */
 export const mucMoi = moi.map((m) => ({
   ...m,
-  slug: "365-" + m.id.replace(/\B[A-Z]/g, "-$&").toLowerCase(),
+  slug: m.slug ?? "365-" + m.id.replace(/\B[A-Z]/g, "-$&").toLowerCase(),
   themes: ["minimal"],
   background: "immersive",
   size: "1024 × 700",
@@ -119,15 +123,25 @@ export const mucMoi = moi.map((m) => ({
   edition: 365,
   palette: bangMau(m.dungCho as DungCho),
   nguon: "365" as const,
-  tuKhoa: m.tuKhoa + " " + m.tu + " " + PHAM_VI[m.dungCho as DungCho],
+  tuKhoa: m.tuKhoa + " " + (m.tu ?? m.nguonMau) + " " + PHAM_VI[m.dungCho as DungCho],
 }))
 
-/** Mã chép ra của mẫu dựng từ Fragma: màu dự phòng trong var() đổi theo màu đang chọn. */
+/** Một trạng thái xem thử. `hong` là tên hàm sẽ báo lỗi. */
+export type TrangThai = { ten: string; props: Record<string, unknown> & { hong?: string } }
+export function propsTrangThai({ hong, ...props }: TrangThai["props"]) {
+  return hong
+    ? { ...props, [hong]: () => new Promise((_, loi) => setTimeout(() => loi(new Error()), 600)) }
+    : props
+}
+
+/** Mã chép ra của mẫu trong moi.json: màu dự phòng trong var() và hotline đổi theo màu đang chọn. */
 export const doiMau = (ma: string, mau: MauSac) =>
   Object.entries(mau.vars).reduce(
     (s, [bien, hex]) =>
       s.replace(new RegExp("var\\(" + bien + ",#\\w+\\)", "g"), "var(" + bien + "," + hex + ")"),
-    ma,
+    mau.hotline
+      ? ma.replaceAll("https://zalo.me/0365365911", mau.zalo!).replaceAll("0365365911", mau.hotline)
+      : ma,
   )
 
 /* Màu đang chọn cho mẫu nội bộ và mẫu web, nhớ trên trình duyệt này. */
