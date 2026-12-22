@@ -6,19 +6,20 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { diem, kemCha, LOAI, nhanLoai, tachTu, tenLoai } from "../nguon-ui/loai.mjs";
+import { diem, kemCha, LOAI, nhanLoai, tenLoai } from "../nguon-ui/loai.mjs";
 import { GOC, mau365 } from "../nguon-ui/mau-365.mjs";
+import { hieuCau } from "../nguon-ui/ten-goi.mjs";
 
 const docJson = (f) => JSON.parse(readFileSync(new URL(`../nguon-ui/${f}`, import.meta.url), "utf8"));
 const TOI_DA_365 = 6, TOI_DA_NGOAI = 12;
 
-/** → { loaiTim, trong365, ngoai }, mỗi danh sách đã xếp hạng (chưa cắt). */
+/** → { ten, loaiTim, trong365, ngoai }, mỗi danh sách đã xếp hạng (chưa cắt). */
 export function tim(cau, { loai, congNghe } = {}) {
-  const loaiTim = nhanLoai(cau), tuTim = tachTu(cau);
+  const { ten, loaiTim, tuTim, mau } = hieuCau(cau);
   const nguon = docJson("nguon.json"), thuTu = new Map(nguon.map((n, i) => [n.ten, i]));
   const xep = (ds) => ds
     .filter((e) => (!loai || e.loai.some((l) => kemCha(l).includes(loai))) && (!congNghe || e.congNghe.includes(congNghe)))
-    .map((e) => ({ e, d: diem(e, loaiTim, tuTim) })).filter((x) => x.d > 0)
+    .map((e) => ({ e, d: diem(e, loaiTim, tuTim) + (mau.includes(e.id) ? 30 - mau.indexOf(e.id) : 0) })).filter((x) => x.d > 0)
     .sort((a, b) => b.d - a.d || a.e.ten.length - b.e.ten.length);
   // Cùng điểm thì lấy xen kẽ từng nguồn, để 12 kết quả đầu không dồn hết vào một nguồn.
   const dem = new Map();
@@ -27,7 +28,7 @@ export function tim(cau, { loai, congNghe } = {}) {
     dem.set(k, luot + 1);
     return { ...x, luot };
   }).sort((a, b) => b.d - a.d || a.luot - b.luot || thuTu.get(a.e.nguon) - thuTu.get(b.e.nguon));
-  return { loaiTim, trong365: xep(mau365()).map((x) => x.e), ngoai: ngoai.map((x) => x.e) };
+  return { ten, loaiTim, trong365: xep(mau365()).map((x) => x.e), ngoai: ngoai.map((x) => x.e) };
 }
 
 function main() {
@@ -45,12 +46,13 @@ function main() {
   if (a.values.loai && !loai) { console.error(`Không có loại "${a.values.loai}". Các loại: ${LOAI.join(", ")}`); process.exit(2); }
   const congNghe = a.values["cong-nghe"]?.toLowerCase();
   if (congNghe && !["react", "html", "tailwind", "bootstrap"].includes(congNghe)) { console.error(`Không có công nghệ "${congNghe}".\n${dung}`); process.exit(2); }
-  const { loaiTim, trong365, ngoai } = tim(cau, { loai, congNghe });
+  const { ten, loaiTim, trong365, ngoai } = tim(cau, { loai, congNghe });
   const nguon = new Map(docJson("nguon.json").map((n) => [n.ten, n]));
   const goc = join(homedir(), "nguon-ui");
   const nhan = (e) => `[${e.loai.map(tenLoai).join(", ")}] ${e.congNghe.join("+")}`;
   const con = (ds, n) => ds.length > n && console.log(`   … còn ${ds.length - n} mẫu, thêm từ khoá, --loai hoặc --cong-nghe để thu hẹp`);
 
+  if (ten.length) console.log(`TÊN GỌI\n${ten.slice(0, 3).map((e) => `   ${e.vi} = ${e.en.join(" / ")}. ${e.dung} Còn gọi: ${e.goi.join(", ")}`).join("\n")}\n`);
   console.log(loaiTim.length ? `Hiểu là: ${loaiTim.map(tenLoai).join(", ")}` : "Không nhận ra loại mẫu, tìm theo tên");
   console.log("\nMẪU 365 (dùng trước)");
   if (!trong365.length) console.log("   Chưa có mẫu 365 phù hợp.");

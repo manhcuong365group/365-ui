@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { tim } from "../bin/tim-mau.mjs";
 import { LOAI } from "./loai.mjs";
 import { GOC, mau365 } from "./mau-365.mjs";
+import { hieuCau, TEN_GOI } from "./ten-goi.mjs";
 
 const doc = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), "utf8"));
 const nguon = doc("nguon.json"), mucLuc = doc("muc-luc.json");
@@ -20,7 +21,7 @@ const lenh = (...a) => execFileSync(process.execPath, [fileURLToPath(new URL("bi
 const CAU = [
   ["nút", "nut", "Button", "shadcn-ui"],
   ["bảng dữ liệu", "bang", "Bảng (.kit-table)", "flowbite"],
-  ["form", "form", "Form phiếu (.workflow-form)", "hyperui"],
+  ["form", "form", "Ô nhập và form phiếu", "hyperui"],
   ["hộp thoại", "hop-thoai", "Dialog", "radix"],
   ["hop thoai", "hop-thoai", "Dialog", "radix"],
   ["menu di động", "menu-di-dong", "SoftTabBar", "daisyui"],
@@ -51,6 +52,32 @@ test("mẫu trong trang thư viện cũng tìm được", () => {
   assert.equal(tim("nút gọi").trong365[0].ten, "Khối nút gọi và Zalo");
   assert.equal(tim("so sánh trước sau").trong365[0].ten, "So sánh dán phim");
   assert.equal(tim("lightbox").trong365[0].loai.includes("anh"), true);
+});
+
+test("từ điển tên gọi: loại và mẫu có thật, không tên nào trỏ hai nơi", () => {
+  const moi = new Set(doc("../fragma/src/365/moi.json").map((m) => m.id)), thay = new Map();
+  for (const e of TEN_GOI) {
+    assert.ok(LOAI.includes(e.loai) && e.vi && e.dung && e.goi.every(Boolean), e.vi);
+    for (const m of e.mau) assert.ok(moi.has(m), `${e.vi}: không có mẫu ${m}`);
+    for (const k of new Set(e.khoa)) {
+      assert.ok(!thay.has(k), `"${k}" vừa là ${thay.get(k)} vừa là ${e.vi}`);
+      thay.set(k, e.vi);
+    }
+  }
+});
+
+// [câu tìm, tên chuẩn, mẫu 365 đứng đầu]
+for (const [cau, en, ten365] of [
+  ["nút gọi", "Call button", "Khối nút gọi và Zalo"],
+  ["bảng trượt từ dưới lên", "Bottom sheet", "Ngăn kéo cạnh màn hình"],
+  ["bang truot tu duoi len", "Bottom sheet", "Ngăn kéo cạnh màn hình"],
+  ["làm nút gọi cho web", "Call button", "Khối nút gọi và Zalo"],
+  ["nút ba chấm", "Row menu", "Menu thao tác của một dòng"],
+  ["khung xám chờ tải", "Skeleton", "Khi đang tải"],
+]) test(`tên gọi "${cau}" → ${en}`, () => {
+  assert.equal(hieuCau(cau).ten[0].en[0], en);
+  assert.equal(tim(cau).trong365[0].ten, ten365);
+  assert.ok(tim(cau).ngoai.length);
 });
 
 test("--loai và --cong-nghe chỉ giữ mẫu khớp", () => {

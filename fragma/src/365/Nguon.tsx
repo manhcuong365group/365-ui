@@ -12,7 +12,8 @@ import {
   X,
 } from "lucide-react"
 import { BO } from "virtual:nguon"
-import { diem, nhanLoai, tachTu, tenLoai } from "../../../nguon-ui/loai.mjs"
+import { diem, tachTu, tenLoai } from "../../../nguon-ui/loai.mjs"
+import { hieuCau } from "../../../nguon-ui/ten-goi.mjs"
 
 /* Mẫu tham chiếu của các bộ mở: mục lục dùng chung với lệnh tim-mau, mã lấy từ public/nguon (scripts/nguon.mjs). */
 export { BO }
@@ -312,11 +313,11 @@ export function useNguon(chon: string | null, cau: string) {
   const tim = useMemo(() => {
     const tu = tachTu(cau)
     if (!tu.length) return theoBo
-    const loaiTim = nhanLoai(cau)
+    const { loaiTim, tuTim } = hieuCau(cau)
     return theoBo
       .map((m) => {
         const chu = tachTu([m.ten, bo(m).ten, ...m.loai.map(tenLoai)].join(" ")).join(" ")
-        return { m, d: diem(m, loaiTim, tu) || +tu.every((t: string) => chu.includes(t)) }
+        return { m, d: diem(m, loaiTim, tuTim) || +tu.every((t: string) => chu.includes(t)) }
       })
       .filter((x) => x.d)
       .sort((a, b) => b.d - a.d)

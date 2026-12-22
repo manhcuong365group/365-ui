@@ -59,6 +59,8 @@ import { Footer, InfoPage, PiecePage, infoName, home, piecePath } from "./Site"
 import "./site.css"
 import "./365/365.css"
 import { ChonMau } from "./365/Khung"
+import { TenGoi, TuDien } from "./365/TenGoi"
+import { hieuCau } from "../../nguon-ui/ten-goi.mjs"
 import { BO, HopNguon, LuoiNguon, maMuc, useNguon, type Muc } from "./365/Nguon"
 
 const offline = location.protocol === "file:"
@@ -422,6 +424,11 @@ function App() {
   const normalized = normalize(query.trim())
   const buttonQuery = ["button", "buttons", "butom", "nut bam"].includes(normalized)
   const words = normalized.split(/\s+/)
+  // Từ điển tên gọi: câu đúng một tên thì thêm mẫu 365 đã gắn và mẫu mang tên tiếng Anh đó.
+  const hieu = hieuCau(import.meta.env.VITE_CHI_FRAGMA ? "" : query)
+  const dungTen = (p: Piece) =>
+    hieu.mau.includes(p.id) ||
+    hieu.chac.some((e) => e.en.some((en) => normalize(p.name).includes(normalize(en))))
   const active = !!(part || style || color || device || technology || nguon || query)
   const collection = active || onlySaved ? pieces : discovery
   const candidates = collection.filter(
@@ -437,7 +444,7 @@ function App() {
       (!style || p.themes.includes(style)) &&
       (buttonQuery
         ? p.kind === "button"
-        : words.every((word) => keywords.get(p.id)!.includes(word))),
+        : words.every((word) => keywords.get(p.id)!.includes(word)) || dungTen(p)),
   )
   // Exclude the current function from the counts so users can switch directly.
   const counts = new Map<Feature, number>()
@@ -472,6 +479,8 @@ function App() {
     history.replaceState(history.state, "", url)
     chonMuc(m && { ma: maMuc(m), tab })
   }
+  const theoTen = (p: Piece) => hieu.mau.indexOf(p.id) + 1 || 99
+  if (hieu.mau.length) candidates.sort((a, b) => theoTen(a) - theoTen(b))
   const visible = feature ? candidates.filter((p) => p.features.includes(feature)) : candidates
   const startSignedIn = feature === "logout"
   const buttonScope = feature === "buttons" || kind === "button" || buttonQuery
@@ -510,6 +519,7 @@ function App() {
               {saved.length > 0 && <small>{saved.length}</small>}
             </button>
           </nav>
+          {!import.meta.env.VITE_CHI_FRAGMA && !info && !direct && <TuDien chon={search} />}
           <ProjectLinks vi={vi} />
           <button
             className="locale"
@@ -823,6 +833,7 @@ function App() {
               </div>
             )}
           </div>
+          {!onlySaved && <TenGoi ten={hieu.ten} mo={(piece) => open({ piece, tab: 0 })} />}
           <div className="grid">
             {visible.map((piece) => {
               const marked = saved.includes(piece.id)

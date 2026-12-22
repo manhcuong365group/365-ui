@@ -52,6 +52,10 @@ Bộ lọc Nguồn có thêm Flowbite, HyperUI, daisyUI, shadcn/ui, Tabler, Boot
 - `scripts/nguon-react.mjs` dựng mẫu React, `scripts/nguon-tabler.mjs` dựng Tabler. Xem thử được 2.361/2.401 mẫu; mẫu còn lại trang ghi lý do, có mã nguồn và link gốc.
 - ApexCharts giữ ở 4.7.0: từ 5.3.5 không còn giấy phép MIT. Trình soạn thảo của Tabler hiện ô nhập thường, bản đồ và danh sách lấy từ mạng để trống.
 
+## Từ điển tên gọi
+
+`nguon-ui/ten-goi.mjs`: 125 tên, mỗi dòng gồm tên tiếng Anh, tên Việt, tên hay gọi, loại, dùng khi nào, mẫu 365. Trang và lệnh `tim-mau` đọc cùng file. Thêm tên thì thêm một dòng rồi chạy `node --test nguon-ui/tim-mau.test.mjs`: test báo khi một tên trỏ hai nơi hoặc mẫu không có thật.
+
 ## Kiểm
 
 ```sh

@@ -465,3 +465,31 @@ test("Web: thẻ sản phẩm, gọi và Zalo theo thương hiệu, gửi báo g
   await expect(k.getByRole("alert")).toContainText("Chưa gửi được")
   await expect(k.getByLabel("Họ tên")).toHaveValue("Khách mẫu")
 })
+
+test("từ điển: tìm bằng tên hay gọi ra tên chuẩn và mẫu 365", async ({ page }) => {
+  for (const width of [1366, 390]) {
+    await page.setViewportSize({ width, height: 850 })
+    await page.goto("/")
+    const tim = page.getByPlaceholder("Tìm mẫu giao diện")
+    for (const [cau, en, mau] of [
+      ["nút gọi", "Call button", "GoiZalo"],
+      ["bang truot tu duoi len", "Bottom sheet", "NganKeo"],
+    ]) {
+      await tim.fill(cau)
+      await expect(page.locator(".tenGoi article").first()).toContainText(en)
+      await expect(the(page).first()).toHaveAttribute("data-piece", mau)
+    }
+    await page.getByRole("button", { name: "Chép tên Bottom sheet" }).click()
+    expect(await chep(page)).toBe("Bottom sheet")
+    await page.getByRole("button", { name: "Tên gọi", exact: true }).click()
+    const hop = page.getByRole("dialog", { name: "Tên gọi các phần giao diện" })
+    await page.keyboard.type("nut ba cham")
+    await expect(hop.getByRole("listitem")).toHaveCount(1)
+    await page.keyboard.press("Tab")
+    await page.keyboard.press("Enter")
+    await expect(hop).toBeHidden()
+    await expect(tim).toHaveValue("Menu ba chấm")
+    await expect(the(page).first()).toHaveAttribute("data-piece", "MenuDong")
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0)
+  }
+})

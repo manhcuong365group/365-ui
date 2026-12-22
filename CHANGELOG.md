@@ -5,6 +5,7 @@
 - Làm lại 48 mẫu theo bố cục shadcn/ui (nội bộ) và HyperUI (web), đều MIT, thay hết 50 mẫu cũ trên trang. Mở riêng bằng `?nguon=365-moi`. Mẫu cũ tương ứng ẩn khỏi trang, component `@365/ui` không đổi.
 - Lọc theo nguồn và nơi dùng, đổi màu theo hệ thống hoặc thương hiệu, chép mã React, lệnh cho AI, HTML/Blade (HTML/Blade chỉ có ở 50 mẫu `@365/ui`).
 - Bộ lọc Nguồn có thêm 10 bộ mở (2.401 mẫu tham chiếu, cùng mục lục với `tim-mau`), 2.361 mẫu xem thử được ngay (kể cả React và Tabler), thư viện cần cho xem thử chỉ nằm trong `fragma/`. Mã nguồn các bộ không commit. `nguon-ui/tai.mjs` tải thêm CSS/JS có sẵn trong repo của Flowbite, HyperUI, daisyUI, Bootstrap.
+- Từ điển 125 tên giao diện tiếng Việt (`nguon-ui/ten-goi.mjs`): tìm "nút gọi", "bảng trượt từ dưới lên", "nút ba chấm" ra tên chuẩn và mẫu 365, cả trên trang (nút Tên gọi) lẫn lệnh `tim-mau`.
 - Đã bỏ phần gửi dữ liệu ra ngoài. Cách chạy và thêm mẫu: `fragma/HUONG-DAN.md`.
 - `tim-mau` tìm thêm mẫu trong `fragma/src/365/moi.json`: "nút gọi" ra Khối nút gọi và Zalo, "so sánh trước sau" ra So sánh dán phim.
 
