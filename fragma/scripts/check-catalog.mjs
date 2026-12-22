@@ -22,6 +22,21 @@ assert.deepEqual(
     .sort(),
   "Registry and React files differ",
 )
+const moi = JSON.parse(read("src/365/moi.json"))
+assert.deepEqual(
+  moi.map((m) => m.id + ".tsx").sort(),
+  readdirSync("src/365/pieces").sort(),
+  "src/365/moi.json và src/365/pieces lệch nhau",
+)
+const deXuat = JSON.parse(read("src/365/de-xuat.json"))
+for (const id of [
+  ...moi.map((m) => m.tu),
+  ...(Array.isArray(deXuat) ? deXuat : Object.keys(deXuat)),
+])
+  assert(
+    registry.some((p) => p.id === id),
+    "Không có mẫu Fragma " + id,
+  )
 const slugs = new Set()
 for (const p of registry) {
   assert(Object.hasOwn(taxonomy.parts, p.part), "Missing UI part for " + p.id)

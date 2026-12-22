@@ -1,6 +1,15 @@
-import { Component, type ReactNode, Suspense, useState, useRef, useEffect } from "react"
+import {
+  Component,
+  type CSSProperties,
+  type ReactNode,
+  Suspense,
+  useState,
+  useRef,
+  useEffect,
+} from "react"
 import type { Piece } from "./catalog"
 import { Khung } from "./365/Khung"
+import { useMau } from "./365/mau"
 // A failed preview chunk should not unmount the rest of the gallery.
 class PreviewBoundary extends Component<{ children: ReactNode }> {
   state = { failed: false }
@@ -42,6 +51,7 @@ export function Stage({
   const [ready, mount] = useState(wide || typeof IntersectionObserver === "undefined")
   const [event, report] = useState("")
   const canvas = useRef<HTMLDivElement>(null)
+  const mau = useMau(piece.dungCho ?? "web")
   useEffect(() => {
     if (ready) return
     const observer = new IntersectionObserver(
@@ -76,6 +86,7 @@ export function Stage({
     <div
       ref={canvas}
       className={"stage " + piece.background}
+      style={piece.dungCho ? (mau.vars as CSSProperties) : undefined}
       onClick={(e) => {
         const link = (e.target as Element).closest("a")
         if (link) {

@@ -24,7 +24,7 @@ import { parts, kinds, themes, type LoadedPiece as Piece } from "./catalog"
 import { piecePath } from "./Site"
 import { Stage } from "./Stage"
 import { ChonMau } from "./365/Khung"
-import { noiDung, useMau } from "./365/mau"
+import { doiMau, noiDung, useMau } from "./365/mau"
 import {
   platforms,
   options,
@@ -183,7 +183,7 @@ function Playground({
 }
 
 export default function Detail({
-  piece,
+  piece: goc,
   lang,
   close,
   startSignedIn,
@@ -199,6 +199,9 @@ export default function Detail({
   saved: boolean
   toggle: () => void
 }) {
+  const m365 = goc.mau365
+  const mau = useMau(goc.dungCho ?? "web")
+  const piece = goc.dungCho && !m365 ? { ...goc, source: doiMau(goc.source, mau) } : goc
   const dialog = useRef<HTMLDialogElement>(null)
   const [tab, setTab] = useState(initial)
   const [device, view] = useState<Device>(piece.devices[0] === "Mobile" ? "Mobile" : "Desktop")
@@ -215,8 +218,6 @@ export default function Detail({
   const [short, compact] = useState(false)
   const code = useRef<HTMLPreElement>(null)
   const vi = lang === "vi"
-  const m365 = piece.mau365
-  const mau = useMau(piece.dungCho ?? "web")
   const [ban365, dat365] = useState<Awaited<ReturnType<typeof noiDung>>>()
   useEffect(() => {
     if (!m365) return

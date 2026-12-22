@@ -1,5 +1,6 @@
 import { Component, type ReactNode } from "react"
 import { createRoot } from "react-dom/client"
+import "@fontsource-variable/inter"
 import css from "virtual:css-365"
 import shell from "../../../shell.js?raw"
 import { cssCanNap, MAU, MAU_SAC, taiMau } from "./mau"
@@ -34,6 +35,7 @@ async function ve() {
     document.head.append(the)
   }
   for (const [k, v] of Object.entries(mau.vars)) document.documentElement.style.setProperty(k, v)
+  document.documentElement.style.setProperty("--font-inter", '"Inter Variable"')
   if (m.phamVi === "web") document.body.style.background = "var(--color-surface)"
   if (trongThe) document.documentElement.style.scrollbarWidth = "none"
   const { default: Xem } = await taiMau(m, mau)

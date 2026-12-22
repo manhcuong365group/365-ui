@@ -1,0 +1,74 @@
+[
+  {
+    "id": "SoSanhDanPhim",
+    "name": "So sánh dán phim",
+    "tu": "IrisCompare",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "gallery",
+    "features": ["inspect"],
+    "vi": "Kéo vạch để so kính trước và sau khi dán phim. Đảo được hai bên. Dùng ảnh thật của cùng một xe, cùng góc chụp.",
+    "behavior": "Drag the divider to compare the glass before and after film. Swap the two sides.",
+    "tuKhoa": "trước sau before after kính phim cách nhiệt"
+  },
+  {
+    "id": "BoAnhXe",
+    "name": "Bộ ảnh xe thực tế",
+    "tu": "FolioStack",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "gallery",
+    "features": ["carousel"],
+    "vi": "Ảnh lớn và hàng ảnh nhỏ, chia theo từng xe. Bấm ảnh lớn để xem to, phím mũi tên chuyển ảnh, Esc đóng.",
+    "behavior": "Browse photos grouped by car. Open the large view, use the arrow keys and press Escape to close.",
+    "tuKhoa": "gallery album hình công trình"
+  },
+  {
+    "id": "GoiPhim",
+    "name": "So sánh gói phim",
+    "tu": "PlanSwitch",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "section",
+    "features": ["pricing"],
+    "vi": "Mỗi gói một thẻ: giá, có gì, không có gì. Bấm để chọn gói. Giá trong mẫu là giá ví dụ.",
+    "behavior": "Compare film packages by price and coverage, then pick one. Prices are sample data.",
+    "tuKhoa": "bảng giá pricing ppf"
+  },
+  {
+    "id": "BangTheCrm",
+    "name": "Bảng thẻ CRM",
+    "tu": "StackBoard",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "app-shell",
+    "features": ["kanban"],
+    "vi": "Khách theo giai đoạn. Kéo thẻ sang cột khác hoặc bấm nút mũi tên, có hoàn tác. Lưu lỗi thì thẻ tự về cột cũ.",
+    "behavior": "Move customers between stages by dragging or with the arrow buttons. Undo is available.",
+    "tuKhoa": "kanban khách cơ hội kéo thả"
+  },
+  {
+    "id": "BuocGiaoHang",
+    "name": "Các bước giao hàng",
+    "tu": "CourierLane",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "card",
+    "features": ["tracking"],
+    "vi": "Đơn đang ở bước nào, cập nhật lúc mấy giờ. Bấm Chi tiết để xem người nhận và hàng.",
+    "behavior": "See which delivery step an order has reached. Open the details for recipient and items.",
+    "tuKhoa": "vận chuyển đơn hàng ship"
+  },
+  {
+    "id": "LenhNhanh",
+    "name": "Tìm lệnh nhanh",
+    "tu": "CommandDeck",
+    "dungCho": "noi-bo",
+    "part": "menu",
+    "kind": "action-menu",
+    "features": ["command"],
+    "vi": "Bấm nút hoặc Ctrl+K, gõ vài chữ không cần dấu, phím mũi tên chọn, Enter chạy, Esc đóng.",
+    "behavior": "Press Ctrl+K, type a few letters, choose with the arrow keys and press Enter.",
+    "tuKhoa": "command palette phím tắt ctrl k"
+  }
+]

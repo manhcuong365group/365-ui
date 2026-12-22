@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.29.0 — thư viện giao diện 365 trên nền Fragma UI (`fragma/`)
+- Không đổi component và gói cài. Thư mục mới `fragma/`: trang Fragma UI giữ nguyên giao diện (195 mẫu, MIT), thêm 50 mẫu trong `library/catalog.mjs` và 6 mẫu mới dựng từ Fragma: so sánh dán phim, bộ ảnh xe, so sánh gói phim, bảng thẻ CRM, các bước giao hàng, tìm lệnh nhanh.
+- Lọc theo nguồn và nơi dùng, đổi màu theo hệ thống hoặc thương hiệu, chép mã React, lệnh cho AI, HTML/Blade (HTML/Blade chỉ có ở 50 mẫu `@365/ui`).
+- Đã bỏ phần gửi dữ liệu ra ngoài. Cách chạy và thêm mẫu: `fragma/HUONG-DAN.md`.
+
 ## 0.27.0 — trang thư viện mẫu + mẫu cho web bán hàng (`shop.css`)
 - Không breaking, chỉ thêm. Trang thư viện chạy trên máy: `npm run thu-vien`, 50 mẫu (42 nội bộ, 8 web bán hàng), xem component thật, đổi cỡ 1366/390, đổi màu, chép mã React, HTML/Blade và lệnh cho AI. Xem `library/README.md`. Không nằm trong gói cài.
 - File mới `shop.css` (export `@365/ui/shop.css`) + `src/shop.tsx`: `ShopProductCard`, `ShopContact`, `ShopQuoteForm`, `ShopPostCard`, `ShopPromises`, `ShopBottomBar`. Không đặt trong `@layer` để dùng được trên web có Bootstrap.

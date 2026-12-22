@@ -1,0 +1,45 @@
+# Thư viện giao diện 365: chạy và thêm mẫu
+
+Trang này là [Fragma UI](https://github.com/minh-kendo25/Fragma-UI) (commit `07b1b1a`, giấy phép MIT) giữ nguyên giao diện, cộng thêm mẫu của 365. Không nằm trong gói cài `@365/ui` về các app.
+
+```sh
+cd fragma
+npm ci --ignore-scripts
+npm run build
+npm run preview    # mở http://127.0.0.1:3651
+```
+
+Đang sửa mẫu thì dùng `npm run dev` (cùng cổng, tự nạp lại). Vite chỉ cho mở một bản `dev` và một bản `preview` cùng lúc.
+
+## Thêm mẫu
+
+| Muốn thêm | Sửa file nào |
+| --- | --- |
+| Mẫu dùng component `@365/ui` | Một mục trong `MAU` của `library/catalog.mjs`. Nhóm lọc lấy theo `loai`, muốn khác thì ghi ở bảng `CHO` trong `src/365/mau.ts` |
+| Mẫu tự viết hoặc dựng từ một mẫu Fragma | File `src/365/pieces/Ten.tsx` và một mục trong `src/365/moi.json` (`tu` là tên mẫu Fragma gốc) |
+| Đánh dấu "Nên dùng" cho mẫu Fragma | `src/365/de-xuat.json` |
+| Màu hệ thống, màu thương hiệu, hotline | `MAU_SAC` trong `library/catalog.mjs` |
+
+Quy ước cho file trong `src/365/pieces`:
+
+- Một file chạy độc lập, chỉ cần `react` và `lucide-react`. CSS nằm trong file, mọi class nằm dưới một lớp gốc `t365-...`.
+- Dữ liệu và hành động đi qua props, có dữ liệu ví dụ ghi rõ là ví dụ.
+- Màu viết `var(--color-primary,#d0161d)` liền nhau, không có dấu cách. Mã chép ra tự thay màu dự phòng theo màu đang chọn.
+- Dùng được bằng bàn phím, nút trên điện thoại cao ít nhất 44px.
+
+Không sửa file trong `src/pieces`: đó là mẫu gốc của Fragma.
+
+## Kiểm
+
+```sh
+npm run build                         # danh mục, kiểu, dựng trang
+npx playwright install chromium       # lần đầu, hoặc đặt CHROME_PATH tới Chromium có sẵn
+npx playwright test --project=365     # trang và mẫu 365, chạy trên bản đã build
+npx playwright test --project=fragma  # bộ test gốc của Fragma, lâu, chỉ cần khi sửa phần chung
+```
+
+## Đã bỏ so với bản gốc
+
+- `api/`, `rust/`, `.github/`, lệnh CLI, bản offline một file, trang tĩnh và sitemap.
+- `@vercel/analytics`, nút GitHub đếm sao, ảnh đại diện GitHub: trang không gửi gì ra ngoài.
+- Logo và tên Fragma ở đầu trang. Trang Giới thiệu vẫn ghi nguồn và giấy phép; `LICENSE`, `THIRD_PARTY.md` và `NOTICE.txt` giữ nguyên.

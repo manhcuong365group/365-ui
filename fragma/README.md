@@ -1,3 +1,5 @@
+> Bản dùng trong 365: đọc [HUONG-DAN.md](HUONG-DAN.md). Phần dưới là README gốc của Fragma UI, giữ để ghi nguồn; các mục về CLI, Rust, bản offline và sitemap không còn áp dụng ở đây.
+
 <p align="center">
   <a href="https://fragmaui.io.vn/"><img src="docs/fragma.svg" width="100%" alt="Fragma UI — interactive React components" /></a>
 </p>

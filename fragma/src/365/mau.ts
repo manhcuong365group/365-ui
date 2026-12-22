@@ -11,6 +11,7 @@ import {
 } from "../../../library/catalog.mjs"
 import { gonHtml } from "../../../library/html.mjs"
 import ma from "virtual:ma-365"
+import moi from "./moi.json"
 
 /* Nối 50 mẫu của @365/ui (library/catalog.mjs) vào thư viện Fragma. Không ghi nội dung mẫu ở đây. */
 
@@ -80,6 +81,9 @@ const CHO = {
   "khung-ung-dung": ["content", "app-shell", "workspace"],
 } as Record<string, [string, string, string]>
 
+const bangMau = (dungCho: DungCho): Record<string, string> =>
+  dungCho === "web" ? { red: "#d0161d", white: "#ffffff" } : { teal: "#0d9488", white: "#ffffff" }
+
 export const muc365 = MAU.map((m) => {
   const [part, kind, feature] = CHO[m.id] ?? CHO[m.loai]
   return {
@@ -96,15 +100,35 @@ export const muc365 = MAU.map((m) => {
     size: m.mobile ? "390 × 700" : "1024 × 700",
     devices: m.mobile ? ["Mobile", "Web"] : ["Desktop", "Web", "Mobile"],
     edition: 365,
-    palette: (m.phamVi === "web"
-      ? { red: "#d0161d", white: "#ffffff" }
-      : { teal: "#0d9488", white: "#ffffff" }) as Record<string, string>,
+    palette: bangMau(m.phamVi),
     nguon: "365" as const,
     dungCho: m.phamVi,
     tuKhoa: [m.tuKhoa, LOAI[m.loai], PHAM_VI[m.phamVi], ...m.exports].join(" "),
     mau365: m,
   }
 })
+
+/** Mẫu 365 dựng từ mẫu Fragma: src/365/pieces/<id>.tsx, khai báo trong moi.json. */
+export const mucMoi = moi.map((m) => ({
+  ...m,
+  slug: "365-" + m.id.replace(/\B[A-Z]/g, "-$&").toLowerCase(),
+  themes: ["minimal"],
+  background: "immersive",
+  size: "1024 × 700",
+  devices: ["Desktop", "Web", "Mobile"],
+  edition: 365,
+  palette: bangMau(m.dungCho as DungCho),
+  nguon: "365" as const,
+  tuKhoa: m.tuKhoa + " " + m.tu + " " + PHAM_VI[m.dungCho as DungCho],
+}))
+
+/** Mã chép ra của mẫu dựng từ Fragma: màu dự phòng trong var() đổi theo màu đang chọn. */
+export const doiMau = (ma: string, mau: MauSac) =>
+  Object.entries(mau.vars).reduce(
+    (s, [bien, hex]) =>
+      s.replace(new RegExp("var\\(" + bien + ",#\\w+\\)", "g"), "var(" + bien + "," + hex + ")"),
+    ma,
+  )
 
 /* Màu đang chọn cho mẫu nội bộ và mẫu web, nhớ trên trình duyệt này. */
 type Chon = Record<DungCho, string>

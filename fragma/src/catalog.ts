@@ -2,7 +2,7 @@ import license from "../LICENSE?raw"
 import registry from "./registry.json"
 import { lazy, type ComponentType } from "react"
 import taxonomy from "./taxonomy.json"
-import { features365, kinds365, muc365, type DungCho, type Mau } from "./365/mau"
+import { features365, kinds365, muc365, mucMoi, type DungCho, type Mau } from "./365/mau"
 import deXuat from "./365/de-xuat.json"
 
 // Bộ test gốc của Fragma chạy với VITE_CHI_FRAGMA=1: chỉ còn 195 mẫu như bản gốc.
@@ -33,8 +33,8 @@ const views = import.meta.glob<
     intensity?: number
     wordmark?: string
   }>
->("./pieces/*.tsx", { import: "default" })
-const sources = import.meta.glob<string>("./pieces/*.tsx", {
+>(["./pieces/*.tsx", "./365/pieces/*.tsx"], { import: "default" })
+const sources = import.meta.glob<string>(["./pieces/*.tsx", "./365/pieces/*.tsx"], {
   query: "?raw",
   import: "default",
 })
@@ -44,9 +44,12 @@ type Them = {
   tuKhoa?: string
   mau365?: Mau
   deXuat?: boolean
+  tu?: string
 }
+const file = (p: { id: string; nguon?: string }) =>
+  (p.nguon === "365" ? "./365/pieces/" : "./pieces/") + p.id + ".tsx"
 const fragma = registry.map((entry) => {
-  const load = views["./pieces/" + entry.id + ".tsx"]
+  const load = views[file(entry)]
   return {
     ...entry,
     palette: entry.palette as Partial<Record<Color, string>>,
@@ -63,13 +66,21 @@ const fragma = registry.map((entry) => {
 type Goc = Omit<(typeof fragma)[number], keyof Them>
 export type Piece = Goc & Them
 export const pieces: Piece[] = [
-  ...(them365 ? (muc365 as unknown as Piece[]) : []),
+  ...(them365
+    ? ([
+        ...mucMoi.map((m) => ({
+          ...m,
+          View: lazy(async () => ({ default: await views[file(m)]() })),
+        })),
+        ...muc365,
+      ] as unknown as Piece[])
+    : []),
   ...(fragma as unknown as Piece[]),
 ]
 export async function loadPiece(piece: Piece) {
   // Mã của mẫu @365/ui đổi theo màu nên Detail tự lấy (365/mau.ts).
   if (piece.mau365) return { ...piece, source: "" }
-  const raw = await sources["./pieces/" + piece.id + ".tsx"]()
+  const raw = await sources[file(piece)]()
   let source = raw
   if (raw.includes("../fx/Snowfall")) {
     const { default: snow } = await import("./fx/Snowfall.tsx?raw")
@@ -96,7 +107,14 @@ export async function loadPiece(piece: Piece) {
     "https://images.unsplash.com/photo-$1?w=900&q=85&fit=crop&fm=jpg",
   )
   const withNotice = (text: string) =>
-    ("/*\n" + license.trim() + "\n*/\n" + text).replaceAll("\r\n", "\n")
+    (
+      "/*\n" +
+      license.trim() +
+      "\n\nNguồn: https://github.com/minh-kendo25/Fragma-UI, commit 07b1b1a, mẫu " +
+      (piece.tu ?? piece.id) +
+      "\n*/\n" +
+      text
+    ).replaceAll("\r\n", "\n")
   return { ...piece, source: withNotice(source) }
 }
 export type LoadedPiece = Awaited<ReturnType<typeof loadPiece>>
