@@ -1,15 +1,21 @@
 # Changelog
 
-## 0.29.0 — thư viện giao diện 365 trên nền Fragma UI (`fragma/`)
+## 0.30.0 — thư viện giao diện 365 trên nền Fragma UI (`fragma/`)
 - Không đổi component và gói cài. Thư mục mới `fragma/`: trang Fragma UI giữ nguyên giao diện (195 mẫu, MIT), thêm 50 mẫu trong `library/catalog.mjs` và 6 mẫu mới dựng từ Fragma: so sánh dán phim, bộ ảnh xe, so sánh gói phim, bảng thẻ CRM, các bước giao hàng, tìm lệnh nhanh.
 - Làm lại 8 mẫu theo bố cục shadcn/ui (nội bộ) và HyperUI (web), đều MIT: nút bấm, form phiếu, bảng dữ liệu, hộp thoại, thẻ sản phẩm, khối gọi và Zalo, form nhận báo giá, so sánh gói phim. Có ô chọn trạng thái; mở riêng 8 mẫu bằng `?nguon=365-moi`. Mẫu cũ tương ứng ẩn khỏi trang, component `@365/ui` không đổi.
 - Lọc theo nguồn và nơi dùng, đổi màu theo hệ thống hoặc thương hiệu, chép mã React, lệnh cho AI, HTML/Blade (HTML/Blade chỉ có ở 50 mẫu `@365/ui`).
 - Đã bỏ phần gửi dữ liệu ra ngoài. Cách chạy và thêm mẫu: `fragma/HUONG-DAN.md`.
+- `tim-mau` tìm thêm mẫu trong `fragma/src/365/moi.json`: "nút gọi" ra Khối nút gọi và Zalo, "so sánh trước sau" ra So sánh dán phim.
 
-## 0.27.0 — trang thư viện mẫu + mẫu cho web bán hàng (`shop.css`)
+## 0.29.0 — trang thư viện mẫu + mẫu cho web bán hàng (`shop.css`)
 - Không breaking, chỉ thêm. Trang thư viện chạy trên máy: `npm run thu-vien`, 50 mẫu (42 nội bộ, 8 web bán hàng), xem component thật, đổi cỡ 1366/390, đổi màu, chép mã React, HTML/Blade và lệnh cho AI. Xem `library/README.md`. Không nằm trong gói cài.
 - File mới `shop.css` (export `@365/ui/shop.css`) + `src/shop.tsx`: `ShopProductCard`, `ShopContact`, `ShopQuoteForm`, `ShopPostCard`, `ShopPromises`, `ShopBottomBar`. Không đặt trong `@layer` để dùng được trên web có Bootstrap.
 - `npm test` (CI chạy): component export nào chưa có trong `library/catalog.mjs` thì báo lỗi.
+- `tim-mau` tìm thêm trong danh mục thư viện (`library/catalog.mjs`): tìm "nút gọi" ra Khối nút gọi và Zalo. Danh mục không nằm trong gói cài nên phần này chỉ có khi chạy trong repo 365-ui.
+
+## 0.28.0 — nguồn UI tham chiếu cho agent: lệnh `tim-mau`
+- Không breaking, không đổi CSS hay component. `node bin/tim-mau.mjs "hộp thoại" [--loai form] [--cong-nghe html]`: mẫu 365 trước, rồi 2.547 mẫu của 11 kho mở (MIT, riêng react-spectrum Apache-2.0), kèm đường dẫn file và dòng ghi công.
+- `nguon-ui/tai.mjs` tải các kho về `~/nguon-ui` (khoảng 55 MB, ghim commit trong `nguon.json`). Mục lục `nguon-ui/muc-luc.json`. Cách dùng và luật chuyển đổi: `nguon-ui/README.md`.
 
 ## 0.26.0 — kiểu mobile "thẻ trắng bo tròn trên nền xám nhạt" (`soft.css`)
 - Không breaking, file mới `soft.css` (export `@365/ui/soft.css`) + `src/soft.tsx`: `SoftPage/SoftSection/SoftList/SoftGrid/SoftChips/SoftStats/SoftTitle/SoftTabBar`. Mẫu: `soft-demo.html`.

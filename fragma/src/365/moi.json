@@ -213,7 +213,7 @@
     "features": ["inspect"],
     "vi": "Kéo vạch để so kính trước và sau khi dán phim. Đảo được hai bên. Dùng ảnh thật của cùng một xe, cùng góc chụp.",
     "behavior": "Drag the divider to compare the glass before and after film. Swap the two sides.",
-    "tuKhoa": "trước sau before after kính phim cách nhiệt"
+    "tuKhoa": "ảnh trước sau before after slider kính phim cách nhiệt"
   },
   {
     "id": "BoAnhXe",
