@@ -59,6 +59,7 @@ import { Footer, InfoPage, PiecePage, infoName, home, piecePath } from "./Site"
 import "./site.css"
 import "./365/365.css"
 import { ChonMau } from "./365/Khung"
+import { coBanWeb } from "./365/web"
 import { TenGoi, TuDien } from "./365/TenGoi"
 import { hieuCau } from "../../nguon-ui/ten-goi.mjs"
 import { BO, HopNguon, LuoiNguon, maMuc, useNguon, type Muc } from "./365/Nguon"
@@ -433,7 +434,12 @@ function App() {
   const collection = active || onlySaved ? pieces : discovery
   const candidates = collection.filter(
     (p) =>
-      (!technology || (technology === "webgl" ? p.webgl : p.cssOnly)) &&
+      (!technology ||
+        (technology === "webgl"
+          ? p.webgl
+          : technology === "css"
+            ? p.cssOnly
+            : technology === "react" || coBanWeb(p.id))) &&
       thuocNguon(p, nguon) &&
       (!dungCho || p.dungCho === dungCho) &&
       (!device || p.devices.includes(device)) &&
@@ -616,6 +622,13 @@ function App() {
                   onChange={(e) => setTechnology(e.target.value)}
                 >
                   <option value="">{vi ? "Công nghệ" : "Technology"}</option>
+                  {!import.meta.env.VITE_CHI_FRAGMA && (
+                    <>
+                      <option value="react">React, Next.js</option>
+                      <option value="blade">Laravel Blade</option>
+                      <option value="html">PHP, Twig, HTML</option>
+                    </>
+                  )}
                   <option value="webgl">WebGL</option>
                   <option value="css">{vi ? "Hiệu ứng CSS" : "CSS effects"}</option>
                 </select>

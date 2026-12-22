@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.31.0 — bản Laravel Blade và HTML cho mẫu web
+- Không đổi component và gói cài. 11 mẫu web trong `fragma/` có thêm bản Laravel Blade (đã chạy thử trên Laravel 8.83 và 13.48) và HTML kèm JavaScript thuần cho PHP, Twig. Một file CSS, một file JS, không cần Tailwind.
+- Trang thư viện: lọc Công nghệ theo React, Laravel Blade, HTML; mẫu chưa có bản khác ghi "Chỉ React".
+- `tim-mau --cong-nghe blade` ra mẫu 365 có bản Blade.
+
 ## 0.30.0 — thư viện giao diện 365 trên nền Fragma UI (`fragma/`)
 - Không đổi component và gói cài. Thư mục mới `fragma/`: trang Fragma UI giữ nguyên giao diện (195 mẫu, MIT), thêm 50 mẫu trong `library/catalog.mjs` và 6 mẫu mới dựng từ Fragma: so sánh dán phim, bộ ảnh xe, so sánh gói phim, bảng thẻ CRM, các bước giao hàng, tìm lệnh nhanh.
 - Làm lại 48 mẫu theo bố cục shadcn/ui (nội bộ) và HyperUI (web), đều MIT, thay hết 50 mẫu cũ trên trang. Mở riêng bằng `?nguon=365-moi`. Mẫu cũ tương ứng ẩn khỏi trang, component `@365/ui` không đổi.

@@ -1,0 +1,30 @@
+/* Trang có sẵn CSS riêng (Bootstrap, giao diện cũ) hay đặt khoảng cách cho các thẻ này. */
+:is(.t365-bao-gia, .t365-duong-dan-web) :is(label, legend, ol) {
+  margin-bottom: 0;
+}
+.t365-bao-gia legend {
+  float: none;
+  width: auto;
+  font-size: inherit;
+  line-height: inherit;
+}
+/* Menu chân trang dính đáy điện thoại, từ 768px ẩn. */
+.t365-chan-trang[data-dinh] {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 50;
+  display: block;
+  justify-items: stretch;
+  min-height: 0;
+  padding: 0;
+}
+@media (min-width: 768px) {
+  .t365-chan-trang[data-dinh] {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
+  body:has(> .t365-chan-trang[data-dinh]) {
+    padding-bottom: calc(61px + env(safe-area-inset-bottom));
+  }
+}

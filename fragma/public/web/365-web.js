@@ -1,0 +1,388 @@
+/*! 365-web.js: phần bấm được của mẫu web 365, chạy không cần thư viện nào. Biểu tượng: Lucide (ISC). */
+;(function () {
+  if (window.x365) return
+  var ICON = {
+  "check": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-check\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"></path></svg>",
+  "chevron-left": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-left\" aria-hidden=\"true\"><path d=\"m15 18-6-6 6-6\"></path></svg>",
+  "chevron-right": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-chevron-right\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"></path></svg>",
+  "circle-check": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-check lucide-check-circle-2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"m16 9-5.5 5.5L8 12\"></path></svg>",
+  "image-off": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-image-off\" aria-hidden=\"true\"><line x1=\"2\" x2=\"22\" y1=\"2\" y2=\"22\"></line><path d=\"M10.41 10.41a2 2 0 1 1-2.83-2.83\"></path><line x1=\"13.5\" x2=\"6\" y1=\"13.5\" y2=\"21\"></line><line x1=\"18\" x2=\"21\" y1=\"12\" y2=\"15\"></line><path d=\"M3.59 3.59A2 2 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59\"></path><path d=\"M21 15V5a2 2 0 0 0-2-2H9\"></path></svg>",
+  "loader-circle": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle lucide-loader-2\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>",
+  "triangle-alert": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"></path><path d=\"M12 9v4\"></path><path d=\"M12 17h.01\"></path></svg>",
+  "x": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>",
+  "arrow-right": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg>"
+}
+  var P = ".t365__"
+  var tien = function (n) {
+    return n ? String(n).replace(/\B(?=(\d{3})+$)/g, ".") + " đ" : "Liên hệ"
+  }
+  var soDep = function (s) {
+    return s.length === 10
+      ? s.replace(/(\d{4})(\d{3})(\d{3})/, "$1 $2 $3")
+      : s.replace(/^(1[89]00)(\d+)$/, "$1 $2")
+  }
+  function the(ten, thuoc, trong) {
+    var e = document.createElement(ten)
+    for (var k in thuoc) e.setAttribute(k, thuoc[k])
+    ;[].concat(trong || []).forEach(function (x) {
+      // Chuỗi trong { icon } là SVG có sẵn, mọi chữ khác luôn vào dạng văn bản.
+      if (x && x.icon) e.insertAdjacentHTML("beforeend", ICON[x.icon])
+      else if (x) e.append(x)
+    })
+    return e
+  }
+  function bao(goc, ten, chiTiet) {
+    goc.dispatchEvent(new CustomEvent("x365:" + ten, { bubbles: true, detail: chiTiet }))
+  }
+  function dsNut(goc, chon) {
+    return Array.prototype.slice.call(goc.querySelectorAll(chon))
+  }
+  function anChon(ds, k) {
+    ds.forEach(function (b, i) {
+      b.setAttribute("aria-pressed", i === k)
+    })
+  }
+  /** Ảnh hỏng, kể cả hỏng trước khi script chạy, thì thay bằng khung xám. */
+  function anhHong(goc, thay) {
+    dsNut(goc, P + "anh img").forEach(function (a) {
+      var doi = function () {
+        a.replaceWith.apply(a, [thay()])
+      }
+      if (a.complete && a.currentSrc && !a.naturalWidth) doi()
+      else a.addEventListener("error", doi, { once: true })
+    })
+  }
+  function hinh(icon) {
+    return the("i", {}, { icon: icon }).firstChild
+  }
+
+  var MAU = {
+    "san-pham": function (goc) {
+      anhHong(goc, function () {
+        return the("span", {}, [{ icon: "image-off" }, "Chưa có ảnh"])
+      })
+      dsNut(goc, "button" + P + "nut").forEach(function (b) {
+        var cu = b.querySelector("svg"),
+          chu = b.querySelector("span"),
+          cho
+        b.addEventListener("click", function () {
+          var a = b.closest("article").querySelector("h3 a")
+          clearTimeout(cho)
+          if (cu.isConnected) cu.replaceWith(hinh("check"))
+          chu.textContent = "Đã thêm"
+          cho = setTimeout(function () {
+            b.querySelector("svg").replaceWith(cu)
+            chu.textContent = "Thêm vào giỏ"
+          }, 1600)
+          bao(b, "them-gio", {
+            ma: b.dataset.ma || "",
+            ten: a.textContent.trim(),
+            href: a.getAttribute("href"),
+          })
+        })
+      })
+    },
+    "bai-viet": function (goc) {
+      anhHong(goc, function () {
+        return hinh("image-off")
+      })
+    },
+    goi: function (goc) {
+      var xe = dsNut(goc, P + "xe button"),
+        goi = dsNut(goc, "article")
+      var nut = goi.map(function (g) {
+        return g.querySelector(P + "nut")
+      })
+      var dang = function () {
+        return xe.filter(function (b) {
+          return b.getAttribute("aria-pressed") === "true"
+        })[0]
+      }
+      xe.forEach(function (b, k) {
+        b.addEventListener("click", function () {
+          anChon(xe, k)
+          goi.forEach(function (g) {
+            g.querySelector(P + "gia").textContent = tien(JSON.parse(g.dataset.gia)[k])
+          })
+        })
+      })
+      nut.forEach(function (b, k) {
+        b.addEventListener("click", function () {
+          anChon(nut, k)
+          nut.forEach(function (x, i) {
+            x.replaceChildren(
+              i === k ? "Đã chọn" : "Chọn gói này",
+              hinh(i === k ? "check" : "arrow-right"),
+            )
+          })
+          bao(b, "chon-goi", {
+            id: goi[k].dataset.id,
+            nhomXe: dang() ? dang().textContent.trim() : "",
+          })
+        })
+      })
+    },
+    "bao-gia": function (goc) {
+      var form = goc.querySelector("form"),
+        gui = form.querySelector("[type=submit]"),
+        goi = goc.querySelector(P + "goi"),
+        dang = false
+      // Hai form chép cùng một đoạn HTML trong một trang: đổi id cho khỏi trùng.
+      dsNut(form, "[id]").forEach(function (o) {
+        if (document.getElementById(o.id) === o) return
+        var moi = "x365-" + Math.random().toString(36).slice(2, 8)
+        var nhan = form.querySelector('label[for="' + o.id + '"]')
+        if (nhan) nhan.htmlFor = moi
+        o.id = moi
+      })
+      function loi(o, chu) {
+        var cu = o.parentNode.querySelector(P + "loi")
+        if (cu) cu.remove()
+        o.setAttribute("aria-invalid", !!chu)
+        o.removeAttribute("aria-describedby")
+        if (!chu) return
+        o.setAttribute("aria-describedby", o.id + "l")
+        o.after(the("p", { class: "t365__loi", id: o.id + "l" }, chu))
+      }
+      function chay(co) {
+        dang = co
+        gui.setAttribute("aria-disabled", co)
+        gui.replaceChildren(co ? "Đang gửi" : "Nhận báo giá")
+        if (co) {
+          var v = hinh("loader-circle")
+          v.classList.add("t365__quay")
+          gui.prepend(v)
+        }
+      }
+      function xong(so) {
+        var lai = the("button", { type: "button", class: "t365__nut" }, "Gửi yêu cầu khác")
+        var k = the("div", { class: "t365__xong", tabindex: "-1", role: "status" }, [
+          { icon: "circle-check" },
+          the("b", {}, "Đã nhận yêu cầu"),
+          the("p", {}, "Nhân viên sẽ gọi số " + soDep(so) + "."),
+          lai,
+        ])
+        lai.addEventListener("click", function () {
+          form.reset()
+          k.replaceWith(form)
+          form.elements.ten.focus()
+        })
+        form.replaceWith(k)
+        k.focus()
+      }
+      form.addEventListener("submit", function (e) {
+        e.preventDefault()
+        if (dang) return
+        var ten = form.elements.ten,
+          sdt = form.elements.sdt
+        var so = sdt.value.replace(/[\s.-]/g, "").replace(/^\+84/, "0")
+        loi(ten, ten.value.trim() ? "" : "Nhập tên để nhân viên tiện xưng hô")
+        loi(sdt, /^0\d{9}$/.test(so) ? "" : "Số điện thoại cần đủ 10 số")
+        var sai = form.querySelector('[aria-invalid="true"]')
+        if (sai) return sai.focus()
+        var hong = form.querySelector(P + "hong")
+        if (hong) hong.remove()
+        var tin = new FormData(form)
+        tin.set("sdt", so)
+        chay(true)
+        // Không có action là chạy thử, không gửi đi đâu.
+        var viec = form.hasAttribute("action")
+          ? fetch(form.action, {
+              method: "POST",
+              body: tin,
+              headers: { Accept: "application/json" },
+            }).then(function (r) {
+              if (!r.ok) throw new Error(r.status)
+            })
+          : new Promise(function (r) {
+              setTimeout(r, 800)
+            })
+        viec.then(
+          function () {
+            chay(false)
+            xong(so)
+            bao(goc, "da-gui", { sdt: so })
+          },
+          function () {
+            chay(false)
+            gui.before(
+              the("p", { class: "t365__hong t365__rong", role: "alert" }, [
+                { icon: "triangle-alert" },
+                the("span", {}, ["Chưa gửi được. Bấm gửi lại, hoặc gọi ", goi.cloneNode(true)]),
+              ]),
+            )
+          },
+        )
+      })
+    },
+    "so-sanh": function (goc) {
+      var khung = goc.querySelector("section"),
+        anh = dsNut(khung, "img"),
+        nhan = dsNut(khung, P + "nhan"),
+        keo = khung.querySelector("input"),
+        nut = khung.querySelector("button")
+      function ve() {
+        var x = +keo.value
+        anh[1].style.clipPath = "inset(0 " + (100 - x) + "% 0 0)"
+        khung.querySelector(P + "vach").style.left = x + "%"
+        keo.setAttribute(
+          "aria-valuetext",
+          nhan[0].textContent + " " + x + "%, " + nhan[1].textContent + " " + (100 - x) + "%",
+        )
+      }
+      function toi(e) {
+        var o = khung.getBoundingClientRect()
+        keo.value = Math.round(((e.clientX - o.left) / o.width) * 100)
+        ve()
+      }
+      keo.addEventListener("input", ve)
+      khung.addEventListener("pointerdown", function (e) {
+        if (e.button || e.target.closest("button")) return
+        khung.setPointerCapture(e.pointerId)
+        toi(e)
+      })
+      khung.addEventListener("pointermove", function (e) {
+        if (khung.hasPointerCapture(e.pointerId)) toi(e)
+      })
+      nut.addEventListener("click", function () {
+        ;["src", "alt"].forEach(function (k) {
+          var t = anh[0].getAttribute(k)
+          anh[0].setAttribute(k, anh[1].getAttribute(k))
+          anh[1].setAttribute(k, t)
+        })
+        var c = nhan[0].textContent
+        nhan[0].textContent = nhan[1].textContent
+        nhan[1].textContent = c
+        nut.setAttribute("aria-pressed", nut.getAttribute("aria-pressed") !== "true")
+        ve()
+      })
+    },
+    "bo-anh": function (goc) {
+      var bo = JSON.parse(goc.dataset.bo),
+        khung = goc.querySelector("section"),
+        xe = dsNut(khung, "nav button"),
+        lon = khung.querySelector(P + "lon"),
+        nho = khung.querySelector(P + "nho"),
+        dang = 0,
+        so = 0,
+        to = null
+      function ve() {
+        var ds = bo[dang].anh,
+          a = ds[so]
+        anChon(xe, dang)
+        lon.setAttribute("aria-label", "Xem to: " + a.alt)
+        lon.querySelector("img").src = a.src
+        lon.querySelector("span").lastChild.textContent = so + 1 + "/" + ds.length
+        anChon(dsNut(nho, "button"), so)
+        if (!to) return
+        to.querySelector("img").src = a.src
+        to.querySelector("img").alt = a.alt
+        to.querySelector("p").textContent = so + 1 + "/" + ds.length + ". " + a.alt
+      }
+      function lamNho() {
+        nho.replaceChildren.apply(
+          nho,
+          bo[dang].anh.map(function (a, k) {
+            var b = the(
+              "button",
+              { type: "button", "aria-label": "Ảnh " + (k + 1) + ": " + a.alt },
+              the("img", { src: a.src, alt: "" }),
+            )
+            b.addEventListener("click", function () {
+              so = k
+              ve()
+            })
+            return b
+          }),
+        )
+      }
+      function di(d) {
+        var n = bo[dang].anh.length
+        so = (so + d + n) % n
+        ve()
+      }
+      function dong() {
+        to.remove()
+        to = null
+        khung.inert = false
+        lon.focus({ preventScroll: true })
+      }
+      function nut(lop, ten, icon, viec) {
+        var b = the(
+          "button",
+          { type: "button", class: "t365__" + lop, "aria-label": ten },
+          { icon: icon },
+        )
+        b.addEventListener("click", viec)
+        return b
+      }
+      xe.forEach(function (b, k) {
+        b.addEventListener("click", function () {
+          dang = k
+          so = 0
+          lamNho()
+          ve()
+        })
+      })
+      lon.addEventListener("click", function () {
+        to = the(
+          "div",
+          {
+            class: "t365__xem",
+            role: "dialog",
+            "aria-modal": "true",
+            "aria-label": "Xem ảnh to",
+            tabindex: "-1",
+          },
+          [the("img"), the("p", { role: "status" }), nut("dong", "Đóng", "x", dong)].concat(
+            bo[dang].anh.length > 1
+              ? [
+                  nut("lui", "Ảnh trước", "chevron-left", function () {
+                    di(-1)
+                  }),
+                  nut("toi", "Ảnh sau", "chevron-right", function () {
+                    di(1)
+                  }),
+                ]
+              : [],
+          ),
+        )
+        to.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") {
+            e.preventDefault()
+            e.stopPropagation()
+            dong()
+          } else if (e.key === "ArrowRight") di(1)
+          else if (e.key === "ArrowLeft") di(-1)
+          else if (e.key === "Tab") {
+            // Giữ phím Tab trong khung ảnh to.
+            var ds = dsNut(to, "button"),
+              cho = ds.indexOf(document.activeElement)
+            e.preventDefault()
+            ds[(cho + (e.shiftKey ? -1 : 1) + ds.length) % ds.length].focus()
+          }
+        })
+        goc.append(to)
+        khung.inert = true
+        ve()
+        to.focus({ preventScroll: true })
+      })
+      lamNho()
+      ve()
+    },
+  }
+  /** Gắn cho các mẫu chưa gắn. Chèn mẫu vào trang sau khi tải (AJAX) thì gọi lại x365.chay(). */
+  function chay(goc) {
+    for (var ten in MAU)
+      dsNut(
+        goc && goc.querySelectorAll ? goc : document,
+        ".t365-" + ten + ":not([data-san])",
+      ).forEach(function (e) {
+        e.setAttribute("data-san", "")
+        MAU[ten](e)
+      })
+  }
+  window.x365 = { chay: chay }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", chay)
+  else chay()
+})()

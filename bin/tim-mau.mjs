@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Tìm mẫu giao diện cho agent: mẫu 365 trước, nguồn ngoài sau. Tiếng Việt có/không dấu hoặc tiếng Anh. Xem nguon-ui/README.md.
-// Dùng: node bin/tim-mau.mjs "hộp thoại" [--loai form] [--cong-nghe react|html|tailwind|bootstrap]
+// Dùng: node bin/tim-mau.mjs "hộp thoại" [--loai form] [--cong-nghe react|html|blade|tailwind|bootstrap]
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import { join } from "node:path";
@@ -32,7 +32,7 @@ export function tim(cau, { loai, congNghe } = {}) {
 }
 
 function main() {
-  const dung = 'Dùng: node bin/tim-mau.mjs "hộp thoại" [--loai form] [--cong-nghe react|html|tailwind|bootstrap]';
+  const dung = 'Dùng: node bin/tim-mau.mjs "hộp thoại" [--loai form] [--cong-nghe react|html|blade|tailwind|bootstrap]';
   let a;
   try {
     a = parseArgs({ allowPositionals: true, options: { loai: { type: "string" }, "cong-nghe": { type: "string" } } });
@@ -45,7 +45,7 @@ function main() {
   const loai = a.values.loai && (LOAI.includes(a.values.loai) ? a.values.loai : nhanLoai(a.values.loai)[0]);
   if (a.values.loai && !loai) { console.error(`Không có loại "${a.values.loai}". Các loại: ${LOAI.join(", ")}`); process.exit(2); }
   const congNghe = a.values["cong-nghe"]?.toLowerCase();
-  if (congNghe && !["react", "html", "tailwind", "bootstrap"].includes(congNghe)) { console.error(`Không có công nghệ "${congNghe}".\n${dung}`); process.exit(2); }
+  if (congNghe && !["react", "html", "blade", "tailwind", "bootstrap"].includes(congNghe)) { console.error(`Không có công nghệ "${congNghe}".\n${dung}`); process.exit(2); }
   const { ten, loaiTim, trong365, ngoai } = tim(cau, { loai, congNghe });
   const nguon = new Map(docJson("nguon.json").map((n) => [n.ten, n]));
   const goc = join(homedir(), "nguon-ui");

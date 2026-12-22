@@ -56,6 +56,24 @@ Bộ lọc Nguồn có thêm Flowbite, HyperUI, daisyUI, shadcn/ui, Tabler, Boot
 
 `nguon-ui/ten-goi.mjs`: 125 tên, mỗi dòng gồm tên tiếng Anh, tên Việt, tên hay gọi, loại, dùng khi nào, mẫu 365. Trang và lệnh `tim-mau` đọc cùng file. Thêm tên thì thêm một dòng rồi chạy `node --test nguon-ui/tim-mau.test.mjs`: test báo khi một tên trỏ hai nơi hoặc mẫu không có thật.
 
+## Bản Laravel Blade và HTML của mẫu web
+
+11 mẫu web có ba bản: React, Laravel Blade, HTML thuần (dùng cho PHP, Twig). Bản Blade và HTML dùng chung một file CSS và một file JS, không cần Tailwind, Livewire hay Alpine. Mẫu khác ghi "Chỉ React".
+
+Đưa vào web Laravel:
+1. Chép `public/web/365-web.css` và `365-web.js` vào `public/` của web, nạp một lần trong layout.
+2. Chép `web/blade/x365/` vào `resources/views/components/x365/`.
+3. Gọi trong trang, ví dụ `<x-x365.goi-zalo dien-thoai="0365365911" zalo="https://zalo.me/0365365911" />`. Ví dụ từng mẫu ở `web/blade/vi-du/`.
+
+Web PHP hoặc Twig: làm bước 1 rồi chép đoạn HTML trong `public/web/<mẫu>.html`.
+
+- Màu theo web: đặt `--color-primary`, `--color-primary-hover`, `--color-primary-soft` trên `:root`. Font: web tự nạp Inter, chưa có thì dùng font máy.
+- Trình duyệt từ Safari 16.2, Chrome 111, Firefox 113.
+- JS báo sự kiện cho web nghe: `x365:them-gio`, `x365:chon-goi`, `x365:da-gui`. Chèn mẫu vào trang sau khi tải thì gọi `x365.chay()`.
+- Form báo giá: `action` nhận POST, trả mã 2xx là đã nhận. Máy chủ phải tự kiểm dữ liệu và chặn gửi rác.
+
+Sửa mẫu web thì sửa cả bản React và bản Blade, rồi chạy `node scripts/web.mjs --laravel <thư mục Laravel đã cài>`. Lệnh lấy CSS từ mẫu React và dựng HTML từ chính bản Blade. `tests/web.spec.ts` báo khi hai bản khác cấu trúc hoặc chữ.
+
 ## Kiểm
 
 ```sh

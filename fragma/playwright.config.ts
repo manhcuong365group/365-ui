@@ -16,7 +16,7 @@ export default defineConfig({
     {
       // Bộ test của Fragma: chỉ 195 mẫu gốc, giao diện tiếng Anh như bản gốc.
       name: "fragma",
-      testIgnore: "365.spec.ts",
+      testIgnore: ["365.spec.ts", "web.spec.ts"],
       use: {
         baseURL: goc,
         storageState: {
@@ -25,7 +25,12 @@ export default defineConfig({
         },
       },
     },
-    { name: "365", fullyParallel: true, testMatch: "365.spec.ts", use: { baseURL: cua365 } },
+    {
+      name: "365",
+      fullyParallel: true,
+      testMatch: ["365.spec.ts", "web.spec.ts"],
+      use: { baseURL: cua365 },
+    },
   ],
   webServer: [
     {
