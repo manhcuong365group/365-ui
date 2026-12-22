@@ -1,5 +1,5 @@
 import { test, expect, type Page } from "@playwright/test"
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import { MAU } from "../../library/catalog.mjs"
 
 const doc = (f: string) => JSON.parse(readFileSync(f, "utf8"))
@@ -58,15 +58,74 @@ test("tìm không dấu và lọc nguồn, nơi dùng", async ({ page }) => {
   await expect(page.locator('[data-piece="IrisCompare"]')).toBeVisible()
   await o(page).fill("")
   const nguon = page.locator(".nguon365")
-  await nguon.getByRole("button", { name: "Fragma", exact: true }).click()
+  await nguon.getByRole("button", { name: /^Fragma/ }).click()
   await expect(the(page)).toHaveCount(goc.length)
-  await nguon.getByRole("button", { name: "365", exact: true }).click()
+  await nguon.getByRole("button", { name: /^365\s*\d+$/ }).click()
   await expect(the(page)).toHaveCount(cu.length + moi.length)
   const dung = page.locator(".dungCho365")
   await dung.getByRole("button", { name: "Web bán hàng" }).click()
   await expect(the(page)).toHaveCount(
     cu.filter((m) => m.phamVi === "web").length + moi.filter((m) => m.dungCho === "web").length,
   )
+})
+
+const mucLuc: { nguon: string; file: string; ten: string }[] = doc("../nguon-ui/muc-luc.json")
+const BO_MO = {
+  Flowbite: "flowbite",
+  HyperUI: "hyperui",
+  daisyUI: "daisyui",
+  "shadcn/ui": "shadcn-ui",
+  Tabler: "tabler",
+  Bootstrap: "bootstrap",
+  Radix: "radix",
+  "Headless UI": "headlessui",
+  "React Spectrum": "react-spectrum",
+  "Tailwind CSS": "tailwindcss",
+}
+test("bộ mở: đúng số mẫu trong mục lục, tìm được, mở được, mẫu 365 đứng trước", async ({
+  page,
+}) => {
+  await page.goto("/")
+  await expect(the(page).first()).toContainText("365")
+  const nguon = page.locator(".nguon365")
+  const dem = page.locator(".nguonDau [role=status]")
+  for (const [ten, id] of Object.entries(BO_MO)) {
+    const so = mucLuc.filter((m) => m.nguon === id).length
+    const nut = nguon.getByRole("button", { name: new RegExp("^" + ten + "\\s*" + so + "$") })
+    await nut.click()
+    await expect(dem).toContainText(so + " mẫu")
+    await expect(the(page)).toHaveCount(0)
+  }
+  await page.goto("/?nguon=flowbite")
+  await o(page).fill("hộp thoại")
+  await expect(page.locator("[data-nguon]").first()).toContainText("hộp thoại")
+  await page.locator("[data-nguon] .title").first().click()
+  const hop = page.locator("dialog[open]")
+  await expect(hop.locator(".ghiCong")).toContainText("MIT")
+  await expect(hop.getByRole("link", { name: "Trang gốc" })).toHaveAttribute("href", /^https:/)
+  await page.keyboard.press("Escape")
+  await expect(hop).toHaveCount(0)
+  await expect(page.locator("[data-nguon] .title").first()).toBeFocused()
+})
+
+// Cần ~/nguon-ui (node nguon-ui/tai.mjs) và Tailwind trên máy, CI không có.
+test("bộ mở: dựng xem thử trong khung kín, chép mã kèm ghi công", async ({ page }) => {
+  test.skip(!existsSync("dist/nguon/flowbite.css"), "chưa tải nguồn về máy")
+  await page.goto("/?nguon=flowbite&mau=flowbite/assets/agentic/modal/popup.html")
+  const hop = page.locator("dialog[open]")
+  await expect(hop.locator("iframe")).toHaveAttribute("sandbox", "allow-scripts")
+  const khung = hop.frameLocator("iframe")
+  // Playwright tính sai toạ độ trong khung thu nhỏ nên gửi thẳng sự kiện bấm.
+  await khung.getByRole("button", { name: "Toggle modal" }).dispatchEvent("click")
+  await expect(khung.getByText("Are you sure")).toBeVisible()
+  await khung.getByRole("button", { name: "No, cancel" }).dispatchEvent("click")
+  await expect(khung.getByText("Are you sure")).toBeHidden()
+  await hop.getByRole("button", { name: "Mã nguồn" }).click()
+  await hop.getByRole("button", { name: "Sao chép" }).click()
+  await expect(hop.getByRole("button", { name: "Sao chép" })).toBeEnabled()
+  expect(await chep(page)).toContain("Copyright (c) 2023 Bergside Inc.")
+  await page.goto("/?nguon=radix")
+  await expect(page.locator(".nguonDau")).toContainText("chưa có mẫu xem thử được")
 })
 
 test("mọi mẫu 365 trong khung đều hiện nội dung", async ({ page }) => {

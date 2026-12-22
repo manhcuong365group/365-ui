@@ -205,3 +205,127 @@
   margin: 0;
   font-size: 16px;
 }
+/* Bộ mở (Flowbite, HyperUI…): mẫu tham chiếu. */
+.nguon365 button small {
+  opacity: 0.65;
+}
+[data-bo-mo] .filterRow:has(.partFilters, .paletteFilters),
+[data-bo-mo] .filterRow:has(.themeFilters:not(.nguon365)) {
+  display: none;
+}
+.nguonMo {
+  margin-top: 8px;
+}
+.grid:not(:empty) + .nguonMo {
+  margin-top: 56px;
+}
+.nguonDau {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 20px;
+}
+.nguonDau h2 {
+  margin: 0 0 4px;
+  font-size: 24px;
+}
+.nguonDau p,
+.ghiCong {
+  margin: 0;
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+.nguonDau a,
+.ghiCong a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ghiCong {
+  margin-top: 12px;
+}
+.nguonMo .cardName .title {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.chuaXem {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #17181c;
+  color: #a5adba;
+}
+.chuaXem pre {
+  margin: 0;
+  padding: 16px;
+  font: 11px/17px var(--mono);
+  white-space: pre-wrap;
+}
+.chuaXem p {
+  position: absolute;
+  inset: auto 0 0;
+  margin: 0;
+  padding: 40px 16px 14px;
+  background: linear-gradient(transparent, #17181c 60%);
+  color: #e6e9ef;
+  font-size: 13px;
+}
+.matNguon {
+  height: min(58vh, 600px);
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  color: #14282b;
+}
+.matNguon > p {
+  padding: 24px;
+}
+.coKhung {
+  height: 100%;
+}
+.coKhung > div {
+  margin-inline: auto;
+  transform-origin: 0 0;
+}
+.lyDo {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 24px;
+  text-align: center;
+}
+.lyDo h3,
+.lyDo p {
+  max-width: 46ch;
+  margin: 0;
+}
+.lyDo > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.lyDo a {
+  text-decoration: none;
+}
+.lyDo p {
+  color: #475569;
+}
+@media (max-width: 640px) {
+  .nguon365 button:not(:first-child) {
+    flex-wrap: wrap;
+    gap: 0 4px;
+    padding-inline: 4px;
+    line-height: 16px;
+  }
+}

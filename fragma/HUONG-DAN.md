@@ -42,6 +42,15 @@ Các trường không bắt buộc trong `moi.json`:
 
 Không sửa file trong `src/pieces`: đó là mẫu gốc của Fragma.
 
+## Mẫu tham chiếu của các bộ mở
+
+Bộ lọc Nguồn có thêm Flowbite, HyperUI, daisyUI, shadcn/ui, Tabler, Bootstrap, Radix, Headless UI, React Spectrum, Tailwind CSS. Tên mẫu và số mẫu lấy từ `nguon-ui/muc-luc.json`, cùng mục lục với lệnh `tim-mau`.
+
+- Mã nguồn các bộ nằm ở `~/nguon-ui`, không commit. Tải: `node nguon-ui/tai.mjs`. Lệnh `npm run build` đóng gói vào `public/nguon` (`scripts/nguon.mjs`). Chưa tải thì trang vẫn mở, chỉ có tên và link gốc.
+- Flowbite và daisyUI cần Tailwind để dựng CSS: `npm i -g tailwindcss`, hoặc đặt `TAILWIND_GOI` tới thư mục gói `tailwindcss` có sẵn.
+- Xem thử chạy trong iframe sandbox, không gọi mạng. Ảnh của mẫu gốc thay bằng ảnh có sẵn; mã chép giữ đường dẫn gốc và có dòng ghi công.
+- Mẫu React, Tabler (repo chỉ có SCSS) và biểu đồ chưa xem thử được, trang ghi rõ và có mã nguồn, link gốc.
+
 ## Kiểm
 
 ```sh

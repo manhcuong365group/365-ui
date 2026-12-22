@@ -6,20 +6,11 @@ import { homedir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { kemCha, LOAI, nhanLoai, tachTu, tenLoai } from "../nguon-ui/loai.mjs";
+import { diem, kemCha, LOAI, nhanLoai, tachTu, tenLoai } from "../nguon-ui/loai.mjs";
 import { GOC, mau365 } from "../nguon-ui/mau-365.mjs";
 
 const docJson = (f) => JSON.parse(readFileSync(new URL(`../nguon-ui/${f}`, import.meta.url), "utf8"));
 const TOI_DA_365 = 6, TOI_DA_NGOAI = 12;
-
-function diem(e, loaiTim, tuTim) {
-  const ten = tachTu(e.ten), khoa = tachTu(e.tuKhoa ?? "");
-  const trung = tuTim.reduce((s, t) => s + (ten.includes(t) ? 2 : khoa.includes(t) ? 1 : 0), 0);
-  let d = 0;
-  for (const l of loaiTim) d += e.loai[0] === l ? 10 : e.loai.includes(l) ? 5 : e.loai.some((x) => kemCha(x).includes(l)) ? 3 : 0;
-  // Câu có loại thì phải đúng loại; câu không nhận ra loại thì tìm theo tên.
-  return loaiTim.length && !d ? 0 : d + trung;
-}
 
 /** → { loaiTim, trong365, ngoai }, mỗi danh sách đã xếp hạng (chưa cắt). */
 export function tim(cau, { loai, congNghe } = {}) {

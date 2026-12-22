@@ -53,9 +53,39 @@ const mau365 = {
   },
 }
 
+// Tên, giấy phép, commit và số mẫu của các bộ mở, lấy từ nguon-ui/ (dùng chung với lệnh tim-mau).
+const BO = {
+  flowbite: "Flowbite",
+  hyperui: "HyperUI",
+  daisyui: "daisyUI",
+  "shadcn-ui": "shadcn/ui",
+  tabler: "Tabler",
+  bootstrap: "Bootstrap",
+  radix: "Radix",
+  headlessui: "Headless UI",
+  "react-spectrum": "React Spectrum",
+  tailwindcss: "Tailwind CSS",
+}
+const nguonMo = {
+  name: "nguon-mo",
+  resolveId: (id) => (id === "virtual:nguon" ? "\0" + id : undefined),
+  load(id) {
+    if (id !== "\0virtual:nguon") return
+    const doc = (f) => JSON.parse(readFileSync(join(goc, "nguon-ui", f), "utf8"))
+    const nguon = doc("nguon.json")
+    const muc = doc("muc-luc.json")
+    const bo = Object.entries(BO).map(([id, ten]) => {
+      const { repo, commit, giayPhep, banQuyen } = nguon.find((n) => n.ten === id)
+      const so = muc.filter((m) => m.nguon === id).length
+      return { id, ten, so, repo, commit, giayPhep, banQuyen }
+    })
+    return "export const BO = " + JSON.stringify(bo)
+  },
+}
+
 const trang = (f) => fileURLToPath(new URL(f, import.meta.url))
 export default defineConfig({
-  plugins: [mau365],
+  plugins: [mau365, nguonMo],
   resolve: {
     alias: { "@365/ui": join(goc, "src/index.ts") },
     dedupe: ["react", "react-dom", "lucide-react"],

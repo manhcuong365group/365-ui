@@ -13,3 +13,4 @@ test-results
 *.local
 work/
 rust/target/
+public/nguon/

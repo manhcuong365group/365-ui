@@ -59,6 +59,7 @@ import { Footer, InfoPage, PiecePage, infoName, home, piecePath } from "./Site"
 import "./site.css"
 import "./365/365.css"
 import { ChonMau } from "./365/Khung"
+import { BO, HopNguon, LuoiNguon, maMuc, useNguon, type Muc } from "./365/Nguon"
 
 const offline = location.protocol === "file:"
 const normalizedPath = location.pathname.endsWith("/") ? location.pathname : location.pathname + "/"
@@ -158,7 +159,8 @@ const keywords = new Map(
     ),
   ]),
 )
-type Nguon = "365" | "365-moi" | "fragma" | "de-xuat"
+// Ngoài bốn mục dưới, Nguồn còn là mã của một bộ mở (flowbite, hyperui…).
+const NGUON = ["365", "365-moi", "fragma", "de-xuat"]
 type Selection = { piece: Piece; tab: number }
 function currentSelection(): Selection | null {
   const slug =
@@ -241,6 +243,9 @@ function Inspector({
     </dialog>
   )
 }
+const SO_THAM_CHIEU = BO.reduce((s, b) => s + b.so, 0)
+const thuocNguon = (p: Piece, nguon: string) =>
+  !nguon || (nguon === "de-xuat" ? p.deXuat : nguon === "365-moi" ? p.lo : p.nguon === nguon)
 // Choose the discovery order once per page load. Keep the registry order for filters and saved items.
 function mixGallery() {
   const remaining = pieces.slice()
@@ -262,7 +267,9 @@ function mixGallery() {
     if (index < 0) index = remaining.findIndex(differentTheme)
     mixed.push(remaining.splice(Math.max(0, index), 1)[0])
   }
-  return mixed
+  // Mẫu 365 xếp trước, phần còn lại trộn như bản gốc.
+  const hang = (p: Piece) => (p.lo ? 2 : p.nguon === "365" ? 1 : 0)
+  return mixed.sort((a, b) => hang(b) - hang(a))
 }
 
 function App() {
@@ -292,12 +299,12 @@ function App() {
     else url.searchParams.delete("theme")
     history.replaceState(history.state, "", url)
   }
-  const [nguon, chonNguon] = useState<Nguon | "">(() => {
+  const [nguon, chonNguon] = useState(() => {
     const dau = new URL(location.href).searchParams.get("nguon")
-    return (["365", "365-moi", "fragma", "de-xuat"] as const).find((x) => x === dau) ?? ""
+    return dau && (NGUON.includes(dau) || BO.some((b) => b.id === dau)) ? dau : ""
   })
   const [dungCho, chonDungCho] = useState<"noi-bo" | "web" | "">("")
-  function setNguon(next: Nguon | "") {
+  function setNguon(next: string) {
     chonNguon(next)
     if (!next.startsWith("365")) chonDungCho("")
     const url = new URL(location.href)
@@ -420,8 +427,7 @@ function App() {
   const candidates = collection.filter(
     (p) =>
       (!technology || (technology === "webgl" ? p.webgl : p.cssOnly)) &&
-      (!nguon ||
-        (nguon === "de-xuat" ? p.deXuat : nguon === "365-moi" ? p.lo : p.nguon === nguon)) &&
+      thuocNguon(p, nguon) &&
       (!dungCho || p.dungCho === dungCho) &&
       (!device || p.devices.includes(device)) &&
       (!onlySaved || saved.includes(p.id)) &&
@@ -447,6 +453,25 @@ function App() {
     : []
   const limit = 6
   const shownFeatures = choices.filter((id, i) => expanded || i < limit || id === feature)
+  // Bộ mở: chọn riêng một bộ, hoặc đứng sau mẫu 365 và Fragma khi không lọc theo mục của Fragma.
+  const boMo = BO.some((b) => b.id === nguon)
+  const hienMo =
+    !import.meta.env.VITE_CHI_FRAGMA &&
+    !onlySaved &&
+    (boMo || !(nguon || part || style || color || device || technology))
+  const kho = useNguon(hienMo ? (boMo ? nguon : "") : null, query)
+  const [mucMo, chonMuc] = useState<{ ma: string; tab: number } | null>(() => {
+    const ma = new URL(location.href).searchParams.get("mau")
+    return ma ? { ma, tab: 0 } : null
+  })
+  const dangMo = mucMo && kho.muc?.find((m) => maMuc(m) === mucMo.ma)
+  function moMuc(m: Muc | null, tab = 0) {
+    const url = new URL(location.href)
+    if (m) url.searchParams.set("mau", maMuc(m))
+    else url.searchParams.delete("mau")
+    history.replaceState(history.state, "", url)
+    chonMuc(m && { ma: maMuc(m), tab })
+  }
   const visible = feature ? candidates.filter((p) => p.features.includes(feature)) : candidates
   const startSignedIn = feature === "logout"
   const buttonScope = feature === "buttons" || kind === "button" || buttonQuery
@@ -535,6 +560,12 @@ function App() {
                     {vi
                       ? "mẫu React tương tác, có sẵn mã nguồn và prompt AI."
                       : "interactive React components with code and AI prompts."}
+                    {!import.meta.env.VITE_CHI_FRAGMA &&
+                      (vi ? " Thêm " : " Plus ") +
+                        SO_THAM_CHIEU.toLocaleString("vi-VN") +
+                        (vi
+                          ? " mẫu tham chiếu từ 10 bộ mở."
+                          : " references from 10 open libraries.")}
                   </>
                 )}
               </p>
@@ -594,7 +625,7 @@ function App() {
               </label>
             </div>
           </div>
-          <div className="browsePanel">
+          <div className="browsePanel" data-bo-mo={boMo || undefined}>
             {!import.meta.env.VITE_CHI_FRAGMA && (
               <div className="filterRow">
                 <b id="nguonLabel">{vi ? "Nguồn" : "Source"}</b>
@@ -610,14 +641,21 @@ function App() {
                       ["365-moi", vi ? "365 bản mới" : "365 new"],
                       ["fragma", "Fragma"],
                       ["de-xuat", vi ? "Nên dùng cho 365" : "Picked for 365"],
-                    ] as const
-                  ).map(([id, ten]) => (
+                      ...BO.map((b) => [b.id, b.ten, b.so] as const),
+                    ] as (readonly [string, string, number?])[]
+                  ).map(([id, ten, so]) => (
                     <button
                       key={id}
                       aria-pressed={nguon === id}
                       onClick={() => setNguon(id === nguon ? "" : id)}
                     >
                       {ten}
+                      <small>
+                        {(
+                          so ??
+                          pieces.filter((p) => thuocNguon(p, id)).length + (id ? 0 : SO_THAM_CHIEU)
+                        ).toLocaleString("vi-VN")}
+                      </small>
                     </button>
                   ))}
                 </div>
@@ -673,7 +711,7 @@ function App() {
                 })}
               </div>
             </div>
-            {part && (
+            {part && !boMo && (
               <div className="filterRow featureRow">
                 <b id="featureLabel">{vi ? "Chức năng" : "Function"}</b>
                 <div className="filters featureFilters" role="group" aria-labelledby="featureLabel">
@@ -752,7 +790,7 @@ function App() {
                 {color && <span>{colors[color][lang]}</span>}
               </div>
             </div>
-            {active && (
+            {active && !boMo && (
               <div className="filterSummary">
                 {part && (
                   <select
@@ -872,7 +910,10 @@ function App() {
               )
             })}
           </div>
-          {!visible.length && (
+          {hienMo && (boMo || kho.ds.length > 0) && (
+            <LuoiNguon kho={kho} chon={boMo ? nguon : ""} mo={moMuc} />
+          )}
+          {!visible.length && !boMo && !kho.ds.length && (
             <section className="empty">
               <h2>
                 {onlySaved && !saved.length
@@ -911,6 +952,7 @@ function App() {
               }
         }
       />
+      {dangMo && <HopNguon key={mucMo.ma} m={dangMo} tab={mucMo.tab} dong={() => moMuc(null)} />}
       {detail && (
         <Inspector
           key={detail.piece.id}

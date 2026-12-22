@@ -6,8 +6,9 @@
   "type": "module",
   "scripts": {
     "check:catalog": "node scripts/check-catalog.mjs",
+    "nguon": "node scripts/nguon.mjs",
     "dev": "vite",
-    "build": "node scripts/check-catalog.mjs && tsc --noEmit && node scripts/notices.mjs && vite build",
+    "build": "node scripts/check-catalog.mjs && tsc --noEmit && node scripts/notices.mjs && node scripts/nguon.mjs && vite build",
     "preview": "vite preview",
     "test": "playwright test"
   },
