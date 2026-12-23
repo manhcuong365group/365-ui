@@ -1172,6 +1172,13 @@
 .grid .t365-tet-menu-day .canh-xem p {
   margin-top: 96px;
 }
+.grid .t365-tet-menu-day .den {
+  width: 44px;
+}
+.grid .t365-tet-menu-day .den + .den {
+  left: 72px;
+  width: 36px;
+}
 .grid .t365-tet-menu-day .lang {
   height: 130px;
 }
