@@ -1,4 +1,4 @@
-{{-- Dữ liệu mẫu: giá tham khảo trên auto365.vn ngày 22/12/2026. Ảnh trước và sau là hình vẽ ví dụ. Dịch vụ phim, PPF, đổi màu của auto365 dùng hotline 0365 365 365. --}}
+{{-- Dữ liệu mẫu: giá tham khảo trên auto365.vn ngày 22/12/2026. Ảnh trước và sau là ảnh thật tại xưởng Auto365. Dịch vụ phim, PPF, đổi màu của auto365 dùng hotline 0365 365 365. --}}
 <x-x365.trang-dich-vu
     tieu-de="Dán phim cách nhiệt ô tô"
     gioi-thieu="Dán tại xưởng, chọn gói theo cỡ xe. Giá bên dưới là giá tham khảo, gọi để chốt cho đúng xe."
@@ -22,8 +22,8 @@
         ['ten' => 'Nhận xe', 'chu' => 'Cùng kiểm tra, nhận phiếu bảo hành.'],
     ]"
     :truoc-sau="[
-        ['src' => '/web/anh/xe-1.svg', 'alt' => 'Hình vẽ xe, kính chưa dán phim', 'nhan' => 'Trước khi dán'],
-        ['src' => '/web/anh/xe-2.svg', 'alt' => 'Hình vẽ xe, kính đã dán phim', 'nhan' => 'Sau khi dán'],
+        ['src' => '/anh365/bmw-330i-truoc.webp', 'alt' => 'BMW 330i trước khi dán phim', 'nhan' => 'Trước khi dán'],
+        ['src' => '/anh365/bmw-330i-sau.webp', 'alt' => 'BMW 330i sau khi dán phim', 'nhan' => 'Sau khi dán'],
     ]"
     :san-pham="[
         ['ten' => 'Camera hành trình 70mai 4K A810S', 'href' => '/camera-hanh-trinh-70mai-4k-a810s', 'anh' => '/anh365/camera-70mai-a810s.webp', 'gia' => 4290000],

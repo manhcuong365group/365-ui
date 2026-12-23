@@ -216,7 +216,7 @@ export default function TrangTongQuan({
   & .cot ul li:hover { background: var(--mo); }
   & .cot ul li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--vien-o); }
   & .cot ul [data-gap="true"]::before { background: var(--color-danger,#dc2626); }
-  & .cot ul a { flex: 1; min-width: 0; }
+  & .cot ul a { display: block; flex: 1; min-width: 0; }
   & .cot ul a::after { content: ""; position: absolute; inset: 0; }
   & .cot ul b { display: block; font-weight: 600; }
   & .cot ul span, & .cot ul svg { color: var(--phu); }

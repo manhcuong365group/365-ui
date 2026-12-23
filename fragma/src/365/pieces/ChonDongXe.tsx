@@ -33,8 +33,15 @@ export default function ChonDongXe({
   tieuDe = "Tìm món hợp xe của bạn",
   moTa = "Chọn đủ ba ô để xem đúng loại cho đời xe.",
   xe = XE,
+  anh = { src: "/anh365/khoang-thi-cong.webp", alt: "Khoang thi công ở xưởng Auto365" },
   href,
-}: { tieuDe?: string; moTa?: string; xe?: Hang[]; href?: string } = {}) {
+}: {
+  tieuDe?: string
+  moTa?: string
+  xe?: Hang[]
+  anh?: { src: string; alt: string }
+  href?: string
+} = {}) {
   const [hang, chonHang] = useState("")
   const [dong, chonDong] = useState("")
   const [nam, chonNam] = useState("")
@@ -109,6 +116,7 @@ export default function ChonDongXe({
           </button>
           <p role="status">{xong}</p>
         </form>
+        {anh && <img src={anh.src} alt={anh.alt} width={1000} height={667} />}
       </section>
       <style>{`
 
@@ -179,6 +187,8 @@ export default function ChonDongXe({
     .luoi { gap: 12px; }
     .nuts .nut { flex: 1 1 auto; }
   }
+  display: grid;
+  align-content: center;
   padding-block: 24px;
   background: var(--mo);
   & section { display: grid; gap: 16px; }
@@ -186,6 +196,14 @@ export default function ChonDongXe({
   & h2 svg { width: 28px; height: 28px; color: var(--dam); }
   & .chu p { margin-top: 4px; color: var(--phu); }
   & form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; gap: 12px; padding: 16px; border-radius: 12px; background: var(--the); box-shadow: 0 1px 3px #10182826; }
+  & section > img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+  @container (min-width: 801px) {
+    section:has(> img) { grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1fr); gap: 20px 32px; padding-block: 16px; }
+    section > img { grid-area: 1 / 2 / span 2; min-height: 440px; }
+    section:has(> img) h2 { font-size: 30px; line-height: 38px; }
+    section:has(> img) form { grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 20px 16px; padding: 24px; }
+    section:has(> img) form > :is(label:first-child, .nut) { grid-column: 1 / -1; }
+  }
   & label { display: grid; gap: 4px; font-size: 14px; line-height: 20px; }
   & label span { font-weight: 600; }
   & select { width: 100%; min-width: 0; height: 48px; padding: 0 12px; border: 1px solid var(--vien-o); border-radius: 12px; background: var(--the); font-size: 16px; text-overflow: ellipsis; }
@@ -193,7 +211,11 @@ export default function ChonDongXe({
   & .nut { min-height: 48px; }
   & form p { grid-column: 1 / -1; color: var(--dam); font-weight: 600; }
   & form p:empty { display: none; }
-  @container (max-width: 800px) { form { grid-template-columns: minmax(0, 1fr); } }
+  @container (max-width: 800px) {
+    form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    form > :is(label:first-child, .nut) { grid-column: 1 / -1; }
+    section > img { height: auto; aspect-ratio: 16 / 9; }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .t365-chon-xe * { animation-duration: 0s !important; transition: none !important; }

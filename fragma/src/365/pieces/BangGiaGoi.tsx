@@ -99,7 +99,7 @@ export default function BangGiaGoi({
             </article>
           ))}
         </div>
-        <details>
+        <details open>
           <summary>
             So từng việc trong các gói
             <ChevronDown />
@@ -233,6 +233,9 @@ export default function BangGiaGoi({
     .luoi { grid-template-columns: minmax(0, 1fr); }
     article { padding: 16px; }
     .gia { margin-block: 8px 12px; }
+    table { min-width: 0; }
+    th, td { padding: 12px 4px; }
+    th:first-child { padding-left: 12px; }
   }
 }
 @media (prefers-reduced-motion: reduce) {

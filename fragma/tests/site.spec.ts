@@ -6,9 +6,10 @@ const registry: { part: string }[] = JSON.parse(readFileSync("src/registry.json"
 test("Footer links work after filtering and on saved items", async ({ page }) => {
   await page.goto("/?theme=christmas")
   const foot = page.locator(".siteFoot")
-  // Bản 365 bỏ form góp ý, giữ link ghi công về repo và tác giả.
+  // Bản 365 bỏ form góp ý và chữ của trang gốc; ghi công nằm ở trang Giấy phép.
   await expect(foot.locator(".footContact")).toHaveCount(0)
-  await expect(foot.locator('a[href="https://github.com/minh-kendo25/Fragma-UI"]')).toHaveCount(1)
+  await expect(foot.locator('a[href*="github.com"]')).toHaveCount(0)
+  await expect(foot).not.toContainText(/Fragma|Christmas|Bao Minh/)
   await foot.getByText("Header", { exact: true }).click()
   await expect(page).toHaveURL(/\?part=header$/)
   await expect(page.locator("article")).toHaveCount(
@@ -27,8 +28,6 @@ test("Footer links work after filtering and on saved items", async ({ page }) =>
   }
   await foot.getByText("Giấy phép MIT", { exact: true }).click()
   await expect(page.locator(".mitText")).toContainText("Copyright (c) 2026 Fragma UI contributors")
-  await foot.getByText("Bộ sưu tập Giáng sinh").click()
-  await expect(page.locator("article")).toHaveCount(15)
 })
 test("Direct pages have a preview, tools and related links", async ({ page }) => {
   await page.goto("/")

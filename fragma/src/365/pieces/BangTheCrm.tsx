@@ -65,6 +65,12 @@ export default function BangTheCrm({
     <div className="t365-bang" ref={bang}>
       <header>
         <h3>{tieuDe}</h3>
+        <p role="status">
+          {loi ||
+            (vua
+              ? "Đã chuyển " + ten(vua.id) + " sang " + cot.find((c) => c.id === vua.toi)?.ten
+              : "")}
+        </p>
         {vua && (
           <button
             type="button"
@@ -78,12 +84,6 @@ export default function BangTheCrm({
           </button>
         )}
       </header>
-      <p role="status">
-        {loi ||
-          (vua
-            ? "Đã chuyển " + ten(vua.id) + " sang " + cot.find((c) => c.id === vua.toi)?.ten
-            : "")}
-      </p>
       <div className="cac-cot">
         {cot.map((c, i) => {
           const trong = ds.filter((t) => t.cot === c.id)
@@ -134,20 +134,21 @@ export default function BangTheCrm({
                     <small>{t.ngay}</small>
                     {[-1, 1].map((d) => {
                       const toi = cot[i + d]
-                      return (
-                        toi && (
-                          <button
-                            type="button"
-                            key={d}
-                            aria-label={"Chuyển " + t.ten + " sang " + toi.ten}
-                            onClick={() => {
-                              void chuyen(t.id, toi.id)
-                              datCanh(t.id)
-                            }}
-                          >
-                            {d < 0 ? <ChevronLeft /> : <ChevronRight />}
-                          </button>
-                        )
+                      return toi ? (
+                        <button
+                          type="button"
+                          key={d}
+                          aria-label={"Chuyển " + t.ten + " sang " + toi.ten}
+                          onClick={() => {
+                            void chuyen(t.id, toi.id)
+                            datCanh(t.id)
+                          }}
+                        >
+                          {d < 0 ? <ChevronLeft /> : <ChevronRight />}
+                        </button>
+                      ) : (
+                        // Giữ chỗ để mũi tên lùi và tới luôn thẳng hàng giữa các cột.
+                        <i key={d} />
                       )
                     })}
                   </footer>
@@ -180,12 +181,16 @@ export default function BangTheCrm({
   & button { cursor: pointer; }
   & :focus-visible { outline: 2px solid var(--dam); outline-offset: 2px; }
   & svg.lucide { flex: none; width: 20px; height: 20px; }
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
   padding: 12px;
-  & header { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+  & header { display: flex; align-items: center; gap: 4px 16px; min-height: 44px; }
   & h3 { margin: 0; font-size: 16px; font-weight: 600; line-height: 24px; }
   & header button { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; border-radius: 8px; color: var(--dam); font-weight: 600; }
   & p { margin: 0; min-height: 20px; color: var(--phu); font: inherit; font-size: 13px; letter-spacing: 0; }
-  & .cac-cot { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 12px; margin-top: 8px; padding: 2px; overflow-x: auto; }
+  & header p { flex: 1; text-align: right; }
+  & .cac-cot { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: 12px; margin-top: 8px; padding: 2px; overflow-x: auto; }
   & section { display: flex; flex-direction: column; gap: 8px; min-height: 180px; padding: 8px; border-radius: 12px; background: var(--color-surface-muted,#eaf2f2); }
   & [data-tren="true"] { outline: 2px solid var(--chinh); outline-offset: -2px; }
   & h4 { display: flex; justify-content: space-between; margin: 0; padding: 4px; font-size: 14px; font-weight: 600; line-height: 20px; }
@@ -196,9 +201,18 @@ export default function BangTheCrm({
   & b { display: block; color: var(--chu); font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
   & footer { display: flex; align-items: center; min-height: 44px; }
   & small { flex: 1; font-size: 13px; font-variant-numeric: tabular-nums; }
+  & footer i { width: 44px; }
   & footer button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 8px; color: var(--dam); }
   & footer button:hover { background: var(--nhat); }
   & footer :focus-visible { outline-offset: -2px; }
+  @container (max-width: 640px) {
+    header { flex-wrap: wrap; }
+    header p { order: 1; flex: 1 1 100%; text-align: left; }
+    header p:empty { display: none; }
+    header button { margin-left: auto; }
+    .cac-cot { grid-auto-columns: 82%; scroll-snap-type: x mandatory; }
+    section { scroll-snap-align: start; }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .t365-bang * { animation: none !important; transition: none !important; }

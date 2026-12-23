@@ -8,8 +8,9 @@ export type NoiLam = {
   gio: string
   dienThoai?: string
   chiDuong: string
+  anh?: string
 }
-// Địa chỉ mẫu, không có thật. Thay bằng chi nhánh trong dữ liệu của web.
+// Địa chỉ mẫu, không có thật; ảnh mặt tiền chỉ để minh hoạ. Thay bằng chi nhánh trong dữ liệu của web.
 const NOI: NoiLam[] = [
   {
     ten: "Chi nhánh mẫu 1",
@@ -17,6 +18,7 @@ const NOI: NoiLam[] = [
     diaChi: "Số 1 đường Ví Dụ, phường Mẫu, TP. Hồ Chí Minh",
     gio: "8:00 đến 17:30, thứ Hai đến thứ Bảy",
     chiDuong: "/chi-duong/1",
+    anh: "/anh365/mat-tien-cam-pha.webp",
   },
   {
     ten: "Chi nhánh mẫu 2",
@@ -24,6 +26,7 @@ const NOI: NoiLam[] = [
     diaChi: "Số 2 đường Ví Dụ, phường Mẫu, Cần Thơ",
     gio: "8:00 đến 17:30, thứ Hai đến thứ Bảy",
     chiDuong: "/chi-duong/2",
+    anh: "/anh365/mat-tien-mong-cai.webp",
   },
   {
     ten: "Chi nhánh mẫu 3",
@@ -31,6 +34,7 @@ const NOI: NoiLam[] = [
     diaChi: "Số 3 đường Ví Dụ, phường Mẫu, Đà Nẵng",
     gio: "8:00 đến 17:30, thứ Hai đến thứ Bảy",
     chiDuong: "/chi-duong/3",
+    anh: "/anh365/mat-tien-quang-yen.webp",
   },
   {
     ten: "Chi nhánh mẫu 4",
@@ -38,15 +42,17 @@ const NOI: NoiLam[] = [
     diaChi: "Số 4 đường Ví Dụ, phường Mẫu, Hà Nội",
     gio: "8:00 đến 17:30, cả tuần",
     chiDuong: "/chi-duong/4",
+    anh: "/anh365/mat-tien-van-don.webp",
   },
 ]
 
 /** Danh sách chi nhánh theo vùng: địa chỉ, giờ mở cửa, nút gọi và chỉ đường. Chi nhánh không có số riêng thì gọi hotline chung. */
 export default function ChiNhanh({
   tieuDe = "Chi nhánh gần bạn",
+  ghiChu = "Địa chỉ là dữ liệu mẫu, ảnh mặt tiền chỉ để minh hoạ.",
   noi = NOI,
   dienThoai = "0365365911",
-}: { tieuDe?: string; noi?: NoiLam[]; dienThoai?: string } = {}) {
+}: { tieuDe?: string; ghiChu?: string; noi?: NoiLam[]; dienThoai?: string } = {}) {
   const vung = ["Tất cả", ...new Set(noi.map((n) => n.vung))]
   const [dang, chon] = useState(0)
   return (
@@ -65,11 +71,13 @@ export default function ChiNhanh({
             ))}
           </div>
         </div>
+        {ghiChu && <p className="phu">{ghiChu}</p>}
         <ul>
           {noi
             .filter((n) => !dang || n.vung === vung[dang])
             .map((n) => (
               <li key={n.ten}>
+                {n.anh && <img src={n.anh} alt="" width={640} height={360} loading="lazy" />}
                 <h3>{n.ten}</h3>
                 <p>
                   <MapPin />
@@ -173,18 +181,23 @@ export default function ChiNhanh({
     .luoi { gap: 12px; }
     .nuts .nut { flex: 1 1 auto; }
   }
+  display: grid;
+  align-content: center;
   padding-block: 32px;
   & .chon { display: flex; flex-wrap: wrap; gap: 8px; }
   & .chon button { min-height: 44px; padding: 0 16px; border: 1px solid var(--vien-o); border-radius: 99px; font-size: 14px; font-weight: 500; }
   & .chon [aria-pressed="true"] { border-color: transparent; background: var(--nut); color: var(--tren); }
   & ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 16px; }
-  & li { display: flex; flex-direction: column; gap: 8px; padding: 20px; border: 1px solid var(--vien); border-radius: 12px; }
+  & section > .phu { margin: -8px 0 16px; }
+  & li { display: flex; flex-direction: column; gap: 8px; overflow: hidden; padding: 20px; border: 1px solid var(--vien); border-radius: 12px; }
+  & li img { width: calc(100% + 40px); max-width: none; height: auto; margin: -20px -20px 8px; aspect-ratio: 16 / 9; object-fit: cover; }
+  & h3 { font-size: 18px; }
   & li[hidden] { display: none; }
   & li p { display: flex; gap: 10px; font-size: 14px; line-height: 20px; }
   & li p svg { margin-top: 2px; color: var(--dam); }
   & li .nuts { flex-wrap: nowrap; gap: 8px; margin-top: auto; padding-top: 8px; }
   & li .nut { flex: 1; padding-inline: 8px; }
-  @container (max-width: 640px) { li { padding: 16px; } .chon button { padding-inline: 12px; } }
+  @container (max-width: 640px) { li { padding: 16px; } li img { width: calc(100% + 32px); margin: -16px -16px 4px; } .chon { flex-wrap: nowrap; gap: 6px; } .chon button { padding-inline: 10px; white-space: nowrap; } }
 }
 @media (prefers-reduced-motion: reduce) {
   .t365-chi-nhanh * { animation-duration: 0s !important; transition: none !important; }

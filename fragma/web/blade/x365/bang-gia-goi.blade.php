@@ -24,7 +24,7 @@
                 </article>
             @endforeach
         </div>
-        <details>
+        <details open>
             <summary>So từng việc trong các gói<x-x365.icon ten="chevron-down" /></summary>
             <div class="t365__bang" tabindex="0" role="region" aria-label="So sánh các gói">
                 <table>

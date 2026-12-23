@@ -3,33 +3,22 @@ import { useEffect, useRef, useState } from "react"
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react"
 
 export type BoAnh = { ten: string; anh: { src: string; alt: string }[] }
-// Ảnh ví dụ tự vẽ, thay bằng ảnh thật của cửa hàng.
-const xe = (nen: string, son: string, kinh: string) =>
-  "data:image/svg+xml," +
-  encodeURIComponent(
-    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200' preserveAspectRatio='xMidYMid slice'><rect width='320' height='200' fill='" +
-      nen +
-      "'/><rect y='146' width='320' height='54' fill='silver'/><path d='M32 144v-26q0-12 14-15l38-8 34-31q8-7 20-7h58q14 0 23 9l28 28 32 7q13 3 13 16v27z' fill='" +
-      son +
-      "'/><path d='M104 92l24-22q5-5 13-5h19v27zM169 65h27q9 0 15 6l20 21h-62z' fill='" +
-      kinh +
-      "'/><g fill='dimgray'><circle cx='90' cy='146' r='21'/><circle cx='236' cy='146' r='21'/></g><g fill='gainsboro'><circle cx='90' cy='146' r='10'/><circle cx='236' cy='146' r='10'/></g></svg>",
-  )
-
+// Ảnh thật tại xưởng Auto365. Ảnh khách phải che biển số và có đồng ý của chủ xe.
 const VI_DU: BoAnh[] = [
   {
-    ten: "Xe ví dụ A",
+    ten: "BMW 330i",
     anh: [
-      { src: xe("aliceblue", "slategray", "darkslategray"), alt: "Xe ví dụ A, bên hông" },
-      { src: xe("seashell", "slategray", "darkslategray"), alt: "Xe ví dụ A, ngoài trời" },
-      { src: xe("gainsboro", "slategray", "darkslategray"), alt: "Xe ví dụ A, trong xưởng" },
+      { src: "/anh365/bmw-330i-goc-ngoai.webp", alt: "BMW 330i, góc trước" },
+      { src: "/anh365/bmw-330i-hoan-thien.webp", alt: "BMW 330i, góc sau" },
+      { src: "/anh365/bmw-330i-kinh-lai.webp", alt: "BMW 330i, loại phim từng kính" },
+      { src: "/anh365/bmw-330i-kinh-suon.webp", alt: "BMW 330i, đo phim kính sườn" },
     ],
   },
   {
-    ten: "Xe ví dụ B",
+    ten: "Mercedes GLE 450",
     anh: [
-      { src: xe("honeydew", "indianred", "lightskyblue"), alt: "Xe ví dụ B, trước khi làm" },
-      { src: xe("honeydew", "indianred", "darkslategray"), alt: "Xe ví dụ B, sau khi làm" },
+      { src: "/anh365/gle450-goc-ngoai.webp", alt: "Mercedes GLE 450, góc trước" },
+      { src: "/anh365/gle450-kinh-suon.webp", alt: "Mercedes GLE 450, dán kính sườn" },
     ],
   },
 ]
@@ -172,12 +161,18 @@ export default function BoAnhXe({ bo = VI_DU }: { bo?: BoAnh[] } = {}) {
   & nav { display: flex; flex-wrap: wrap; gap: 8px; }
   & nav button { min-height: 44px; padding: 0 16px; border: 1px solid var(--vien); border-radius: 99px; font-weight: 600; }
   & nav [aria-pressed="true"] { border-color: var(--chinh); background: var(--chinh); color: var(--tren); }
-  & .lon { position: relative; overflow: hidden; max-height: 360px; aspect-ratio: 16 / 9; border-radius: 12px; }
+  & .lon { position: relative; overflow: hidden; aspect-ratio: 3 / 2; border-radius: 12px; }
   & .lon span { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 99px; background: #0f1b28cc; color: #ffffff; }
   & .lon svg.lucide { width: 16px; height: 16px; }
   & .nho { display: flex; gap: 8px; padding: 4px; overflow-x: auto; }
   & .nho button { flex: none; overflow: hidden; width: 84px; height: 52px; border-radius: 8px; }
   & .nho [aria-pressed="true"] { box-shadow: 0 0 0 2px var(--nen), 0 0 0 4px var(--chinh); }
+  @container (min-width: 800px) {
+    section { grid-template-columns: minmax(0, 1fr) 176px; gap: 12px; max-width: 1040px; margin-inline: auto; padding: 24px; }
+    nav { grid-column: 1 / -1; }
+    .nho { flex-direction: column; gap: 12px; }
+    .nho button { width: 100%; height: auto; aspect-ratio: 3 / 2; }
+  }
   & .xem { position: fixed; inset: 0; z-index: 80; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; padding: 60px 12px 12px; background: #0b0d10; color: #ffffff; outline: none; }
   & .xem img { object-fit: contain; }
   & .xem p { margin: 0; color: #ffffff; font: inherit; text-align: center; }

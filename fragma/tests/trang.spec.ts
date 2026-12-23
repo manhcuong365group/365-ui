@@ -176,7 +176,7 @@ web("Tìm kiếm: không dấu, gợi ý, không thấy", "trang-tim-kiem", asyn
 })
 
 web("Trước và sau: kéo bằng phím", "truoc-sau", async (k) => {
-  const o = k.getByRole("slider", { name: /Đổi màu xe/ })
+  const o = k.getByRole("slider", { name: /Nhìn gần kính sườn/ })
   await o.press("ArrowRight")
   await expect(o).toHaveAttribute("aria-valuetext", "Trước 51%")
   expect(await o.evaluate((e) => e.closest("figure")!.style.getPropertyValue("--x"))).toBe("51%")

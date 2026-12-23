@@ -168,13 +168,13 @@ test("HTML: so sánh ảnh bằng phím và nút đảo; bộ ảnh xem to, Esc 
   await expect(keo).toHaveValue("25")
 
   k = (await mo(page, "bo-anh-xe")).k
-  await k.getByRole("button", { name: "Xe ví dụ B" }).click()
+  await k.getByRole("button", { name: "Mercedes GLE 450" }).click()
   await expect(k.locator(".t365__nho button")).toHaveCount(2)
   const lon = k.getByRole("button", { name: /Xem to/ })
   await lon.press("Enter")
   const hop = k.getByRole("dialog", { name: "Xem ảnh to" })
   await page.keyboard.press("ArrowRight")
-  await expect(hop.getByRole("status")).toHaveText("2/2. Xe ví dụ B, sau khi làm")
+  await expect(hop.getByRole("status")).toHaveText("2/2. Mercedes GLE 450, dán kính sườn")
   await page.keyboard.press("Tab")
   await expect(hop.getByRole("button", { name: "Đóng" })).toBeFocused()
   await page.keyboard.press("Escape")

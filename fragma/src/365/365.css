@@ -899,14 +899,28 @@
   font: 12px/1.6 var(--mono);
   white-space: pre-wrap;
 }
-/* Mẫu cả trang trong ô nhỏ: vẽ ở khổ 1200px rồi thu lại cho vừa ô. */
+/* Mẫu cả trang trong ô nhỏ: vẽ ở khổ 480px rồi thu nhẹ, chữ vẫn đọc được. Bản đầy đủ xem khi mở to. */
 .stage[data-trang] .demo > [class^="t365-"] {
-  width: 1200px;
+  width: 480px;
   min-height: 0;
-  height: calc(100cqh / tan(atan2(100cqw, 1200px)));
+  height: calc(100cqh / tan(atan2(100cqw, 480px)));
   overflow: hidden;
-  scale: tan(atan2(100cqw, 1200px));
+  align-content: start;
+  scale: tan(atan2(100cqw, 480px));
   transform-origin: 0 0;
+}
+/* Tiêu đề trong mẫu không lấy phông của trang thư viện. */
+.stage [class^="t365-"] h1 {
+  font-family: inherit;
+  letter-spacing: 0;
+}
+/* Tên mẫu dài không đẩy lệch ba nút biểu tượng. */
+.meta {
+  align-items: flex-start;
+}
+.cardName h2 {
+  font-size: 1.125rem;
+  line-height: 1.5rem;
 }
 /* Đầu trang không xuống dòng ở máy tính bảng; vùng bấm đủ 44px trên điện thoại. */
 .bar button,
@@ -924,4 +938,82 @@
     min-width: 44px;
     min-height: 44px;
   }
+}
+/* Ô ở lưới của các cụm lớn: giữ phần đại diện, bỏ phần phụ. */
+.grid .t365-bang .cac-cot {
+  grid-auto-columns: calc(50% - 6px);
+}
+.grid .t365-bang section:nth-child(n + 3) {
+  display: none;
+}
+.grid .t365-quy-trinh :is(.nuts, header p),
+.grid .t365-bang-gia :is(header .nuts, header p, article ul, .ly-do),
+.grid .t365-truoc-sau :is(section > .phu, figure + figure, figcaption),
+.grid .t365-video :is(section > .phu, ul),
+.grid .t365-chon-xe :is(.chu p, section > img),
+.grid .t365-chi-nhanh :is(.dau-khoi .chon, section > .phu, li p + p, .nuts),
+.grid .t365-chi-tiet :is(.bac, .nho, .phu, .loai, .cam-ket, .hai),
+.grid .t365-ds-trang :is(header .nut, .loc),
+.grid .t365-dich-vu .bac,
+.grid .t365-tim-kiem .goi-y,
+.grid .t365-cai-dat nav,
+.grid .t365-trong-loi .so,
+.grid .t365-chi-nhanh li:nth-child(n + 3) {
+  display: none;
+}
+.grid :is(.t365-quy-trinh, .t365-bang-gia, .t365-truoc-sau, .t365-video, .t365-chon-xe, .t365-chi-nhanh) {
+  padding-block: 20px;
+}
+.grid :is(.t365-quy-trinh ol, .t365-bang-gia .luoi, .t365-chi-nhanh ul) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.grid .t365-quy-trinh header,
+.grid .t365-bang-gia header {
+  margin-bottom: 12px;
+}
+.grid .t365-quy-trinh li {
+  grid-template-columns: 36px minmax(0, 1fr);
+  align-items: center;
+  align-content: start;
+  gap: 8px 12px;
+  padding: 12px;
+}
+.grid .t365-quy-trinh li:not(:last-child)::before {
+  display: none;
+}
+.grid .t365-quy-trinh i {
+  grid-row: auto;
+  width: 36px;
+  height: 36px;
+}
+.grid .t365-quy-trinh li p {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.grid .t365-bang-gia article {
+  padding: 12px 16px;
+}
+.grid .t365-bang-gia .gia {
+  margin-block: 8px 0;
+}
+.grid .t365-chi-nhanh .dau-khoi {
+  margin-bottom: 4px;
+}
+.grid .t365-truoc-sau .cap,
+.grid .t365-video .cot {
+  margin-top: 12px;
+}
+.grid .t365-chi-tiet .chinh {
+  grid-template-columns: 220px minmax(0, 1fr);
+  align-items: center;
+  padding-top: 16px;
+}
+.grid .t365-dich-vu header {
+  margin-top: 16px;
+}
+.grid .t365-dich-vu header img {
+  aspect-ratio: 3 / 1;
 }

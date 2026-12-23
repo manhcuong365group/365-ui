@@ -42,16 +42,37 @@ const DONG: Dong[] = [
     so: 2,
   },
 ]
+export type SanPham = { ten: string; href: string; anh: string; gia?: number }
+const GOI_Y: SanPham[] = [
+  {
+    ten: "Bi LED Titan Black 2026",
+    href: "/bi-led-titan-black-2026",
+    anh: "/anh365/bi-led-titan-black.webp",
+    gia: 6500000,
+  },
+  {
+    ten: "Đèn gầm dạng rời X-Light F30 Ultra",
+    href: "/x-light-f30-ultra",
+    anh: "/anh365/den-gam-f30-ultra.webp",
+    gia: 4800000,
+  },
+]
 const tien = (n: number) => n.toLocaleString("vi-VN") + " đ"
 
 /** Giỏ hàng: đổi số lượng, bỏ món có hoàn tác. Khách chốt đơn bằng cách gọi hoặc nhắn Zalo, web không thu tiền. */
 export default function TrangGioHang({
   dong: dau = DONG,
+  goiY = GOI_Y,
   tiepTuc = "/",
   dienThoai = "0365365911",
   zalo = "https://zalo.me/0365365911",
   onDoi,
-}: { dong?: Dong[]; tiepTuc?: string; onDoi?: (dong: Dong[]) => void } & Partial<LienHe> = {}) {
+}: {
+  dong?: Dong[]
+  goiY?: SanPham[]
+  tiepTuc?: string
+  onDoi?: (dong: Dong[]) => void
+} & Partial<LienHe> = {}) {
   const [dong, dat] = useState(dau)
   const [bo, ghi] = useState<{ ten: string; cu: Dong[] }>()
   const tin = useRef<HTMLParagraphElement>(null)
@@ -139,6 +160,22 @@ export default function TrangGioHang({
             <ArrowRight />
           </a>
         </div>
+        {!!goiY.length && (
+          <section className="them">
+            <h2>Hay lắp cùng</h2>
+            <div className="luoi">
+              {goiY.map((sp) => (
+                <article className="sp" key={sp.href}>
+                  <img src={sp.anh} alt="" width={480} height={480} loading="lazy" />
+                  <h3>
+                    <a href={sp.href}>{sp.ten}</a>
+                  </h3>
+                  <p className="gia">{sp.gia ? tien(sp.gia) : "Liên hệ"}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
       <style>{`
 
@@ -234,6 +271,15 @@ export default function TrangGioHang({
   & .trong > svg { width: 40px; height: 40px; color: var(--phu); }
   & .trong h2 { font-size: 20px; line-height: 28px; }
   & .trong .nut { margin-top: 12px; }
+  & .them { margin-top: 32px; }
+  & .them h2 { margin-bottom: 12px; font-size: 20px; line-height: 28px; }
+  & .them .luoi { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); }
+  & .sp { position: relative; display: grid; grid-template-columns: 112px minmax(0, 1fr); align-content: center; gap: 4px 16px; padding: 12px; border: 1px solid var(--vien); border-radius: 12px; }
+  & .sp:hover { border-color: var(--vien-o); }
+  & .sp img { grid-row: span 2; width: 112px; height: 112px; object-fit: contain; }
+  & .sp h3 { align-self: end; }
+  & .sp a::after { content: ""; position: absolute; inset: 0; }
+  & .sp .gia { grid-area: auto; justify-self: start; color: var(--dam); }
   @container (max-width: 900px) { .cot { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
   @container (max-width: 640px) {
     .dong li { grid-template-columns: 72px minmax(0, 1fr) 44px; gap: 8px 12px; }

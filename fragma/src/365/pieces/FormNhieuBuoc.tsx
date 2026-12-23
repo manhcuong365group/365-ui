@@ -267,7 +267,7 @@ export default function FormNhieuBuoc({
   @media (pointer: coarse) { & .nut { min-height: 44px; } }
   @container (max-width: 640px) { .nut { min-height: 44px; } }
   & .nut { min-height: 44px; }
-  align-content: start;
+  align-content: center;
   padding: 24px;
   & h1 { display: flex; align-items: center; gap: 10px; margin: 0; padding: 20px 24px 0; font-size: 20px; font-weight: 600; line-height: 28px; }
   & h1 svg { width: 22px; height: 22px; color: var(--dam); }

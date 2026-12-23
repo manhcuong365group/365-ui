@@ -244,7 +244,7 @@ test("So sánh dán phim: kéo, phím mũi tên, đảo bên", async ({ page }) 
 
 test("Bộ ảnh xe: đổi xe, xem to, mũi tên, Esc trả tiêu điểm", async ({ page }) => {
   const k = await mo(page, "365-bo-anh-xe")
-  await k.getByRole("button", { name: "Xe ví dụ B" }).click()
+  await k.getByRole("button", { name: "Mercedes GLE 450" }).click()
   const lon = k.locator(".lon")
   await expect(lon).toContainText("1/2")
   await lon.focus()
@@ -299,6 +299,8 @@ test("Các bước giao hàng: bước hiện tại, xem chi tiết", async ({ p
 test("Tìm lệnh nhanh: Ctrl+K, gõ không dấu, Enter, Esc, chuột", async ({ page }) => {
   const k = await mo(page, "365-lenh-nhanh")
   const hop = k.getByRole("dialog", { name: "Tìm lệnh" })
+  await expect(hop).toBeVisible()
+  await hop.getByRole("button", { name: "Đóng" }).click()
   await expect(k.getByRole("button", { name: /Tìm lệnh/ })).toBeVisible()
   await page.keyboard.press("Control+k")
   await expect(k.getByRole("combobox")).toBeFocused()

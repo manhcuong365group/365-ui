@@ -104,8 +104,12 @@ const BUOC = [
   { ten: "Nhận xe", chu: "Cùng kiểm tra, nhận phiếu bảo hành." },
 ]
 const ANH: Anh[] = [
-  { src: "/web/anh/xe-1.svg", alt: "Hình vẽ xe, kính chưa dán phim", nhan: "Trước khi dán" },
-  { src: "/web/anh/xe-2.svg", alt: "Hình vẽ xe, kính đã dán phim", nhan: "Sau khi dán" },
+  {
+    src: "/anh365/bmw-330i-truoc.webp",
+    alt: "BMW 330i trước khi dán phim",
+    nhan: "Trước khi dán",
+  },
+  { src: "/anh365/bmw-330i-sau.webp", alt: "BMW 330i sau khi dán phim", nhan: "Sau khi dán" },
 ]
 const SAN_PHAM: SanPham[] = [
   {
@@ -266,7 +270,7 @@ export default function TrangDichVu({
           <div className="cap-anh">
             {truocSau.map((a) => (
               <figure key={a.nhan}>
-                <img src={a.src} alt={a.alt} width={640} height={400} loading="lazy" />
+                <img src={a.src} alt={a.alt} width={640} height={360} loading="lazy" />
                 <figcaption>{a.nhan}</figcaption>
               </figure>
             ))}
@@ -409,8 +413,8 @@ export default function TrangDichVu({
   & .buoc b { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 12px; border-radius: 50%; background: var(--nhat); color: var(--dam); }
   & .cap-anh { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   & figure { position: relative; overflow: hidden; border-radius: 12px; }
-  & figure img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
-  & figcaption { position: absolute; top: 12px; left: 12px; padding: 4px 12px; border-radius: 99px; background: #0f1b28cc; color: #ffffff; font-size: 14px; font-weight: 600; line-height: 20px; }
+  & figure img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
+  & figcaption { position: absolute; bottom: 12px; left: 12px; padding: 4px 12px; border-radius: 99px; background: #0f1b28cc; color: #ffffff; font-size: 14px; font-weight: 600; line-height: 20px; }
   @container (max-width: 900px) {
     header, .hai { grid-template-columns: minmax(0, 1fr); }
     header > div { padding: 24px; }
@@ -420,11 +424,18 @@ export default function TrangDichVu({
   @container (max-width: 640px) {
     header > div { padding: 16px; }
     .cap-anh { gap: 8px; }
-    figcaption { top: 8px; left: 8px; padding: 2px 8px; font-size: 12px; }
+    figcaption { bottom: 8px; left: 8px; padding: 2px 8px; font-size: 12px; }
     .buoc { grid-template-columns: minmax(0, 1fr); }
     .buoc li { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 12px; }
     .buoc b { grid-row: span 2; margin: 0; }
-    th, td { padding: 12px 10px; }
+    /* Tên gói nằm một hàng riêng, giá các cỡ xe chia đều bên dưới. */
+    :is(thead, tbody, table) { display: block; }
+    tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); padding: 4px; }
+    th, td { padding: 8px; text-align: left; }
+    tbody th { grid-column: 1 / -1; padding-bottom: 0; font-size: 16px; }
+    thead th:first-child { display: none; }
+    tbody tr + tr > * { border: 0; }
+    tbody tr + tr { border-top: 1px solid var(--vien); }
   }
 }
 @media (prefers-reduced-motion: reduce) {

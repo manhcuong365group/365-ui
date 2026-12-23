@@ -25,23 +25,27 @@ const boDau = (s: string) =>
 export default function LenhNhanh({
   lenh = VI_DU,
   nhan = "Tìm lệnh",
-}: { lenh?: Lenh[]; nhan?: string } = {}) {
+  moSan = false,
+}: { lenh?: Lenh[]; nhan?: string; moSan?: boolean } = {}) {
   const id = useId()
-  const [mo, datMo] = useState(false)
+  const [mo, datMo] = useState(moSan)
   const [chu, go] = useState("")
   const [o, den] = useState(0)
   const [vua, bao] = useState("")
   const nut = useRef<HTMLButtonElement>(null)
   const oTim = useRef<HTMLInputElement>(null)
   const goc = useRef<HTMLDivElement>(null)
+  // Hộp mở sẵn thì không giành tiêu điểm của trang.
+  const giuTieuDiem = useRef(moSan)
   function dong() {
+    giuTieuDiem.current = false
     datMo(false)
     go("")
     den(0)
     nut.current?.focus({ preventScroll: true })
   }
   useEffect(() => {
-    if (mo) oTim.current?.focus({ preventScroll: true })
+    if (mo && !giuTieuDiem.current) oTim.current?.focus({ preventScroll: true })
     function phim(e: KeyboardEvent) {
       if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== "k" || e.defaultPrevented) return
       const hop = document.querySelector("dialog[open]")

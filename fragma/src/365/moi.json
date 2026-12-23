@@ -1123,7 +1123,9 @@
     "features": ["command"],
     "vi": "Bấm nút hoặc Ctrl+K, gõ vài chữ không cần dấu, phím mũi tên chọn, Enter chạy, Esc đóng.",
     "behavior": "Press Ctrl+K, type a few letters, choose with the arrow keys and press Enter.",
-    "tuKhoa": "command palette phím tắt ctrl k"
+    "tuKhoa": "command palette phím tắt ctrl k",
+    "the": { "moSan": true },
+    "rong": { "moSan": true }
   },
   {
     "id": "TrangChu",

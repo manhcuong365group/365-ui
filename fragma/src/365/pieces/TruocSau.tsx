@@ -3,19 +3,22 @@ import { ChevronsLeftRight } from "lucide-react"
 
 type Anh = { src: string; alt: string }
 export type Viec = { ten: string; chu: string; truoc: Anh; sau: Anh }
-// Hình vẽ ví dụ. Khi dùng thật: hai ảnh cùng một xe, cùng góc chụp, có đồng ý của chủ xe.
+// Ảnh thật tại xưởng Auto365, cùng một xe. Ảnh khách phải cùng xe, cùng góc chụp và có đồng ý của chủ xe.
 const VIEC: Viec[] = [
   {
-    ten: "Dán phim kính",
-    chu: "Kính tối hơn, nhìn từ ngoài vào kín hơn.",
-    truoc: { src: "/web/anh/xe-1.svg", alt: "Hình vẽ xe, kính chưa dán phim" },
-    sau: { src: "/web/anh/xe-2.svg", alt: "Hình vẽ xe, kính đã dán phim" },
+    ten: "Nhìn cả xe",
+    chu: "Kính lái 3M Crystalline CR BLK 40, kính sườn CR BLK 15.",
+    truoc: { src: "/anh365/bmw-330i-truoc.webp", alt: "BMW 330i trước khi dán phim" },
+    sau: { src: "/anh365/bmw-330i-sau.webp", alt: "BMW 330i sau khi dán phim" },
   },
   {
-    ten: "Đổi màu xe",
-    chu: "Dán lên sơn gốc, bóc ra được.",
-    truoc: { src: "/web/anh/xe-1.svg", alt: "Hình vẽ xe trước khi đổi màu" },
-    sau: { src: "/web/anh/xe-7.svg", alt: "Hình vẽ xe sau khi đổi màu" },
+    ten: "Nhìn gần kính sườn",
+    chu: "Kính tối hơn, nhìn từ ngoài vào kín hơn.",
+    truoc: {
+      src: "/anh365/bmw-330i-kinh-suon-truoc.webp",
+      alt: "Kính sườn BMW 330i chưa dán phim",
+    },
+    sau: { src: "/anh365/bmw-330i-kinh-suon-sau.webp", alt: "Kính sườn BMW 330i đã dán phim" },
   },
 ]
 
@@ -24,13 +27,13 @@ function So({ v }: { v: Viec }) {
   return (
     <figure style={{ "--x": x + "%" } as React.CSSProperties}>
       <div className="khung">
-        <img src={v.sau.src} alt={v.sau.alt} width={640} height={400} draggable={false} />
+        <img src={v.sau.src} alt={v.sau.alt} width={640} height={360} draggable={false} />
         <img
           className="tren"
           src={v.truoc.src}
           alt={v.truoc.alt}
           width={640}
-          height={400}
+          height={360}
           draggable={false}
         />
         <span>Trước</span>
@@ -59,7 +62,7 @@ function So({ v }: { v: Viec }) {
 /** Hai việc cạnh nhau, mỗi việc kéo vạch để so trước và sau. Bàn phím: Tab vào ảnh rồi bấm phím mũi tên. */
 export default function TruocSau({
   tieuDe = "Trước và sau khi làm",
-  moTa = "Kéo vạch giữa ảnh để so. Hình vẽ ví dụ, thay bằng ảnh xe thật.",
+  moTa = "Kéo vạch giữa ảnh để so. Ảnh thật tại xưởng Auto365: một xe BMW 330i, trước và sau khi dán phim.",
   viec = VIEC,
 }: { tieuDe?: string; moTa?: string; viec?: Viec[] } = {}) {
   return (
@@ -130,13 +133,15 @@ export default function TruocSau({
     .luoi { gap: 12px; }
     .nuts .nut { flex: 1 1 auto; }
   }
+  display: grid;
+  align-content: center;
   padding-block: 32px;
   & h2 + p { margin-top: 4px; }
   & .cap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px; margin-top: 20px; }
   & .khung { position: relative; overflow: hidden; border-radius: 12px; }
-  & img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; user-select: none; }
+  & img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; user-select: none; }
   & .tren { position: absolute; inset: 0; height: 100%; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
-  & span { position: absolute; top: 12px; left: 12px; padding: 4px 12px; border-radius: 99px; background: #0f1b28cc; color: #ffffff; font-size: 14px; font-weight: 600; line-height: 20px; pointer-events: none; }
+  & span { position: absolute; bottom: 12px; left: 12px; padding: 4px 12px; border-radius: 99px; background: #0f1b28cc; color: #ffffff; font-size: 14px; font-weight: 600; line-height: 20px; pointer-events: none; }
   & span + span { right: 12px; left: auto; }
   & input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
   & i { position: absolute; top: 50%; left: var(--x); display: grid; place-items: center; width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%; background: #ffffff; box-shadow: 0 1px 6px #10182866; color: var(--dam); pointer-events: none; }
@@ -144,6 +149,7 @@ export default function TruocSau({
   & i svg { width: 20px; height: 20px; }
   & input:focus-visible + i { outline: 3px solid var(--dam); outline-offset: 3px; }
   & figcaption { margin-top: 12px; }
+  & h3 { font-size: 18px; }
   @container (max-width: 640px) { .cap { gap: 16px; } }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -142,29 +142,31 @@ export default function QuyTrinhBonBuoc({
     .luoi { gap: 12px; }
     .nuts .nut { flex: 1 1 auto; }
   }
-  --toi: color-mix(in srgb, var(--chinh) 12%, #10171c);
-  --sang: #ffffff;
+  display: grid;
+  align-content: center;
   padding-block: 40px;
-  background: var(--toi);
-  color: var(--sang);
-  & header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-bottom: 40px; }
-  & header p, & li p { color: #ffffffcc; }
-  & header .nut:not([data-kieu]) { border-color: #ffffff66; background: none; }
-  & header .nut:not([data-kieu]):hover { background: #ffffff1f; }
-  & :focus-visible { outline-color: #ffffff; }
+  background: var(--mo);
+  & header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-bottom: 32px; }
+  & header h2 { font-size: 30px; line-height: 38px; }
+  & header p { margin-top: 4px; color: var(--phu); }
   & ol { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
-  & li { position: relative; }
-  & li:not(:last-child)::before { content: ""; position: absolute; top: 28px; left: 68px; right: -12px; border-top: 2px dashed #ffffff4d; }
-  & i { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 16px; border-radius: 12px; background: var(--nut); color: var(--tren); }
-  & i svg { width: 26px; height: 26px; }
-  & li p { margin-top: 4px; font-size: 14px; line-height: 20px; text-wrap: pretty; }
-  @container (max-width: 800px) {
-    header { margin-bottom: 24px; }
-    ol { grid-template-columns: minmax(0, 1fr); gap: 24px; }
-    li { padding-left: 64px; }
-    i { position: absolute; left: 0; width: 44px; height: 44px; }
-    i svg { width: 22px; height: 22px; }
-    li:not(:last-child)::before { top: 52px; bottom: -16px; left: 21px; right: auto; border-top: 0; border-left: 2px dashed #ffffff4d; }
+  & li { position: relative; padding: 24px; border: 1px solid var(--vien); border-radius: 12px; background: var(--the); }
+  & li:not(:last-child)::before { content: ""; position: absolute; top: 56px; left: 100%; width: 24px; border-top: 2px dashed var(--vien-o); }
+  & i { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 24px; border-radius: 12px; background: var(--nhat); color: var(--dam); }
+  & i svg { width: 32px; height: 32px; }
+  & h3 { font-size: 20px; line-height: 28px; }
+  & li p { margin-top: 8px; color: var(--phu); text-wrap: pretty; }
+  @container (max-width: 1000px) { ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } li:nth-child(2)::before { display: none; } }
+  @container (max-width: 640px) {
+    header { margin-bottom: 16px; }
+    header h2 { font-size: 24px; line-height: 32px; }
+    ol { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 0 16px; padding: 16px; }
+    li:not(:last-child)::before { display: block; top: 100%; left: 39px; width: 0; height: 12px; border-top: 0; border-left: 2px dashed var(--vien-o); }
+    i { grid-row: span 2; width: 48px; height: 48px; margin: 0; }
+    i svg { width: 24px; height: 24px; }
+    h3 { font-size: 18px; line-height: 24px; }
+    li p { margin-top: 4px; }
   }
 }
 @media (prefers-reduced-motion: reduce) {

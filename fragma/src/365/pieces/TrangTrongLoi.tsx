@@ -144,6 +144,14 @@ export default function TrangTrongLoi({
   & section > p:not(.so) { color: var(--phu); }
   & .nuts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
   & .ma { margin-top: 8px; font-size: 13px; }
+  @container (min-width: 720px) {
+    section { gap: 12px; }
+    section i { width: 144px; height: 144px; margin-bottom: 16px; }
+    section i svg { width: 68px; height: 68px; }
+    h1 { font-size: 36px; line-height: 44px; }
+    section > p { font-size: 18px; line-height: 28px; }
+    .nuts { margin-top: 16px; }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .t365-trong-loi * { animation-duration: 0s !important; transition: none !important; }
