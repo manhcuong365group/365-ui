@@ -57,7 +57,7 @@ Bộ lọc Nguồn có thêm Flowbite, HyperUI, daisyUI, shadcn/ui, Tabler, Boot
 
 Trang mẫu bên ngoài để xem cách sắp xếp khối: đủ mẫu công khai của themes.sapo.vn và themes.haravan.com, cùng nhóm mã mở (MIT) theo 16 chủ đề. Mở bằng nút "Ý tưởng" hoặc `?muc=y-tuong`.
 
-- Danh sách ở `src/365/y-tuong.json`: tên, ngành, giá niêm yết, link demo, link giới thiệu, câu "học được gì". `kho: "mo"` là "Lấy code được", kèm giấy phép, bản quyền, commit đã đọc. Còn lại là "Chỉ xem ý tưởng": không chép mã, chữ, ảnh hay biểu tượng. Lệnh `tim-mau` không đọc danh sách này.
+- Danh sách ở `src/365/y-tuong.json`: tên, ngành, giá niêm yết, link demo, link giới thiệu, câu "học được gì". `kho: "mo"` là "Lấy code được", kèm giấy phép, bản quyền, commit đã đọc. Còn lại là "Chỉ xem ý tưởng": không chép mã, chữ, ảnh hay biểu tượng. Lệnh `tim-mau` in danh sách này ở phần cuối "Ý TƯỞNG", có nhãn và đường dẫn ảnh chụp.
 - Với mẫu mã mở, giấy phép tính cho mã. Ảnh, logo và font trong demo xem file ghi công của từng kho trước khi dùng.
 - Ảnh chụp không nằm trong git và không vào bản dựng. Trang đọc ảnh ở `D:/09_Scratch/kho-y-tuong/anh`, đổi chỗ bằng biến `ANH_Y_TUONG`. Máy không có ảnh thì ô mẫu hiện link demo.
 - Công cụ lấy dữ liệu ở `D:/09_Scratch/kho-y-tuong`: `chup.mjs` chụp (chạy lại chỉ làm phần thiếu), `xuat.py` ghi ra `y-tuong.json`.

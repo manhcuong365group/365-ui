@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.34.0 — `tim-mau` tìm cả mục Ý tưởng, nhắc khi kho cũ
+- Không đổi component. `node bin/tim-mau.mjs "gara ô tô"` có thêm phần "Ý TƯỞNG" sau mẫu 365 và nguồn mã mở: tìm theo tên, chủ đề, câu "học được gì", đề xuất dựng. Mỗi mẫu ghi "Lấy code được, MIT" (kèm mã nguồn, ghi công) hoặc "Chỉ xem ý tưởng, không chép", link demo và đường dẫn ảnh chụp trên máy.
+- Đọc thẳng `fragma/src/365/y-tuong.json`. Gói cài trong app không mang file này, phần Ý tưởng chỉ có khi chạy trong repo 365-ui.
+- In một dòng nhắc khi bản đang chạy thấp hơn `origin/main` đã tải về. Không gọi mạng.
+
 ## 0.33.0 — mục "Ý tưởng" trong trang kho
 - Không đổi component và gói cài. Trang kho có nút lớn thứ ba "Ý tưởng": mẫu công khai của themes.sapo.vn và themes.haravan.com cùng nhóm mã mở (MIT) theo 16 chủ đề, lọc theo chủ đề, nguồn, nhãn, tìm bằng tiếng Việt có dấu hoặc không dấu.
 - Nhãn "Lấy code được" kèm giấy phép, bản quyền và commit đã đọc. Mẫu Sapo và Haravan luôn là "Chỉ xem ý tưởng", `tim-mau` không trả về.

@@ -1,12 +1,13 @@
 // Chạy: node --test nguon-ui/tim-mau.test.mjs   (phần cần file nguồn tự bỏ qua khi máy chưa chạy tai.mjs, ví dụ CI)
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
-import { homedir } from "node:os";
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { homedir, tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { tim } from "../bin/tim-mau.mjs";
+import { nhacBanCu } from "./ban-moi.mjs";
 import { LOAI } from "./loai.mjs";
 import { GOC, mau365 } from "./mau-365.mjs";
 import { hieuCau, TEN_GOI } from "./ten-goi.mjs";
@@ -128,12 +129,55 @@ test("mục lục đủ trường, không trùng, đủ 11 nguồn", () => {
   assert.deepEqual(new Set(mucLuc.map((e) => e.nguon)), new Set(theo.keys()));
 });
 
-test("mục Ý tưởng của trang kho không lẫn vào kết quả tìm mẫu", () => {
+test("mục Ý tưởng không lẫn vào mẫu 365 và nguồn mã mở", () => {
   const yTuong = JSON.parse(readFileSync(new URL("fragma/src/365/y-tuong.json", GOC), "utf8"));
   const link = new Set(yTuong.flatMap((m) => [m.demo, m.gt]));
   assert.ok(yTuong.length > 900);
   assert.deepEqual(mucLuc.filter((e) => link.has(e.link) || /sapo|haravan/i.test(e.link)), []);
   assert.deepEqual(mau365().filter((e) => /y-tuong/.test(e.file)), []);
+});
+
+test("Ý tưởng: tìm theo chủ đề, câu học được và đề xuất dựng", () => {
+  const dau = (cau, n) => tim(cau).yTuong.slice(0, n);
+  assert.equal(dau("gara ô tô", 1)[0].id, "mo-danyloskrypka-kfz-werkstatt-website-demo");
+  assert.ok(dau("gara ô tô", 8).every((m) => /Ô tô|Chăm sóc xe/.test(m.chuDe.join())));
+  assert.equal(dau("gara o to", 1)[0].id, dau("gara ô tô", 1)[0].id);
+  assert.match(dau("bảng giá", 1)[0].dung, /^Bảng giá/);
+  assert.ok(dau("trang quản trị", 27).length === 27 && dau("trang quản trị", 27).every((m) => m.chuDe.includes("Trang quản trị")));
+  assert.ok(dau("form báo giá", 5).filter((m) => /báo giá/.test(m.hoc)).length >= 3);
+  assert.deepEqual(tim("zzkhongco").yTuong, []);
+});
+
+test("lệnh in Ý tưởng sau cùng, đúng nhãn, có demo và ảnh", () => {
+  const ra = lenh("gara ô tô"), phan = ra.slice(ra.indexOf("\nÝ TƯỞNG"));
+  assert.ok(ra.indexOf("NGUỒN NGOÀI") < ra.indexOf("\nÝ TƯỞNG"));
+  const mau = phan.split(/\n(?=\d+\. )/).slice(1);
+  assert.equal(mau.length, 8);
+  for (const m of mau) {
+    assert.match(m, /Demo: https?:/);
+    assert.match(m, /Ảnh chụp: /);
+    if (/Lấy code được, MIT/.test(m)) assert.match(m, /Mã nguồn: https:\/\/github\.com.+\n.+Ghi công: Copyright.+MIT/);
+    else assert.ok(/Chỉ xem ý tưởng, không chép \((Sapo|Haravan)\)/.test(m) && !/Mã nguồn|Ghi công/.test(m), m);
+  }
+  assert.ok(mau.some((m) => /Lấy code được/.test(m)) && mau.some((m) => /không chép/.test(m)));
+});
+
+test("nhắc khi bản đang chạy thấp hơn origin/main đã tải", () => {
+  const d = mkdtempSync(join(tmpdir(), "ban-cu-")), git = (...a) => execFileSync("git", ["-C", d, "-c", "user.name=t", "-c", "user.email=t@t", ...a], { stdio: "ignore" });
+  const ban = (v) => writeFileSync(join(d, "package.json"), JSON.stringify({ version: v }));
+  try {
+    ban("0.9.0");
+    assert.equal(nhacBanCu(d), undefined); // gói cài trong app, không có .git
+    git("init");
+    assert.equal(nhacBanCu(d), undefined); // chưa tải origin/main
+    ban("0.10.0");
+    git("add", "."); git("commit", "-m", "x"); git("update-ref", "refs/remotes/origin/main", "HEAD");
+    assert.equal(nhacBanCu(d), undefined);
+    ban("0.9.0");
+    assert.match(nhacBanCu(d), /0\.9\.0.+0\.10\.0.+pull --ff-only/);
+    ban("0.11.0");
+    assert.equal(nhacBanCu(d), undefined);
+  } finally { rmSync(d, { recursive: true, force: true }); }
 });
 
 test("mọi đường dẫn trong mục lục tồn tại", { skip }, () => {

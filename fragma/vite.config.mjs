@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url"
 import { join } from "node:path"
 import { defineConfig } from "vite"
 import { MAU, MAU_SAC, theoMau } from "../library/catalog.mjs"
+import { ANH } from "../nguon-ui/y-tuong.mjs"
 
 const goc = fileURLToPath(new URL("..", import.meta.url))
 const css = (file) =>
@@ -93,7 +94,6 @@ const choDoc = (s) => {
 const docCheo = { name: "doc-cheo", configureServer: choDoc, configurePreviewServer: choDoc }
 
 // Ảnh chụp của mục Ý tưởng nằm ngoài git và không vào bản dựng. Máy không có thư mục này thì trang chỉ hiện link.
-const ANH = process.env.ANH_Y_TUONG || "D:/09_Scratch/kho-y-tuong/anh"
 const choAnh = (s) => {
   s.middlewares.use("/anh-y-tuong/", (req, res) => {
     const ten = req.url.match(/^\/([\w-]+\.webp)$/)?.[1]
