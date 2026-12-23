@@ -128,6 +128,14 @@ test("mục lục đủ trường, không trùng, đủ 11 nguồn", () => {
   assert.deepEqual(new Set(mucLuc.map((e) => e.nguon)), new Set(theo.keys()));
 });
 
+test("mục Ý tưởng của trang kho không lẫn vào kết quả tìm mẫu", () => {
+  const yTuong = JSON.parse(readFileSync(new URL("fragma/src/365/y-tuong.json", GOC), "utf8"));
+  const link = new Set(yTuong.flatMap((m) => [m.demo, m.gt]));
+  assert.ok(yTuong.length > 900);
+  assert.deepEqual(mucLuc.filter((e) => link.has(e.link) || /sapo|haravan/i.test(e.link)), []);
+  assert.deepEqual(mau365().filter((e) => /y-tuong/.test(e.file)), []);
+});
+
 test("mọi đường dẫn trong mục lục tồn tại", { skip }, () => {
   assert.deepEqual(mucLuc.filter((e) => !existsSync(join(goc, e.nguon, e.file))).map((e) => e.file), []);
 });

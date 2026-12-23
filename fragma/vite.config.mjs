@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import { fileURLToPath } from "node:url"
 import { join } from "node:path"
 import { defineConfig } from "vite"
@@ -92,10 +92,26 @@ const choDoc = (s) => {
 }
 const docCheo = { name: "doc-cheo", configureServer: choDoc, configurePreviewServer: choDoc }
 
+// Ảnh chụp của mục Ý tưởng nằm ngoài git và không vào bản dựng. Máy không có thư mục này thì trang chỉ hiện link.
+const ANH = process.env.ANH_Y_TUONG || "D:/09_Scratch/kho-y-tuong/anh"
+const choAnh = (s) => {
+  s.middlewares.use("/anh-y-tuong/", (req, res) => {
+    const ten = req.url.match(/^\/([\w-]+\.webp)$/)?.[1]
+    const f = ten && join(ANH, ten)
+    if (!f || !existsSync(f)) {
+      res.statusCode = 404
+      return res.end()
+    }
+    res.setHeader("Content-Type", "image/webp")
+    res.end(readFileSync(f))
+  })
+}
+const anhYTuong = { name: "anh-y-tuong", configureServer: choAnh, configurePreviewServer: choAnh }
+
 const CONG = Number(process.env.CONG) || 3651
 const trang = (f) => fileURLToPath(new URL(f, import.meta.url))
 export default defineConfig({
-  plugins: [mau365, nguonMo, docCheo],
+  plugins: [mau365, nguonMo, docCheo, anhYTuong],
   resolve: {
     alias: { "@365/ui": join(goc, "src/index.ts") },
     dedupe: ["react", "react-dom", "lucide-react"],

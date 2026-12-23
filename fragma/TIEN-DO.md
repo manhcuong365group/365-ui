@@ -9,9 +9,17 @@ Mục tiêu: trang thư viện trên nền Fragma, đủ mẫu 365 theo kiểu �
 - D. 11 mẫu web có bản Laravel Blade và HTML, nhánh `feat/blade-html-20261222`.
 - E. Sửa trang kho theo góp ý và 20 mẫu cả trang, nhánh `feat/trang-mau-365-20261223` (0.32.0).
 
+- F. Mục "Ý tưởng", nhánh `feat/y-tuong-20261223` (0.33.0): 1.019 mẫu, 1.008 có ảnh, 133 mẫu "Nên xem", 15 đề xuất dựng.
+
 Còn lại
-- Owner xem PR của phần E rồi mới gộp.
-- F. Mục "Ý tưởng": đủ mẫu công khai của themes.sapo.vn và themes.haravan.com, cùng khoảng 100 mẫu theo chủ đề. Chỉ giữ tên, link và nhận xét trong repo, ảnh để ngoài git ở `D:/09_Scratch/kho-y-tuong`. Làm ở PR sau.
+- Owner xem PR của phần E rồi PR của phần F, sau đó mới gộp.
+- Owner chọn trong 15 đề xuất dựng. Chưa dựng mẫu nào.
+
+Số liệu mục Ý tưởng (23/12/2026)
+- Sapo: 450 mẫu, 447 có ảnh. Haravan: 420 mẫu, bỏ Pixel Company vì trang giới thiệu trả 404, còn 419, 411 có ảnh. 11 mẫu không ảnh (demo không mở xong bằng trình duyệt, hoặc ảnh trắng hay dính hộp mời) vẫn có link.
+- Mã mở: 150 mẫu MIT, có 18 mẫu quản trị thêm sau: CoreUI 5, Filament 6, React Admin 4, Refine 3.
+- Không lấy được: Flowbite Admin (trang demo chặn truy cập tự động), demo Filament và demo cửa hàng React Admin (phải đăng nhập), demo CRM React Admin và demo chạy thật của Refine (robots.txt cấm). Thay bằng trang hướng dẫn công khai của cùng kho.
+- Bỏ vì không phải MIT hoặc bản trả phí: thành phần PRO của CoreUI, mẫu Enterprise của Refine (CRM, HR, nhiều công ty), React Admin Helpdesk (không có giấy phép).
 
 Test gốc của Fragma (66 bài chạy, 3 bỏ qua)
 - Bỏ khỏi test vì trang 365 đã bỏ phần đó: nút GitHub trên thanh đầu trang, link góp ý, bộ lọc và tab mã Rust.
