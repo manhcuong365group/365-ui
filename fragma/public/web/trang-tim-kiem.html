@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trang kết quả tìm kiếm, bản HTML</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/web/365-web.css">
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <!-- mẫu -->
+  <div class="t365-tim-kiem">
+    <div class="t365__rong">
+      <h1>Tìm kiếm</h1>
+      <form role="search">
+        <label><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg><input type="search" name="q" aria-label="Tên sản phẩm hoặc bài viết" placeholder="Tên sản phẩm, bài viết" autocomplete="off" value=""></label>
+        <button type="submit" class="t365__nut" data-kieu="chinh">Tìm</button>
+      </form>
+      <div class="t365__goi-y" role="group" aria-label="Gợi ý từ khoá">
+        <button type="button">đèn gầm</button>
+        <button type="button">bi led</button>
+        <button type="button">camera</button>
+      </div>
+      <p class="t365__phu t365__dem" role="status">4 sản phẩm, 2 bài viết</p>
+      <section>
+        <div class="t365__dau-khoi">
+          <h2>Sản phẩm</h2>
+        </div>
+        <div class="t365__luoi">
+          <article class="t365__sp">
+            <img src="/anh365/den-gam-f30-ultra.webp" alt="" width="480" height="480" loading="lazy">
+            <h3><a href="/x-light-f30-ultra">Đèn gầm dạng rời X-Light F30 Ultra</a></h3>
+            <p class="t365__gia">4.800.000 đ</p>
+          </article>
+          <article class="t365__sp">
+            <img src="/anh365/bi-led-v30-ultra.webp" alt="" width="480" height="480" loading="lazy">
+            <h3><a href="/bi-led-x-light-v30-ultra">Bi LED X-Light V30 Ultra 2026</a></h3>
+            <p class="t365__gia">11.000.000 đ</p>
+          </article>
+          <article class="t365__sp">
+            <img src="/anh365/bi-led-titan-black.webp" alt="" width="480" height="480" loading="lazy">
+            <h3><a href="/bi-led-titan-black-2026">Bi LED Titan Black 2026</a></h3>
+            <p class="t365__gia">6.500.000 đ</p>
+          </article>
+          <article class="t365__sp">
+            <img src="/anh365/camera-70mai-a810s.webp" alt="" width="480" height="480" loading="lazy">
+            <h3><a href="/camera-hanh-trinh-70mai-4k-a810s">Camera hành trình 70mai 4K A810S</a></h3>
+            <p class="t365__gia">4.290.000 đ</p>
+          </article>
+        </div>
+      </section>
+      <section>
+        <div class="t365__dau-khoi">
+          <h2>Bài viết</h2>
+        </div>
+        <ul class="t365__bai">
+          <li>
+            <img src="/anh365/den-pha-suong-led-hay-halogen.webp" alt="" width="828" height="466" loading="lazy">
+            <div>
+              <h3><a href="/den-pha-suong">Đèn phá sương LED hay halogen, loại nào phù hợp khi đi mưa?</a></h3>
+              <p class="t365__phu">So sánh hai loại đèn phá sương khi đi đường mưa.</p>
+            </div>
+          </li>
+          <li>
+            <img src="/anh365/bi-gam-o-to-di-mua-nhieu-kiem-tra-chong-nuoc.webp" alt="" width="828" height="466" loading="lazy">
+            <div>
+              <h3><a href="/bi-gam-di-mua">Bi gầm ô tô đi mưa nhiều cần kiểm tra khả năng chống nước thế nào?</a></h3>
+              <p class="t365__phu">Những chỗ cần xem trước mùa mưa.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+      <section class="t365__het" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search-x" aria-hidden="true"><path d="m13.5 8.5-5 5"></path><path d="m8.5 8.5 5 5"></path><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+        <h2>Chưa thấy kết quả</h2>
+        <p class="t365__phu">Thử từ ngắn hơn, hoặc hỏi cửa hàng về món bạn cần.</p>
+        <div class="t365__nuts">
+          <a class="t365__nut" data-kieu="chinh" href="tel:0365365911"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>Gọi 0365 365 911 </a>
+          <a class="t365__nut" href="https://zalo.me/0365365911" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>Nhắn Zalo</a>
+        </div>
+      </section>
+    </div>
+  </div>
+  <!-- hết mẫu -->
+  <script src="/web/365-web.js" defer></script>
+</body>
+</html>

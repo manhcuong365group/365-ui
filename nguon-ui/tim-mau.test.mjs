@@ -54,6 +54,15 @@ test("mẫu trong trang thư viện cũng tìm được", () => {
   assert.equal(tim("lightbox").trong365[0].loai.includes("anh"), true);
 });
 
+test("mẫu cả trang tìm được bằng tiếng Việt", () => {
+  for (const [cau, ten] of [
+    ["trang chủ", "Trang chủ web bán hàng"], ["trang danh mục có lọc", "Trang danh mục sản phẩm có lọc"], ["chi tiet san pham", "Trang chi tiết sản phẩm"], ["giỏ hàng", "Trang giỏ hàng"],
+    ["kết quả tìm kiếm", "Trang kết quả tìm kiếm"], ["trang bài viết", "Trang bài viết"], ["trang dịch vụ", "Trang dịch vụ"], ["bảng giá gói", "Bảng giá theo gói"], ["quy trình bốn bước", "Quy trình bốn bước"],
+    ["trước và sau", "Trước và sau, hai việc"], ["video", "Video trong xưởng"], ["chọn theo dòng xe", "Chọn theo dòng xe"], ["chi nhánh", "Danh sách chi nhánh"], ["danh sách có lọc", "Trang danh sách có lọc"],
+    ["chi tiết phiếu", "Trang chi tiết phiếu"], ["tổng quan", "Trang tổng quan"], ["form nhiều bước", "Form nhiều bước"], ["trang cài đặt", "Trang cài đặt"], ["trang lỗi", "Trang trống và trang lỗi"], ["đăng nhập", "Trang đăng nhập"],
+  ]) assert.ok(tim(cau).trong365.slice(0, 3).some((e) => e.ten === ten), `"${cau}": ${tim(cau).trong365.slice(0, 3).map((e) => e.ten).join(", ")}`);
+});
+
 test("từ điển tên gọi: loại và mẫu có thật, không tên nào trỏ hai nơi", () => {
   const moi = new Set(doc("../fragma/src/365/moi.json").map((m) => m.id)), thay = new Map();
   for (const e of TEN_GOI) {

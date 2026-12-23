@@ -92,6 +92,7 @@ const choDoc = (s) => {
 }
 const docCheo = { name: "doc-cheo", configureServer: choDoc, configurePreviewServer: choDoc }
 
+const CONG = Number(process.env.CONG) || 3651
 const trang = (f) => fileURLToPath(new URL(f, import.meta.url))
 export default defineConfig({
   plugins: [mau365, nguonMo, docCheo],
@@ -100,7 +101,12 @@ export default defineConfig({
     dedupe: ["react", "react-dom", "lucide-react"],
   },
   // Chỉ nghe trên máy này, không mở ra mạng.
-  server: { host: "127.0.0.1", port: 3651, strictPort: true, fs: { allow: [goc] } },
-  preview: { host: "127.0.0.1", port: 3651, strictPort: true },
-  build: { rolldownOptions: { input: [trang("index.html"), trang("xem365.html")] } },
+  server: { host: "127.0.0.1", port: CONG, strictPort: true, fs: { allow: [goc] } },
+  preview: { host: "127.0.0.1", port: CONG, strictPort: true },
+  // CONG, RA: xem hoặc thử bản riêng khi cổng 3651 đang có người dùng.
+  build: {
+    outDir: process.env.RA || "dist",
+    emptyOutDir: true,
+    rolldownOptions: { input: [trang("index.html"), trang("xem365.html")] },
+  },
 })

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chọn theo dòng xe, bản HTML</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/web/365-web.css">
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <!-- mẫu -->
+  <div class="t365-chon-xe" data-xe="[{&quot;ten&quot;:&quot;Toyota&quot;,&quot;dong&quot;:[{&quot;ten&quot;:&quot;Vios&quot;,&quot;nam&quot;:[&quot;2023&quot;,&quot;2024&quot;]},{&quot;ten&quot;:&quot;Corolla Cross&quot;,&quot;nam&quot;:[&quot;2024&quot;,&quot;2025&quot;]}]},{&quot;ten&quot;:&quot;Mazda&quot;,&quot;dong&quot;:[{&quot;ten&quot;:&quot;CX-5&quot;,&quot;nam&quot;:[&quot;2023&quot;,&quot;2024&quot;,&quot;2025&quot;]},{&quot;ten&quot;:&quot;Mazda3&quot;,&quot;nam&quot;:[&quot;2024&quot;]}]},{&quot;ten&quot;:&quot;Hyundai&quot;,&quot;dong&quot;:[{&quot;ten&quot;:&quot;Creta&quot;,&quot;nam&quot;:[&quot;2024&quot;,&quot;2025&quot;]},{&quot;ten&quot;:&quot;Accent&quot;,&quot;nam&quot;:[&quot;2024&quot;]}]}]">
+    <section class="t365__rong">
+      <div class="t365__chu">
+        <h2><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-car" aria-hidden="true"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"></path><circle cx="7" cy="17" r="2"></circle><path d="M9 17h6"></path><circle cx="17" cy="17" r="2"></circle></svg>Tìm món hợp xe của bạn</h2>
+        <p>Chọn đủ ba ô để xem đúng loại cho đời xe.</p>
+      </div>
+      <form>
+        <label>
+          <span>Hãng xe</span>
+          <select name="hang" required>
+            <option value="">Chọn hãng</option>
+            <option>Toyota</option>
+            <option>Mazda</option>
+            <option>Hyundai</option>
+          </select>
+        </label>
+        <label>
+          <span>Dòng xe</span>
+          <select name="dong" required disabled>
+            <option value="">Chọn dòng</option>
+          </select>
+        </label>
+        <label>
+          <span>Năm sản xuất</span>
+          <select name="nam" required disabled>
+            <option value="">Chọn năm</option>
+          </select>
+        </label>
+        <button type="submit" class="t365__nut" data-kieu="chinh">Xem món hợp xe<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></button>
+        <p role="status"></p>
+      </form>
+    </section>
+  </div>
+  <!-- hết mẫu -->
+  <script src="/web/365-web.js" defer></script>
+</body>
+</html>

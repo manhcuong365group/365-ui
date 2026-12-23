@@ -44,7 +44,7 @@ export function css() {
   return (
     "/*! 365-web.css: mẫu web 365, không cần Tailwind. Tạo bởi fragma/scripts/web.mjs, đừng sửa tay.\n" +
     "   Đổi màu: đặt --color-primary, --color-primary-hover, --color-primary-soft trên :root của web.\n" +
-    "   Bố cục dựng theo HyperUI (Copyright (c) Mark Mead), Flowbite (Copyright (c) Themesberg), Fragma UI (Copyright (c) Pham Hoang Bao Minh), giấy phép MIT. */\n" +
+    "   Bố cục dựng theo HyperUI (Copyright (c) Mark Mead), Flowbite (Copyright (c) Themesberg), Fragma UI (Copyright (c) Pham Hoang Bao Minh),\n   Bagisto (Copyright 2010-2025, Webkul Software), Meraki UI (Copyright (c) 2021 Khatab Wedaa), giấy phép MIT. */\n" +
     code
   )
 }
@@ -69,7 +69,7 @@ export function icon() {
         .map((f) => doc(`web/blade/${d}/${f}`)),
     )
     .join("\n")
-  const ten = cac(chu, /(?:<x-x365\.icon ten="|'icon' => ')([a-z-]+)/g).concat(
+  const ten = cac(chu, /(?:<x-x365\.icon ten="|'icon' => ')([a-z0-9-]+)/g).concat(
     "phone",
     "message-circle",
     "map-pin",

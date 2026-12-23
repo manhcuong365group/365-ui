@@ -1124,5 +1124,331 @@
     "vi": "Bấm nút hoặc Ctrl+K, gõ vài chữ không cần dấu, phím mũi tên chọn, Enter chạy, Esc đóng.",
     "behavior": "Press Ctrl+K, type a few letters, choose with the arrow keys and press Enter.",
     "tuKhoa": "command palette phím tắt ctrl k"
+  },
+  {
+    "id": "TrangChu",
+    "name": "Trang chủ web bán hàng",
+    "nguonMau": "bagisto: home/index; merakiui: heros/E-commerce",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "page",
+    "features": ["pages"],
+    "vi": "Banner, danh mục có ảnh, sản phẩm lọc theo việc cần làm, bốn bước, bài viết, hỏi đáp và liên hệ. Chỉ gọi hotline và nhắn Zalo.",
+    "behavior": "Shop home page with a banner, category pictures, products by job, steps, articles and questions.",
+    "tuKhoa": "home page trang đầu danh mục landing bán hàng",
+    "trang": true,
+    "lo": 3
+  },
+  {
+    "id": "TrangDanhMuc",
+    "name": "Trang danh mục sản phẩm có lọc",
+    "nguonMau": "bagisto: categories/view, categories/filters",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "page",
+    "features": ["pages"],
+    "vi": "Lọc theo hãng và khoảng giá, sắp xếp theo giá, đếm số món. Trên điện thoại bộ lọc gom vào một nút.",
+    "behavior": "Category page with brand and price filters and sorting. Filters collapse into one button on phones.",
+    "tuKhoa": "category collection bộ lọc hãng giá sắp xếp danh sách sản phẩm",
+    "trang": true,
+    "lo": 3
+  },
+  {
+    "id": "TrangSanPham",
+    "name": "Trang chi tiết sản phẩm",
+    "nguonMau": "bagisto: products/view, products/view/gallery",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "page",
+    "features": ["pages"],
+    "vi": "Ảnh lớn và ảnh nhỏ, phân loại đổi giá, thông số, sản phẩm liên quan, hỏi đáp. Không có form, điện thoại có thanh gọi và Zalo ở đáy.",
+    "behavior": "Product page with a gallery, variants that change the price, specifications and related products. Call and Zalo only.",
+    "tuKhoa": "product detail ảnh giá thông số mua hàng phân loại",
+    "trang": true,
+    "lo": 3
+  },
+  {
+    "id": "TrangGioHang",
+    "name": "Trang giỏ hàng",
+    "nguonMau": "bagisto: checkout/cart/index",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "page",
+    "features": ["pages"],
+    "vi": "Đổi số lượng, bỏ món có nút hoàn tác, tổng tiền tính lại ngay. Khách chốt đơn bằng cách gọi hoặc nhắn Zalo.",
+    "behavior": "Cart page with quantity steppers, undo after removing and a live total.",
+    "tuKhoa": "cart checkout số lượng tổng tiền đặt hàng",
+    "trangThai": [
+      {
+        "ten": "Giỏ trống",
+        "props": {
+          "dong": []
+        }
+      }
+    ],
+    "trang": true,
+    "lo": 3
+  },
+  {
+    "id": "TrangTimKiem",
+    "name": "Trang kết quả tìm kiếm",
+    "nguonMau": "bagisto: search/index",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "page",
+    "features": ["pages"],
+    "vi": "Gõ không dấu vẫn ra, chia sản phẩm và bài viết. Không thấy thì mời gọi hoặc nhắn Zalo.",
+    "behavior": "Search page that ignores Vietnamese accents and groups products and articles.",
+    "tuKhoa": "search kết quả tìm sản phẩm bài viết",
+    "trangThai": [
+      {
+        "ten": "Không có kết quả",
+        "props": {
+          "cau": "lốp dự phòng"
+        }
+      }
+    ],
+    "trang": true,
+    "lo": 3
+  },
+  {
+    "id": "TrangBaiViet",
+    "name": "Trang bài viết",
+    "nguonMau": "merakiui: blog/SinglePostWithRecent",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "page",
+    "features": ["pages"],
+    "vi": "Mục lục bên cạnh, sản phẩm nhắc trong bài, bài đọc thêm và nút gọi.",
+    "behavior": "Article page with a table of contents, products mentioned and more reading.",
+    "tuKhoa": "blog tin tức mục lục đọc bài post article",
+    "trang": true,
+    "lo": 3
+  },
+  {
+    "id": "TrangDichVu",
+    "name": "Trang dịch vụ",
+    "nguonMau": "merakiui: features/Simple, pricing/Simple",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "page",
+    "features": ["pages"],
+    "vi": "Một dịch vụ: gồm những gì, giá theo cỡ xe, bốn bước, trước và sau, sản phẩm lắp cùng, hỏi đáp gần cuối trang.",
+    "behavior": "Service page with what is included, prices by car size, steps, before and after and questions.",
+    "tuKhoa": "service dán phim bảng giá theo xe quy trình",
+    "trang": true,
+    "lo": 3
+  },
+  {
+    "id": "BangGiaGoi",
+    "name": "Bảng giá theo gói",
+    "nguonMau": "merakiui: pricing/SideBySide",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "section",
+    "features": ["pages"],
+    "vi": "Bốn gói cạnh nhau, mỗi gói ghi hợp với ai. Bấm dòng cuối để so từng việc.",
+    "behavior": "Four plans side by side with a line-by-line comparison.",
+    "tuKhoa": "pricing plan gói dịch vụ so sánh gói giá",
+    "trang": true,
+    "lo": 3
+  },
+  {
+    "id": "QuyTrinhBonBuoc",
+    "name": "Quy trình bốn bước",
+    "nguonMau": "merakiui: features/Centered",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "section",
+    "features": ["pages"],
+    "vi": "Bốn bước từ hỏi giá đến bàn giao. Trên điện thoại xếp dọc.",
+    "behavior": "Four steps from asking a price to handing over the car.",
+    "tuKhoa": "process steps các bước làm việc quy trình dịch vụ",
+    "trang": true,
+    "lo": 3
+  },
+  {
+    "id": "TruocSau",
+    "name": "Trước và sau, hai việc",
+    "nguonMau": "merakiui: portfolio/Cards",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "gallery",
+    "features": ["pages"],
+    "vi": "Hai việc cạnh nhau, kéo vạch giữa ảnh hoặc bấm phím mũi tên để so.",
+    "behavior": "Two before and after pictures. Drag the line or use the arrow keys.",
+    "tuKhoa": "before after so sánh ảnh kéo vạch kết quả thi công",
+    "trang": true,
+    "lo": 3
+  },
+  {
+    "id": "VideoXuong",
+    "name": "Video trong xưởng",
+    "nguonMau": "merakiui: features/Media",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "gallery",
+    "features": ["pages"],
+    "vi": "Một video lớn và danh sách bên cạnh. Chưa bấm thì chỉ tải ảnh bìa.",
+    "behavior": "One large video with a list. Only the cover loads until you press play.",
+    "tuKhoa": "video youtube xem clip thi công danh sách phát",
+    "trang": true,
+    "lo": 3
+  },
+  {
+    "id": "ChonDongXe",
+    "name": "Chọn theo dòng xe",
+    "nguonMau": "bagisto: categories/filters",
+    "dungCho": "web",
+    "part": "access",
+    "kind": "form",
+    "features": ["form"],
+    "vi": "Chọn hãng, dòng, năm. Ô sau mở khi đã chọn ô trước.",
+    "behavior": "Pick a make, model and year. Each box opens after the one before it.",
+    "tuKhoa": "car picker hãng xe đời xe năm sản xuất tìm phụ kiện hợp xe",
+    "trang": true,
+    "lo": 3
+  },
+  {
+    "id": "ChiNhanh",
+    "name": "Danh sách chi nhánh",
+    "nguonMau": "merakiui: contact/Grid2x2",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "section",
+    "features": ["pages"],
+    "vi": "Lọc theo vùng. Mỗi chi nhánh có địa chỉ, giờ mở cửa, nút gọi và chỉ đường.",
+    "behavior": "Branch list by region with address, hours, call and directions.",
+    "tuKhoa": "store locator cửa hàng địa chỉ chỉ đường giờ mở cửa bản đồ hệ thống",
+    "trang": true,
+    "lo": 3
+  },
+  {
+    "id": "TrangDanhSach",
+    "name": "Trang danh sách có lọc",
+    "nguonMau": "shadcn-admin: features/tasks",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "page",
+    "features": ["pages"],
+    "vi": "Tìm không dấu, lọc theo trạng thái và người làm, chọn nhiều phiếu để xuất một lần, phân trang. Điện thoại đổi mỗi dòng thành thẻ.",
+    "behavior": "List page with search, filters, bulk selection and paging. Rows become cards on phones.",
+    "tuKhoa": "list table bảng phiếu bộ lọc phân trang chọn nhiều",
+    "trangThai": [
+      {
+        "ten": "Đang tải",
+        "props": {
+          "dangTai": true
+        }
+      },
+      {
+        "ten": "Chưa có phiếu",
+        "props": {
+          "phieu": []
+        }
+      }
+    ],
+    "trang": true,
+    "lo": 3
+  },
+  {
+    "id": "ChiTietPhieu",
+    "name": "Trang chi tiết phiếu",
+    "nguonMau": "shadcn-admin: features/tasks, components/layout",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "page",
+    "features": ["pages"],
+    "vi": "Nút duyệt ở đầu trang, món và tổng tiền, khách, ghi chú kèm lịch sử.",
+    "behavior": "Document page with approval, line items, customer details, notes and history.",
+    "tuKhoa": "detail phiếu duyệt lịch sử dòng thời gian ghi chú in",
+    "trangThai": [
+      {
+        "ten": "Đã duyệt",
+        "props": {
+          "daDuyet": true
+        }
+      }
+    ],
+    "trang": true,
+    "lo": 3
+  },
+  {
+    "id": "TrangTongQuan",
+    "name": "Trang tổng quan",
+    "nguonMau": "shadcn-admin: features/dashboard",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "page",
+    "features": ["pages"],
+    "vi": "Bốn con số, việc cần làm ngay và số phiếu bảy ngày. Biểu đồ đổi được sang bảng số.",
+    "behavior": "Overview with four figures, urgent tasks and a seven-day chart that switches to a table.",
+    "tuKhoa": "dashboard bảng điều khiển thống kê biểu đồ số liệu",
+    "trangThai": [
+      {
+        "ten": "Hết việc",
+        "props": {
+          "viec": []
+        }
+      }
+    ],
+    "trang": true,
+    "lo": 3
+  },
+  {
+    "id": "FormNhieuBuoc",
+    "name": "Form nhiều bước",
+    "nguonMau": "shadcn-admin: features/settings/profile",
+    "dungCho": "noi-bo",
+    "part": "access",
+    "kind": "form",
+    "features": ["form"],
+    "vi": "Ba bước, kiểm từng bước rồi mới đi tiếp, bước cuối xem lại. Quay lại không mất chữ đã nhập.",
+    "behavior": "Three-step form that checks each step and ends with a review.",
+    "tuKhoa": "wizard stepper biểu mẫu tạo phiếu từng bước",
+    "trang": true,
+    "lo": 3
+  },
+  {
+    "id": "TrangCaiDat",
+    "name": "Trang cài đặt",
+    "nguonMau": "shadcn-admin: features/settings",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "page",
+    "features": ["pages"],
+    "vi": "Mục bên trái, nội dung bên phải. Có thay đổi mới lưu được, lưu lỗi vẫn giữ chữ đã sửa.",
+    "behavior": "Settings with sections on the left. Save is available once something changes.",
+    "tuKhoa": "settings tuỳ chọn tài khoản thông báo công tắc cấu hình",
+    "trang": true,
+    "lo": 3
+  },
+  {
+    "id": "TrangTrongLoi",
+    "name": "Trang trống và trang lỗi",
+    "nguonMau": "shadcn-admin: features/errors",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "page",
+    "features": ["pages"],
+    "vi": "Trống, 404, 403, 500 và bảo trì. Mỗi trang nói chuyện gì xảy ra và làm gì tiếp.",
+    "behavior": "Empty, 404, 403, 500 and maintenance pages.",
+    "tuKhoa": "error not found empty state không có dữ liệu bảo trì không có quyền",
+    "trang": true,
+    "lo": 3
+  },
+  {
+    "id": "TrangDangNhap",
+    "name": "Trang đăng nhập",
+    "nguonMau": "shadcn-admin: features/auth/sign-in-2",
+    "dungCho": "noi-bo",
+    "part": "content",
+    "kind": "page",
+    "features": ["pages"],
+    "vi": "Ảnh xưởng một bên, form một bên. Hiện được mật khẩu, thiếu ô nào báo ngay dưới ô đó.",
+    "behavior": "Sign-in page with a photo, password toggle and inline errors.",
+    "tuKhoa": "login sign in mật khẩu tài khoản",
+    "trang": true,
+    "lo": 3
   }
 ]

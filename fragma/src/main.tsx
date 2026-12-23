@@ -30,6 +30,8 @@ import {
   Leaf,
   ChevronDown,
   RotateCcw,
+  Store,
+  Building2,
 } from "lucide-react"
 import "@fontsource-variable/fraunces"
 import "@fontsource-variable/inter"
@@ -60,6 +62,7 @@ import "./site.css"
 import "./365/365.css"
 import { ChonMau } from "./365/Khung"
 import { coBanWeb } from "./365/web"
+import type { DungCho } from "./365/mau"
 import { TenGoi, TuDien } from "./365/TenGoi"
 import { hieuCau } from "../../nguon-ui/ten-goi.mjs"
 import { BO, HopNguon, LuoiNguon, maMuc, useNguon, type Muc } from "./365/Nguon"
@@ -249,11 +252,13 @@ function Inspector({
 const SO_THAM_CHIEU = BO.reduce((s, b) => s + b.so, 0)
 const thuocNguon = (p: Piece, nguon: string) =>
   !nguon || (nguon === "de-xuat" ? p.deXuat : nguon === "365-moi" ? p.lo : p.nguon === nguon)
-// Choose the discovery order once per page load. Keep the registry order for filters and saved items.
+// Mẫu 365 đứng trước: cả trang, bản mới, rồi phần còn lại. Mẫu Fragma trộn như bản gốc nhưng cùng một thứ tự ở mọi lần tải.
 function mixGallery() {
-  const remaining = pieces.slice()
+  const remaining = pieces.filter((p) => p.nguon !== "365")
+  let hat = 365
   for (let i = remaining.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
+    hat = (hat * 16807) % 2147483647
+    const j = hat % (i + 1)
     ;[remaining[i], remaining[j]] = [remaining[j], remaining[i]]
   }
 
@@ -270,10 +275,17 @@ function mixGallery() {
     if (index < 0) index = remaining.findIndex(differentTheme)
     mixed.push(remaining.splice(Math.max(0, index), 1)[0])
   }
-  // Mẫu 365 xếp trước, phần còn lại trộn như bản gốc.
-  const hang = (p: Piece) => (p.lo ? 2 : p.nguon === "365" ? 1 : 0)
-  return mixed.sort((a, b) => hang(b) - hang(a))
+  return [...pieces365, ...mixed]
 }
+// Mẫu 365 luôn đứng trước, cả trang rồi tới bản mới.
+const hang = (p: Piece) => (p.trang ? 2 : p.lo ? 1 : 0)
+const pieces365 = pieces.filter((p) => p.nguon === "365").sort((a, b) => hang(b) - hang(a))
+const theoThuTu = [...pieces365, ...pieces.filter((p) => p.nguon !== "365")]
+// Hai lối vào lớn ở đầu trang.
+const LOI_VAO = [
+  ["web", Store, "Web bán hàng", "Shop sites"],
+  ["noi-bo", Building2, "Hệ thống nội bộ", "Internal systems"],
+] as const
 
 function App() {
   const [discovery] = useState(mixGallery)
@@ -306,13 +318,21 @@ function App() {
     const dau = new URL(location.href).searchParams.get("nguon")
     return dau && (NGUON.includes(dau) || BO.some((b) => b.id === dau)) ? dau : ""
   })
-  const [dungCho, chonDungCho] = useState<"noi-bo" | "web" | "">("")
-  function setNguon(next: string) {
+  const [dungCho, chonDungCho] = useState<DungCho | "">(() => {
+    const dau = new URL(location.href).searchParams.get("dungCho")
+    return nguon.startsWith("365") && (dau === "web" || dau === "noi-bo") ? dau : ""
+  })
+  const [moLoc, datMoLoc] = useState(false)
+  function setNguon(next: string, cho: DungCho | "" = next.startsWith("365") ? dungCho : "") {
     chonNguon(next)
-    if (!next.startsWith("365")) chonDungCho("")
+    chonDungCho(cho)
     const url = new URL(location.href)
-    if (next) url.searchParams.set("nguon", next)
-    else url.searchParams.delete("nguon")
+    for (const [k, v] of [
+      ["nguon", next],
+      ["dungCho", cho],
+    ])
+      if (v) url.searchParams.set(k, v)
+      else url.searchParams.delete(k)
     history.replaceState(history.state, "", url)
   }
   const [query, search] = useState("")
@@ -431,7 +451,10 @@ function App() {
     hieu.mau.includes(p.id) ||
     hieu.chac.some((e) => e.en.some((en) => normalize(p.name).includes(normalize(en))))
   const active = !!(part || style || color || device || technology || nguon || query)
-  const collection = active || onlySaved ? pieces : discovery
+  const soLoc = [part, kind, feature, style, color, device, technology, nguon].filter(
+    Boolean,
+  ).length
+  const collection = active || onlySaved ? theoThuTu : discovery
   const candidates = collection.filter(
     (p) =>
       (!technology ||
@@ -556,7 +579,10 @@ function App() {
           toggle={() => toggle(direct.id)}
         />
       ) : (
-        <main className="wrap">
+        <main
+          className="wrap"
+          data-loc={import.meta.env.VITE_CHI_FRAGMA ? undefined : moLoc ? "mo" : "dong"}
+        >
           <div className="intro">
             <div>
               <h1>
@@ -648,7 +674,42 @@ function App() {
               </label>
             </div>
           </div>
-          <div className="browsePanel" data-bo-mo={boMo || undefined}>
+          {!import.meta.env.VITE_CHI_FRAGMA && !onlySaved && (
+            <div className="loiVao">
+              {LOI_VAO.map(([id, Icon, ten, en]) => {
+                const chon = nguon === "365" && dungCho === id
+                return (
+                  <button
+                    key={id}
+                    aria-pressed={chon}
+                    onClick={() => (chon ? setNguon("") : setNguon("365", id))}
+                  >
+                    <Icon aria-hidden="true" />
+                    <span>
+                      {vi ? ten : en}
+                      <small>
+                        {pieces.filter((p) => p.dungCho === id).length} {vi ? "mẫu 365" : "pieces"}
+                      </small>
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          )}
+          {!import.meta.env.VITE_CHI_FRAGMA && (
+            <button
+              className="nutLoc"
+              aria-expanded={moLoc}
+              aria-controls="bo-loc"
+              onClick={() => datMoLoc(!moLoc)}
+            >
+              <SlidersHorizontal aria-hidden="true" />
+              {vi ? "Bộ lọc" : "Filters"}
+              {soLoc > 0 && <small>{soLoc}</small>}
+              <ChevronDown aria-hidden="true" />
+            </button>
+          )}
+          <div className="browsePanel" id="bo-loc" data-bo-mo={boMo || undefined}>
             {!import.meta.env.VITE_CHI_FRAGMA && (
               <div className="filterRow">
                 <b id="nguonLabel">{vi ? "Nguồn" : "Source"}</b>
@@ -702,7 +763,7 @@ function App() {
                     <button
                       key={id}
                       aria-pressed={dungCho === id}
-                      onClick={() => chonDungCho(id === dungCho ? "" : id)}
+                      onClick={() => setNguon(nguon, id === dungCho ? "" : id)}
                     >
                       {ten}
                     </button>

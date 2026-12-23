@@ -11,6 +11,7 @@ const moi: {
   dungCho: string
   thay?: string[]
   lo?: number
+  trang?: boolean
 }[] = doc("src/365/moi.json")
 const daThay = moi.flatMap((m) => m.thay ?? [])
 const cu = MAU.filter((m) => !daThay.includes(m.id))
@@ -113,7 +114,10 @@ test("bộ mở: đúng số mẫu trong mục lục, tìm được, mở đư�
 
 // Cần ~/nguon-ui (node nguon-ui/tai.mjs) và Tailwind trên máy, CI không có.
 test("bộ mở: dựng xem thử trong khung kín, chép mã kèm ghi công", async ({ page }) => {
-  test.skip(!existsSync("dist/nguon/flowbite.css"), "chưa tải nguồn về máy")
+  test.skip(
+    !existsSync((process.env.RA ?? "dist") + "/nguon/flowbite.css"),
+    "chưa tải nguồn về máy",
+  )
   await page.goto("/?nguon=flowbite&mau=flowbite/assets/agentic/modal/popup.html")
   const hop = page.locator("dialog[open]")
   await expect(hop.locator("iframe")).toHaveAttribute("sandbox", "allow-scripts")
@@ -154,9 +158,12 @@ test("bộ mở: mẫu React và Tabler chạy thật, trang chính không tải
     await page.locator("[data-nguon] .title", { hasText: tim }).first().click()
     const khung = page.frameLocator("dialog iframe")
     const n = khung.getByText(nut, { exact: true }).first()
-    for (const e of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"])
-      await n.dispatchEvent(e, { button: 0, pointerType: "mouse" })
-    await expect(khung.locator(hien).first()).toBeVisible()
+    // Chữ hiện trước khi mã của bộ mở gắn xong, nên bấm lại tới khi mở.
+    await expect(async () => {
+      for (const e of ["pointerdown", "mousedown", "pointerup", "mouseup", "click"])
+        await n.dispatchEvent(e, { button: 0, pointerType: "mouse" })
+      await expect(khung.locator(hien).first()).toBeVisible({ timeout: 2000 })
+    }).toPass({ timeout: 15000 })
   }
   expect(tai.filter((u) => /^http/.test(u) && !u.startsWith("http://127.0.0.1"))).toEqual([])
 })
@@ -309,22 +316,29 @@ test("Tìm lệnh nhanh: Ctrl+K, gõ không dấu, Enter, Esc, chuột", async (
   await expect(page.locator("dialog[open]")).toBeVisible()
 })
 
-test("Mẫu trong moi.json vừa khung điện thoại, nút đủ 44px", async ({ page }) => {
-  test.setTimeout(moi.length * 5000)
-  await page.setViewportSize({ width: 390, height: 844 })
-  for (const m of moi) {
-    const k = await mo(page, duong(m))
-    await page.locator("dialog[open]").getByRole("button", { name: "Mobile" }).click()
-    const nho = await k.locator(".stage").evaluate((s) => {
-      const g = s.querySelector<HTMLElement>("[class^=t365-]")!
-      const nut = [...g.querySelectorAll<HTMLElement>("button")].filter(
-        (b) => b.offsetHeight && b.offsetHeight < 44,
-      )
-      return { tran: g.scrollWidth - g.clientWidth, nut: nut.map((b) => b.outerHTML.slice(0, 80)) }
-    })
-    expect(nho, m.id).toEqual({ tran: 0, nut: [] })
-  }
-})
+// Chia bốn phần để chạy song song được, và để biết ngay mẫu nào hỏng.
+for (const phan of [0, 1, 2, 3])
+  test(`Mẫu trong moi.json vừa khung điện thoại, nút đủ 44px (${phan + 1}/4)`, async ({ page }) => {
+    const ds = moi.filter((_, i) => i % 4 === phan)
+    test.setTimeout(ds.length * 8000)
+    await page.setViewportSize({ width: 390, height: 844 })
+    for (const m of ds)
+      await test.step(m.id, async () => {
+        const k = await mo(page, duong(m))
+        await page.locator("dialog[open]").getByRole("button", { name: "Mobile" }).click()
+        const nho = await k.locator(".stage").evaluate((s) => {
+          const g = s.querySelector<HTMLElement>("[class^=t365-]")!
+          const nut = [...g.querySelectorAll<HTMLElement>("button")].filter(
+            (b) => b.offsetHeight && b.offsetHeight < 44,
+          )
+          return {
+            tran: g.scrollWidth - g.clientWidth,
+            nut: nut.map((b) => b.outerHTML.slice(0, 80)),
+          }
+        })
+        expect(nho, m.id).toEqual({ tran: 0, nut: [] })
+      })
+  })
 
 const chonTT = (page: Page, ten: string) =>
   page
@@ -337,7 +351,10 @@ test("lọc riêng lô làm mới, ô nhỏ không cắt ngang", async ({ page }
     await page.setViewportSize({ width, height: 850 })
     await page.goto("/?nguon=365-moi")
     await expect(the(page)).toHaveCount(moi.filter((m) => m.lo).length)
+    // Mẫu cả trang ở lưới là bản thu nhỏ, cắt phần dưới là chủ ý.
     for (const c of await the(page).all()) {
+      const id = await c.getAttribute("data-piece")
+      if (moi.some((m) => m.id === id && m.trang)) continue
       await c.scrollIntoViewIfNeeded()
       const g = c.locator("[class^=t365-]")
       await expect(g).toBeVisible()

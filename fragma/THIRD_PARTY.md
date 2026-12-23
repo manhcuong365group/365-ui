@@ -21,10 +21,13 @@ Reference previews run the original libraries, listed with exact versions in `pa
 
 ## 365 patterns
 
-Eight patterns in `src/365/pieces` follow the structure of patterns from the libraries below. Colours, text and data are 365's own.
+These patterns in `src/365/pieces` follow the structure of patterns from the libraries below. Colours, text and data are 365's own.
 
 - [shadcn/ui](https://github.com/shadcn-ui/ui): `NutBam`, `FormPhieu`, `BangDuLieu`, `HopThoai`
 - [HyperUI](https://github.com/markmead/hyperui): `TheSanPham`, `GoiZalo`, `BaoGia`, `GoiPhim`
+- [Bagisto](https://github.com/bagisto/bagisto), commit `fbb3bae4f2`: `TrangChu`, `TrangDanhMuc`, `TrangSanPham`, `TrangGioHang`, `TrangTimKiem`, `ChonDongXe`
+- [Meraki UI](https://github.com/merakiuilabs/merakiui), commit `fe0472efe9`: `TrangChu`, `TrangBaiViet`, `TrangDichVu`, `BangGiaGoi`, `QuyTrinhBonBuoc`, `TruocSau`, `VideoXuong`, `ChiNhanh`
+- [Shadcn Admin](https://github.com/satnaing/shadcn-admin), commit `de00d9aecf`: `TrangDanhSach`, `ChiTietPhieu`, `TrangTongQuan`, `FormNhieuBuoc`, `TrangCaiDat`, `TrangTrongLoi`, `TrangDangNhap`
 
 Photos in `public/anh365` come from the company's own site, auto365.vn. They are not covered by the MIT grant.
 
@@ -57,6 +60,77 @@ SOFTWARE.
 MIT License
 
 Copyright (c) Mark Mead
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+### Bagisto
+
+MIT License
+
+Copyright 2010-2025, Webkul Software
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is furnished
+to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A 
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT 
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION 
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE 
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+### Meraki UI
+
+MIT License
+
+Copyright (c) 2021 Khatab Wedaa
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+### Shadcn Admin
+
+MIT License
+
+Copyright (c) 2024 Sat Naing
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

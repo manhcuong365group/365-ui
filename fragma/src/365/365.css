@@ -727,3 +727,196 @@
     min-height: 44px;
   }
 }
+/* Hai lối vào lớn, nút mở bộ lọc trên điện thoại. */
+.loiVao {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+.loiVao button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+  padding: 12px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.loiVao button:hover,
+.loiVao [aria-pressed="true"] {
+  border-color: var(--accent);
+}
+.loiVao [aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.loiVao svg {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+}
+.loiVao small {
+  display: block;
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 450;
+}
+.nutLoc {
+  display: none;
+}
+@media (max-width: 640px) {
+  .loiVao {
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .loiVao button {
+    gap: 8px;
+    min-height: 56px;
+    padding: 6px 10px;
+    font-size: 14px;
+    line-height: 18px;
+  }
+  .loiVao svg {
+    width: 20px;
+    height: 20px;
+  }
+  .loiVao small {
+    font-size: 12px;
+  }
+  .nutLoc {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 8px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .nutLoc small {
+    min-width: 20px;
+    padding: 1px 6px;
+    border-radius: 99px;
+    background: var(--accent);
+    color: var(--base);
+  }
+  .nutLoc[aria-expanded="true"] svg:last-child {
+    rotate: 180deg;
+  }
+  [data-loc="dong"] :is(.filterRow, .platform) {
+    display: none;
+  }
+  [data-loc] .intro h1 {
+    font-size: 30px;
+  }
+  [data-loc] .intro p {
+    margin-top: 4px;
+  }
+  [data-loc] .intro .find {
+    margin-top: 10px;
+  }
+  [data-loc="dong"] .browsePanel {
+    margin-block: 8px 16px;
+  }
+}
+/* Chữ hiện trong lúc ô xem trước chưa vẽ xong. */
+.dangTai {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 120px;
+  background: #f3f5f8;
+  color: #475569;
+  font:
+    500 14px/20px Inter,
+    system-ui,
+    sans-serif;
+}
+.khung365 > .dangTai {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.nguonMo .title small,
+.identity h2 small {
+  color: var(--sub);
+  font-family: inherit;
+  font-size: 0.7em;
+  font-weight: 450;
+}
+.giayPhep {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--sub);
+  font-size: 13px;
+}
+.giayPhep summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  min-height: 44px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.giayPhep summary::before {
+  content: "+";
+  width: 10px;
+  color: var(--accent);
+}
+.giayPhep[open] summary::before {
+  content: "−";
+}
+.giayPhep small {
+  opacity: 0.85;
+}
+.giayPhep div {
+  max-height: 180px;
+  padding: 4px 14px 14px;
+  overflow: auto;
+  font: 12px/1.6 var(--mono);
+  white-space: pre-wrap;
+}
+/* Mẫu cả trang trong ô nhỏ: vẽ ở khổ 1200px rồi thu lại cho vừa ô. */
+.stage[data-trang] .demo > [class^="t365-"] {
+  width: 1200px;
+  min-height: 0;
+  height: calc(100cqh / tan(atan2(100cqw, 1200px)));
+  overflow: hidden;
+  scale: tan(atan2(100cqw, 1200px));
+  transform-origin: 0 0;
+}
+/* Đầu trang không xuống dòng ở máy tính bảng; vùng bấm đủ 44px trên điện thoại. */
+.bar button,
+.bar a {
+  white-space: nowrap;
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .brand span {
+    display: none;
+  }
+}
+@media (max-width: 640px) {
+  .bar :is(button, a),
+  [data-loc] :is(.filterRow, .meta, .tools, .nguon365, .dungCho365) button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

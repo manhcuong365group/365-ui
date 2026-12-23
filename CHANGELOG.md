@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.32.0 — 20 mẫu cả trang, trang kho dễ tìm hơn
+- Không đổi component và gói cài. Thêm 13 mẫu web bán hàng (trang chủ, danh mục có lọc, chi tiết sản phẩm, giỏ hàng, tìm kiếm, bài viết, dịch vụ, bảng giá gói, bốn bước, trước và sau, video, chọn dòng xe, chi nhánh), mỗi mẫu có bản React, Laravel Blade, HTML. Thêm 7 mẫu nội bộ (danh sách có lọc, chi tiết phiếu, tổng quan, form nhiều bước, cài đặt, trống và lỗi, đăng nhập).
+- Dựng theo Bagisto, Meraki UI, Shadcn Admin, đều MIT, ghi commit và bản quyền ở `fragma/THIRD_PARTY.md`. Trang bán hàng chỉ gọi hotline và nhắn Zalo.
+- Trang kho: hai nút lớn "Web bán hàng", "Hệ thống nội bộ"; mẫu 365 đứng trước, thứ tự giữ nguyên khi tải lại; ở điện thoại bộ lọc gom vào một nút; tab mã gập dòng giấy phép nhưng chép và tải về vẫn đủ; ô xem trước ghi "Đang tải"; mẫu tham chiếu có tên tiếng Việt đứng trước.
+- `tim-mau` tìm ra 20 mẫu mới bằng tiếng Việt: "giỏ hàng", "chọn theo dòng xe", "form nhiều bước".
+
 ## 0.31.0 — bản Laravel Blade và HTML cho mẫu web
 - Không đổi component và gói cài. 11 mẫu web trong `fragma/` có thêm bản Laravel Blade (đã chạy thử trên Laravel 8.83 và 13.48) và HTML kèm JavaScript thuần cho PHP, Twig. Một file CSS, một file JS, không cần Tailwind.
 - Trang thư viện: lọc Công nghệ theo React, Laravel Blade, HTML; mẫu chưa có bản khác ghi "Chỉ React".

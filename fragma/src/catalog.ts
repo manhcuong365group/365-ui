@@ -55,6 +55,8 @@ type Them = {
   tu?: string
   nguonMau?: string
   lo?: number
+  /** Cả trang hoặc cụm lớn: ô ở lưới là bản thu nhỏ của khổ máy tính, chỉ để xem. */
+  trang?: boolean
   the?: Record<string, unknown>
   trangThai?: TrangThai[]
 }
@@ -67,6 +69,18 @@ const THU_VIEN: Record<string, { banQuyen: string; link: string }> = {
   hyperui: {
     banQuyen: "Copyright (c) Mark Mead",
     link: "https://github.com/markmead/hyperui, commit 9c22b89476",
+  },
+  bagisto: {
+    banQuyen: "Copyright 2010-2025, Webkul Software",
+    link: "https://github.com/bagisto/bagisto, commit fbb3bae4f2",
+  },
+  merakiui: {
+    banQuyen: "Copyright (c) 2021 Khatab Wedaa",
+    link: "https://github.com/merakiuilabs/merakiui, commit fe0472efe9",
+  },
+  "shadcn-admin": {
+    banQuyen: "Copyright (c) 2024 Sat Naing",
+    link: "https://github.com/satnaing/shadcn-admin, commit de00d9aecf",
   },
 }
 const file = (p: { id: string; nguon?: string }) =>

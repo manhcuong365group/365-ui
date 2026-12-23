@@ -51,6 +51,7 @@ export const kinds365 = {
   form: { part: "access", en: "Forms", vi: "Form" },
   table: { part: "content", en: "Tables", vi: "Bảng dữ liệu" },
   notice: { part: "content", en: "Messages", vi: "Thông báo" },
+  page: { part: "content", en: "Full pages", vi: "Cả trang" },
 }
 export const features365 = {
   form: { part: "access", en: "Form fields", vi: "Ô nhập & form" },
@@ -58,6 +59,7 @@ export const features365 = {
   cards: { part: "content", en: "Cards", vi: "Thẻ" },
   notice: { part: "content", en: "Messages", vi: "Thông báo" },
   states: { part: "content", en: "Empty & loading", vi: "Trống & đang tải" },
+  pages: { part: "content", en: "Full pages", vi: "Cả trang" },
 }
 
 // [phần giao diện, loại, chức năng] theo loại của mẫu 365; ngoại lệ ghi theo id.

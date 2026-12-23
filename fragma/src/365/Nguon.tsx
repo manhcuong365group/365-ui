@@ -13,7 +13,7 @@ import {
 } from "lucide-react"
 import { BO } from "virtual:nguon"
 import { diem, tachTu, tenLoai } from "../../../nguon-ui/loai.mjs"
-import { hieuCau } from "../../../nguon-ui/ten-goi.mjs"
+import { hieuCau, tenViet } from "../../../nguon-ui/ten-goi.mjs"
 
 /* Mẫu tham chiếu của các bộ mở: mục lục dùng chung với lệnh tim-mau, mã lấy từ public/nguon (scripts/nguon.mjs). */
 export { BO }
@@ -186,6 +186,8 @@ const thayAnhThe = (s: string) =>
       /\s(src|poster|data-src)=(["'])((?:https?:)?\/[^"']*|\.[^"']*|[\w-]+\.(?:png|jpe?g|webp|svg))\2/g,
       (_, k, __, u) => (thayAnh(u) ? " " + k + '="' + thayAnh(u) + '"' : ""),
     )
+// Có hình vẽ trong #goc thì báo trang ngoài bỏ chữ Đang tải. Quá 8 giây cũng báo, để mẫu trống hoặc lỗi không bị che.
+const DA_VE = `(() => { const h = setInterval(() => { const g = document.getElementById("goc"); if ((g.scrollHeight > 0 && g.querySelector("section > :not(.ten-vi-du)")) || performance.now() > 8000) { clearInterval(h); parent.postMessage("x365:da-ve", "*"); } }, 60); })()`
 // Thẻ mở, trừ script và link; dấu > trong thuộc tính không tính là hết thẻ.
 const THE_MO = /<(?!script|link)[a-z](?:"[^"]*"|'[^']*'|[^'">])*>/g
 
@@ -214,7 +216,7 @@ export function khungTrang(m: Muc, mau: Mau, trangSan: string, the: boolean) {
     // Khối nguyên trang của shadcn/ui và trang thử của Headless UI tự lo lề, cần trọn khung.
     const day = bo === "headlessui" || m.file.includes("/blocks/")
     const giua = bo === "shadcn-ui" || bo === "react-spectrum"
-    return `<!doctype html><html lang="en" data-mau="${m.file}" data-the="${the ? 1 : 0}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">${dau}${nenKin(o, the)}<style>html{background:#fff;color-scheme:light;font-family:Inter,system-ui,sans-serif}body{margin:0;min-height:100vh;box-sizing:border-box;${day ? "} #goc,#goc>section:only-child{height:100vh" : "padding:20px;display:grid;grid-template-columns:minmax(0,1fr);align-content:safe center"}}${giua && !day ? "#goc>section{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}#goc .ten-vi-du{justify-self:start}#goc>section:has([data-slot=chart]){justify-items:stretch}" : ""}${tenVd}</style></head><body><div id="goc"></div><script type="module" crossorigin src="${o}/nguon/r/${bo}.js"></script></body></html>`
+    return `<!doctype html><html lang="en" data-mau="${m.file}" data-the="${the ? 1 : 0}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">${dau}${nenKin(o, the)}<style>html{background:#fff;color-scheme:light;font-family:Inter,system-ui,sans-serif}body{margin:0;min-height:100vh;box-sizing:border-box;${day ? "} #goc,#goc>section:only-child{height:100vh" : "padding:20px;display:grid;grid-template-columns:minmax(0,1fr);align-content:safe center"}}${giua && !day ? "#goc>section{display:grid;grid-template-columns:minmax(0,1fr);justify-items:center}#goc .ten-vi-du{justify-self:start}#goc>section:has([data-slot=chart]){justify-items:stretch}" : ""}${tenVd}</style></head><body><div id="goc"></div><script>${DA_VE}</script><script type="module" crossorigin src="${o}/nguon/r/${bo}.js"></script></body></html>`
   }
   const than = taiCho(mau.ma, o)
     .replace(/<!-- § (.*?) -->/g, '<p class="ten-vi-du">$1</p>')
@@ -232,7 +234,25 @@ export function khungTrang(m: Muc, mau: Mau, trangSan: string, the: boolean) {
   return `<!doctype html><html lang="en" data-theme="light" data-bs-theme="light" data-the="${the ? 1 : 0}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">${dau}<link rel="stylesheet" href="${o}/nguon/${bo}.css"><style>html{background:#fff;font-family:Inter,system-ui,sans-serif}body{margin:0;padding:20px;min-height:100vh;box-sizing:border-box;background:#fff;color:#111827;display:grid;grid-template-columns:minmax(0,1fr);align-content:safe center}:where(${KHOI}){display:block}${tenVd}</style>${/\/nguon\/lib\/|FlowbiteInstances/.test(than) ? nenKin(o, the) : the ? "<script>HTMLElement.prototype.focus=()=>{}</script>" : ""}</head><body><div>${than}</div>${bo === "bootstrap" ? `<script src="${o}/nguon/bootstrap.js"></script>` : ""}<script>${KICH}</script></body></html>`
 }
 
+const hoa = (s: string) => s[0].toUpperCase() + s.slice(1)
+const tenVi = (m: Muc) => tenViet(m.ten, m.loai.slice(0, 1)) ?? hoa(tenLoai(m.loai[0]))
+
+const DangTai = () => (
+  <span className="dangTai" role="status">
+    Đang tải
+  </span>
+)
+
 function KhungNguon({ m, mau, the }: { m: Muc; mau: Mau; the: boolean }) {
+  const [xong, bao] = useState(false)
+  const khung = useRef<HTMLIFrameElement>(null)
+  useEffect(() => {
+    // Mẫu React vẽ sau khi khung tải xong, nên khung tự báo khi có nội dung.
+    const nghe = (e: MessageEvent) =>
+      e.source === khung.current?.contentWindow && e.data === "x365:da-ve" && bao(true)
+    addEventListener("message", nghe)
+    return () => removeEventListener("message", nghe)
+  }, [])
   const o = useRef<HTMLDivElement>(null)
   const [co, dat] = useState({ width: 0, height: 0 })
   const [san, datSan] = useState<string>()
@@ -268,8 +288,11 @@ function KhungNguon({ m, mau, the }: { m: Muc; mau: Mau; the: boolean }) {
   const tyLe = nen ? Math.min(1, co.width / nen) : 1
   return (
     <div ref={o} className="khung365" inert={the}>
+      {!xong && <DangTai />}
       {co.width > 0 && trang && (
         <iframe
+          ref={khung}
+          onLoad={() => !mau.js && bao(true)}
           sandbox="allow-scripts"
           allow="focus-without-user-activation *"
           srcDoc={trang}
@@ -422,10 +445,12 @@ function TheNguon({ m, mo }: { m: Muc; mo: (m: Muc, tab: number) => void }) {
       <div className="frame">
         {mau && !mau.vi ? (
           <KhungNguon m={m} mau={mau} the />
+        ) : !goi ? (
+          <DangTai />
         ) : (
           <div className="chuaXem">
             {mau && <pre aria-hidden="true">{mau.ma.trim().slice(0, 700)}</pre>}
-            {goi && <p>Chưa xem thử được</p>}
+            <p>Chưa xem thử được</p>
           </div>
         )}
       </div>
@@ -433,7 +458,7 @@ function TheNguon({ m, mo }: { m: Muc; mo: (m: Muc, tab: number) => void }) {
         <div className="cardName">
           <h2>
             <button className="title" onClick={() => mo(m, 0)}>
-              {m.ten}
+              {tenVi(m)} <small>{m.ten}</small>
             </button>
           </h2>
           <small>
@@ -500,7 +525,9 @@ export function HopNguon({ m, tab: dau, dong }: { m: Muc; tab: number; dong: () 
       <section className="panel">
         <div className="line">
           <div className="identity">
-            <h2>{m.ten}</h2>
+            <h2>
+              {tenVi(m)} <small>{m.ten}</small>
+            </h2>
             <div>
               {b.ten} <span>·</span> {m.loai.map(tenLoai).join(", ")} <span>·</span> Tham chiếu
             </div>
