@@ -31,7 +31,7 @@ test("bản HTML có cùng cấu trúc và chữ với bản React", async ({ pa
       const tt = [...e.attributes]
         .filter(
           (a) =>
-            !/^(id|for|data-(ma|id|gia|bo|san|dinh)|novalidate|method|aria-describedby|style)$/.test(
+            !/^(id|for|data-(ma|id|gia|bo|san|dinh|nhom|hang|xe|video|ten)|novalidate|method|aria-describedby|style)$/.test(
               a.name,
             ) && !(a.name === "src" && /^data:|\/web\/anh\//.test(a.value)),
         )
@@ -190,7 +190,7 @@ test("trang thư viện: lọc Công nghệ, chép Blade và HTML theo màu thư
   for (const [cn, so] of [
     ["blade", MAU_WEB.length],
     ["html", MAU_WEB.length],
-    ["react", 248],
+    ["react", 268],
   ] as const) {
     await page.getByLabel("Công nghệ", { exact: true }).selectOption(cn)
     await expect(cards).toHaveCount(so)

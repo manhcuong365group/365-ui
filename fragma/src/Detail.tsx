@@ -275,6 +275,10 @@ export default function Detail({
               ? JSON.stringify(recipe, null, 2)
               : prompt(piece, settings, language === "vi", stack, include, reference)
             : ""
+  // Dòng giấy phép gập lại khi xem. Sao chép và tải về vẫn lấy nguyên `content`.
+  const giayPhep = import.meta.env.VITE_CHI_FRAGMA
+    ? undefined
+    : content.match(/^\/\*\nMIT License[\s\S]*?\n\*\/\n/)?.[0]
   const suffix = webTab
     ? tab === 4
       ? ".blade.php"
@@ -573,8 +577,8 @@ export default function Detail({
               {piece.dungCho && <ChonMau phamVi={piece.dungCho} vi={vi} />}
               <button
                 className="icon"
-                aria-label="Download"
-                title="Download"
+                aria-label={vi ? "Tải về" : "Download"}
+                title={vi ? "Tải về" : "Download"}
                 onClick={() => download(piece.id + suffix, content)}
               >
                 <Download />
@@ -588,8 +592,18 @@ export default function Detail({
                 {copied === content ? (vi ? "Đã chép" : "Copied") : vi ? "Sao chép" : "Copy"}
               </button>
             </div>
+            {giayPhep && (
+              <details className="giayPhep">
+                <summary>
+                  {vi ? "Giấy phép MIT, " : "MIT License, "}
+                  {giayPhep.match(/^Copyright.*$/m)?.[0]}
+                  <small>{vi ? "Có sẵn trong mã chép và tải về" : "Included when you copy"}</small>
+                </summary>
+                <div tabIndex={0}>{giayPhep}</div>
+              </details>
+            )}
             <pre tabIndex={0} ref={code}>
-              {content}
+              {giayPhep ? content.slice(giayPhep.length) : content}
             </pre>
           </>
         )}

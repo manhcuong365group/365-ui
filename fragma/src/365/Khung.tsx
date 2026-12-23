@@ -6,6 +6,7 @@ export function Khung({ m, wide }: { m: Mau; wide?: boolean }) {
   const mau = useMau(m.phamVi)
   const o = useRef<HTMLDivElement>(null)
   const [co, dat] = useState({ width: 0, height: 0 })
+  const [xong, bao] = useState(false)
   useLayoutEffect(() => {
     const ro = new ResizeObserver(([e]) => {
       const { width, height } = e.contentRect
@@ -26,9 +27,15 @@ export function Khung({ m, wide }: { m: Mau; wide?: boolean }) {
       inert={chiXem}
       style={{ background: m.phamVi === "web" ? "#fff" : "#f3f8f8" }}
     >
+      {!xong && (
+        <span className="dangTai" role="status">
+          Đang tải
+        </span>
+      )}
       {co.width > 0 && (
         <iframe
           key={mau.id}
+          onLoad={() => bao(true)}
           src={"/xem365.html#" + m.id + "/" + mau.id + (wide ? "" : "/the")}
           title={"Xem thử " + m.ten}
           tabIndex={wide ? 0 : -1}

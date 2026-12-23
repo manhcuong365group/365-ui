@@ -13,11 +13,9 @@ export const coBanWeb = (id: string) => "../../web/blade/x365/" + tep(id) + ".bl
 export async function banWeb(id: string, mau: MauSac) {
   const ten = tep(id)
   const lay = (d: string) => blade["../../web/blade/" + d + ".blade.php"]()
-  const [phan, viDu, icon, so, trang] = await Promise.all([
+  const [phan, viDu, trang] = await Promise.all([
     lay("x365/" + ten),
     lay("vi-du/" + ten),
-    lay("x365/icon"),
-    lay("x365/so-dep"),
     fetch("/web/" + ten + ".html").then((r) => r.text()),
   ])
   const than = trang
@@ -29,9 +27,15 @@ export async function banWeb(id: string, mau: MauSac) {
       .map(([k, v]) => k + ": " + v)
       .join("; ") +
     " }</style>"
-  const dungChung = (phan + viDu).includes("x365.so-dep")
-    ? [["so-dep", so] as const, ["icon", icon] as const]
-    : [["icon", icon] as const]
+  // Phần dùng chung mà mẫu gọi tới, kể cả gọi qua một phần dùng chung khác.
+  const dungChung: [string, string][] = []
+  for (const cho = [phan]; cho.length;)
+    for (const [, t] of cho.pop()!.matchAll(/x365\.(chung-[\w-]+|so-dep|icon)\b/g))
+      if (!dungChung.some(([x]) => x === t)) {
+        const ma = await lay("x365/" + t)
+        dungChung.push([t, ma])
+        cho.push(ma)
+      }
   return {
     blade: doiMau(
       [

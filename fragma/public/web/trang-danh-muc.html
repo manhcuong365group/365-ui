@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trang danh mục sản phẩm có lọc, bản HTML</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/web/365-web.css">
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <!-- mẫu -->
+  <div class="t365-danh-muc">
+    <div class="t365__rong">
+      <nav class="t365__bac" aria-label="Đường dẫn trang">
+        <ol>
+          <li>
+            <a href="/">Trang chủ</a>
+          </li>
+          <li>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg> <span aria-current="page">Đèn và camera ô tô</span>
+          </li>
+        </ol>
+      </nav>
+      <h1>Đèn và camera ô tô</h1>
+      <p class="t365__phu">Giá niêm yết theo từng món. Gọi hoặc nhắn Zalo để hỏi món hợp đời xe.</p>
+      <form>
+        <div class="t365__cong-cu">
+          <button type="button" class="t365__nut t365__mo" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sliders-horizontal" aria-hidden="true"><path d="M10 5H3"></path><path d="M12 19H3"></path><path d="M14 3v4"></path><path d="M16 17v4"></path><path d="M21 12h-9"></path><path d="M21 19h-5"></path><path d="M21 5h-7"></path><path d="M8 10v4"></path><path d="M8 12H3"></path></svg>Bộ lọc</button>
+          <p role="status">8 sản phẩm</p>
+          <label>
+            <span>Sắp xếp</span>
+            <select name="xep">
+              <option value="">Mặc định</option>
+              <option value="tang">Giá thấp trước</option>
+              <option value="giam">Giá cao trước</option>
+            </select>
+          </label>
+        </div>
+        <div class="t365__cot">
+          <aside aria-label="Bộ lọc" data-mo="false">
+            <fieldset>
+              <legend>Hãng</legend>
+              <label><input type="checkbox" name="hang[]" value="X-Light">X-Light<small>4</small></label>
+              <label><input type="checkbox" name="hang[]" value="Titan">Titan<small>2</small></label>
+              <label><input type="checkbox" name="hang[]" value="70mai">70mai<small>2</small></label>
+            </fieldset>
+            <fieldset>
+              <legend>Khoảng giá</legend>
+              <label><input type="radio" name="gia" value="0" data-gia="0,0" checked>Mọi giá</label>
+              <label><input type="radio" name="gia" value="1" data-gia="1,5000000">Dưới 5 triệu</label>
+              <label><input type="radio" name="gia" value="2" data-gia="5000000,10000000">5 đến 10 triệu</label>
+              <label><input type="radio" name="gia" value="3" data-gia="10000000,1000000000000">Trên 10 triệu</label>
+            </fieldset>
+            <button type="button" class="t365__nut t365__bo"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>Bỏ lọc</button>
+          </aside>
+          <div>
+            <div class="t365__luoi">
+              <article class="t365__sp" data-hang="X-Light" data-gia="11000000">
+                <img src="/anh365/bi-led-v30-ultra.webp" alt="" width="480" height="480" loading="lazy">
+                <h3><a href="/bi-led-x-light-v30-ultra">Bi LED X-Light V30 Ultra 2026</a></h3>
+                <p class="t365__gia">11.000.000 đ</p>
+              </article>
+              <article class="t365__sp" data-hang="X-Light" data-gia="4800000">
+                <img src="/anh365/den-gam-f30-ultra.webp" alt="" width="480" height="480" loading="lazy">
+                <h3><a href="/x-light-f30-ultra">Đèn gầm dạng rời X-Light F30 Ultra</a></h3>
+                <p class="t365__gia">4.800.000 đ</p>
+              </article>
+              <article class="t365__sp" data-hang="Titan" data-gia="6500000">
+                <img src="/anh365/bi-led-titan-black.webp" alt="" width="480" height="480" loading="lazy">
+                <h3><a href="/bi-led-titan-black-2026">Bi LED Titan Black 2026</a></h3>
+                <p class="t365__gia">6.500.000 đ</p>
+              </article>
+              <article class="t365__sp" data-hang="70mai" data-gia="4290000">
+                <img src="/anh365/camera-70mai-a810s.webp" alt="" width="480" height="480" loading="lazy">
+                <h3><a href="/camera-hanh-trinh-70mai-4k-a810s">Camera hành trình 70mai 4K A810S</a></h3>
+                <p class="t365__gia">4.290.000 đ</p>
+              </article>
+              <article class="t365__sp" data-hang="Titan" data-gia="5200000">
+                <img src="/anh365/bi-led-titan-black.webp" alt="" width="480" height="480" loading="lazy">
+                <h3><a href="/mau-5">Sản phẩm mẫu 5, bi LED</a></h3>
+                <p class="t365__gia">5.200.000 đ</p>
+              </article>
+              <article class="t365__sp" data-hang="X-Light" data-gia="3600000">
+                <img src="/anh365/den-gam-f30-ultra.webp" alt="" width="480" height="480" loading="lazy">
+                <h3><a href="/mau-6">Sản phẩm mẫu 6, đèn gầm</a></h3>
+                <p class="t365__gia">3.600.000 đ</p>
+              </article>
+              <article class="t365__sp" data-hang="70mai" data-gia="0">
+                <img src="/anh365/camera-70mai-a810s.webp" alt="" width="480" height="480" loading="lazy">
+                <h3><a href="/mau-7">Sản phẩm mẫu 7, camera</a></h3>
+                <p class="t365__gia">Liên hệ</p>
+              </article>
+              <article class="t365__sp" data-hang="X-Light" data-gia="9800000">
+                <img src="/anh365/bi-led-v30-ultra.webp" alt="" width="480" height="480" loading="lazy">
+                <h3><a href="/mau-8">Sản phẩm mẫu 8, bi LED</a></h3>
+                <p class="t365__gia">9.800.000 đ</p>
+              </article>
+            </div>
+            <div class="t365__het" hidden>
+              <h2>Không có món nào khớp</h2>
+              <p class="t365__phu">Bỏ bớt một điều kiện lọc, hoặc gọi cửa hàng để hỏi món khác.</p>
+              <button type="button" class="t365__nut t365__bo">Bỏ lọc</button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- hết mẫu -->
+  <script src="/web/365-web.js" defer></script>
+</body>
+</html>

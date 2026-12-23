@@ -9,7 +9,7 @@ npm run build
 npm run preview    # mở http://127.0.0.1:3651
 ```
 
-Đang sửa mẫu thì dùng `npm run dev` (cùng cổng, tự nạp lại). Vite chỉ cho mở một bản `dev` và một bản `preview` cùng lúc.
+Đang sửa mẫu thì dùng `npm run dev` (cùng cổng, tự nạp lại). Vite chỉ cho mở một bản `dev` và một bản `preview` cùng lúc. Cần thêm một bản riêng để thử: đặt biến `CONG` (cổng) và `RA` (thư mục dựng) rồi chạy `npm run build`, `npx vite preview --bypass-lock`, `npx playwright test`.
 
 ## Thêm mẫu
 
@@ -36,6 +36,7 @@ Các trường không bắt buộc trong `moi.json`:
 | `thay` | Các mã trong `library/catalog.mjs` mà mẫu này thay. Mẫu cũ ẩn khỏi trang, đường dẫn cũ vẫn mở được |
 | `trangThai` | Danh sách `{ ten, props }` cho ô chọn trạng thái: đang tải, trống, lỗi, chữ dài |
 | `the` | Props chỉ dùng trong ô nhỏ ở lưới. CSS thu gọn của ô nhỏ nằm ở cuối `src/365/365.css` |
+| `trang` | `true` nếu là cả trang hoặc cụm lớn. Ô ở lưới hiện bản thu nhỏ của khổ máy tính, và mẫu đứng trên các mẫu nhỏ |
 | `lo` | Số lô làm lại. Mẫu có `lo` hiện khi lọc "365 bản mới" (`?nguon=365-moi`) |
 
 Ảnh thật của công ty nằm trong `public/anh365`, lấy từ auto365.vn. Không dùng ảnh có mặt khách hoặc đọc được biển số.
@@ -58,7 +59,7 @@ Bộ lọc Nguồn có thêm Flowbite, HyperUI, daisyUI, shadcn/ui, Tabler, Boot
 
 ## Bản Laravel Blade và HTML của mẫu web
 
-11 mẫu web có ba bản: React, Laravel Blade, HTML thuần (dùng cho PHP, Twig). Bản Blade và HTML dùng chung một file CSS và một file JS, không cần Tailwind, Livewire hay Alpine. Mẫu khác ghi "Chỉ React".
+24 mẫu web có ba bản: React, Laravel Blade, HTML thuần (dùng cho PHP, Twig). Bản Blade và HTML dùng chung một file CSS và một file JS, không cần Tailwind, Livewire hay Alpine. Mẫu khác ghi "Chỉ React".
 
 Đưa vào web Laravel:
 1. Chép `public/web/365-web.css` và `365-web.js` vào `public/` của web, nạp một lần trong layout.
@@ -69,7 +70,9 @@ Web PHP hoặc Twig: làm bước 1 rồi chép đoạn HTML trong `public/web/<
 
 - Màu theo web: đặt `--color-primary`, `--color-primary-hover`, `--color-primary-soft` trên `:root`. Font: web tự nạp Inter, chưa có thì dùng font máy.
 - Trình duyệt từ Safari 16.2, Chrome 111, Firefox 113.
-- JS báo sự kiện cho web nghe: `x365:them-gio`, `x365:chon-goi`, `x365:da-gui`. Chèn mẫu vào trang sau khi tải thì gọi `x365.chay()`.
+- JS báo sự kiện cho web nghe: `x365:them-gio`, `x365:doi-gio`, `x365:chon-goi`, `x365:da-gui`. Chèn mẫu vào trang sau khi tải thì gọi `x365.chay()`.
+- Trang danh mục, trang tìm kiếm, ô chọn dòng xe: có `action` thì gửi GET về máy chủ để lọc thật, bỏ trống thì lọc ngay trên các món đang có trong trang.
+- Các file `chung-*.blade.php` (nút gọi, thẻ sản phẩm, đường dẫn, hỏi đáp) dùng chung cho nhiều trang. Mã chép ra tự kèm file cần dùng.
 - Form báo giá: `action` nhận POST, trả mã 2xx là đã nhận. Máy chủ phải tự kiểm dữ liệu và chặn gửi rác.
 
 Sửa mẫu web thì sửa cả bản React và bản Blade, rồi chạy `node scripts/web.mjs --laravel <thư mục Laravel đã cài>`. Lệnh lấy CSS từ mẫu React và dựng HTML từ chính bản Blade. `tests/web.spec.ts` báo khi hai bản khác cấu trúc hoặc chữ.

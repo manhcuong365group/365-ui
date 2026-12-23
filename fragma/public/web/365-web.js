@@ -8,6 +8,7 @@
   "circle-check": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-circle-check lucide-check-circle-2\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"></circle><path d=\"m16 9-5.5 5.5L8 12\"></path></svg>",
   "image-off": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-image-off\" aria-hidden=\"true\"><line x1=\"2\" x2=\"22\" y1=\"2\" y2=\"22\"></line><path d=\"M10.41 10.41a2 2 0 1 1-2.83-2.83\"></path><line x1=\"13.5\" x2=\"6\" y1=\"13.5\" y2=\"21\"></line><line x1=\"18\" x2=\"21\" y1=\"12\" y2=\"15\"></line><path d=\"M3.59 3.59A2 2 0 0 0 3 5v14a2 2 0 0 0 2 2h14c.55 0 1.052-.22 1.41-.59\"></path><path d=\"M21 15V5a2 2 0 0 0-2-2H9\"></path></svg>",
   "loader-circle": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-loader-circle lucide-loader-2\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-6.219-8.56\"></path></svg>",
+  "section": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-section\" aria-hidden=\"true\"><path d=\"M16 5a4 3 0 0 0-8 0c0 4 8 3 8 7a4 3 0 0 1-8 0\"></path><path d=\"M8 19a4 3 0 0 0 8 0c0-4-8-3-8-7a4 3 0 0 1 8 0\"></path></svg>",
   "triangle-alert": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-triangle-exclamation-point lucide-alert-triangle lucide-triangle-alert\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"></path><path d=\"M12 9v4\"></path><path d=\"M12 17h.01\"></path></svg>",
   "x": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-x\" aria-hidden=\"true\"><path d=\"M18 6 6 18\"></path><path d=\"m6 6 12 12\"></path></svg>",
   "arrow-right": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" class=\"lucide lucide-arrow-right\" aria-hidden=\"true\"><path d=\"M5 12h14\"></path><path d=\"m12 5 7 7-7 7\"></path></svg>"
@@ -54,6 +55,19 @@
   }
   function hinh(icon) {
     return the("i", {}, { icon: icon }).firstChild
+  }
+
+  /** Hàng nút chọn nhóm: nút đầu là tất cả, nút khác giữ lại thẻ có data-nhom trùng chữ trên nút. */
+  function locNhom(goc) {
+    var nut = dsNut(goc, P + "chon button")
+    nut.forEach(function (b, k) {
+      b.addEventListener("click", function () {
+        anChon(nut, k)
+        dsNut(goc, "[data-nhom]").forEach(function (x) {
+          x.hidden = !!k && x.dataset.nhom !== b.textContent.trim()
+        })
+      })
+    })
   }
 
   var MAU = {
@@ -369,6 +383,242 @@
       })
       lamNho()
       ve()
+    },
+    "trang-chu": locNhom,
+    "chi-nhanh": locNhom,
+    "danh-muc": function (goc) {
+      var form = goc.querySelector("form"),
+        o = goc.querySelector("aside"),
+        mo = goc.querySelector(P + "mo"),
+        luoi = goc.querySelector(P + "luoi"),
+        the1 = dsNut(luoi, P + "sp")
+      mo.addEventListener("click", function () {
+        var k = o.dataset.mo !== "true"
+        o.dataset.mo = k
+        mo.setAttribute("aria-expanded", k)
+      })
+      function loc() {
+        // Có action thì máy chủ lọc.
+        if (form.hasAttribute("action")) return form.requestSubmit()
+        var hang = dsNut(o, '[type="checkbox"]:checked').map(function (x) {
+          return x.value
+        })
+        var chon = o.querySelector('[type="radio"]:checked')
+        var g = ((chon && chon.dataset.gia) || "0,0").split(",").map(Number)
+        var xep = form.elements.xep.value,
+          n = 0
+        the1.forEach(function (s) {
+          var gia = +s.dataset.gia
+          s.hidden = !(
+            (!hang.length || hang.indexOf(s.dataset.hang) >= 0) &&
+            (!g[1] || (gia && gia >= g[0] && gia < g[1]))
+          )
+          if (!s.hidden) n++
+        })
+        var ds = the1.slice()
+        if (xep)
+          ds.sort(function (a, b) {
+            return ((a.dataset.gia || 0) * 1 || 1e12) - ((b.dataset.gia || 0) * 1 || 1e12)
+          })
+        if (xep === "giam") ds.reverse()
+        luoi.append.apply(luoi, ds)
+        luoi.hidden = !n
+        goc.querySelector(P + "het").hidden = !!n
+        form.querySelector('[role="status"]').textContent = n + " sản phẩm"
+      }
+      form.addEventListener("change", loc)
+      dsNut(goc, P + "bo").forEach(function (b) {
+        b.addEventListener("click", function () {
+          dsNut(o, "input").forEach(function (x) {
+            x.checked = x.type === "radio" && x.value === "0"
+          })
+          loc()
+        })
+      })
+    },
+    "chi-tiet": function (goc) {
+      var lon = goc.querySelector(P + "anh > img"),
+        nho = dsNut(goc, P + "nho button"),
+        loai = dsNut(goc, P + "loai button")
+      nho.forEach(function (b, k) {
+        b.addEventListener("click", function () {
+          anChon(nho, k)
+          lon.src = b.querySelector("img").src
+          lon.alt = b.getAttribute("aria-label").replace(/^[^:]*: /, "")
+        })
+      })
+      loai.forEach(function (b, k) {
+        b.addEventListener("click", function () {
+          anChon(loai, k)
+          goc.querySelector(P + "tin " + P + "gia").textContent = tien(+b.dataset.gia)
+        })
+      })
+    },
+    "gio-hang": function (goc) {
+      var tin = goc.querySelector(P + "bao"),
+        ds = goc.querySelector("ul"),
+        cot = goc.querySelector(P + "cot")
+      function tinh() {
+        var tong = 0
+        var dong = dsNut(ds, "li").map(function (d) {
+          var so = +d.querySelector("b").textContent
+          tong += so * d.dataset.gia
+          d.querySelector(P + "gia").textContent = tien(so * d.dataset.gia)
+          d.querySelector("button").disabled = so < 2
+          return { ma: d.dataset.ma, so: so }
+        })
+        goc.querySelector(P + "tong").textContent = tien(tong)
+        cot.hidden = !dong.length
+        goc.querySelector(P + "trong").hidden = !!dong.length
+        bao(goc, "doi-gio", { dong: dong })
+      }
+      ds.addEventListener("click", function (e) {
+        var b = e.target.closest("button")
+        if (!b) return
+        var d = b.closest("li"),
+          so = d.querySelector("b")
+        if (!b.matches(P + "xoa")) {
+          var them = b === d.querySelector("button") ? -1 : 1
+          so.textContent = Math.min(99, Math.max(1, +so.textContent + them))
+          return tinh()
+        }
+        var sau = d.nextElementSibling
+        var lai = the("button", { type: "button", class: "t365__nut" }, "Hoàn tác")
+        lai.addEventListener("click", function () {
+          ds.insertBefore(d, sau && sau.parentNode === ds ? sau : null)
+          tin.hidden = true
+          tinh()
+          d.querySelector(P + "xoa").focus()
+        })
+        d.remove()
+        tin.replaceChildren(
+          the("span", {}, "Đã bỏ " + d.querySelector("h2").textContent.trim()),
+          lai,
+        )
+        tin.hidden = false
+        tin.focus()
+        tinh()
+      })
+    },
+    "tim-kiem": function (goc) {
+      var form = goc.querySelector("form"),
+        o = form.elements.q,
+        phan = dsNut(goc, "section")
+      function thuong(s) {
+        return s
+          .toLowerCase()
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d")
+      }
+      function tim() {
+        var tu = thuong(o.value).split(/\s+/)
+        var dem = phan.slice(0, 2).map(function (p) {
+          var n = dsNut(p, P + "sp, li").filter(function (x) {
+            var ten = thuong(x.querySelector("h3").textContent)
+            x.hidden = !tu.every(function (t) {
+              return ten.indexOf(t) >= 0
+            })
+            return !x.hidden
+          }).length
+          p.hidden = !n
+          return n
+        })
+        phan[2].hidden = dem[0] + dem[1] > 0
+        goc.querySelector(P + "dem").textContent = dem[0] + " sản phẩm, " + dem[1] + " bài viết"
+      }
+      var that = form.hasAttribute("action")
+      if (!that) {
+        o.addEventListener("input", tim)
+        form.addEventListener("submit", function (e) {
+          e.preventDefault()
+        })
+      }
+      dsNut(goc, P + "goi-y button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          o.value = b.textContent.trim()
+          if (that) form.requestSubmit()
+          else tim()
+        })
+      })
+    },
+    "truoc-sau": function (goc) {
+      dsNut(goc, "input").forEach(function (o) {
+        o.addEventListener("input", function () {
+          o.closest("figure").style.setProperty("--x", o.value + "%")
+          o.setAttribute("aria-valuetext", "Trước " + o.value + "%")
+        })
+      })
+    },
+    video: function (goc) {
+      var lon = goc.querySelector(P + "lon"),
+        ds = dsNut(goc, "ul button")
+      function phat(k) {
+        var b = ds[k],
+          d = b.dataset
+        anChon(ds, k)
+        lon.replaceChildren(
+          d.youtube
+            ? the("iframe", {
+                src: "https://www.youtube-nocookie.com/embed/" + d.youtube + "?autoplay=1",
+                title: d.ten,
+                allow: "autoplay; fullscreen",
+              })
+            : the("video", {
+                src: d.video,
+                poster: b.querySelector("img").src,
+                controls: "",
+                autoplay: "",
+                playsinline: "",
+                "aria-label": d.ten,
+              }),
+        )
+      }
+      lon.querySelector("button").addEventListener("click", function () {
+        phat(0)
+      })
+      ds.forEach(function (b, k) {
+        b.addEventListener("click", function () {
+          phat(k)
+        })
+      })
+    },
+    "chon-xe": function (goc) {
+      var xe = JSON.parse(goc.dataset.xe),
+        form = goc.querySelector("form"),
+        o = form.elements,
+        tin = form.querySelector('[role="status"]')
+      function tim(ds, ten) {
+        return ds.filter(function (x) {
+          return x.ten === ten
+        })[0]
+      }
+      function dien(s, ds) {
+        while (s.options.length > 1) s.remove(1)
+        ds.forEach(function (t) {
+          s.append(the("option", {}, t))
+        })
+        s.disabled = !ds.length
+      }
+      form.addEventListener("change", function (e) {
+        var h = tim(xe, o.hang.value),
+          dong = h ? h.dong : []
+        if (e.target === o.hang)
+          dien(
+            o.dong,
+            dong.map(function (d) {
+              return d.ten
+            }),
+          )
+        var d = tim(dong, o.dong.value)
+        if (e.target !== o.nam) dien(o.nam, d ? d.nam : [])
+        tin.textContent = ""
+      })
+      form.addEventListener("submit", function (e) {
+        if (form.hasAttribute("action")) return
+        e.preventDefault()
+        tin.textContent = "Đang xem món cho " + [o.hang.value, o.dong.value, o.nam.value].join(" ")
+      })
     },
   }
   /** Gắn cho các mẫu chưa gắn. Chèn mẫu vào trang sau khi tải (AJAX) thì gọi lại x365.chay(). */

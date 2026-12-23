@@ -88,10 +88,10 @@ Badge / Status tag | Nhãn trạng thái | nhãn màu, huy hiệu, chữ có ch�
 Discount badge | Nhãn giảm giá | tem giảm giá, góc giảm phần trăm, nhãn sale | huy-hieu | Mức giảm trên ảnh sản phẩm. | TheSanPham
 Card | Thẻ nội dung | thẻ, khung trắng, ô bo góc | the | Gom thông tin của một thứ. | TheKhung
 Product card | Thẻ sản phẩm | ô sản phẩm, khung sản phẩm, sản phẩm có giá | the-san-pham | Ảnh, tên, giá và nút mua. | TheSanPham
-Blog card / Article card | Thẻ bài viết | ô tin tức, khung bài viết, tin mới | tiep-thi | Ảnh, tên bài và ngày đăng. | TheBaiViet
+Blog card / Article card | Thẻ bài viết | ô tin tức, khung bài viết, tin mới | tiep-thi | Ảnh, tên bài và ngày đăng. | TheBaiViet TrangBaiViet
 Stat card / KPI card | Thẻ số liệu | ô số liệu, ô con số, chỉ số tổng quan | so-lieu | Một con số kèm so với kỳ trước. | TheSoLieu SoLieuMay
 Chart | Biểu đồ | đồ thị, biểu đồ cột, biểu đồ đường, biểu đồ tròn | bieu-do | So sánh hoặc xem xu hướng. |
-Dashboard | Trang tổng quan | bảng điều khiển, trang số liệu, màn hình tổng | tong-quan | Tình hình chung trong một màn hình. | TheSoLieu KhungUngDung
+Dashboard | Trang tổng quan | bảng điều khiển, trang số liệu, màn hình tổng | tong-quan | Tình hình chung trong một màn hình. | TheSoLieu KhungUngDung TrangTongQuan
 List item / Settings list | Danh sách mục bấm vào | dòng có mũi tên, danh sách cài đặt, mục cài đặt | danh-sach | Mỗi dòng mở sang một trang. | MucBam
 Description list | Danh sách thông tin | bảng thông tin hai cột, nhãn và giá trị, thông số | danh-sach | Thông tin chi tiết của một mục. | TheKhung
 Accordion / Collapsible | Mục đóng mở | bấm để xổ nội dung, phần gập lại, xổ ra thu vào | gap-mo | Giấu bớt phần ít đọc. | MucDongMo HoiDap
@@ -101,29 +101,29 @@ Avatar group | Nhóm người tham gia | ảnh tròn xếp chồng, danh sách n
 Carousel / Slideshow | Ảnh trượt ngang | slide ảnh, banner chạy, trình chiếu, ảnh tự chuyển | anh | Lướt nhiều ảnh trong một khung. |
 Gallery | Bộ ảnh | thư viện ảnh, album, lưới ảnh công trình | anh | Nhiều ảnh thực tế, bấm xem to. | BoAnhXe
 Lightbox | Xem ảnh phóng to | bấm ảnh hiện to, xem ảnh toàn màn hình | anh | Phóng to ảnh trên nền tối. | XemAnh BoAnhXe
-Before/after slider | So sánh trước sau | thanh kéo so hai ảnh, ảnh trước và sau | anh | Kéo để so ảnh trước và sau khi làm. | SoSanhDanPhim
-Hero section / Banner | Khối đầu trang giới thiệu | banner lớn, ảnh lớn đầu trang, khối mở đầu | tiep-thi | Phần đầu tiên khách thấy trên trang chủ. |
+Before/after slider | So sánh trước sau | thanh kéo so hai ảnh, ảnh trước và sau | anh | Kéo để so ảnh trước và sau khi làm. | SoSanhDanPhim TruocSau
+Hero section / Banner | Khối đầu trang giới thiệu | banner lớn, ảnh lớn đầu trang, khối mở đầu | tiep-thi | Phần đầu tiên khách thấy trên trang chủ. | TrangChu
 Trust bar / USP bar | Dải cam kết | hàng cam kết, chính hãng bảo hành, vì sao chọn chúng tôi | tiep-thi | Vài lý do yên tâm, ngắn gọn. | CamKet
 Testimonial | Lời khách nhận xét | khách nói gì, cảm nhận khách hàng, phản hồi khách | tiep-thi | Nhận xét thật của khách. Không tự viết hộ. |
 Star rating | Đánh giá sao | năm sao, chấm sao, số sao | danh-gia | Điểm đánh giá sản phẩm. Chỉ dùng số thật. |
-Pricing table | Bảng giá | so sánh gói, bảng so sánh gói phim, các gói dịch vụ | bang-gia | So giá và nội dung các gói. | GoiPhim
-Shopping cart | Giỏ hàng | giỏ, trang giỏ hàng, giỏ mua | gio-hang | Xem lại hàng trước khi đặt. |
+Pricing table | Bảng giá | so sánh gói, bảng so sánh gói phim, các gói dịch vụ | bang-gia | So giá và nội dung các gói. | GoiPhim BangGiaGoi
+Shopping cart | Giỏ hàng | giỏ, trang giỏ hàng, giỏ mua | gio-hang | Xem lại hàng trước khi đặt. | TrangGioHang
 Checkout | Trang đặt hàng | trang thanh toán, điền địa chỉ mua hàng | gio-hang | Điền thông tin và đặt đơn. |
 Footer | Chân trang | cuối trang, phần cuối web, thông tin công ty dưới cùng | chan-trang | Địa chỉ, chính sách, giấy phép. |
-Map embed / Store locator | Bản đồ cửa hàng | tìm chi nhánh, chỉ đường, bản đồ google | ban-do | Địa chỉ và đường tới chi nhánh. |
-Empty state | Khi chưa có dữ liệu | trang trống, chưa có gì, không có kết quả | trong | Nói vì sao trống và làm gì tiếp. | ChuaCoDuLieu
+Map embed / Store locator | Bản đồ cửa hàng | tìm chi nhánh, chỉ đường, bản đồ google | ban-do | Địa chỉ và đường tới chi nhánh. | ChiNhanh
+Empty state | Khi chưa có dữ liệu | trang trống, chưa có gì, không có kết quả | trong | Nói vì sao trống và làm gì tiếp. | ChuaCoDuLieu TrangTrongLoi
 Error state | Khi không tải được | trang báo lỗi mạng, nút thử lại, lỗi tải | trong | Nói phần nào hỏng, có nút thử lại. | TaiLoi
-404 page | Trang không tìm thấy | trang 404, link hỏng, trang không tồn tại | trang-loi | Dẫn người xem về chỗ dùng được. |
+404 page | Trang không tìm thấy | trang 404, link hỏng, trang không tồn tại | trang-loi | Dẫn người xem về chỗ dùng được. | TrangTrongLoi
 Skeleton | Khung xám chờ tải | khung chờ, ô xám nhấp nháy, khung xương | dang-tai | Giữ chỗ khi đang tải danh sách. | DangTai
 Spinner / Loader | Vòng xoay chờ | vòng tròn quay, biểu tượng đang tải, vòng loading | dang-tai | Chờ ngắn, chưa biết bao lâu. | DangTai
 Progress bar | Thanh tiến độ | thanh phần trăm, thanh chạy, đang tải bao nhiêu phần trăm | tien-trinh | Việc dài, biết đã xong bao nhiêu. | TienDo
-Stepper / Steps | Các bước | thanh các bước, bước 1 2 3, quy trình | tien-trinh | Quy trình có thứ tự. | CacBuoc BuocGiaoHang
+Stepper / Steps | Các bước | thanh các bước, bước 1 2 3, quy trình | tien-trinh | Quy trình có thứ tự. | CacBuoc BuocGiaoHang QuyTrinhBonBuoc FormNhieuBuoc
 Order tracking | Theo dõi đơn hàng | đơn đang ở đâu, các bước giao hàng, tình trạng giao | tien-trinh | Đơn đã tới bước nào. | BuocGiaoHang
 Timeline / Activity log | Lịch sử thay đổi | dòng thời gian, nhật ký, ai sửa gì | dong-thoi-gian | Ai làm gì, lúc nào. | LichSu
 Kanban board | Bảng kéo thả | bảng thẻ, bảng cột công việc, kéo thẻ sang cột | cong-viec | Việc hoặc khách đi qua từng giai đoạn. | BangTheCrm
 Tree view | Cây thư mục | danh mục cha con, cây danh mục, mục lồng nhau | cay | Dữ liệu nhiều cấp cha con. |
 Rich text editor | Khung soạn thảo | ô soạn bài, soạn như word, trình soạn thảo | soan-thao | Viết bài có chữ đậm, ảnh, tiêu đề. |
-Login form | Trang đăng nhập | màn hình đăng nhập, form đăng nhập | dang-nhap | Vào hệ thống bằng tài khoản. |
+Login form | Trang đăng nhập | màn hình đăng nhập, form đăng nhập | dang-nhap | Vào hệ thống bằng tài khoản. | TrangDangNhap
 Profile menu | Menu tài khoản | bấm ảnh góc phải, nút đăng xuất, menu người dùng | ho-so | Hồ sơ, cài đặt và đăng xuất. |
 Divider / Separator | Đường kẻ ngăn | vạch ngăn, gạch ngang phân cách | vach-ngan | Tách hai nhóm khi khoảng trống chưa đủ. |
 Cookie banner / Consent banner | Thông báo cookie | hỏi đồng ý cookie, thanh cookie dưới trang | thong-bao | Xin đồng ý trước khi đo lượt xem. |
@@ -152,6 +152,13 @@ export function timTen(cau) {
     const chu = e.khoa.join(" ").split(" ");
     return { e, muc: 1, d: tu.length > 1 && tu.every((t) => chu.includes(t)) ? 1 : 0 };
   }).filter((x) => x.d).sort((a, b) => b.d - a.d);
+}
+
+/** Tên tiếng Việt cho tên mẫu tiếng Anh: tên dài nhất trong từ điển có trong tên mẫu và cùng loại, không có thì undefined. */
+export function tenViet(ten, loai) {
+  const c = ` ${khoa(ten)} `;
+  return TEN_GOI.flatMap((e) => loai.includes(e.loai) ? e.en.map((en) => ({ vi: e.vi, k: khoa(en) })) : [])
+    .filter((x) => c.includes(` ${x.k} `)).sort((a, b) => b.k.length - a.k.length)[0]?.vi;
 }
 
 /** Hiểu câu tìm: loại, từ để so với tên mẫu, và mẫu 365 mà từ điển chỉ thẳng. */

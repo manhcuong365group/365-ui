@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test"
 import { readFileSync } from "node:fs"
 
-test("All mixes themes on reload and restores the same order after filtering", async ({ page }) => {
+test("All mixes themes and keeps the same order after reload and filtering", async ({ page }) => {
   const registry: { id: string; part: string; themes: string[] }[] = JSON.parse(
     readFileSync("src/registry.json", "utf8"),
   )
@@ -20,7 +20,7 @@ test("All mixes themes on reload and restores the same order after filtering", a
   await themes.getByText("All", { exact: true }).click()
   await expect(cards).toHaveCount(registry.length)
   const mixed = await order()
-  expect(mixed).not.toEqual(initial)
+  expect(mixed).toEqual(initial)
   expect(new Set(mixed).size).toBe(registry.length)
   const first = registry.filter((item) => mixed.slice(0, 3).includes(item.id))
   expect(new Set(first.map((item) => item.part)).size).toBe(3)
@@ -99,11 +99,11 @@ test("links open directly, support history and avoid leaking query strings", asy
   await page.keyboard.press("Escape")
   await expect(page).toHaveURL(/\?lang=vi#demo$/)
   await page.locator('[data-piece="LightConsole"] .source').click()
-  await expect(page.locator("pre")).toContainText("function LightConsole")
+  await expect(modal.locator("pre")).toContainText("function LightConsole")
   await page.goBack()
   await expect(modal).toHaveCount(0)
   await page.goForward()
-  await expect(page.locator("pre")).toContainText("function LightConsole")
+  await expect(modal.locator("pre")).toContainText("function LightConsole")
   await page.goto("/?piece=missing")
   await expect(page.locator("article")).toHaveCount(195)
   await expect(modal).toHaveCount(0)

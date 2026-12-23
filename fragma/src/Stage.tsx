@@ -93,6 +93,7 @@ export function Stage({
     <div
       ref={canvas}
       className={"stage " + piece.background}
+      data-trang={(!wide && piece.trang) || undefined}
       style={piece.dungCho ? (mau.vars as CSSProperties) : undefined}
       onClick={(e) => {
         const link = (e.target as Element).closest("a")
@@ -102,9 +103,19 @@ export function Stage({
         }
       }}
     >
-      <div className="demo">
+      <div className="demo" inert={!wide && !!piece.trang}>
         <PreviewBoundary>
-          <Suspense fallback={<span aria-busy="true" />}>
+          <Suspense
+            fallback={
+              import.meta.env.VITE_CHI_FRAGMA ? (
+                <span aria-busy="true" />
+              ) : (
+                <span className="dangTai" role="status">
+                  Đang tải
+                </span>
+              )
+            }
+          >
             {ready && piece.mau365 && <Khung m={piece.mau365} wide={wide} />}
             {ready && !piece.mau365 && (
               <piece.View

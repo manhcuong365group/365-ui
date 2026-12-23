@@ -1,6 +1,6 @@
 import { defineConfig } from "@playwright/test"
 const goc = "http://127.0.0.1:5175"
-const cua365 = "http://127.0.0.1:3651"
+const cua365 = "http://127.0.0.1:" + (process.env.CONG || 3651)
 export default defineConfig({
   testDir: "tests",
   // Keep GPU-heavy scenes and clipboard access isolated on hosted runners.
@@ -16,7 +16,7 @@ export default defineConfig({
     {
       // Bộ test của Fragma: chỉ 195 mẫu gốc, giao diện tiếng Anh như bản gốc.
       name: "fragma",
-      testIgnore: ["365.spec.ts", "web.spec.ts"],
+      testIgnore: ["365.spec.ts", "web.spec.ts", "trang.spec.ts"],
       use: {
         baseURL: goc,
         storageState: {
@@ -28,7 +28,7 @@ export default defineConfig({
     {
       name: "365",
       fullyParallel: true,
-      testMatch: ["365.spec.ts", "web.spec.ts"],
+      testMatch: ["365.spec.ts", "web.spec.ts", "trang.spec.ts"],
       use: { baseURL: cua365 },
     },
   ],
