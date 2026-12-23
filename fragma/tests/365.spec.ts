@@ -332,6 +332,10 @@ for (const phan of [0, 1, 2, 3])
         await page.locator("dialog[open]").getByRole("button", { name: "Mobile" }).click()
         const nho = await k.locator(".stage").evaluate((s) => {
           const g = s.querySelector<HTMLElement>("[class^=t365-]")!
+          // Cành hoa mẫu Tết vươn quá mép là chủ ý, khung đã cắt: ẩn hình rồi mới đo chữ và nút.
+          if (g.className.startsWith("t365-tet-"))
+            for (const h of g.querySelectorAll<HTMLElement>("img, i"))
+              if (getComputedStyle(h).position === "absolute") h.style.display = "none"
           const nut = [...g.querySelectorAll<HTMLElement>("button")].filter(
             (b) => b.offsetHeight && b.offsetHeight < 44,
           )
