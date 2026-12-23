@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.33.0 — mục "Ý tưởng" trong trang kho
+- Không đổi component và gói cài. Trang kho có nút lớn thứ ba "Ý tưởng": mẫu công khai của themes.sapo.vn và themes.haravan.com cùng nhóm mã mở (MIT) theo 16 chủ đề, lọc theo chủ đề, nguồn, nhãn, tìm bằng tiếng Việt có dấu hoặc không dấu.
+- Nhãn "Lấy code được" kèm giấy phép, bản quyền và commit đã đọc. Mẫu Sapo và Haravan luôn là "Chỉ xem ý tưởng", `tim-mau` không trả về.
+- Chủ đề "Trang quản trị" có thêm CoreUI, Filament, React Admin, Refine, câu nhận xét viết theo việc phiếu, kho, lead, bảo hành.
+- Ảnh chụp để ngoài git và ngoài bản dựng. Máy không có ảnh thì ô mẫu hiện link demo. Mục này chỉ tải khi mở.
+
 ## 0.32.0 — 20 mẫu cả trang, trang kho dễ tìm hơn
 - Không đổi component và gói cài. Thêm 13 mẫu web bán hàng (trang chủ, danh mục có lọc, chi tiết sản phẩm, giỏ hàng, tìm kiếm, bài viết, dịch vụ, bảng giá gói, bốn bước, trước và sau, video, chọn dòng xe, chi nhánh), mỗi mẫu có bản React, Laravel Blade, HTML. Thêm 7 mẫu nội bộ (danh sách có lọc, chi tiết phiếu, tổng quan, form nhiều bước, cài đặt, trống và lỗi, đăng nhập).
 - Dựng theo Bagisto, Meraki UI, Shadcn Admin, đều MIT, ghi commit và bản quyền ở `fragma/THIRD_PARTY.md`. Trang bán hàng chỉ gọi hotline và nhắn Zalo.

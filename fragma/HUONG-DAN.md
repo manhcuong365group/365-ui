@@ -53,6 +53,15 @@ Bộ lọc Nguồn có thêm Flowbite, HyperUI, daisyUI, shadcn/ui, Tabler, Boot
 - `scripts/nguon-react.mjs` dựng mẫu React, `scripts/nguon-tabler.mjs` dựng Tabler. Xem thử được 2.361/2.401 mẫu; mẫu còn lại trang ghi lý do, có mã nguồn và link gốc.
 - ApexCharts giữ ở 4.7.0: từ 5.3.5 không còn giấy phép MIT. Trình soạn thảo của Tabler hiện ô nhập thường, bản đồ và danh sách lấy từ mạng để trống.
 
+## Mục Ý tưởng
+
+Trang mẫu bên ngoài để xem cách sắp xếp khối: đủ mẫu công khai của themes.sapo.vn và themes.haravan.com, cùng nhóm mã mở (MIT) theo 16 chủ đề. Mở bằng nút "Ý tưởng" hoặc `?muc=y-tuong`.
+
+- Danh sách ở `src/365/y-tuong.json`: tên, ngành, giá niêm yết, link demo, link giới thiệu, câu "học được gì". `kho: "mo"` là "Lấy code được", kèm giấy phép, bản quyền, commit đã đọc. Còn lại là "Chỉ xem ý tưởng": không chép mã, chữ, ảnh hay biểu tượng. Lệnh `tim-mau` không đọc danh sách này.
+- Với mẫu mã mở, giấy phép tính cho mã. Ảnh, logo và font trong demo xem file ghi công của từng kho trước khi dùng.
+- Ảnh chụp không nằm trong git và không vào bản dựng. Trang đọc ảnh ở `D:/09_Scratch/kho-y-tuong/anh`, đổi chỗ bằng biến `ANH_Y_TUONG`. Máy không có ảnh thì ô mẫu hiện link demo.
+- Công cụ lấy dữ liệu ở `D:/09_Scratch/kho-y-tuong`: `chup.mjs` chụp (chạy lại chỉ làm phần thiếu), `xuat.py` ghi ra `y-tuong.json`.
+
 ## Từ điển tên gọi
 
 `nguon-ui/ten-goi.mjs`: 125 tên, mỗi dòng gồm tên tiếng Anh, tên Việt, tên hay gọi, loại, dùng khi nào, mẫu 365. Trang và lệnh `tim-mau` đọc cùng file. Thêm tên thì thêm một dòng rồi chạy `node --test nguon-ui/tim-mau.test.mjs`: test báo khi một tên trỏ hai nơi hoặc mẫu không có thật.

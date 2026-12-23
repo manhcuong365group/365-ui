@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect, useRef, lazy, Suspense } from "react"
 import { createRoot } from "react-dom/client"
 import {
   TreePine,
@@ -32,6 +32,7 @@ import {
   RotateCcw,
   Store,
   Building2,
+  Lightbulb,
 } from "lucide-react"
 import "@fontsource-variable/fraunces"
 import "@fontsource-variable/inter"
@@ -66,6 +67,9 @@ import type { DungCho } from "./365/mau"
 import { TenGoi, TuDien } from "./365/TenGoi"
 import { hieuCau } from "../../nguon-ui/ten-goi.mjs"
 import { BO, HopNguon, LuoiNguon, maMuc, useNguon, type Muc } from "./365/Nguon"
+
+// Danh sách ý tưởng chỉ tải khi mở mục này.
+const MucYTuong = lazy(() => import("./365/YTuong"))
 
 const offline = location.protocol === "file:"
 const normalizedPath = location.pathname.endsWith("/") ? location.pathname : location.pathname + "/"
@@ -322,6 +326,19 @@ function App() {
     const dau = new URL(location.href).searchParams.get("dungCho")
     return nguon.startsWith("365") && (dau === "web" || dau === "noi-bo") ? dau : ""
   })
+  const [yTuong, datYTuong] = useState(
+    () =>
+      !import.meta.env.VITE_CHI_FRAGMA &&
+      new URL(location.href).searchParams.get("muc") === "y-tuong",
+  )
+  function moYTuong(mo: boolean) {
+    if (mo) browse(false)
+    datYTuong(mo)
+    const url = new URL(location.href)
+    if (mo) url.searchParams.set("muc", "y-tuong")
+    else url.searchParams.delete("muc")
+    history.replaceState(history.state, "", url)
+  }
   const [moLoc, datMoLoc] = useState(false)
   function setNguon(next: string, cho: DungCho | "" = next.startsWith("365") ? dungCho : "") {
     chonNguon(next)
@@ -520,11 +537,45 @@ function App() {
     setFeature("buttons")
   }
   function goHome(savedOnly: boolean) {
+    moYTuong(false)
     if (direct || info) {
       location.href = savedOnly ? (offline ? "#saved" : "/?saved=1") : home
     } else browse(savedOnly)
   }
   const savedLabel = vi ? "Đã lưu" : "Saved"
+  const loiVao = !import.meta.env.VITE_CHI_FRAGMA && !onlySaved && (
+    <div className="loiVao">
+      {LOI_VAO.map(([id, Icon, ten, en]) => {
+        const chon = !yTuong && nguon === "365" && dungCho === id
+        return (
+          <button
+            key={id}
+            aria-pressed={chon}
+            onClick={() => {
+              moYTuong(false)
+              if (chon) setNguon("")
+              else setNguon("365", id)
+            }}
+          >
+            <Icon aria-hidden="true" />
+            <span>
+              {vi ? ten : en}
+              <small>
+                {pieces.filter((p) => p.dungCho === id).length} {vi ? "mẫu 365" : "pieces"}
+              </small>
+            </span>
+          </button>
+        )
+      })}
+      <button aria-pressed={yTuong} onClick={() => moYTuong(!yTuong)}>
+        <Lightbulb aria-hidden="true" />
+        <span>
+          {vi ? "Ý tưởng" : "Ideas"}
+          <small>{vi ? "Trang mẫu bên ngoài" : "Outside templates"}</small>
+        </span>
+      </button>
+    </div>
+  )
   return (
     <div className={"app" + (light ? " light" : "")}>
       <header className="bar">
@@ -578,6 +629,19 @@ function App() {
           saved={saved.includes(direct.id)}
           toggle={() => toggle(direct.id)}
         />
+      ) : yTuong ? (
+        <main className="wrap">
+          <div className="intro">
+            <h1>
+              {vi ? "Ý tưởng" : "Ideas"}
+              <em>.</em>
+            </h1>
+          </div>
+          {loiVao}
+          <Suspense fallback={<p role="status">{vi ? "Đang tải…" : "Loading…"}</p>}>
+            <MucYTuong />
+          </Suspense>
+        </main>
       ) : (
         <main
           className="wrap"
@@ -674,28 +738,7 @@ function App() {
               </label>
             </div>
           </div>
-          {!import.meta.env.VITE_CHI_FRAGMA && !onlySaved && (
-            <div className="loiVao">
-              {LOI_VAO.map(([id, Icon, ten, en]) => {
-                const chon = nguon === "365" && dungCho === id
-                return (
-                  <button
-                    key={id}
-                    aria-pressed={chon}
-                    onClick={() => (chon ? setNguon("") : setNguon("365", id))}
-                  >
-                    <Icon aria-hidden="true" />
-                    <span>
-                      {vi ? ten : en}
-                      <small>
-                        {pieces.filter((p) => p.dungCho === id).length} {vi ? "mẫu 365" : "pieces"}
-                      </small>
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
-          )}
+          {loiVao}
           {!import.meta.env.VITE_CHI_FRAGMA && (
             <button
               className="nutLoc"
