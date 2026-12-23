@@ -134,6 +134,7 @@ export default function TruocSau({
     .nuts .nut { flex: 1 1 auto; }
   }
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: center;
   padding-block: 32px;
   & h2 + p { margin-top: 4px; }

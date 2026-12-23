@@ -203,6 +203,7 @@ export default function TrangCaiDat({
   @container (max-width: 640px) { .nut { min-height: 44px; } }
   & .nut { min-height: 44px; }
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: center;
   padding: 24px;
   & > :is(h1, .cot) { width: 100%; max-width: 1080px; margin-inline: auto; }

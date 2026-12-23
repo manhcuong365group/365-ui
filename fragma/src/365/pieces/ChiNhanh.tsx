@@ -182,6 +182,7 @@ export default function ChiNhanh({
     .nuts .nut { flex: 1 1 auto; }
   }
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: center;
   padding-block: 32px;
   & .chon { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -197,7 +198,7 @@ export default function ChiNhanh({
   & li p svg { margin-top: 2px; color: var(--dam); }
   & li .nuts { flex-wrap: nowrap; gap: 8px; margin-top: auto; padding-top: 8px; }
   & li .nut { flex: 1; padding-inline: 8px; }
-  @container (max-width: 640px) { li { padding: 16px; } li img { width: calc(100% + 32px); margin: -16px -16px 4px; } .chon { flex-wrap: nowrap; gap: 6px; } .chon button { padding-inline: 10px; white-space: nowrap; } }
+  @container (max-width: 640px) { li { padding: 16px; } li img { width: calc(100% + 32px); margin: -16px -16px 4px; } .chon { flex-wrap: nowrap; gap: 6px; max-width: 100%; overflow-x: auto; scrollbar-width: none; } .chon button { padding-inline: 10px; white-space: nowrap; } }
 }
 @media (prefers-reduced-motion: reduce) {
   .t365-chi-nhanh * { animation-duration: 0s !important; transition: none !important; }

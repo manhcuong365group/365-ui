@@ -59,7 +59,7 @@
             <div class="t365__dau-khoi"><h2><x-x365.icon ten="images" />Trước và sau</h2></div>
             <div class="t365__cap-anh">
                 @foreach ($truocSau as $a)
-                    <figure><img src="{{ $a['src'] }}" alt="{{ $a['alt'] }}" width="640" height="400" loading="lazy"><figcaption>{{ $a['nhan'] }}</figcaption></figure>
+                    <figure><img src="{{ $a['src'] }}" alt="{{ $a['alt'] }}" width="640" height="360" loading="lazy"><figcaption>{{ $a['nhan'] }}</figcaption></figure>
                 @endforeach
             </div>
         </section>

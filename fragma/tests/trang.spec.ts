@@ -56,7 +56,7 @@ test("kho mẫu ở 390px: bộ lọc gom vào một nút, mẫu đầu tiên tr
   await page.goto("/")
   await expect(the(page).first()).toBeVisible()
   expect((await the(page).first().boundingBox())!.y).toBeLessThan(844)
-  const nut = page.getByRole("button", { name: /^Bộ lọc/ })
+  const nut = page.locator(".nutLoc")
   await expect(page.locator("#bo-loc")).toBeHidden()
   await nut.press("Enter")
   await expect(nut).toHaveAttribute("aria-expanded", "true")

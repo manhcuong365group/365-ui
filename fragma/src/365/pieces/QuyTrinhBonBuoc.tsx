@@ -143,6 +143,7 @@ export default function QuyTrinhBonBuoc({
     .nuts .nut { flex: 1 1 auto; }
   }
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: center;
   padding-block: 40px;
   background: var(--mo);
