@@ -47,10 +47,6 @@ export function Footer({ vi, filter }: { vi: boolean; filter?: (part: Part) => v
                 ? "Tìm mẫu, xem thử rồi chép mã về hệ thống nội bộ và web bán hàng của 365 Group."
                 : "Find an example, try it and copy the code into 365 Group systems and shop sites."}
             </p>
-            <a href={repo}>
-              {vi ? "Dựng trên Fragma UI, giấy phép MIT" : "Built on Fragma UI, MIT license"}{" "}
-              <ArrowUpRight />
-            </a>
           </div>
           <nav aria-label={vi ? "Thư viện" : "Library"}>
             <h2>{vi ? "Thư viện" : "Library"}</h2>
@@ -74,13 +70,6 @@ export function Footer({ vi, filter }: { vi: boolean; filter?: (part: Part) => v
             <h2>{vi ? "Dự án" : "Project"}</h2>
             {doc("about")}
             {doc("guide")}
-            {doc("changelog")}
-            <a href={offline ? "#christmas" : "/?theme=christmas"}>
-              {vi ? "Bộ sưu tập Giáng sinh" : "Christmas collection"}
-            </a>
-            <a href={author}>
-              {vi ? "Tác giả Fragma UI" : "Fragma UI author"} <ArrowUpRight />
-            </a>
           </nav>
           <nav aria-label={vi ? "Thông tin" : "Information"}>
             <h2>{vi ? "Thông tin" : "Information"}</h2>
@@ -122,9 +111,7 @@ export function Footer({ vi, filter }: { vi: boolean; filter?: (part: Part) => v
           </svg>
         </div>
         <div className="footBase">
-          <span>
-            Fragma UI © 2026 <span>·</span> Pham Hoang Bao Minh
-          </span>
+          <span>365 Group © 2026</span>
           <button
             type="button"
             onClick={() =>

@@ -140,6 +140,9 @@ export default function VideoXuong({
     .luoi { gap: 12px; }
     .nuts .nut { flex: 1 1 auto; }
   }
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
   padding-block: 32px;
   & h2 + p { margin-top: 4px; }
   & .cot { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; margin-top: 20px; }
@@ -150,14 +153,14 @@ export default function VideoXuong({
   & .lon button:hover i { scale: 1.06; }
   & .lon button:focus-visible { outline-offset: -4px; }
   & i svg { width: 28px; height: 28px; fill: currentColor; }
-  & ul { display: grid; align-content: start; gap: 8px; }
-  & li button { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; padding: 8px; border-radius: 12px; text-align: left; }
+  & ul { display: grid; gap: 8px; }
+  & li button { display: grid; grid-template-columns: minmax(128px, 45%) minmax(0, 1fr); align-items: center; gap: 16px; width: 100%; height: 100%; padding: 8px; border-radius: 12px; text-align: left; }
   & li button:hover { background: var(--mo); }
   & li [aria-pressed="true"] { background: var(--nhat); color: var(--dam); }
   & li img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
-  & li span { font-size: 14px; font-weight: 600; line-height: 20px; }
+  & li span { font-size: 16px; font-weight: 600; line-height: 24px; }
   & small { display: block; margin-top: 4px; color: var(--phu); font-size: 14px; font-weight: 400; }
-  @container (max-width: 900px) { .cot { grid-template-columns: minmax(0, 1fr); gap: 12px; } }
+  @container (max-width: 900px) { .cot { grid-template-columns: minmax(0, 1fr); gap: 12px; } li button { grid-template-columns: 128px minmax(0, 1fr); gap: 12px; } }
 }
 @media (prefers-reduced-motion: reduce) {
   .t365-video * { animation-duration: 0s !important; transition: none !important; }

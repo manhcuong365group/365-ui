@@ -3,26 +3,13 @@ import { useState, type PointerEvent } from "react"
 import { ArrowLeftRight, ChevronsLeftRight } from "lucide-react"
 
 type Anh = { src: string; alt: string }
-// Ảnh ví dụ tự vẽ, thay bằng ảnh thật của cửa hàng.
-const xe = (nen: string, son: string, kinh: string) =>
-  "data:image/svg+xml," +
-  encodeURIComponent(
-    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 200' preserveAspectRatio='xMidYMid slice'><rect width='320' height='200' fill='" +
-      nen +
-      "'/><rect y='146' width='320' height='54' fill='silver'/><path d='M32 144v-26q0-12 14-15l38-8 34-31q8-7 20-7h58q14 0 23 9l28 28 32 7q13 3 13 16v27z' fill='" +
-      son +
-      "'/><path d='M104 92l24-22q5-5 13-5h19v27zM169 65h27q9 0 15 6l20 21h-62z' fill='" +
-      kinh +
-      "'/><g fill='dimgray'><circle cx='90' cy='146' r='21'/><circle cx='236' cy='146' r='21'/></g><g fill='gainsboro'><circle cx='90' cy='146' r='10'/><circle cx='236' cy='146' r='10'/></g></svg>",
-  )
-
 /** Kéo vạch so sánh hai ảnh cùng xe, cùng góc chụp. Bàn phím: Tab vào vạch rồi bấm ← →. */
 export default function SoSanhDanPhim({
   truoc = {
-    src: xe("aliceblue", "slategray", "lightskyblue"),
-    alt: "Xe ví dụ, kính chưa dán phim",
+    src: "/anh365/bmw-330i-kinh-suon-truoc.webp",
+    alt: "Kính sườn BMW 330i chưa dán phim",
   },
-  sau = { src: xe("aliceblue", "slategray", "darkslategray"), alt: "Xe ví dụ, kính đã dán phim" },
+  sau = { src: "/anh365/bmw-330i-kinh-suon-sau.webp", alt: "Kính sườn BMW 330i đã dán phim" },
   nhanTruoc = "Chưa dán",
   nhanSau = "Đã dán phim",
 }: { truoc?: Anh; sau?: Anh; nhanTruoc?: string; nhanSau?: string } = {}) {
@@ -95,7 +82,7 @@ export default function SoSanhDanPhim({
   & svg.lucide { flex: none; width: 20px; height: 20px; }
   display: grid;
   place-items: center;
-  & section { position: relative; overflow: hidden; width: 100%; max-height: 480px; aspect-ratio: 16 / 10; cursor: ew-resize; touch-action: pan-y; user-select: none; }
+  & section { position: relative; overflow: hidden; width: 100%; max-width: 960px; aspect-ratio: 16 / 9; cursor: ew-resize; touch-action: pan-y; user-select: none; }
   & img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   & .nhan { position: absolute; top: 12px; left: 12px; padding: 4px 12px; border-radius: 99px; background: #0f1b28cc; color: #ffffff; font-weight: 600; pointer-events: none; }
   & .phai { right: 12px; left: auto; }

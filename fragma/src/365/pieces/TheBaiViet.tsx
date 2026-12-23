@@ -142,9 +142,10 @@ export default function TheBaiViet({
   & .tom-tat { display: -webkit-box; margin-top: 8px; overflow: hidden; color: var(--phu); -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
   @container (max-width: 800px) {
     .luoi { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-    article { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-content: start; padding: 0 0 12px; }
-    article > :not(.anh) { grid-column: 2; margin-right: 12px; margin-left: 12px; }
-    .anh { grid-row: 1 / 5; align-self: stretch; aspect-ratio: auto; margin-bottom: -12px; }
+    article { display: grid; grid-template-columns: minmax(128px, 40%) minmax(0, 1fr); align-content: center; padding: 12px; }
+    article > :not(.anh) { grid-column: 2; margin-right: 0; margin-left: 12px; }
+    .anh { grid-row: 1 / 5; align-self: center; border-radius: 8px; }
+    .phu { margin-top: 0; }
     h3 { font-size: 14px; line-height: 20px; }
     .tom-tat { display: none; }
   }

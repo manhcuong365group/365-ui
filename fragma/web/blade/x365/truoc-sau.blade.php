@@ -9,8 +9,8 @@
             @foreach ($viec as $v)
                 <figure style="--x: 50%">
                     <div class="t365__khung">
-                        <img src="{{ $v['sau']['src'] }}" alt="{{ $v['sau']['alt'] }}" width="640" height="400" draggable="false">
-                        <img class="t365__tren" src="{{ $v['truoc']['src'] }}" alt="{{ $v['truoc']['alt'] }}" width="640" height="400" draggable="false">
+                        <img src="{{ $v['sau']['src'] }}" alt="{{ $v['sau']['alt'] }}" width="640" height="360" draggable="false">
+                        <img class="t365__tren" src="{{ $v['truoc']['src'] }}" alt="{{ $v['truoc']['alt'] }}" width="640" height="360" draggable="false">
                         <span>Trước</span>
                         <span>Sau</span>
                         <input type="range" min="0" max="100" value="50" aria-label="So trước và sau: {{ $v['ten'] }}" aria-valuetext="Trước 50%">

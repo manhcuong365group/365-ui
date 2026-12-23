@@ -1,7 +1,7 @@
-{{-- Giỏ hàng. dong: ma, ten, href, anh, gia, so. Mỗi lần đổi, trang phát sự kiện x365:doi-gio với detail.dong = [{ ma, so }].
+{{-- Giỏ hàng. dong: ma, ten, href, anh, gia, so. goiY: ten, href, anh, gia. Mỗi lần đổi, trang phát sự kiện x365:doi-gio với detail.dong = [{ ma, so }].
      Web nghe sự kiện này rồi lưu giỏ ở máy chủ. Máy chủ phải tự tính lại giá, không tin giá từ trình duyệt.
      Dựng theo Bagisto, commit fbb3bae4f2: https://github.com/bagisto/bagisto (MIT, Copyright 2010-2025, Webkul Software). --}}
-@props(['dong' => [], 'tiepTuc' => '/', 'dienThoai', 'zalo'])
+@props(['dong' => [], 'goiY' => [], 'tiepTuc' => '/', 'dienThoai', 'zalo'])
 @php
     $tien = function ($n) { return number_format($n, 0, ',', '.') . ' đ'; };
     $tong = array_sum(array_map(function ($d) { return $d['gia'] * $d['so']; }, $dong));
@@ -44,5 +44,15 @@
             <p class="t365__phu">Chọn món rồi quay lại đây để xem tổng tiền.</p>
             <a class="t365__nut" data-kieu="chinh" href="{{ $tiepTuc }}">Xem sản phẩm<x-x365.icon ten="arrow-right" /></a>
         </div>
+        @if ($goiY)
+            <section class="t365__them">
+                <h2>Hay lắp cùng</h2>
+                <div class="t365__luoi">
+                    @foreach ($goiY as $sp)
+                        <x-x365.chung-the :sp="$sp" />
+                    @endforeach
+                </div>
+            </section>
+        @endif
     </div>
 </div>

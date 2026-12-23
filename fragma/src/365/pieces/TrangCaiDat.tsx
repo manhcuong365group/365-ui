@@ -202,10 +202,14 @@ export default function TrangCaiDat({
   @media (pointer: coarse) { & .nut { min-height: 44px; } }
   @container (max-width: 640px) { .nut { min-height: 44px; } }
   & .nut { min-height: 44px; }
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
   padding: 24px;
-  & h1 { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-size: 20px; font-weight: 600; line-height: 28px; }
+  & > :is(h1, .cot) { width: 100%; max-width: 1080px; margin-inline: auto; }
+  & h1 { display: flex; align-items: center; gap: 10px; margin-block: 0 16px; font-size: 20px; font-weight: 600; line-height: 28px; }
   & h1 svg { width: 22px; height: 22px; color: var(--dam); }
-  & .cot { display: grid; grid-template-columns: 220px minmax(0, 720px); align-items: start; gap: 24px; }
+  & .cot { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: start; gap: 24px; }
   & nav { display: grid; gap: 4px; }
   & nav button { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 12px; color: var(--phu); font-weight: 500; text-align: left; white-space: nowrap; }
   & nav button:hover { background: var(--mo); }
@@ -214,10 +218,10 @@ export default function TrangCaiDat({
   & header { padding: 20px 24px; border-bottom: 1px solid var(--vien); }
   & h2 { font-size: 16px; font-weight: 600; line-height: 24px; }
   & header p { color: var(--phu); }
-  & .o { display: grid; align-content: start; gap: 16px; min-height: 216px; padding: 20px 24px; }
-  & label { display: grid; gap: 4px; max-width: 440px; font-weight: 600; }
+  & .o { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 16px; min-height: 172px; padding: 20px 24px; }
+  & label { display: grid; gap: 4px; align-content: start; font-weight: 600; }
   & :is(input:not([role]), select) { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--vien-o); border-radius: 12px; background: var(--the); font-weight: 400; }
-  & .gat { display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: none; min-height: 44px; color: var(--phu); font-weight: 400; cursor: pointer; }
+  & .gat { display: flex; align-items: center; justify-content: space-between; gap: 16px; grid-column: 1 / -1; min-height: 44px; color: var(--phu); font-weight: 400; cursor: pointer; }
   & .gat b { display: block; color: var(--chu); font-weight: 600; }
   & [role="switch"] { flex: none; appearance: none; width: 44px; height: 24px; border-radius: 99px; background: var(--color-fg-muted,#5b6f72); cursor: pointer; transition: background-color .15s; }
   & [role="switch"]::before { content: ""; display: block; width: 18px; height: 18px; margin: 3px; border-radius: 50%; background: #ffffff; transition: translate .15s; }
@@ -231,6 +235,7 @@ export default function TrangCaiDat({
     nav { display: flex; overflow-x: auto; scrollbar-width: none; }
     nav button { flex: 1 0 auto; justify-content: center; gap: 8px; }
     header, .o, footer { padding-inline: 16px; }
+    .o { grid-template-columns: minmax(0, 1fr); }
     :is(input:not([role]), select) { font-size: 16px; }
   }
   @container (max-width: 480px) { footer .nut { flex: 1; } footer p { flex-basis: 100%; } }

@@ -257,10 +257,10 @@ export default function TrangTimKiem({
   & .dem { margin-block: 16px 24px; }
   & section + section { margin-top: 32px; }
   & .bai { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  & .bai li { position: relative; display: grid; grid-template-columns: 200px minmax(0, 1fr); overflow: hidden; border: 1px solid var(--vien); border-radius: 12px; }
+  & .bai li { position: relative; display: grid; grid-template-columns: 200px minmax(0, 1fr); align-items: center; overflow: hidden; padding: 12px; border: 1px solid var(--vien); border-radius: 12px; }
   & .bai li[hidden] { display: none; }
-  & .bai img { width: 100%; height: 100%; min-height: 112px; object-fit: cover; }
-  & .bai div { display: grid; align-content: center; gap: 4px; padding: 12px 16px; }
+  & .bai img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+  & .bai div { display: grid; align-content: center; gap: 4px; padding-left: 16px; }
   & .bai a::after { content: ""; position: absolute; inset: 0; }
   & .bai li:hover a { color: var(--dam); }
   & .het { display: grid; justify-items: center; gap: 8px; padding: 48px 16px; border: 1px dashed var(--vien-o); border-radius: 12px; text-align: center; }
@@ -268,7 +268,7 @@ export default function TrangTimKiem({
   & .het .nuts { margin-top: 12px; }
   @container (max-width: 900px) { .bai { grid-template-columns: minmax(0, 1fr); } }
   @container (max-width: 640px) {
-    .bai li { grid-template-columns: 112px minmax(0, 1fr); }
+    .bai li { grid-template-columns: 128px minmax(0, 1fr); }
     .bai h3 { font-size: 14px; line-height: 20px; }
     .bai .phu { display: none; }
     form .nut { padding-inline: 16px; }

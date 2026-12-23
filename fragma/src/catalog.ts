@@ -55,9 +55,11 @@ type Them = {
   tu?: string
   nguonMau?: string
   lo?: number
-  /** Cả trang hoặc cụm lớn: ô ở lưới là bản thu nhỏ của khổ máy tính, chỉ để xem. */
+  /** Cả trang hoặc cụm lớn: ô ở lưới hiện phần đại diện ở khổ điện thoại, chỉ để xem. */
   trang?: boolean
   the?: Record<string, unknown>
+  /** Như `the` nhưng cho bản mở to. */
+  rong?: Record<string, unknown>
   trangThai?: TrangThai[]
 }
 // Mẫu 365 dựng theo thư viện khác Fragma: giấy phép MIT, dòng bản quyền của thư viện đó.

@@ -1,5 +1,5 @@
-{{-- Ảnh ví dụ tự vẽ, thay bằng ảnh thật của cửa hàng. --}}
+{{-- Ảnh thật tại xưởng Auto365: cùng xe, cùng góc chụp. --}}
 <x-x365.so-sanh-dan-phim
-    :truoc="['src' => '/web/anh/xe-1.svg', 'alt' => 'Xe ví dụ, kính chưa dán phim']"
-    :sau="['src' => '/web/anh/xe-2.svg', 'alt' => 'Xe ví dụ, kính đã dán phim']"
+    :truoc="['src' => '/anh365/bmw-330i-kinh-suon-truoc.webp', 'alt' => 'Kính sườn BMW 330i chưa dán phim']"
+    :sau="['src' => '/anh365/bmw-330i-kinh-suon-sau.webp', 'alt' => 'Kính sườn BMW 330i đã dán phim']"
 />

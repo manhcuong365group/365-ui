@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.35.0 — làm đẹp lại 73 mẫu 365 trong trang kho
+- Không đổi component và gói cài. Ô xem trước của 20 mẫu cả trang vẽ ở khổ 480px thay cho 1200px và chỉ giữ phần đại diện, chữ đọc được; bản đầy đủ xem khi mở to.
+- "Quy trình bốn bước" nền sáng, bốn thẻ lớn. "Chọn theo dòng xe", "Danh sách chi nhánh" có ảnh; "Giỏ hàng" có hàng "Hay lắp cùng"; "Bảng giá theo gói" mở sẵn bảng so; "Video", "Form nhiều bước", "Cài đặt", "Trống và lỗi" lấp đầy khung hơn.
+- Bỏ xe vẽ: "Trước và sau", "So sánh dán phim", "Bộ ảnh xe", "Trang dịch vụ" dùng ảnh thật tại xưởng lấy từ auto365.vn.
+- "Tìm lệnh nhanh" hiện sẵn hộp lệnh (thêm prop `moSan`). "Bảng thẻ CRM" không cắt cột, mũi tên giữ một chỗ. Ảnh thẻ bài viết hiện đủ khổ 16:9. Bảng giá trong "Trang dịch vụ" và "Bảng giá theo gói" vừa màn hình điện thoại.
+- Trang kho: tên mẫu dài không đẩy lệch ba nút; chân trang bỏ chữ và link của trang gốc. Ghi công Fragma UI (MIT) giữ ở LICENSE, THIRD_PARTY và trang "Giấy phép".
+- Bản Blade và HTML đổi theo. Prop mới: `anh` (chọn dòng xe), `goiY` (giỏ hàng), `ghiChu` và `noi[].anh` (chi nhánh), đều không bắt buộc.
+
 ## 0.34.0 — `tim-mau` tìm cả mục Ý tưởng, nhắc khi kho cũ
 - Không đổi component. `node bin/tim-mau.mjs "gara ô tô"` có thêm phần "Ý TƯỞNG" sau mẫu 365 và nguồn mã mở: tìm theo tên, chủ đề, câu "học được gì", đề xuất dựng. Mỗi mẫu ghi "Lấy code được, MIT" (kèm mã nguồn, ghi công) hoặc "Chỉ xem ý tưởng, không chép", link demo và đường dẫn ảnh chụp trên máy.
 - Đọc thẳng `fragma/src/365/y-tuong.json`. Gói cài trong app không mang file này, phần Ý tưởng chỉ có khi chạy trong repo 365-ui.

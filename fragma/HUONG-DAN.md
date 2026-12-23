@@ -36,7 +36,8 @@ Các trường không bắt buộc trong `moi.json`:
 | `thay` | Các mã trong `library/catalog.mjs` mà mẫu này thay. Mẫu cũ ẩn khỏi trang, đường dẫn cũ vẫn mở được |
 | `trangThai` | Danh sách `{ ten, props }` cho ô chọn trạng thái: đang tải, trống, lỗi, chữ dài |
 | `the` | Props chỉ dùng trong ô nhỏ ở lưới. CSS thu gọn của ô nhỏ nằm ở cuối `src/365/365.css` |
-| `trang` | `true` nếu là cả trang hoặc cụm lớn. Ô ở lưới hiện bản thu nhỏ của khổ máy tính, và mẫu đứng trên các mẫu nhỏ |
+| `rong` | Như `the` nhưng cho bản mở to |
+| `trang` | `true` nếu là cả trang hoặc cụm lớn. Ô ở lưới hiện phần đại diện ở khổ điện thoại, chữ đọc được, và mẫu đứng trên các mẫu nhỏ |
 | `lo` | Số lô làm lại. Mẫu có `lo` hiện khi lọc "365 bản mới" (`?nguon=365-moi`) |
 
 Ảnh thật của công ty nằm trong `public/anh365`, lấy từ auto365.vn. Không dùng ảnh có mặt khách hoặc đọc được biển số.

@@ -1,9 +1,9 @@
-{{-- Hình vẽ ví dụ. Khi dùng thật: hai ảnh cùng một xe, cùng góc chụp, có đồng ý của chủ xe. --}}
+{{-- Ảnh thật tại xưởng Auto365, cùng một xe. Ảnh khách phải cùng xe, cùng góc chụp và có đồng ý của chủ xe. --}}
 <x-x365.truoc-sau
     tieu-de="Trước và sau khi làm"
-    mo-ta="Kéo vạch giữa ảnh để so. Hình vẽ ví dụ, thay bằng ảnh xe thật."
+    mo-ta="Kéo vạch giữa ảnh để so. Ảnh thật tại xưởng Auto365: một xe BMW 330i, trước và sau khi dán phim."
     :viec="[
-        ['ten' => 'Dán phim kính', 'chu' => 'Kính tối hơn, nhìn từ ngoài vào kín hơn.', 'truoc' => ['src' => '/web/anh/xe-1.svg', 'alt' => 'Hình vẽ xe, kính chưa dán phim'], 'sau' => ['src' => '/web/anh/xe-2.svg', 'alt' => 'Hình vẽ xe, kính đã dán phim']],
-        ['ten' => 'Đổi màu xe', 'chu' => 'Dán lên sơn gốc, bóc ra được.', 'truoc' => ['src' => '/web/anh/xe-1.svg', 'alt' => 'Hình vẽ xe trước khi đổi màu'], 'sau' => ['src' => '/web/anh/xe-7.svg', 'alt' => 'Hình vẽ xe sau khi đổi màu']],
+        ['ten' => 'Nhìn cả xe', 'chu' => 'Kính lái 3M Crystalline CR BLK 40, kính sườn CR BLK 15.', 'truoc' => ['src' => '/anh365/bmw-330i-truoc.webp', 'alt' => 'BMW 330i trước khi dán phim'], 'sau' => ['src' => '/anh365/bmw-330i-sau.webp', 'alt' => 'BMW 330i sau khi dán phim']],
+        ['ten' => 'Nhìn gần kính sườn', 'chu' => 'Kính tối hơn, nhìn từ ngoài vào kín hơn.', 'truoc' => ['src' => '/anh365/bmw-330i-kinh-suon-truoc.webp', 'alt' => 'Kính sườn BMW 330i chưa dán phim'], 'sau' => ['src' => '/anh365/bmw-330i-kinh-suon-sau.webp', 'alt' => 'Kính sườn BMW 330i đã dán phim']],
     ]"
 />
