@@ -85,7 +85,7 @@ export function Stage({
   const props =
     piece.id === "SearchHeader" ? { onSearch: (q: string) => report("Search · " + q) } : {}
   const props365 = {
-    ...(piece.nguonMau && mau.hotline ? { dienThoai: mau.hotline, zalo: mau.zalo } : {}),
+    ...(piece.dungCho === "web" && mau.hotline ? { dienThoai: mau.hotline, zalo: mau.zalo } : {}),
     ...(wide ? piece.rong : piece.the),
     ...(trangThai ? propsTrangThai(trangThai.props) : {}),
   }

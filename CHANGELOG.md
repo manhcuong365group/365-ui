@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.36.0 — bộ Tết Đinh Mùi 2027, 6 mẫu web đậm nét hơn
+- Không đổi component và gói cài. Trang kho có chủ đề "Tết" đứng trước "Giáng sinh" và nút "Tết Đinh Mùi" ở đầu trang; 12 mẫu Tết đứng đầu lưới.
+- 12 mẫu, mỗi mẫu có React, Laravel Blade và HTML: đầu trang, banner xe, dải lịch nghỉ, đếm ngược, thẻ sản phẩm, bảng gói, lì xì bấm mở, menu đáy, nút gọi và Zalo, hình nền mai/đào, thiệp chúc, chân trang. Giá, quà, lịch nghỉ ghi rõ là mẫu.
+- Hình vẽ bằng mã (`fragma/scripts/tet-ve.mjs` ra `fragma/public/tet`): hoa mai, hoa đào, đèn lồng, bánh chưng, bao lì xì, dây pháo giấy, dê kiểu tranh Đông Hồ, làng quê. Phông tiêu đề Phudu (SIL OFL 1.1), kèm giấy phép. Dùng mẫu Tết thì chép kèm `public/tet`.
+- Làm lại Trang chủ, Thẻ sản phẩm, Khối nút gọi và Zalo, Bảng giá theo gói, Quy trình bốn bước, Dải cam kết: nền tối, vệt chéo màu thương hiệu, chữ và giá lớn hơn. Chỉ đổi CSS nên bản Blade và HTML đổi theo, dữ liệu gọi vào giữ nguyên.
+- `365-web.js` thêm phần chạy cho đếm ngược, lì xì, hình nền, thiệp. `tim-mau` tìm được "tết", "hoa mai", "lì xì".
+
 ## 0.35.0 — làm đẹp lại 73 mẫu 365 trong trang kho
 - Không đổi component và gói cài. Ô xem trước của 20 mẫu cả trang vẽ ở khổ 480px thay cho 1200px và chỉ giữ phần đại diện, chữ đọc được; bản đầy đủ xem khi mở to.
 - "Quy trình bốn bước" nền sáng, bốn thẻ lớn. "Chọn theo dòng xe", "Danh sách chi nhánh" có ảnh; "Giỏ hàng" có hàng "Hay lắp cùng"; "Bảng giá theo gói" mở sẵn bảng so; "Video", "Form nhiều bước", "Cài đặt", "Trống và lỗi" lấp đầy khung hơn.

@@ -32,9 +32,12 @@ export function css() {
   const goc1 = MAU_WEB.map(
     (m) => doc(`src/365/pieces/${m.id}.tsx`).match(/<style>\{`([\s\S]*?)`\}<\/style>/)[1],
   )
+  // Mẫu Tết nào cũng khai phông Phudu; ghép lại chỉ cần một lần.
+  const phong = new Set()
+  const chu = goc1.join("\n").replace(/@font-face \{[^}]*\}/g, (f) => (phong.add(f), ""))
   const { code } = transform({
     filename: "365-web.css",
-    code: Buffer.from(goc1.join("\n") + doc("web/them.css")),
+    code: Buffer.from([...phong, chu, doc("web/them.css")].join("\n")),
     // Safari 16.2, Chrome 111 trở lên: trình duyệt cũ hơn chưa có color-mix và @container.
     targets: { safari: (16 << 16) | (2 << 8), chrome: 111 << 16, firefox: 113 << 16 },
     visitor: {

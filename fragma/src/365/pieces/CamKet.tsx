@@ -89,6 +89,22 @@ export default function CamKet({ muc = MUC }: { muc?: Muc[] } = {}) {
     ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     li { display: grid; align-content: start; gap: 8px; padding: 12px; }
   }
+  padding: 24px 16px;
+  & > section { width: min(100%, 1296px); }
+  & ul { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 0; border: 0; background: linear-gradient(100deg, var(--chinh), color-mix(in srgb, var(--chinh) 62%, black)); box-shadow: 0 20px 36px -18px color-mix(in srgb, var(--chinh) 60%, black); color: #fff; }
+  & li { align-items: center; gap: 16px; padding: 28px 24px 28px 32px; background: none; }
+  & li + li::before { content: ""; position: absolute; top: 20%; bottom: 20%; left: 0; width: 2px; background: #ffffff59; transform: skewX(-14deg); }
+  & li:has(a):hover { background: #0000002e; }
+  & li > svg { width: 56px; height: 56px; padding: 13px; border-radius: 50%; background: #fff; box-shadow: 0 6px 14px #00000040; }
+  & h3 { font-size: 18px; line-height: 24px; }
+  & p { margin-top: 2px; color: #fff; font-size: 14px; line-height: 20px; }
+  & li:has(a:focus-visible) { outline-color: #fff; }
+  @container (max-width: 1040px) { ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } li:nth-child(odd)::before { display: none; } }
+  @container (max-width: 520px) {
+    li { gap: 12px; padding: 20px 14px; }
+    li > svg { width: 48px; height: 48px; padding: 11px; }
+    h3 { font-size: 16px; line-height: 22px; }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .t365-cam-ket * { animation-duration: 0s !important; transition: none !important; }

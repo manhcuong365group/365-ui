@@ -90,8 +90,6 @@
 .grid .t365-phieu,
 .grid .t365-bang-dl,
 .grid .t365-hop,
-.grid .t365-san-pham,
-.grid .t365-goi-zalo,
 .grid .t365-bao-gia,
 .grid .t365-goi {
   height: 100%;
@@ -101,8 +99,6 @@
 .grid .t365-nut,
 .grid .t365-phieu,
 .grid .t365-bang-dl,
-.grid .t365-san-pham,
-.grid .t365-goi-zalo,
 .grid .t365-bao-gia {
   zoom: 0.85;
 }
@@ -120,8 +116,6 @@
 .grid .t365-bang-dl tr:nth-child(n + 3),
 .grid .t365-bang-dl .ngay,
 .grid .t365-hop article:nth-child(n + 3),
-.grid .t365-san-pham article:nth-child(n + 3),
-.grid .t365-san-pham header,
 .grid .t365-bao-gia :is(header p, .nhu-cau, .ghi-chu),
 .grid .t365-goi :is(ul, article .nut, .ghi-chu, h2) {
   display: none;
@@ -159,29 +153,6 @@
 }
 .grid .t365-bang-dl footer {
   padding: 4px 16px;
-}
-.grid .t365-san-pham .anh {
-  aspect-ratio: 1.45;
-}
-.grid .t365-san-pham .anh img {
-  object-fit: contain;
-}
-.grid .t365-goi-zalo section {
-  grid-template-columns: 2fr 1fr;
-}
-.grid .t365-goi-zalo .chu {
-  padding: 16px;
-}
-.grid .t365-goi-zalo .chu p {
-  font-size: 14px;
-  line-height: 20px;
-}
-.grid .t365-goi-zalo .nuts {
-  margin-top: 16px;
-}
-.grid .t365-goi-zalo img {
-  grid-row: auto;
-  height: 100%;
 }
 .grid .t365-bao-gia section {
   gap: 8px;
@@ -730,7 +701,7 @@
 /* Hai lối vào lớn, nút mở bộ lọc trên điện thoại. */
 .loiVao {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin-top: 24px;
 }
@@ -769,6 +740,23 @@
   font-size: 13px;
   font-weight: 450;
 }
+.loiVao .loiTet {
+  border-color: #d9921f;
+  background: url(/tet/son-mai.svg), linear-gradient(100deg, #a5101a, #c3202a);
+  color: #fff;
+}
+.loiVao .loiTet small {
+  color: #ffe9a8;
+}
+.loiVao .loiTet img {
+  flex: none;
+  width: 48px;
+  height: auto;
+}
+.loiVao .loiTet:is(:hover, [aria-pressed="true"]) {
+  border-color: #f7c948;
+  box-shadow: inset 0 0 0 2px #f7c948;
+}
 .nutLoc {
   display: none;
 }
@@ -777,10 +765,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
     margin-top: 12px;
-  }
-  .loiVao button:last-child {
-    grid-column: 1 / -1;
-    min-height: 44px;
   }
   .loiVao button {
     gap: 8px;
@@ -961,7 +945,15 @@
 .grid .t365-chi-nhanh li:nth-child(n + 3) {
   display: none;
 }
-.grid :is(.t365-quy-trinh, .t365-bang-gia, .t365-truoc-sau, .t365-video, .t365-chon-xe, .t365-chi-nhanh) {
+.grid
+  :is(
+    .t365-quy-trinh,
+    .t365-bang-gia,
+    .t365-truoc-sau,
+    .t365-video,
+    .t365-chon-xe,
+    .t365-chi-nhanh
+  ) {
   padding-block: 20px;
 }
 .grid :is(.t365-quy-trinh ol, .t365-bang-gia .luoi, .t365-chi-nhanh ul) {
@@ -1026,4 +1018,272 @@
 }
 .grid .t365-bai-viet header {
   margin-bottom: 0;
+}
+/* Bộ Tết và sáu mẫu web làm lại: phần đại diện trong ô nhỏ, vẽ ở khổ 480px. */
+.grid .t365-tet-banner :is(.chu p, .nuts, figcaption),
+.grid .t365-tet-li-xi .dau p,
+.grid .t365-tet-dem-nguoc section p,
+.grid .t365-tet-the-san-pham :is(.dau a, .xem, h3),
+.grid .t365-tet-bang-goi :is(.dau p, .hop, ul, .nut, .goi, .gia span),
+.grid .t365-tet-thong-bao .mo,
+.grid .t365-tet-nen .trong > p,
+.grid .t365-tet-thiep :is(.viet, .ky),
+.grid .t365-tet-chan-trang :is(.lich, footer > p),
+.grid .t365-quy-trinh li::after {
+  display: none;
+}
+.grid .t365-tet-banner section {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+  gap: 24px;
+  padding: 28px 0 0;
+}
+.grid .t365-tet-banner h2 {
+  font-size: 50px;
+}
+.grid .t365-tet-banner figure {
+  padding-bottom: 14px;
+}
+.grid .t365-tet-banner .canh {
+  width: 190px;
+}
+.grid .t365-tet-banner .lang {
+  height: 150px;
+}
+.grid .t365-tet-banner .de {
+  width: 104px;
+}
+.grid .t365-tet-li-xi .dau {
+  margin-top: 0;
+}
+.grid .t365-tet-li-xi h2 {
+  font-size: 34px;
+}
+.grid .t365-tet-li-xi .canh {
+  width: 220px;
+}
+.grid .t365-tet-li-xi .bao {
+  zoom: 0.7;
+  margin-top: 14px;
+}
+.grid .t365-tet-dem-nguoc li {
+  width: 104px;
+}
+.grid .t365-tet-dem-nguoc li:nth-child(even) {
+  margin-top: 16px;
+}
+.grid .t365-tet-dem-nguoc section {
+  padding-top: 0;
+}
+.grid .t365-tet-dem-nguoc h2 {
+  margin-top: 6px;
+}
+.grid .t365-tet-the-san-pham {
+  padding-top: 20px;
+}
+.grid .t365-tet-the-san-pham .luoi {
+  margin-top: 20px;
+}
+.grid .t365-tet-the-san-pham .anh img {
+  aspect-ratio: 1.25;
+}
+.grid .t365-tet-bang-goi {
+  padding: 12px 14px;
+}
+.grid .t365-tet-bang-goi .cac {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 20px;
+}
+.grid .t365-tet-bang-goi article {
+  min-height: 130px;
+  padding: 0 8px 14px;
+}
+.grid .t365-tet-bang-goi article[data-noi] {
+  min-height: 160px;
+}
+.grid .t365-tet-bang-goi h3 {
+  padding-inline: 0;
+  font-size: 23px;
+  line-height: 30px;
+}
+.grid .t365-tet-bang-goi .gia {
+  margin-top: 14px;
+  font-size: 20px;
+  line-height: 28px;
+}
+.grid .t365-tet-thong-bao {
+  background: var(--giay) url(/tet/giay-do.svg);
+}
+.grid .t365-tet-thong-bao .treo {
+  padding-top: 40px;
+}
+.grid .t365-tet-nen .trong {
+  align-self: start;
+  padding-top: 112px;
+}
+.grid .t365-tet-nen .xa {
+  opacity: 0;
+}
+.grid .t365-tet-nen .gan {
+  width: 330px;
+}
+.grid .t365-tet-thiep {
+  padding: 24px 16px;
+}
+.grid .t365-tet-thiep .ban {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 268px;
+}
+.grid .t365-tet-thiep .bia {
+  min-height: 0;
+  padding: 0 14px 22px;
+}
+.grid .t365-tet-thiep .bia strong {
+  font-size: 19px;
+}
+.grid .t365-tet-thiep .bia .de {
+  bottom: 84px;
+  width: 124px;
+  margin-left: -76px;
+}
+.grid .t365-tet-thiep .bia .canh {
+  width: 180px;
+}
+.grid .t365-tet-thiep .loi {
+  justify-content: start;
+  padding: 18px 16px 0;
+}
+.grid .t365-tet-thiep h2 {
+  font-size: 20px;
+  line-height: 26px;
+}
+.grid .t365-tet-thiep .loi p {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 22px;
+}
+.grid .t365-tet-thiep .hoa {
+  width: 130px;
+  bottom: -20px;
+}
+.grid .t365-tet-menu-day .canh-xem {
+  min-height: 0;
+}
+.grid .t365-tet-menu-day .canh-xem p {
+  margin-top: 96px;
+}
+.grid .t365-tet-menu-day .lang {
+  height: 130px;
+}
+.grid .t365-tet-menu-day .canh {
+  width: 230px;
+}
+.grid .t365-tet-chan-trang {
+  grid-template-rows: 196px auto;
+}
+.grid .t365-tet-chan-trang .canh-que {
+  min-height: 0;
+}
+.grid .t365-tet-chan-trang .canh-que p {
+  margin-top: 28px;
+  font-size: 32px;
+}
+.grid .t365-tet-chan-trang :is(.den, .canh) {
+  display: none;
+}
+.grid .t365-tet-chan-trang .lang {
+  height: 150px;
+}
+.grid .t365-tet-chan-trang .de {
+  width: 92px;
+}
+.grid .t365-tet-chan-trang .banh {
+  width: 104px;
+}
+.grid .t365-tet-chan-trang footer {
+  padding-top: 14px;
+}
+.grid .t365-tet-chan-trang .cac > div:first-child {
+  grid-template-columns: 1fr 1fr;
+}
+.grid .t365-tet-chan-trang .logo {
+  grid-column: 1 / -1;
+  width: 180px;
+  padding: 8px 14px;
+}
+.grid .t365-goi-zalo {
+  align-items: start;
+  padding: 0;
+}
+.grid .t365-goi-zalo section {
+  border-radius: 0;
+}
+.grid .t365-goi-zalo img {
+  height: 150px;
+}
+.grid .t365-goi-zalo .chu {
+  padding: 48px 20px 16px;
+}
+.grid .t365-goi-zalo .chu p {
+  display: none;
+}
+.grid .t365-goi-zalo .nuts {
+  margin-top: 14px;
+}
+.grid .t365-goi-zalo .nuts .nut {
+  flex: 1 1 0;
+  padding: 0 8px;
+  font-size: 16px;
+}
+.grid .t365-cam-ket {
+  zoom: 1;
+  align-content: center;
+  height: calc(100cqh / tan(atan2(100cqw, 480px)));
+}
+.grid .t365-bang-gia .rong > header {
+  margin-bottom: 14px;
+  padding-top: 20px;
+}
+.grid .t365-bang-gia article {
+  margin: 0;
+  padding: 14px 18px;
+}
+.grid .t365-bang-gia .gia {
+  margin: 8px 0 0;
+  padding: 0;
+  border: 0;
+}
+.grid .t365-quy-trinh ol {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+.grid .t365-quy-trinh ol::before {
+  inset: 12px -100vw auto;
+  width: auto;
+  height: 40px;
+  border-block: 2px solid #ffffff40;
+  border-inline: 0;
+  background:
+    repeating-linear-gradient(90deg, #fff 0 22px, transparent 22px 44px) 0 50% / 100% 4px no-repeat,
+    #0a0c0f;
+}
+.grid .t365-quy-trinh li {
+  display: block;
+}
+.grid .t365-quy-trinh i {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 14px;
+}
+.grid .t365-quy-trinh h3 {
+  font-size: 17px;
+  line-height: 24px;
+}
+.grid .t365-quy-trinh li p {
+  display: none;
+}
+/* Nhiều cảnh cùng lúc trên lưới: chỉ cảnh đang trỏ vào mới chuyển động. */
+.grid article:not(:hover) :is([class^="t365-tet-"], [class^="t365-tet-"] *) {
+  animation-play-state: paused;
 }

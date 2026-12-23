@@ -169,6 +169,42 @@ export default function QuyTrinhBonBuoc({
     h3 { font-size: 18px; line-height: 24px; }
     li p { margin-top: 4px; }
   }
+  --dem: #14181d;
+  overflow: clip;
+  padding-block: 56px;
+  background: linear-gradient(105deg, #2a323b, var(--dem) 60%);
+  color: #fff;
+  & header { margin-bottom: 56px; }
+  & header h2 { font-size: 40px; line-height: 48px; }
+  & header p { margin-top: 8px; color: #d5dbe1; font-size: 18px; line-height: 26px; }
+  & header .nut:not([data-kieu]) { border-color: #ffffff73; background: none; color: #fff; }
+  & header .nut:not([data-kieu]):hover { background: #ffffff1f; }
+  & .nut:focus-visible { outline-color: #fff; }
+  & ol { position: relative; gap: 32px; counter-reset: buoc; }
+  & ol::before { content: ""; position: absolute; top: 20px; left: -100vw; right: -100vw; height: 56px; background: repeating-linear-gradient(90deg, #fff 0 36px, transparent 36px 72px) 0 50% / 100% 4px no-repeat, #0a0c0f; border-block: 2px solid #ffffff40; }
+  & li { counter-increment: buoc; padding: 0; border: 0; border-radius: 0; background: none; }
+  & li:not(:last-child)::before { display: none; }
+  & li::after { content: counter(buoc); position: absolute; z-index: -1; top: 92px; right: 0; color: #ffffff17; font-size: 150px; font-weight: 600; line-height: 1; }
+  & li { z-index: 1; }
+  & i { width: 96px; height: 96px; margin-bottom: 28px; border: 6px solid #fff; border-radius: 50%; background: var(--nut); box-shadow: 0 12px 24px #0009; color: var(--tren); }
+  & i svg { width: 40px; height: 40px; }
+  & h3 { font-size: 24px; line-height: 32px; }
+  & li p { max-width: 26ch; color: #d5dbe1; }
+  @container (max-width: 1000px) { ol { gap: 40px 24px; } ol::before { display: none; } }
+  @container (max-width: 640px) {
+    padding-block: 32px;
+    header { margin-bottom: 28px; }
+    header h2 { font-size: 30px; line-height: 38px; }
+    header p { font-size: 16px; line-height: 24px; }
+    ol { gap: 28px; }
+    ol::before { display: block; inset: -12px auto -100vh 12px; width: 40px; height: auto; border-block: 0; border-inline: 2px solid #ffffff40; background: repeating-linear-gradient(#fff 0 22px, transparent 22px 44px) 50% 0 / 4px 100% no-repeat, #0a0c0f; }
+    li { grid-template-columns: 64px minmax(0, 1fr); padding: 0; }
+    li::after { display: none; }
+    i { width: 64px; height: 64px; margin: 0; border-width: 4px; }
+    i svg { width: 28px; height: 28px; }
+    h3 { font-size: 20px; line-height: 28px; }
+    li p { max-width: none; }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .t365-quy-trinh * { animation-duration: 0s !important; transition: none !important; }

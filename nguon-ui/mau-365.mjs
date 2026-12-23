@@ -6,7 +6,8 @@ export const GOC = new URL("../", import.meta.url);
 const BO = new Set(["Tabs"]); // bản cũ, đã chốt KitTabs là Tabs duy nhất (0.25.0)
 const RIENG = { SearchSelect: ["o-chon", "tim-kiem"], TableToolbar: ["bang", "nhom-nut"], ConfirmProvider: ["hop-thoai"], SoftGrid: ["danh-sach", "dieu-huong"], SoftSection: ["the", "khung-trang"], KitEmpty: ["trong"], TaiLoi: ["trong", "trang-loi"], FormPhieu: ["form", "o-nhap"], ChonNgay: ["ngay", "o-chon"],
   TrangChu: ["khung-trang", "tiep-thi"], TrangDanhMuc: ["bo-loc", "the-san-pham", "khung-trang"], TrangSanPham: ["the-san-pham", "khung-trang"], TrangTimKiem: ["tim-kiem", "khung-trang"], TrangBaiViet: ["tiep-thi", "khung-trang"], TrangDichVu: ["khung-trang", "bang-gia"],
-  QuyTrinhBonBuoc: ["tien-trinh"], VideoXuong: ["anh"], ChonDongXe: ["o-chon", "form", "bo-loc"], ChiNhanh: ["ban-do", "danh-sach"], TrangDanhSach: ["danh-sach", "bang", "bo-loc", "phan-trang", "khung-trang"], ChiTietPhieu: ["form", "khung-trang", "dong-thoi-gian"], TrangTongQuan: ["tong-quan", "so-lieu", "bieu-do"], TrangCaiDat: ["ho-so", "form", "khung-trang"] };
+  QuyTrinhBonBuoc: ["tien-trinh"], VideoXuong: ["anh"], ChonDongXe: ["o-chon", "form", "bo-loc"], ChiNhanh: ["ban-do", "danh-sach"], TrangDanhSach: ["danh-sach", "bang", "bo-loc", "phan-trang", "khung-trang"], ChiTietPhieu: ["form", "khung-trang", "dong-thoi-gian"], TrangTongQuan: ["tong-quan", "so-lieu", "bieu-do"], TrangCaiDat: ["ho-so", "form", "khung-trang"],
+  TetDauTrang: ["dau-trang", "dieu-huong", "tim-kiem"], TetChanTrang: ["chan-trang"], TetBanner: ["tiep-thi"], TetThongBao: ["dau-trang"], TetDemNguoc: ["ngay", "tiep-thi"], TetLiXi: ["the", "tiep-thi"], TetNen: ["anh", "mau-sac"], TetThiep: ["the", "tiep-thi"], TetNutGoi: ["nhom-nut", "nut"] };
 
 // [tên, class gốc, file, loại]
 const CSS = [

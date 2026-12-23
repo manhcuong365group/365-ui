@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, lazy, Suspense } from "react"
 import { createRoot } from "react-dom/client"
 import {
+  Flower2,
   TreePine,
   Bookmark,
   LayoutGrid,
@@ -109,6 +110,7 @@ const icons = {
 }
 const partIds = Object.keys(parts) as Part[]
 const themeIcons = {
+  tet: Flower2,
   christmas: TreePine,
   glass: Layers,
   cosmos: Eclipse,
@@ -281,8 +283,9 @@ function mixGallery() {
   }
   return [...pieces365, ...mixed]
 }
-// Mẫu 365 luôn đứng trước, cả trang rồi tới bản mới.
-const hang = (p: Piece) => (p.trang ? 2 : p.lo ? 1 : 0)
+// Mẫu 365 luôn đứng trước: bộ Tết, mẫu làm lại gần nhất, cả trang rồi tới bản mới.
+const hang = (p: Piece) =>
+  p.themes.includes("tet") ? 4 : p.lo === 4 ? 3 : p.trang ? 2 : p.lo ? 1 : 0
 const pieces365 = pieces.filter((p) => p.nguon === "365").sort((a, b) => hang(b) - hang(a))
 const theoThuTu = [...pieces365, ...pieces.filter((p) => p.nguon !== "365")]
 // Hai lối vào lớn ở đầu trang.
@@ -543,8 +546,30 @@ function App() {
     } else browse(savedOnly)
   }
   const savedLabel = vi ? "Đã lưu" : "Saved"
+  /** Bộ Tết là của 365, Giáng sinh là của Fragma: nguồn đang chọn không có chủ đề đó thì bỏ lọc nguồn. */
+  function chonChuDe(id: Theme) {
+    if (!pieces.some((p) => p.themes.includes(id) && thuocNguon(p, nguon))) setNguon("")
+    setStyle(id)
+  }
   const loiVao = !import.meta.env.VITE_CHI_FRAGMA && !onlySaved && (
     <div className="loiVao">
+      <button
+        className="loiTet"
+        aria-pressed={!yTuong && style === "tet"}
+        onClick={() => {
+          moYTuong(false)
+          if (style === "tet") setStyle("")
+          else chonChuDe("tet")
+        }}
+      >
+        <img src="/tet/de.svg" alt="" width={460} height={420} />
+        <span>
+          {vi ? "Tết Đinh Mùi" : "Lunar New Year"}
+          <small>
+            {pieces.filter((p) => p.themes.includes("tet")).length} {vi ? "mẫu Tết" : "pieces"}
+          </small>
+        </span>
+      </button>
       {LOI_VAO.map(([id, Icon, ten, en]) => {
         const chon = !yTuong && nguon === "365" && dungCho === id
         return (
@@ -884,9 +909,9 @@ function App() {
                   return (
                     <button
                       key={id}
-                      data-holiday={id === "christmas" ? "" : undefined}
+                      data-holiday={id === "christmas" || id === "tet" ? "" : undefined}
                       aria-pressed={style === id}
-                      onClick={() => setStyle(id === style ? "" : id)}
+                      onClick={() => (id === style ? setStyle("") : chonChuDe(id))}
                     >
                       <Icon aria-hidden="true" className="themeIcon14" />
                       {themes[id][lang]}

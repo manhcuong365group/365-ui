@@ -38,9 +38,17 @@ Các trường không bắt buộc trong `moi.json`:
 | `the` | Props chỉ dùng trong ô nhỏ ở lưới. CSS thu gọn của ô nhỏ nằm ở cuối `src/365/365.css` |
 | `rong` | Như `the` nhưng cho bản mở to |
 | `trang` | `true` nếu là cả trang hoặc cụm lớn. Ô ở lưới hiện phần đại diện ở khổ điện thoại, chữ đọc được, và mẫu đứng trên các mẫu nhỏ |
-| `lo` | Số lô làm lại. Mẫu có `lo` hiện khi lọc "365 bản mới" (`?nguon=365-moi`) |
+| `themes`, `palette` | Chủ đề và màu để lọc, bỏ trống thì là Tối giản và màu mặc định. Chủ đề riêng của 365 khai ở `themes365` trong `src/365/mau.ts` |
+| `lo` | Số lô làm lại, lô 4 đứng ngay sau bộ Tết. Mẫu có `lo` hiện khi lọc "365 bản mới" (`?nguon=365-moi`) |
 
 Ảnh thật của công ty nằm trong `public/anh365`, lấy từ auto365.vn. Không dùng ảnh có mặt khách hoặc đọc được biển số.
+
+## Bộ Tết
+
+- 12 mẫu `Tet...` trong `src/365/pieces`. Hình ở `public/tet`, vẽ bằng `node scripts/tet-ve.mjs`: sửa hình thì sửa file đó rồi chạy lại, đừng sửa tay SVG.
+- Đưa vào web thì chép thêm `public/tet` vào `public/tet` của web. Phông Phudu theo giấy phép SIL OFL 1.1, giữ `PHUDU-OFL.txt` đi kèm.
+- Menu đáy và nút gọi: thêm `dinh` để ghim vào màn hình, khi đó phần cảnh xem thử tự ẩn.
+- Giá, quà, lịch nghỉ trong mẫu là dữ liệu mẫu. Tết Đinh Mùi: mùng 1 là 06/02/2027, tháng Chạp chỉ có 29 ngày. Năm sau đổi `den`, `lich`, `lichTet` và chữ "Đinh Mùi 2027" trên thiệp.
 
 Không sửa file trong `src/pieces`: đó là mẫu gốc của Fragma.
 
@@ -69,7 +77,7 @@ Trang mẫu bên ngoài để xem cách sắp xếp khối: đủ mẫu công kh
 
 ## Bản Laravel Blade và HTML của mẫu web
 
-24 mẫu web có ba bản: React, Laravel Blade, HTML thuần (dùng cho PHP, Twig). Bản Blade và HTML dùng chung một file CSS và một file JS, không cần Tailwind, Livewire hay Alpine. Mẫu khác ghi "Chỉ React".
+36 mẫu web có ba bản: React, Laravel Blade, HTML thuần (dùng cho PHP, Twig). Bản Blade và HTML dùng chung một file CSS và một file JS, không cần Tailwind, Livewire hay Alpine. Mẫu khác ghi "Chỉ React".
 
 Đưa vào web Laravel:
 1. Chép `public/web/365-web.css` và `365-web.js` vào `public/` của web, nạp một lần trong layout.

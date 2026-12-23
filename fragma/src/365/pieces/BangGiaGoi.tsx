@@ -237,6 +237,37 @@ export default function BangGiaGoi({
     th, td { padding: 12px 4px; }
     th:first-child { padding-left: 12px; }
   }
+  --dem: #14181d;
+  padding-block: 0 32px;
+  background: linear-gradient(105deg, #2a323b, var(--dem) 55%) 0 0 / 100% 330px no-repeat, var(--the);
+  & header { margin-bottom: 40px; padding-top: 40px; color: #fff; }
+  & h2 { font-size: 36px; line-height: 44px; }
+  & header .phu { color: #d5dbe1; font-size: 16px; line-height: 24px; }
+  & header .nut:not([data-kieu]) { border-color: #ffffff73; background: none; color: #fff; }
+  & header .nut:not([data-kieu]):hover { background: #ffffff1f; }
+  & header .nut:focus-visible { outline-color: #fff; }
+  & article { position: relative; border: 0; background: var(--the); box-shadow: 0 1px 2px #10182826, 0 20px 36px -16px #1018284d; }
+  & article h3 { font-size: 20px; line-height: 28px; }
+  & .gia { margin-block: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--vien); font-size: 32px; line-height: 40px; }
+  & ul { font-size: 16px; line-height: 24px; }
+  & li svg { width: 20px; height: 20px; }
+  & [data-noi-bat="true"] { margin-block: -16px; padding-top: 40px; background: linear-gradient(160deg, var(--chinh), color-mix(in srgb, var(--chinh) 62%, black)); box-shadow: 0 28px 44px -14px color-mix(in srgb, var(--chinh) 55%, black); color: #fff; }
+  & [data-noi-bat="true"] :is(.phu, li svg) { color: #fff; }
+  & [data-noi-bat="true"] .gia { border-color: #ffffff66; }
+  & .ly-do { position: absolute; top: -14px; left: 24px; right: 24px; margin: 0; padding: 6px 12px; border-radius: 99px; background: #fff; box-shadow: 0 4px 12px #10182833; text-align: center; }
+  & details { margin-top: 40px; }
+  & thead { background: var(--dem); color: #fff; }
+  & table { font-size: 16px; }
+  @container (max-width: 900px) { .luoi { gap: 24px 16px; } [data-noi-bat="true"] { margin-block: 0; } }
+  @container (max-width: 640px) {
+    header { margin-bottom: 24px; padding-top: 24px; }
+    h2 { font-size: 28px; line-height: 36px; }
+    header .phu { font-size: 14px; line-height: 20px; }
+    article { padding: 20px; }
+    [data-noi-bat="true"] { margin-top: 8px; padding-top: 32px; }
+    .gia { margin-block: 12px 16px; padding-bottom: 14px; font-size: 28px; line-height: 36px; }
+    table { font-size: 14px; }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .t365-bang-gia * { animation-duration: 0s !important; transition: none !important; }

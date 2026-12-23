@@ -53,6 +53,8 @@ export const kinds365 = {
   notice: { part: "content", en: "Messages", vi: "Thông báo" },
   page: { part: "content", en: "Full pages", vi: "Cả trang" },
 }
+/** Chủ đề của 365, đứng trước chủ đề của Fragma. */
+export const themes365 = { tet: { en: "Lunar New Year", vi: "Tết" } }
 export const features365 = {
   form: { part: "access", en: "Form fields", vi: "Ô nhập & form" },
   table: { part: "content", en: "Tables", vi: "Bảng dữ liệu" },
@@ -118,14 +120,14 @@ export const muc365 = MAU.filter((m) => !daThay.has(m.id)).map((m) => {
 export const mucMoi = moi.map((m) => ({
   ...m,
   slug: m.slug ?? "365-" + m.id.replace(/\B[A-Z]/g, "-$&").toLowerCase(),
-  themes: ["minimal"],
+  themes: m.themes ?? ["minimal"],
   background: "immersive",
   size: "1024 × 700",
   devices: ["Desktop", "Web", "Mobile"],
   edition: 365,
-  palette: bangMau(m.dungCho as DungCho),
+  palette: m.palette ?? bangMau(m.dungCho as DungCho),
   nguon: "365" as const,
-  tuKhoa: m.tuKhoa + " " + (m.tu ?? m.nguonMau) + " " + PHAM_VI[m.dungCho as DungCho],
+  tuKhoa: m.tuKhoa + " " + (m.tu ?? m.nguonMau ?? "") + " " + PHAM_VI[m.dungCho as DungCho],
 }))
 
 /** Một trạng thái xem thử. `hong` là tên hàm sẽ báo lỗi. */
