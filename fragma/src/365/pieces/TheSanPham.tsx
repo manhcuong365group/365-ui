@@ -196,6 +196,30 @@ export default function TheSanPham({
     h3 { margin: 8px 8px 0; }
     .gia { margin: 4px 8px 8px; }
   }
+  --dem: #14181d;
+  padding: 40px max(16px, calc(50% - 648px)) 32px;
+  background: linear-gradient(var(--chinh) 0 6px, transparent 6px), linear-gradient(105deg, #2a323b, var(--dem) 55%) 0 0 / 100% 300px no-repeat, var(--the);
+  & header { margin-bottom: 24px; color: #fff; }
+  & h2 { font-size: 32px; line-height: 40px; }
+  & header a { padding: 0 16px; border: 1px solid #ffffff73; border-radius: 12px; color: #fff; }
+  & header a:hover { background: #ffffff1f; text-decoration: none; }
+  & header a:focus-visible { outline-color: #fff; }
+  & article { border: 0; box-shadow: 0 1px 2px #10182826, 0 16px 32px -12px #10182840; transition: transform .2s, box-shadow .2s; }
+  & article:hover { transform: translateY(-4px); box-shadow: 0 2px 4px #10182826, 0 24px 40px -12px #10182859; }
+  & .anh { overflow: hidden; }
+  & .anh img { transition: transform .3s; }
+  & article:hover .anh img { transform: scale(1.05); }
+  & .anh p { bottom: 0; left: 0; padding: 6px 22px 6px 14px; border-radius: 0; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 100%, 0 100%); font-size: 14px; line-height: 20px; }
+  & h3 { min-height: 48px; margin: 16px 16px 0; font-size: 16px; font-weight: 600; line-height: 24px; }
+  & .gia { margin: 8px 16px 16px; font-size: 24px; line-height: 32px; }
+  & article .nut { min-height: 48px; margin: auto 16px 16px; font-size: 16px; }
+  @container (max-width: 640px) {
+    header { margin-bottom: 16px; }
+    h2 { font-size: 24px; line-height: 32px; }
+    h3 { min-height: 40px; margin: 12px 10px 0; font-size: 14px; line-height: 20px; }
+    .gia { margin: 6px 10px 10px; font-size: 18px; line-height: 26px; }
+    article .nut { margin: auto 10px 10px; padding: 0 4px; font-size: 14px; }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -92,7 +92,9 @@ test("bộ mở: đúng số mẫu trong mục lục, tìm được, mở đư�
   const dem = page.locator(".nguonDau [role=status]")
   for (const [ten, id] of Object.entries(BO_MO)) {
     const so = mucLuc.filter((m) => m.nguon === id).length
-    const nut = nguon.getByRole("button", { name: new RegExp("^" + ten + "\\s*" + so + "$") })
+    const nut = nguon.getByRole("button", {
+      name: new RegExp("^" + ten + "\\s*" + so + "$"),
+    })
     await nut.click()
     await expect(dem).toContainText(so + " mẫu")
     await expect(the(page)).toHaveCount(0)
@@ -330,6 +332,10 @@ for (const phan of [0, 1, 2, 3])
         await page.locator("dialog[open]").getByRole("button", { name: "Mobile" }).click()
         const nho = await k.locator(".stage").evaluate((s) => {
           const g = s.querySelector<HTMLElement>("[class^=t365-]")!
+          // Cành hoa mẫu Tết vươn quá mép là chủ ý, khung đã cắt: ẩn hình rồi mới đo chữ và nút.
+          if (g.className.startsWith("t365-tet-"))
+            for (const h of g.querySelectorAll<HTMLElement>("img, i"))
+              if (getComputedStyle(h).position === "absolute") h.style.display = "none"
           const nut = [...g.querySelectorAll<HTMLElement>("button")].filter(
             (b) => b.offsetHeight && b.offsetHeight < 44,
           )
@@ -504,7 +510,9 @@ test("từ điển: tìm bằng tên hay gọi ra tên chuẩn và mẫu 365", a
     await page.getByRole("button", { name: "Chép tên Bottom sheet" }).click()
     expect(await chep(page)).toBe("Bottom sheet")
     await page.getByRole("button", { name: "Tên gọi", exact: true }).click()
-    const hop = page.getByRole("dialog", { name: "Tên gọi các phần giao diện" })
+    const hop = page.getByRole("dialog", {
+      name: "Tên gọi các phần giao diện",
+    })
     await page.keyboard.type("nut ba cham")
     await expect(hop.getByRole("listitem")).toHaveCount(1)
     await page.keyboard.press("Tab")
@@ -513,5 +521,44 @@ test("từ điển: tìm bằng tên hay gọi ra tên chuẩn và mẫu 365", a
     await expect(tim).toHaveValue("Menu ba chấm")
     await expect(the(page).first()).toHaveAttribute("data-piece", "MenuDong")
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0)
+  }
+})
+
+test("bộ Tết: đứng đầu lưới, chủ đề Tết trước Giáng sinh, đang xem Fragma vẫn mở được", async ({
+  page,
+}) => {
+  const tet = moi.filter((m) => m.themes?.includes("tet"))
+  expect(tet).toHaveLength(12)
+  await page.goto("/")
+  for (const i of [0, 11]) await expect(the(page).nth(i)).toHaveAttribute("data-piece", tet[i].id)
+  await page.goto("/?nguon=fragma")
+  const chuDe = page.getByRole("group", { name: "Chủ đề" }).getByRole("button")
+  await expect(chuDe.nth(1)).toHaveText("Tết")
+  await expect(chuDe.nth(2)).toHaveText("Giáng sinh")
+  await page.getByRole("button", { name: /^Tết Đinh Mùi/ }).click()
+  await expect(the(page)).toHaveCount(12)
+  await chuDe.nth(2).click()
+  await expect(the(page)).toHaveCount(15)
+})
+
+test("bộ Tết: lì xì mở bằng phím, giảm chuyển động thì đứng yên, 320px không tràn", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.setViewportSize({ width: 320, height: 700 })
+  await page.goto("/?piece=365-tet-li-xi")
+  const k = page.locator("dialog[open] .actual .t365-tet-li-xi")
+  await k.getByRole("button", { name: "Mở lì xì" }).press("Enter")
+  await expect(k.getByRole("heading", { name: "Đi đâu cũng tới, về nhà bình an" })).toBeVisible()
+  expect(
+    await k.evaluate((e) =>
+      [e, ...e.querySelectorAll("*")].every((x) => getComputedStyle(x).animationName === "none"),
+    ),
+  ).toBe(true)
+  for (const m of moi.filter((x) => x.themes?.includes("tet"))) {
+    const tep = m.id.replace(/\B[A-Z]/g, "-$&").toLowerCase()
+    await page.goto("/web/" + tep + ".html")
+    const rong = await page.evaluate(() => document.documentElement.scrollWidth)
+    expect(rong, m.id).toBeLessThanOrEqual(320)
   }
 })

@@ -448,6 +448,63 @@ export default function TrangChu({
     .bai h3 { margin: 0; font-size: 14px; line-height: 20px; }
     footer .rong { padding-bottom: 24px; }
   }
+  --dem: #14181d;
+  & .thanh { border: 0; background: var(--dem); color: #fff; }
+  & .thanh .rong { min-height: 72px; }
+  & .thanh .ten svg { padding: 5px; width: 36px; height: 36px; border-radius: 10px; background: var(--nut); color: var(--tren); }
+  & nav a:hover { background: #ffffff24; }
+  & .thanh :focus-visible { outline-color: #fff; }
+  & .thanh .goi { padding: 0 16px; border-radius: 12px; background: var(--nut); color: var(--tren); }
+  & .thanh .goi:hover { background: color-mix(in srgb, var(--chinh) 74%, black); }
+  & .banner { position: relative; overflow: hidden; background: linear-gradient(105deg, #2a323b, var(--dem) 55%); color: #fff; }
+  & .banner .rong { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 500px; padding-block: 56px; }
+  & .banner .rong > div { position: relative; z-index: 1; }
+  & .banner img { position: absolute; top: 0; right: 0; width: 54%; height: 100%; max-height: none; border-radius: 0; clip-path: polygon(130px 0, 100% 0, 100% 100%, 0 100%); }
+  & .banner::after { content: ""; position: absolute; top: 0; right: 0; width: 54%; height: 100%; background: var(--chinh); clip-path: polygon(112px 0, 130px 0, 0 100%, -18px 100%); }
+  & h1 { font-size: 46px; line-height: 56px; }
+  & .banner p { max-width: 42ch; margin: 16px 0 28px; color: #d5dbe1; font-size: 18px; line-height: 28px; }
+  & .banner .nut { min-height: 52px; padding: 0 22px; }
+  & .banner .nut:not([data-kieu]) { border-color: #ffffff8c; background: var(--dem); color: #fff; }
+  & .banner .nut:not([data-kieu]):hover { background: #333c46; }
+  & .banner .nut:focus-visible { outline-color: #fff; }
+  & .khoi { padding-block: 40px; }
+  & .khoi h2 { font-size: 28px; line-height: 36px; }
+  & .muc li { border: 0; background: var(--dem); box-shadow: 0 16px 28px -14px #10182859; }
+  & .muc img { transition: transform .3s; }
+  & .muc li:hover img { transform: scale(1.05); }
+  & .muc a, & .muc li:hover a { position: relative; min-height: 60px; border-top: 4px solid var(--chinh); background: var(--dem); color: #fff; font-size: 18px; }
+  & .muc a::after { top: -300px; }
+  & .sp { border: 0; box-shadow: 0 1px 2px #10182826, 0 14px 28px -14px #1018284d; }
+  & .sp h3 { min-height: 48px; margin: 16px 16px 0; font-size: 16px; font-weight: 600; line-height: 24px; }
+  & .sp .gia { margin: auto 16px 16px; font-size: 22px; line-height: 30px; }
+  & .nen-mo { background: linear-gradient(105deg, #2a323b, var(--dem) 60%); color: #fff; }
+  & .nen-mo .dau-khoi h2 svg { color: #fff; }
+  & .buoc li { padding: 24px; background: #ffffff14; border-top: 4px solid var(--chinh); }
+  & .buoc b { width: 48px; height: 48px; margin-bottom: 16px; background: var(--nut); color: var(--tren); font-size: 22px; }
+  & .buoc h3 { font-size: 18px; }
+  & .buoc .phu { margin-top: 4px; color: #d5dbe1; }
+  & .bai h3 { font-size: 18px; line-height: 26px; }
+  & footer { border: 0; background: var(--dem); color: #fff; }
+  & footer a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  @container (max-width: 900px) {
+    .thanh .rong { min-height: 0; }
+    .banner .rong { grid-template-columns: minmax(0, 1fr); min-height: 0; padding-block: 28px 0; }
+    .banner img { position: static; width: 100cqw; max-width: none; height: auto; margin-left: calc(50% - 50cqw); aspect-ratio: 16 / 10; clip-path: polygon(0 44px, 100% 0, 100% 100%, 0 100%); }
+    .banner::after { display: none; }
+    h1 { font-size: 34px; line-height: 42px; }
+  }
+  @container (max-width: 640px) {
+    .thanh .goi { padding: 0 12px; }
+    h1 { font-size: 30px; line-height: 38px; }
+    .banner p { margin: 12px 0 20px; font-size: 16px; line-height: 24px; }
+    .khoi { padding-block: 28px; }
+    .khoi h2 { font-size: 22px; line-height: 30px; }
+    .muc a, .muc li:hover a { min-height: 52px; padding: 0 12px; font-size: 15px; }
+    .sp h3 { min-height: 40px; margin: 12px 10px 0; font-size: 14px; line-height: 20px; }
+    .sp .gia { margin: auto 10px 12px; font-size: 18px; line-height: 26px; }
+    .buoc li { grid-template-columns: 48px minmax(0, 1fr); padding: 16px; }
+    .bai h3 { font-size: 15px; line-height: 21px; }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .t365-trang-chu * { animation-duration: 0s !important; transition: none !important; }

@@ -7,6 +7,7 @@ import {
   kinds365,
   muc365,
   mucMoi,
+  themes365,
   type DungCho,
   type Mau,
   type TrangThai,
@@ -17,11 +18,15 @@ import deXuat from "./365/de-xuat.json"
 const them365 = !import.meta.env.VITE_CHI_FRAGMA
 
 export type Part = keyof typeof taxonomy.parts
-export type Theme = keyof typeof taxonomy.themes
+export type Theme = keyof typeof taxonomy.themes | keyof typeof themes365
 export type Kind = keyof typeof taxonomy.kinds | keyof typeof kinds365
 export type Feature = keyof typeof taxonomy.features | keyof typeof features365
 export type Color = keyof typeof taxonomy.colors
-export const { parts, themes, colors } = taxonomy
+export const { parts, colors } = taxonomy
+export const themes = (them365 ? { ...themes365, ...taxonomy.themes } : taxonomy.themes) as Record<
+  Theme,
+  { en: string; vi: string }
+>
 export const kinds = (them365 ? { ...taxonomy.kinds, ...kinds365 } : taxonomy.kinds) as Record<
   Kind,
   { part: string; en: string; vi: string }
@@ -145,6 +150,14 @@ export async function loadPiece(piece: Piece) {
     /\/images\/([\w-]+)\.webp/g,
     "https://images.unsplash.com/photo-$1?w=900&q=85&fit=crop&fm=jpg",
   )
+  // Mẫu 365 tự vẽ, không dựng từ thư viện nào.
+  if (piece.nguon === "365" && !piece.tu && !piece.nguonMau)
+    return {
+      ...piece,
+      source:
+        "/* Mẫu của 365. Chép kèm thư mục public/tet: hình tự vẽ và phông Phudu (SIL OFL 1.1, xem PHUDU-OFL.txt). */\n" +
+        source.replaceAll("\r\n", "\n"),
+    }
   const [ten, mau] = piece.nguonMau?.split(": ") ?? []
   const goc = THU_VIEN[ten]
   const notice = goc ? license.replace(/^Copyright .*$/m, goc.banQuyen) : license

@@ -4,7 +4,11 @@ import { existsSync } from "node:fs"
 import moi from "../src/365/moi.json" with { type: "json" }
 
 const MAU_WEB = moi
-  .map((m) => ({ id: m.id, slug: m.slug, tep: m.id.replace(/\B[A-Z]/g, "-$&").toLowerCase() }))
+  .map((m) => ({
+    id: m.id,
+    slug: m.slug,
+    tep: m.id.replace(/\B[A-Z]/g, "-$&").toLowerCase(),
+  }))
   .filter((m) => existsSync("web/blade/x365/" + m.tep + ".blade.php"))
 const mo = async (page: Page, tep: string) => {
   const loi: string[] = []
@@ -18,7 +22,9 @@ const mo = async (page: Page, tep: string) => {
 
 test("CSS, JS và biểu tượng trong repo khớp mẫu React hiện tại (node scripts/web.mjs)", () => {
   expect(MAU_WEB).toHaveLength(moi.filter((m) => m.dungCho === "web").length)
-  execFileSync(process.execPath, ["scripts/web.mjs", "--kiem"], { stdio: "pipe" })
+  execFileSync(process.execPath, ["scripts/web.mjs", "--kiem"], {
+    stdio: "pipe",
+  })
 })
 
 test("bản HTML có cùng cấu trúc và chữ với bản React", async ({ page }) => {
@@ -31,7 +37,7 @@ test("bản HTML có cùng cấu trúc và chữ với bản React", async ({ pa
       const tt = [...e.attributes]
         .filter(
           (a) =>
-            !/^(id|for|data-(ma|id|gia|bo|san|dinh|nhom|hang|xe|video|ten)|novalidate|method|aria-describedby|style)$/.test(
+            !/^(id|for|data-(ma|id|gia|bo|san|dinh|dinh-den|da-toi|nhom|hang|xe|video|ten)|novalidate|method|aria-describedby|style)$/.test(
               a.name,
             ) && !(a.name === "src" && /^data:|\/web\/anh\//.test(a.value)),
         )
@@ -48,6 +54,8 @@ test("bản HTML có cùng cấu trúc và chữ với bản React", async ({ pa
     di(goc, 0)
     return ra.join("\n")
   }
+  // Mẫu đếm ngược: hai bản phải tính từ cùng một thời điểm.
+  await page.clock.setFixedTime(new Date("2026-12-23T08:00:00+07:00"))
   for (const m of MAU_WEB) {
     const slug = m.slug ?? "365-" + m.tep
     const chon = m.id === "MenuChanTrang" ? "nav" : "[class^=t365-]"
@@ -73,7 +81,11 @@ test("trang HTML trống: không tràn ngang, nút đủ 44px, không lỗi, kh�
           .filter((b) => b.offsetHeight && b.offsetHeight < (innerWidth < 640 ? 44 : 40))
           .map((b) => b.outerHTML.slice(0, 80)),
       }))
-      expect({ ...o, loi }, m.id + " " + width).toEqual({ tran: 0, nho: [], loi: [] })
+      expect({ ...o, loi }, m.id + " " + width).toEqual({
+        tran: 0,
+        nho: [],
+        loi: [],
+      })
     }
 })
 
@@ -190,7 +202,7 @@ test("trang thư viện: lọc Công nghệ, chép Blade và HTML theo màu thư
   for (const [cn, so] of [
     ["blade", MAU_WEB.length],
     ["html", MAU_WEB.length],
-    ["react", 268],
+    ["react", 280],
   ] as const) {
     await page.getByLabel("Công nghệ", { exact: true }).selectOption(cn)
     await expect(cards).toHaveCount(so)
@@ -215,4 +227,35 @@ test("trang thư viện: lọc Công nghệ, chép Blade và HTML theo màu thư
   await page.goto("/?piece=365-tab")
   await expect(hop.getByText("Chỉ React")).toBeVisible()
   await expect(hop.getByRole("button", { name: "Laravel Blade" })).toHaveCount(0)
+})
+
+test("HTML Tết: mở lì xì, đếm ngược, đổi hoa, thiệp theo tên khách", async ({ page }) => {
+  let { k } = await mo(page, "tet-li-xi")
+  const bao = k.getByRole("button", { name: "Mở lì xì" })
+  await expect(k.getByRole("heading", { level: 3 })).toHaveCount(0)
+  await bao.press("Enter")
+  await expect(k.getByRole("button", { expanded: true })).toHaveText("Bóc bao khác")
+  await expect(k.getByRole("heading", { name: "Đi đâu cũng tới, về nhà bình an" })).toBeVisible()
+  await k.getByRole("button").press("Enter")
+  await k.getByRole("button").press("Enter")
+  await expect(k.getByRole("heading", { name: "Kiểm tra đèn trước chuyến đi xa" })).toBeVisible()
+
+  await page.clock.setFixedTime(new Date("2027-02-04T22:58:57+07:00"))
+  k = (await mo(page, "tet-dem-nguoc")).k
+  await expect(k.locator("strong")).toHaveText(["01", "01", "01", "03"])
+  await page.clock.setFixedTime(new Date("2027-02-06T00:00:01+07:00"))
+  await expect(k.getByRole("heading")).toHaveText("Chúc mừng năm mới Đinh Mùi")
+
+  k = (await mo(page, "tet-nen")).k
+  await k.getByRole("button", { name: "Hoa đào" }).click()
+  await expect(k).toHaveAttribute("data-hoa", "dao")
+
+  k = (await mo(page, "tet-thiep")).k
+  await k.getByLabel("Tên khách trên thiệp").fill("<b>chị Lan</b>")
+  await expect(k.getByRole("heading")).toHaveText("Kính gửi <b>chị Lan</b>,")
+  await k.getByRole("button", { name: "Chép lời chúc" }).click()
+  await expect(k.getByRole("status")).toHaveText("Đã chép, dán vào Zalo để gửi")
+  // Windows đổi xuống dòng trong bộ nhớ tạm thành CRLF.
+  const chep = (await page.evaluate(() => navigator.clipboard.readText())).replaceAll("\r\n", "\n")
+  expect(chep).toContain("Kính gửi <b>chị Lan</b>,\nNăm Đinh Mùi")
 })

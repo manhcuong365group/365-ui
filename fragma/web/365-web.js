@@ -609,6 +609,78 @@
         tin.textContent = "Đang xem món cho " + [o.hang.value, o.dong.value, o.nam.value].join(" ")
       })
     },
+    "tet-dem-nguoc": function (goc) {
+      var den = Date.parse(goc.dataset.dinhDen),
+        so = dsNut(goc, "strong")
+      function chay() {
+        if (!goc.isConnected) return clearInterval(nhip)
+        var g = Math.floor(Math.max(0, den - Date.now()) / 1000)
+        ;[
+          Math.floor(g / 86400),
+          Math.floor(g / 3600) % 24,
+          Math.floor(g / 60) % 60,
+          g % 60,
+        ].forEach(function (n, i) {
+          so[i].textContent = (n < 10 ? "0" : "") + n
+        })
+        if (g) return
+        goc.querySelector("h2").textContent = goc.dataset.daToi
+        clearInterval(nhip)
+      }
+      var nhip = setInterval(chay, 1000)
+      chay()
+    },
+    "tet-li-xi": function (goc) {
+      var nut = goc.querySelector("button"),
+        loc = dsNut(goc, P + "thiep > div"),
+        so = 0
+      nut.addEventListener("click", function () {
+        var mo = goc.toggleAttribute("data-mo")
+        if (!mo) so = (so + 1) % loc.length
+        loc.forEach(function (l, i) {
+          l.hidden = !mo || i !== so
+        })
+        nut.setAttribute("aria-expanded", mo)
+        nut.querySelector(P + "ten").textContent = mo ? "Bóc bao khác" : "Mở lì xì"
+      })
+    },
+    "tet-nen": function (goc) {
+      var nut = dsNut(goc, P + "doi button")
+      nut.forEach(function (b, k) {
+        b.addEventListener("click", function () {
+          anChon(nut, k)
+          goc.dataset.hoa = k ? "dao" : "mai"
+        })
+      })
+    },
+    "tet-thiep": function (goc) {
+      var ten = goc.querySelector("h2 b"),
+        nut = goc.querySelector("button"),
+        tin = goc.querySelector('[role="status"]')
+      goc.querySelector("input").addEventListener("input", function (e) {
+        ten.textContent = e.target.value
+      })
+      nut.addEventListener("click", function () {
+        var chu = dsNut(goc, P + "loi p").map(function (p) {
+          return p.textContent
+        })
+        Promise.resolve()
+          .then(function () {
+            return navigator.clipboard.writeText(
+              ["Kính gửi " + ten.textContent + ","].concat(chu).join("\n"),
+            )
+          })
+          .then(
+            function () {
+              nut.querySelector("svg").replaceWith(hinh("check"))
+              tin.textContent = "Đã chép, dán vào Zalo để gửi"
+            },
+            function () {
+              tin.textContent = "Trình duyệt chặn chép. Bôi đen lời chúc rồi chép tay."
+            },
+          )
+      })
+    },
   }
   /** Gắn cho các mẫu chưa gắn. Chèn mẫu vào trang sau khi tải (AJAX) thì gọi lại x365.chay(). */
   function chay(goc) {

@@ -93,6 +93,25 @@ export default function GoiZalo({
   @container (max-width: 640px) { .nut { min-height: 44px; } }
 
   & .nuts .nut { min-height: 48px; font-size: 16px; font-variant-numeric: tabular-nums; }
+  --dem: #14181d;
+  & section { position: relative; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); min-height: 420px; border: 0; background: var(--dem); }
+  & .chu { position: relative; z-index: 1; margin-right: -72px; padding: 56px 120px 56px 48px; background: linear-gradient(120deg, #232a32, var(--dem) 60%); clip-path: polygon(0 0, 100% 0, calc(100% - 96px) 100%, 0 100%); color: #fff; }
+  & section::after { content: ""; position: absolute; inset: 0; background: var(--chinh); clip-path: polygon(calc(53.85% + 72px) 0, calc(53.85% + 86px) 0, calc(53.85% - 10px) 100%, calc(53.85% - 24px) 100%); }
+  & h2 { font-size: 40px; line-height: 48px; }
+  & .chu p { max-width: 40ch; margin-top: 12px; color: #d5dbe1; font-size: 18px; line-height: 28px; }
+  & .nuts { gap: 12px; margin-top: 32px; }
+  & .nuts .nut { min-height: 56px; padding: 0 24px; font-size: 18px; }
+  & .nuts .nut:not([data-kieu]) { border-color: #ffffff8c; background: none; color: #fff; }
+  & .nuts .nut:not([data-kieu]):hover { background: #ffffff24; }
+  & .nut:focus-visible { outline-color: #fff; }
+  @container (max-width: 820px) {
+    section { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+    section::after { display: none; }
+    img { grid-row: 1; height: 230px; }
+    .chu { margin: -36px 0 0; padding: 60px 20px 28px; clip-path: polygon(0 36px, 100% 0, 100% 100%, 0 100%); border-top: 0; }
+    h2 { font-size: 30px; line-height: 38px; }
+    .chu p { font-size: 16px; line-height: 24px; }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .t365-goi-zalo * { animation-duration: 0s !important; transition: none !important; }

@@ -1,5 +1,224 @@
 [
   {
+    "id": "TetBanner",
+    "name": "Banner xe đón Tết",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "section",
+    "features": ["hero"],
+    "themes": ["tet"],
+    "palette": {
+      "red": "#b3141c",
+      "yellow": "#f7c948"
+    },
+    "vi": "Lời mời, nút gọi và Zalo cạnh ảnh xe thật trong khung tranh treo, cành mai che góc, dê đứng trên đồng làng, cánh hoa rơi. Lịch nhận xe là dữ liệu mẫu.",
+    "behavior": "Lunar New Year hero with a real car photo in a hanging scroll, apricot branch and falling petals.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào banner hero dê bánh",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetDauTrang",
+    "name": "Đầu trang Tết",
+    "dungCho": "web",
+    "part": "header",
+    "kind": "site-header",
+    "features": ["menu"],
+    "themes": ["tet"],
+    "palette": {
+      "red": "#b3141c",
+      "yellow": "#f7c948"
+    },
+    "vi": "Logo Auto365 trên biển giấy dó, ô tìm, nút gọi và danh mục trên nền sơn mài. Đèn lồng, cành mai buông xuống trang.",
+    "behavior": "Site header with logo, search and call button, lanterns and an apricot branch hanging below.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào header logo tìm kiếm đèn lồng menu",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetLiXi",
+    "name": "Lì xì bấm mở",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "interactive",
+    "features": ["inspect"],
+    "themes": ["tet"],
+    "palette": {
+      "red": "#b3141c",
+      "yellow": "#f7c948"
+    },
+    "vi": "Bấm bao lì xì thì nắp lật, thiệp trồi lên và pháo giấy bung ra; bấm lần nữa để bóc bao khác. Nội dung trong bao là mẫu.",
+    "behavior": "Tap the red envelope to open it, a card slides out with paper confetti.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào lì xì li xi bao lì xì pháo giấy bánh chưng quà",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetDemNguoc",
+    "name": "Đếm ngược tới mùng 1 Tết",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "section",
+    "features": ["carousel"],
+    "themes": ["tet"],
+    "palette": {
+      "red": "#b3141c",
+      "yellow": "#f7c948"
+    },
+    "vi": "Bốn đèn lồng sáng trong đêm hiện số ngày, giờ, phút, giây tới 0 giờ 06/02/2027 giờ Việt Nam. Tới nơi thì đổi thành lời chúc.",
+    "behavior": "Countdown in four glowing lanterns to midnight, 6 February 2027, Vietnam time.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào đếm ngược countdown đồng hồ đèn lồng giao thừa",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetTheSanPham",
+    "name": "Thẻ sản phẩm khung Tết",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "card",
+    "features": ["cards"],
+    "themes": ["tet"],
+    "palette": {
+      "red": "#b3141c",
+      "yellow": "#f7c948"
+    },
+    "vi": "Bốn thẻ sản phẩm viền son vàng, cành mai gài góc, nhãn quà Tết. Ảnh, tên, giá theo auto365.vn ngày 22/12/2026; nhãn quà là mẫu.",
+    "behavior": "Product cards with a red and gold frame and an apricot sprig on the corner.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào product card sản phẩm giá bán hàng quà",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetBangGoi",
+    "name": "Bảng gói chăm xe đón Tết",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "section",
+    "features": ["pricing"],
+    "themes": ["tet"],
+    "palette": {
+      "green": "#2a6331",
+      "yellow": "#ecd58e",
+      "red": "#b3141c"
+    },
+    "vi": "Ba gói trên nền lá dong buộc lạt như bánh chưng, gói giữa nhô cao. Giá và việc trong gói là dữ liệu mẫu.",
+    "behavior": "Three price plans on a banana-leaf background tied like a rice cake.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào bảng giá gói pricing bánh chưng",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetThongBao",
+    "name": "Dải thông báo lịch nghỉ Tết",
+    "dungCho": "web",
+    "part": "header",
+    "kind": "site-header",
+    "features": ["title"],
+    "themes": ["tet"],
+    "palette": {
+      "red": "#b3141c",
+      "yellow": "#f7c948"
+    },
+    "vi": "Dải trên đầu trang báo ngày nghỉ và ngày mở lại, bấm xem từng ngày trên tờ lịch bloc. Lịch là dữ liệu mẫu.",
+    "behavior": "Holiday notice bar with tear-off calendar sheets for each day.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào thông báo lịch nghỉ announcement calendar lịch bloc dê",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetNen",
+    "name": "Hình nền hoa mai, hoa đào",
+    "dungCho": "web",
+    "part": "background",
+    "kind": "scene",
+    "features": ["particles"],
+    "themes": ["tet"],
+    "palette": {
+      "red": "#b3141c",
+      "yellow": "#f7c948",
+      "pink": "#f98fae"
+    },
+    "vi": "Nền ba lớp xa gần với cánh hoa rơi, đổi được mai trên nền son hoặc đào trên nền sương sớm.",
+    "behavior": "Layered blossom background with falling petals, apricot or peach.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào hình nền background cánh hoa rơi",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetThiep",
+    "name": "Thiệp chúc Tết gửi khách",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "section",
+    "features": ["contact"],
+    "themes": ["tet"],
+    "palette": {
+      "red": "#b3141c",
+      "yellow": "#f7c948"
+    },
+    "vi": "Gõ tên khách thì thiệp đổi theo, bấm chép lời chúc để dán vào Zalo.",
+    "behavior": "Greeting card that updates with the customer name and copies the message.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào thiệp chúc tết greeting card lời chúc dê",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetMenuDay",
+    "name": "Menu đáy điện thoại Tết",
+    "dungCho": "web",
+    "part": "menu",
+    "kind": "dock",
+    "features": ["bottom"],
+    "themes": ["tet"],
+    "palette": {
+      "red": "#b3141c",
+      "yellow": "#f7c948"
+    },
+    "vi": "Năm mục trên thanh son, nút gọi nhô giữa, mục đang xem nằm trên bông mai. Thêm dinh để ghim đáy màn hình.",
+    "behavior": "Bottom bar with a raised call button and an apricot blossom behind the current item.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào menu đáy bottom bar thanh dưới đèn lồng",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetNutGoi",
+    "name": "Nút gọi và Zalo ngày Tết",
+    "dungCho": "web",
+    "part": "access",
+    "kind": "button",
+    "features": ["buttons"],
+    "themes": ["tet"],
+    "palette": {
+      "red": "#b3141c",
+      "yellow": "#f7c948"
+    },
+    "vi": "Hai đèn lồng treo cành mai ở góc màn hình, bấm để gọi hoặc nhắn Zalo. Thêm dinh để ghim góc phải.",
+    "behavior": "Two hanging lanterns that call or open Zalo.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào nút gọi zalo floating button đèn lồng hotline",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetChanTrang",
+    "name": "Chân trang Tết",
+    "dungCho": "web",
+    "part": "footer",
+    "kind": "site-footer",
+    "features": ["links"],
+    "themes": ["tet"],
+    "palette": {
+      "green": "#1a3b22",
+      "red": "#b3141c",
+      "orange": "#ef8a4a"
+    },
+    "vi": "Làng quê ngày Tết có cây nêu, dê và bánh chưng, phía dưới là danh mục, nút gọi và lịch nghỉ mẫu.",
+    "behavior": "Footer under a village scene with a New Year pole, goat and rice cake.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào footer chân trang làng quê cây nêu bánh chưng đèn lồng",
+    "trang": true,
+    "lo": 4
+  },
+  {
     "id": "NutBam",
     "name": "Nút bấm",
     "slug": "365-nut",
@@ -150,7 +369,8 @@
         }
       }
     ],
-    "lo": 1
+    "lo": 4,
+    "trang": true
   },
   {
     "id": "GoiZalo",
@@ -165,7 +385,8 @@
     "vi": "Lời mời ngắn, nút gọi hotline và nút nhắn Zalo cạnh ảnh xưởng. Số máy và Zalo đổi theo thương hiệu đang chọn.",
     "behavior": "Short invitation with call and Zalo buttons beside a workshop photo.",
     "tuKhoa": "nút gọi hotline điện thoại liên hệ zalo cta",
-    "lo": 1
+    "lo": 4,
+    "trang": true
   },
   {
     "id": "BaoGia",
@@ -1048,7 +1269,8 @@
     "vi": "Bốn điều cửa hàng cam kết, mỗi điều một icon và một câu. Dữ liệu mẫu theo trang chủ auto365.vn.",
     "behavior": "Four store promises, each with an icon and one line. Sample text from auto365.vn.",
     "tuKhoa": "usp trust uy tín bảo hành chính hãng",
-    "lo": 2
+    "lo": 4,
+    "trang": true
   },
   {
     "id": "MenuChanTrang",
@@ -1124,8 +1346,12 @@
     "vi": "Bấm nút hoặc Ctrl+K, gõ vài chữ không cần dấu, phím mũi tên chọn, Enter chạy, Esc đóng.",
     "behavior": "Press Ctrl+K, type a few letters, choose with the arrow keys and press Enter.",
     "tuKhoa": "command palette phím tắt ctrl k",
-    "the": { "moSan": true },
-    "rong": { "moSan": true }
+    "the": {
+      "moSan": true
+    },
+    "rong": {
+      "moSan": true
+    }
   },
   {
     "id": "TrangChu",
@@ -1139,7 +1365,7 @@
     "behavior": "Shop home page with a banner, category pictures, products by job, steps, articles and questions.",
     "tuKhoa": "home page trang đầu danh mục landing bán hàng",
     "trang": true,
-    "lo": 3
+    "lo": 4
   },
   {
     "id": "TrangDanhMuc",
@@ -1253,7 +1479,7 @@
     "behavior": "Four plans side by side with a line-by-line comparison.",
     "tuKhoa": "pricing plan gói dịch vụ so sánh gói giá",
     "trang": true,
-    "lo": 3
+    "lo": 4
   },
   {
     "id": "QuyTrinhBonBuoc",
@@ -1267,7 +1493,7 @@
     "behavior": "Four steps from asking a price to handing over the car.",
     "tuKhoa": "process steps các bước làm việc quy trình dịch vụ",
     "trang": true,
-    "lo": 3
+    "lo": 4
   },
   {
     "id": "TruocSau",
