@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tìm mẫu giao diện cho agent: mẫu 365 trước, nguồn ngoài sau. Tiếng Việt có/không dấu hoặc tiếng Anh. Xem nguon-ui/README.md.
+// Tìm mẫu giao diện cho agent: mẫu 365 trước, nguồn ngoài sau, cuối cùng là mục Ý tưởng. Tiếng Việt có/không dấu hoặc tiếng Anh. Xem nguon-ui/README.md.
 // Dùng: node bin/tim-mau.mjs "hộp thoại" [--loai form] [--cong-nghe react|html|blade|tailwind|bootstrap]
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
@@ -9,11 +9,13 @@ import { parseArgs } from "node:util";
 import { diem, kemCha, LOAI, nhanLoai, tenLoai } from "../nguon-ui/loai.mjs";
 import { GOC, mau365 } from "../nguon-ui/mau-365.mjs";
 import { hieuCau } from "../nguon-ui/ten-goi.mjs";
+import { nhacBanCu } from "../nguon-ui/ban-moi.mjs";
+import { anhCua, coYTuong, layCode, timYTuong } from "../nguon-ui/y-tuong.mjs";
 
 const docJson = (f) => JSON.parse(readFileSync(new URL(`../nguon-ui/${f}`, import.meta.url), "utf8"));
-const TOI_DA_365 = 6, TOI_DA_NGOAI = 12;
+const TOI_DA_365 = 6, TOI_DA_NGOAI = 12, TOI_DA_Y_TUONG = 8;
 
-/** → { ten, loaiTim, trong365, ngoai }, mỗi danh sách đã xếp hạng (chưa cắt). */
+/** → { ten, loaiTim, trong365, ngoai, yTuong }, mỗi danh sách đã xếp hạng (chưa cắt). */
 export function tim(cau, { loai, congNghe } = {}) {
   const { ten, loaiTim, tuTim, mau } = hieuCau(cau);
   const nguon = docJson("nguon.json"), thuTu = new Map(nguon.map((n, i) => [n.ten, i]));
@@ -28,7 +30,7 @@ export function tim(cau, { loai, congNghe } = {}) {
     dem.set(k, luot + 1);
     return { ...x, luot };
   }).sort((a, b) => b.d - a.d || a.luot - b.luot || thuTu.get(a.e.nguon) - thuTu.get(b.e.nguon));
-  return { ten, loaiTim, trong365: xep(mau365()).map((x) => x.e), ngoai: ngoai.map((x) => x.e) };
+  return { ten, loaiTim, trong365: xep(mau365()).map((x) => x.e), ngoai: ngoai.map((x) => x.e), yTuong: timYTuong(cau) };
 }
 
 function main() {
@@ -46,12 +48,14 @@ function main() {
   if (a.values.loai && !loai) { console.error(`Không có loại "${a.values.loai}". Các loại: ${LOAI.join(", ")}`); process.exit(2); }
   const congNghe = a.values["cong-nghe"]?.toLowerCase();
   if (congNghe && !["react", "html", "blade", "tailwind", "bootstrap"].includes(congNghe)) { console.error(`Không có công nghệ "${congNghe}".\n${dung}`); process.exit(2); }
-  const { ten, loaiTim, trong365, ngoai } = tim(cau, { loai, congNghe });
+  const { ten, loaiTim, trong365, ngoai, yTuong } = tim(cau, { loai, congNghe });
   const nguon = new Map(docJson("nguon.json").map((n) => [n.ten, n]));
   const goc = join(homedir(), "nguon-ui");
   const nhan = (e) => `[${e.loai.map(tenLoai).join(", ")}] ${e.congNghe.join("+")}`;
   const con = (ds, n) => ds.length > n && console.log(`   … còn ${ds.length - n} mẫu, thêm từ khoá, --loai hoặc --cong-nghe để thu hẹp`);
 
+  const nhac = nhacBanCu(fileURLToPath(GOC));
+  if (nhac) console.log(`${nhac}\n`);
   if (ten.length) console.log(`TÊN GỌI\n${ten.slice(0, 3).map((e) => `   ${e.vi} = ${e.en.join(" / ")}. ${e.dung} Còn gọi: ${e.goi.join(", ")}`).join("\n")}\n`);
   console.log(loaiTim.length ? `Hiểu là: ${loaiTim.map(tenLoai).join(", ")}` : "Không nhận ra loại mẫu, tìm theo tên");
   console.log("\nMẪU 365 (dùng trước)");
@@ -66,6 +70,19 @@ function main() {
     console.log(`${i + 1}. ${e.nguon} · ${e.ten} ${nhan(e)}${n.vaiTro === "hanh-vi" ? " · chỉ tham chiếu bàn phím/trợ năng" : ""}\n   ${join(goc, e.nguon, e.file)}\n   ${e.link}\n   Ghi công: ${n.repo}@${n.commit.slice(0, 10)}, ${n.banQuyen}, ${n.giayPhep}`);
   });
   con(ngoai, TOI_DA_NGOAI);
+  console.log(`\nÝ TƯỞNG (trang mẫu bên ngoài, xem cách sắp xếp khối${loai || congNghe ? "; phần này không lọc theo --loai, --cong-nghe" : ""})`);
+  if (!coYTuong()) return console.log("   Chỉ có khi chạy trong repo 365-ui, gói cài không mang theo.");
+  if (!yTuong.length) console.log("   Không có mẫu phù hợp.");
+  yTuong.slice(0, TOI_DA_Y_TUONG).forEach((m, i) => {
+    const anh = anhCua(m);
+    console.log([
+      `${i + 1}. ${m.ten} [${m.chuDe.join(", ")}] · ${layCode(m) ? `Lấy code được, ${m.gp}` : `Chỉ xem ý tưởng, không chép (${m.kho === "sapo" ? "Sapo" : "Haravan"})`}`,
+      m.hoc && `Học được: ${m.hoc}`, m.dung && `Đề xuất dựng: ${m.dung}`,
+      `Demo: ${m.demo}`, layCode(m) ? `Mã nguồn: ${m.gt}\n   Ghi công: ${m.bq}, ${m.gp}` : `Giới thiệu: ${m.gt}`,
+      `Ảnh chụp: ${anh.length ? anh.join(" | ") : "không có trên máy này, mở demo để xem"}`,
+    ].filter(Boolean).join("\n   "));
+  });
+  if (yTuong.length > TOI_DA_Y_TUONG) console.log(`   … còn ${yTuong.length - TOI_DA_Y_TUONG} mẫu, thêm từ khoá để thu hẹp`);
 }
 // realpath: pnpm đặt gói trong node_modules bằng liên kết.
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) main();

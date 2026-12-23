@@ -7,7 +7,9 @@ node nguon-ui/tai.mjs                      # một lần mỗi máy: tải về 
 node bin/tim-mau.mjs "hộp thoại"           # có dấu, không dấu hoặc tiếng Anh
 node bin/tim-mau.mjs "bảng" --loai bo-loc --cong-nghe html    # công nghệ: react | html | blade | tailwind | bootstrap
 ```
-Ở repo app đã cài gói từ 0.28.0: `node node_modules/@365/ui/bin/tim-mau.mjs "…"`.
+Ở repo app đã cài gói từ 0.28.0: `node node_modules/@365/ui/bin/tim-mau.mjs "…"`. Phần Ý tưởng không nằm trong gói, muốn có thì chạy lệnh ở thư mục 365-ui.
+
+Phần cuối "Ý TƯỞNG" là trang mẫu bên ngoài, tìm bằng `y-tuong.mjs`: "Lấy code được" thì chép được kèm dòng ghi công, "Chỉ xem ý tưởng, không chép" thì chỉ mở ảnh hoặc demo để học cách sắp xếp khối. Dòng `!` ở đầu nghĩa là thư mục 365-ui đang cũ, chạy lệnh `git pull` trong dòng đó.
 
 ## Thứ tự chọn
 1. **365 có sẵn**: dùng nguyên component hoặc class trong mục "MẪU 365".
