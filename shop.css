@@ -58,6 +58,7 @@
 .shop-quote a { color: var(--color-primary-hover); font-weight: 600; }
 .shop-quote > .kit-error { margin: 0; color: var(--color-danger); }
 .shop-quote__grid { display: grid; gap: 12px 16px; }
+.shop-quote__grid > * { align-content: start; } /* ô bên cạnh ô có câu lỗi không bị kéo cao */
 @media (min-width: 640px) { .shop-quote__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .shop-quote__grid > [data-wide] { grid-column: 1 / -1; } }
 .shop-quote .kit-input { width: 100%; min-width: 0; min-height: 44px; }
 .shop-quote textarea.kit-input { min-height: 88px; }
