@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.38.0 — ô số điện thoại báo lỗi ngay tại ô
+- `ShopQuoteForm`, mẫu 365 "Form nhận báo giá" (React) và bản Blade/HTML (`365-web.js`): báo lỗi khi rời ô, không báo lúc đang gõ dở; sửa đúng là hết lỗi ngay; chữ đã gõ giữ nguyên.
+- Câu lỗi mới nói cách sửa: "Nhập 10 số bắt đầu bằng 0, hoặc +84 và 9 số.". Luật số hợp lệ không đổi.
+- Bấm chuột vào nút gửi không làm ô mất focus trước, để câu lỗi không đẩy nút đi mất.
+- Web dùng bản Blade/HTML: chép lại `365-web.js`.
+
 ## 0.37.0 — bộ Tết đợt hai: 6 hiệu ứng, 6 mẫu khối
 - Không đổi component và gói cài. Chủ đề Tết trong trang kho có 24 mẫu, 12 mẫu mới đứng trước. Mỗi mẫu có React, Laravel Blade và HTML.
 - 6 hiệu ứng SVG và CSS, không dùng GIF, không thêm thư viện: hoa rơi theo gió, pháo hoa giao thừa, đèn lồng hai góc trang, dê Đinh Mùi cử động, xu vàng và lì xì rơi khi bấm nút, ánh vàng chạy viền nút và thẻ.
