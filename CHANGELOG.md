@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.37.0 — bộ Tết đợt hai: 6 hiệu ứng, 6 mẫu khối
+- Không đổi component và gói cài. Chủ đề Tết trong trang kho có 24 mẫu, 12 mẫu mới đứng trước. Mỗi mẫu có React, Laravel Blade và HTML.
+- 6 hiệu ứng SVG và CSS, không dùng GIF, không thêm thư viện: hoa rơi theo gió, pháo hoa giao thừa, đèn lồng hai góc trang, dê Đinh Mùi cử động, xu vàng và lì xì rơi khi bấm nút, ánh vàng chạy viền nút và thẻ.
+- Mỗi hiệu ứng dưới 30 KB (mã, CSS, SVG, chưa nén), chỉ chuyển động bằng transform và opacity, có nút tắt và nhớ lựa chọn, dừng khi ẩn tab hoặc cuộn khỏi màn hình, theo cài đặt giảm chuyển động của máy, không chặn bấm. Test kiểm các điều này.
+- 6 mẫu khối: trang ưu đãi phụ kiện xe, thanh ưu đãi có đếm ngược, combo chăm xe về quê, lịch làm việc theo chi nhánh, hộp chào góc trang (khách bấm mới mở), khung ảnh. Giá, ưu đãi, giờ làm ghi rõ là mẫu.
+- 14 hình mới vẽ bằng `fragma/scripts/tet-ve.mjs`. `tim-mau` tìm được "pháo hoa", "đèn lồng", "lịch làm việc tết", "khung ảnh tết".
+
 ## 0.36.0 — bộ Tết Đinh Mùi 2027, 6 mẫu web đậm nét hơn
 - Không đổi component và gói cài. Trang kho có chủ đề "Tết" đứng trước "Giáng sinh" và nút "Tết Đinh Mùi" ở đầu trang; 12 mẫu Tết đứng đầu lưới.
 - 12 mẫu, mỗi mẫu có React, Laravel Blade và HTML: đầu trang, banner xe, dải lịch nghỉ, đếm ngược, thẻ sản phẩm, bảng gói, lì xì bấm mở, menu đáy, nút gọi và Zalo, hình nền mai/đào, thiệp chúc, chân trang. Giá, quà, lịch nghỉ ghi rõ là mẫu.

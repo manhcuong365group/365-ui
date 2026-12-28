@@ -528,15 +528,15 @@ test("bộ Tết: đứng đầu lưới, chủ đề Tết trước Giáng sinh
   page,
 }) => {
   const tet = moi.filter((m) => m.themes?.includes("tet"))
-  expect(tet).toHaveLength(12)
+  expect(tet).toHaveLength(24)
   await page.goto("/")
-  for (const i of [0, 11]) await expect(the(page).nth(i)).toHaveAttribute("data-piece", tet[i].id)
+  for (const i of [0, 23]) await expect(the(page).nth(i)).toHaveAttribute("data-piece", tet[i].id)
   await page.goto("/?nguon=fragma")
   const chuDe = page.getByRole("group", { name: "Chủ đề" }).getByRole("button")
   await expect(chuDe.nth(1)).toHaveText("Tết")
   await expect(chuDe.nth(2)).toHaveText("Giáng sinh")
   await page.getByRole("button", { name: /^Tết Đinh Mùi/ }).click()
-  await expect(the(page)).toHaveCount(12)
+  await expect(the(page)).toHaveCount(24)
   await chuDe.nth(2).click()
   await expect(the(page)).toHaveCount(15)
 })

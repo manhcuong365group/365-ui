@@ -150,6 +150,10 @@ export async function loadPiece(piece: Piece) {
     /\/images\/([\w-]+)\.webp/g,
     "https://images.unsplash.com/photo-$1?w=900&q=85&fit=crop&fm=jpg",
   )
+  if (raw.includes("../hieu-ung")) {
+    const { default: hieuUng } = await import("./365/hieu-ung.ts?raw")
+    source = source.replace(/^import .* from ["']\.\.\/hieu-ung["']$/m, () => hieuUng.trim())
+  }
   // Mẫu 365 tự vẽ, không dựng từ thư viện nào.
   if (piece.nguon === "365" && !piece.tu && !piece.nguonMau)
     return {

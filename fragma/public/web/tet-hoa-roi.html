@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hoa rơi theo gió, bản HTML</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/web/365-web.css">
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <!-- mẫu -->
+  <div class="t365-tet-hoa-roi" data-hoa="ca-hai">
+    <img class="t365__hinh t365__nen" src="/anh365/khoang-thi-cong.webp" alt="" width="1000" height="667">
+    <div class="t365__trong">
+      <h2>Gió đưa hoa về</h2>
+      <p>Cánh hoa rơi dày ở hai lề, thưa ở giữa để trang vẫn dễ đọc.</p>
+      <div class="t365__doi" role="group" aria-label="Loại hoa">
+        <button type="button" data-id="ca-hai" aria-pressed="true">Mai và đào</button>
+        <button type="button" data-id="mai" aria-pressed="false">Hoa mai</button>
+        <button type="button" data-id="dao" aria-pressed="false">Hoa đào</button>
+      </div>
+    </div>
+    <div class="t365__lop" aria-hidden="true">
+      <div class="t365__gio">
+        <i style="--x: 0%; --t: 10s; --d: -0s; --s: 0.6"><b></b></i>
+        <i style="--x: 87%; --t: 17s; --d: -5s; --s: 0.97"><b></b></i>
+        <i style="--x: 14%; --t: 16s; --d: -10s; --s: 0.84"><b></b></i>
+        <i style="--x: 82%; --t: 15s; --d: -15s; --s: 0.71"><b></b></i>
+        <i style="--x: 36%; --t: 14s; --d: -3s; --s: 1.08"><b></b></i>
+        <i style="--x: 96%; --t: 13s; --d: -8s; --s: 0.95"><b></b></i>
+        <i style="--x: 4%; --t: 12s; --d: -13s; --s: 0.82"><b></b></i>
+        <i style="--x: 91%; --t: 11s; --d: -1s; --s: 0.69"><b></b></i>
+        <i style="--x: 18%; --t: 10s; --d: -6s; --s: 1.06"><b></b></i>
+        <i style="--x: 25%; --t: 17s; --d: -11s; --s: 0.93"><b></b></i>
+        <i style="--x: 13%; --t: 16s; --d: -16s; --s: 0.8"><b></b></i>
+        <i style="--x: 81%; --t: 15s; --d: -4s; --s: 0.67"><b></b></i>
+        <i style="--x: 8%; --t: 14s; --d: -9s; --s: 1.04"><b></b></i>
+        <i style="--x: 95%; --t: 13s; --d: -14s; --s: 0.91"><b></b></i>
+        <i style="--x: 66%; --t: 12s; --d: -2s; --s: 0.78"><b></b></i>
+        <i style="--x: 90%; --t: 11s; --d: -7s; --s: 0.65"><b></b></i>
+        <i style="--x: 17%; --t: 10s; --d: -12s; --s: 1.02"><b></b></i>
+        <i style="--x: 85%; --t: 17s; --d: -0s; --s: 0.89"><b></b></i>
+      </div>
+    </div>
+    <button type="button" class="t365__tat"><span class="t365__dang"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pause" aria-hidden="true"><rect x="14" y="3" width="5" height="18" rx="1"></rect><rect x="5" y="3" width="5" height="18" rx="1"></rect></svg>Tắt hoa rơi</span><span class="t365__bat"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-play" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"></path></svg>Bật hoa rơi</span></button>
+  </div>
+  <!-- hết mẫu -->
+  <script src="/web/365-web.js" defer></script>
+</body>
+</html>

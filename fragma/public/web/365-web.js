@@ -70,6 +70,66 @@
     })
   }
 
+  /** Đếm tới data-dinh-den, tới nơi thì đổi chữ của `chu` thành data-da-toi. */
+  function demNguoc(goc, chu) {
+    var den = Date.parse(goc.dataset.dinhDen),
+      so = dsNut(goc, "strong")
+    function chay() {
+      if (!goc.isConnected) return clearInterval(nhip)
+      var g = Math.floor(Math.max(0, den - Date.now()) / 1000)
+      ;[Math.floor(g / 86400), Math.floor(g / 3600) % 24, Math.floor(g / 60) % 60, g % 60].forEach(
+        function (n, i) {
+          so[i].textContent = (n < 10 ? "0" : "") + n
+        },
+      )
+      if (g) return
+      chu.textContent = goc.dataset.daToi
+      goc.setAttribute("data-het", "true")
+      clearInterval(nhip)
+    }
+    var nhip = setInterval(chay, 1000)
+    chay()
+  }
+  /** Trình duyệt chặn bộ nhớ thì coi như chưa lưu gì. */
+  function nho(kho, khoa, giaTri) {
+    try {
+      if (giaTri === undefined) return window[kho].getItem(khoa)
+      window[kho].setItem(khoa, giaTri)
+    } catch (e) {
+      return null
+    }
+  }
+  /** Hiệu ứng chỉ chạy khi thấy được: tab đang mở và khối nằm trong màn hình. Khách tắt thì nhớ cho lần sau. */
+  function hieuUng(goc) {
+    var khoa = "x365.tat." + /t365-tet-([a-z-]+)/.exec(goc.className)[1],
+      thay = true
+    function xet() {
+      goc.toggleAttribute("data-dung", document.hidden || !thay)
+    }
+    new IntersectionObserver(function (ds) {
+      thay = ds[ds.length - 1].isIntersecting
+      xet()
+    }).observe(goc)
+    document.addEventListener("visibilitychange", xet)
+    if (nho("localStorage", khoa) === "1") goc.setAttribute("data-tat", "true")
+    goc.querySelector(P + "tat").addEventListener("click", function () {
+      var tat = !goc.hasAttribute("data-tat")
+      if (tat) goc.setAttribute("data-tat", "true")
+      else goc.removeAttribute("data-tat")
+      nho("localStorage", khoa, tat ? "1" : "0")
+    })
+  }
+  /** Phần khách đóng được. Ghim trên web thật (data-dinh) thì ẩn tới hết phiên. */
+  function dongDuoc(goc, chon, khoi, khoa) {
+    khoi = goc.querySelector(P + khoi)
+    khoa = "x365.tat." + khoa
+    if (goc.dataset.dinh && nho("sessionStorage", khoa)) khoi.hidden = true
+    goc.querySelector(chon).addEventListener("click", function () {
+      khoi.hidden = true
+      if (goc.dataset.dinh) nho("sessionStorage", khoa, "1")
+    })
+  }
+
   var MAU = {
     "san-pham": function (goc) {
       anhHong(goc, function () {
@@ -621,25 +681,7 @@
       })
     },
     "tet-dem-nguoc": function (goc) {
-      var den = Date.parse(goc.dataset.dinhDen),
-        so = dsNut(goc, "strong")
-      function chay() {
-        if (!goc.isConnected) return clearInterval(nhip)
-        var g = Math.floor(Math.max(0, den - Date.now()) / 1000)
-        ;[
-          Math.floor(g / 86400),
-          Math.floor(g / 3600) % 24,
-          Math.floor(g / 60) % 60,
-          g % 60,
-        ].forEach(function (n, i) {
-          so[i].textContent = (n < 10 ? "0" : "") + n
-        })
-        if (g) return
-        goc.querySelector("h2").textContent = goc.dataset.daToi
-        clearInterval(nhip)
-      }
-      var nhip = setInterval(chay, 1000)
-      chay()
+      demNguoc(goc, goc.querySelector("h2"))
     },
     "tet-li-xi": function (goc) {
       var nut = goc.querySelector("button"),
@@ -691,6 +733,98 @@
             },
           )
       })
+    },
+    "tet-hoa-roi": function (goc) {
+      hieuUng(goc)
+      var nut = dsNut(goc, P + "doi button")
+      nut.forEach(function (b, k) {
+        b.addEventListener("click", function () {
+          anChon(nut, k)
+          goc.dataset.hoa = b.dataset.id
+        })
+      })
+    },
+    "tet-phao-hoa": hieuUng,
+    "tet-den-long": hieuUng,
+    "tet-de": hieuUng,
+    "tet-anh-vang": hieuUng,
+    "tet-xu-roi": function (goc) {
+      hieuUng(goc)
+      goc.querySelector(P + "nhan").addEventListener("click", function () {
+        var lop = goc.querySelector(P + "lop"),
+          moi = lop.cloneNode(true)
+        moi.setAttribute("data-roi", "true")
+        lop.replaceWith(moi)
+        goc.querySelector(P + "chuc span").hidden = false
+      })
+    },
+    "tet-uu-dai": locNhom,
+    "tet-thanh-uu-dai": function (goc) {
+      demNguoc(goc, goc.querySelector("p"))
+      dongDuoc(goc, "button", "thanh", "thanh-uu-dai")
+    },
+    "tet-combo": function (goc) {
+      var moc = dsNut(goc, "[data-viec]"),
+        o = dsNut(goc, "input")
+      function tinh() {
+        var chon = o.filter(function (x) {
+          return x.checked
+        })
+        goc.querySelector(P + "so").textContent = chon.length + " việc"
+        goc.querySelector(P + "phieu strong").textContent =
+          String(
+            chon.reduce(function (t, x) {
+              return t + +x.dataset.gia
+            }, 0),
+          ).replace(/\B(?=(\d{3})+$)/g, ".") + " đ"
+      }
+      moc.forEach(function (b, k) {
+        b.addEventListener("click", function () {
+          anChon(moc, k)
+          var viec = b.dataset.viec.split(",")
+          o.forEach(function (x, i) {
+            x.checked = viec.indexOf(String(i)) >= 0
+          })
+          tinh()
+        })
+      })
+      goc.addEventListener("change", tinh)
+    },
+    "tet-lich-chi-nhanh": function (goc) {
+      var nut = dsNut(goc, P + "ngay button")
+      nut.forEach(function (b, k) {
+        b.addEventListener("click", function () {
+          anChon(nut, k)
+          dsNut(goc, "li").forEach(function (li) {
+            dsNut(li, P + "gio b").forEach(function (g, i) {
+              g.hidden = i !== k
+            })
+            dsNut(li, "i").forEach(function (o, i) {
+              o.toggleAttribute("data-chon", i === k)
+            })
+          })
+        })
+      })
+    },
+    "tet-hop-chao": function (goc) {
+      var hop = goc.querySelector(P + "hop"),
+        nut = goc.querySelector(P + "mo")
+      function dat(mo) {
+        hop.hidden = !mo
+        nut.setAttribute("aria-expanded", mo)
+      }
+      function gap() {
+        dat(false)
+        nut.focus()
+      }
+      nut.addEventListener("click", function () {
+        dat(hop.hidden)
+      })
+      goc.querySelector(P + "gap").addEventListener("click", gap)
+      goc.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && !hop.hidden) gap()
+      })
+      dongDuoc(goc, P + "an", "goc", "hop-chao")
     },
   }
   /** Gắn cho các mẫu chưa gắn. Chèn mẫu vào trang sau khi tải (AJAX) thì gọi lại x365.chay(). */

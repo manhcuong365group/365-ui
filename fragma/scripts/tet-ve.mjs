@@ -321,3 +321,118 @@ ${cau(1090, 400, 210, "#1a3b22")}${cau(1136, 404, 170, "#1a3b22")}${cau(40, 410,
     ' preserveAspectRatio="xMidYMax slice"',
   )
 }
+
+/* Đợt hai: hình nhẹ cho hiệu ứng, mỗi file dưới 7 KB. */
+for (const l of ["mai", "dao"]) {
+  const h = HOA[l]
+  const mau = h.dinh.match(/<radialGradient.*?<\/radialGradient>/)[0]
+  ghi(
+    "hat-" + l,
+    48,
+    48,
+    `<defs>${mau}</defs><g transform="translate(24 24) scale(.52)">${quat(5, () => `<path d="${h.canh}" fill="url(#c)" stroke="${h.vien}"/>`)}${quat(7, () => `<path d="M0 0V-14" stroke="${h.nhi[2]}"/><circle cy="-14" r="2.6" fill="${h.nhi[3]}"/>`)}<circle r="4.5" fill="${h.tam}"/></g>`,
+  )
+  ghi(
+    "canh-nho-" + l,
+    24,
+    26,
+    `<defs>${mau}</defs><path d="${h.canh}" transform="translate(12 25) scale(.56)" fill="url(#c)"/>`,
+  )
+}
+
+/* Pháo hoa: tia thuôn, cong xuống như bị kéo, đầu tia sáng nhất. */
+for (const [ten, trong, giua, ngoai, hat] of [
+  ["vang", "#fff6cf", "#ffc933", "#ff7a1a", 31],
+  ["hong", "#ffe9ef", "#ff6f91", "#e0246a", 57],
+  ["ngoc", "#f1ffe4", "#8fe08a", "#1fa58a", 83],
+]) {
+  const { k } = xucXac(hat)
+  const tia = (so, xa, w, lech) =>
+    Array.from({ length: so }, (_, i) => {
+      const a = ((i + lech) / so) * Math.PI * 2 + k(-0.05, 0.05)
+      const d = xa * k(0.86, 1.06)
+      const [x, y] = [Math.cos(a) * d, Math.sin(a) * d + d * 0.12]
+      return `<path d="M${n(Math.cos(a) * d * 0.2)} ${n(Math.sin(a) * d * 0.2)}Q${n(Math.cos(a) * d * 0.7)} ${n(Math.sin(a) * d * 0.7)} ${n(x)} ${n(y)}" stroke-width="${w}"/><circle cx="${n(x)}" cy="${n(y)}" r="${n(w * 1.1)}"/>`
+    }).join("")
+  ghi(
+    "phao-hoa-" + ten,
+    400,
+    400,
+    `<defs><radialGradient id="p" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="190"><stop stop-color="${trong}" stop-opacity="0"/><stop offset=".3" stop-color="${ngoai}" stop-opacity=".7"/><stop offset=".72" stop-color="${giua}"/><stop offset="1" stop-color="${trong}"/></radialGradient></defs><g transform="translate(200 190)" fill="${trong}" stroke="none"><g stroke="url(#p)" stroke-linecap="round" fill="none">${tia(22, 168, 2.8, 0)}${tia(11, 104, 2.2, 0.5)}</g></g>`.replaceAll(
+      "<circle",
+      `<circle fill="${trong}" stroke="none"`,
+    ),
+  )
+}
+
+/* Phố đêm giao thừa: nhà ống, cao ốc và cầu dây văng, chỉ hình bóng và cửa sổ sáng. */
+{
+  const { k, r } = xucXac(23)
+  let sau = "",
+    truoc = ""
+  for (let x = 0; x < 1600; x += 62) sau += `M${n(x)} 260V${n(k(70, 170))}h${n(k(40, 62))}V260Z`
+  for (let x = 0; x < 1600;) {
+    const w = n(k(38, 74)),
+      h = k(150, 214)
+    truoc += `M${n(x)} 260V${n(h)}${r() < 0.4 ? `l${n(w / 2)} -16l${n(w / 2)} 16` : `h${w}`}V260Z`
+    x = n(x + w + k(0, 8))
+  }
+  const cap = (x) =>
+    [30, 60, 90, 120, 150]
+      .map((d) => `M${x} ${n(66 + d * 0.3)}L${x - d} 216M${x} ${n(66 + d * 0.3)}L${x + d} 216`)
+      .join("")
+  ghi(
+    "pho-dem",
+    1600,
+    260,
+    `<defs><pattern id="c" width="17" height="21" patternUnits="userSpaceOnUse"><path d="M4 5h4v6h-4z" fill="#ffd36b"/><path d="M12 13h3v5h-3z" fill="#ff9d4d" opacity=".6"/></pattern></defs><path d="${sau}" fill="#2b1b45"/><path d="${sau}" fill="url(#c)" opacity=".28"/><g stroke="#f0a94a" fill="none"><path d="${[860, 1040, 1220].map(cap).join("")}" opacity=".55"/><path d="M860 56V230M1040 56V230M1220 56V230" stroke-width="7"/><path d="M690 218H1390" stroke-width="5"/></g><path d="${truoc}" fill="#150d28"/><path d="${truoc}" fill="url(#c)" opacity=".8"/>`,
+    ' preserveAspectRatio="xMidYMax slice"',
+  )
+}
+
+/* Đèn vải tròn, đèn ống và tua rời: tua lắc trễ hơn thân nên phải tách hình. */
+{
+  const vai = `<radialGradient id="v" cx=".45" cy=".5" r=".62"><stop stop-color="#ffb457"/><stop offset=".45" stop-color="#e8322a"/><stop offset="1" stop-color="#7d0d14"/></radialGradient><linearGradient id="g"><stop stop-color="#7a4312"/><stop offset=".4" stop-color="#ffe08a"/><stop offset="1" stop-color="#7a4312"/></linearGradient>`
+  const nep = (rx, ry) =>
+    [0.94, 0.72, 0.42, 0.12].map((t) => `<ellipse rx="${n(rx * t)}" ry="${ry}"/>`).join("")
+  ghi(
+    "den-tron",
+    200,
+    180,
+    `<defs>${vai}</defs><g transform="translate(100 92)"><ellipse rx="92" ry="74" fill="url(#v)"/><g fill="none" stroke="#ffd98a" stroke-opacity=".5" stroke-width="1.8">${nep(92, 74)}</g><g fill="#ffd34f" stroke="#a3560a" transform="scale(.86)">${quat(5, () => `<path d="${CANH_MAI}"/>`)}<circle r="6" fill="#c2410c"/></g><rect x="-34" y="-84" width="68" height="15" rx="4" fill="url(#g)"/><rect x="-34" y="68" width="68" height="15" rx="4" fill="url(#g)"/></g>`,
+  )
+  ghi(
+    "den-ong",
+    120,
+    230,
+    `<defs>${vai.replace("#ffb457", "#fff0b0").replace("#e8322a", "#f5b02a").replace("#7d0d14", "#a3560a")}</defs><rect x="14" y="18" width="92" height="194" rx="26" fill="url(#v)"/><path d="M14 66H106M14 164H106" stroke="#b3141c" stroke-width="9"/><g fill="none" stroke="#a3560a" stroke-opacity=".5" stroke-width="1.5"><path d="M30 20V210M46 18V212M74 18V212M90 20V210"/></g><g transform="translate(60 115) scale(.62)" fill="#d42e64" stroke="#7d0d14">${quat(5, () => `<path d="${CANH_DAO}"/>`)}<circle r="7" fill="#ffcf4d"/></g><rect x="26" y="6" width="68" height="15" rx="4" fill="url(#g)"/><rect x="26" y="209" width="68" height="15" rx="4" fill="url(#g)"/>`,
+  )
+  ghi(
+    "den-tua",
+    60,
+    150,
+    `<path d="M30 0V22" stroke="#d9a441" stroke-width="3"/><circle cx="30" cy="28" r="9" fill="#f2b632"/><path d="M21 38H39L42 52H18Z" fill="#b3141c"/><g stroke="#e2372f" stroke-width="3" stroke-linecap="round">${[-12, -8, -4, 0, 4, 8, 12].map((x, i) => `<path d="M${30 + x * 0.8} 52L${n(30 + x * 1.3)} ${132 + (i % 3) * 7}"/>`).join("")}</g>`,
+  )
+}
+
+/* Đồng xu lỗ vuông và bao lì xì nhỏ. */
+ghi(
+  "dong-xu",
+  64,
+  64,
+  `<defs><linearGradient id="x" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".45" stop-color="#f5b82e"/><stop offset="1" stop-color="#b36a0c"/></linearGradient></defs><path fill-rule="evenodd" d="M32 2a30 30 0 1 0 .1 0ZM23 23H41V41H23Z" fill="url(#x)" stroke="#8a4a08" stroke-width="2"/><circle cx="32" cy="32" r="25" fill="none" stroke="#8a4a08" stroke-opacity=".55" stroke-width="1.6"/><path d="M21 21H43V43H21Z" fill="none" stroke="#fff3b8" stroke-width="2"/><g fill="#8a4a08" fill-opacity=".75" transform="translate(32 32)">${quat(4, () => '<g transform="translate(0 -18) scale(.12)">' + quat(5, () => `<path d="${CANH_DAO}"/>`) + "</g>")}</g>`,
+)
+ghi(
+  "li-xi-nho",
+  60,
+  84,
+  `<defs><linearGradient id="b" x2="1"><stop stop-color="#a30f19"/><stop offset=".45" stop-color="#ea3b33"/><stop offset="1" stop-color="#a30f19"/></linearGradient></defs><rect width="60" height="84" rx="5" fill="url(#b)"/><path d="M0 5Q0 0 5 0H55Q60 0 60 5L30 25Z" fill="#8f0d16"/><rect x="3" y="3" width="54" height="78" rx="3" fill="none" stroke="#f7c948" stroke-width="1.4"/><g transform="translate(30 50) scale(.36)" fill="#ffd34f">${quat(5, () => `<path d="${CANH_MAI}"/>`)}<circle r="7" fill="#c2410c"/></g>`,
+)
+
+/* Góc khung sơn son thếp vàng: hồi văn và một bông mai. */
+ghi(
+  "goc-son",
+  120,
+  120,
+  `<defs><linearGradient id="g" x2="1" y2="1"><stop stop-color="#fff0a8"/><stop offset=".5" stop-color="#f0b429"/><stop offset="1" stop-color="#b36a0c"/></linearGradient></defs><g fill="none" stroke="url(#g)" stroke-width="5" stroke-linejoin="round"><path d="M4 118V4H118"/><path d="M16 96V16H96V34H34V96H52V52H78V70"/></g><g transform="translate(25 25) scale(.42)" fill="#ffd34f" stroke="#a3560a" stroke-width="2">${quat(5, () => `<path d="${CANH_MAI}"/>`)}<circle r="7" fill="#c2410c"/></g>`,
+)

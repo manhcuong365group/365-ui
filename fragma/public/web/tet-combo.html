@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Combo chăm xe về quê, bản HTML</title>
+  <link rel="icon" href="/mark.svg">
+  <link rel="stylesheet" href="/web/365-web.css">
+  <style>body { margin: 0; }</style>
+</head>
+<body>
+  <!-- mẫu -->
+  <div class="t365-tet-combo">
+    <header>
+      <img class="t365__hinh t365__lang" src="/tet/lang-que.svg" alt="" width="1600" height="480">
+      <div class="t365__chu">
+        <h2>Quê xa bao nhiêu, chăm xe bấy nhiêu</h2>
+        <p>Chọn quãng đường về quê. Danh sách việc tự đánh dấu theo, thêm bớt tuỳ ý.</p>
+      </div>
+      <div class="t365__duong" role="group" aria-label="Quãng đường về quê">
+        <button type="button" aria-pressed="false" data-viec="0,1"><strong>Quê gần</strong><span>dưới 100 km</span></button>
+        <button type="button" aria-pressed="true" data-viec="0,1,2,3"><strong>Quê vừa</strong><span>100 đến 300 km</span></button>
+        <button type="button" aria-pressed="false" data-viec="0,1,2,3,4,5"><strong>Quê xa</strong><span>trên 300 km</span></button>
+      </div>
+    </header>
+    <section>
+      <ul>
+        <li>
+          <label>
+            <input type="checkbox" data-gia="150000" checked>
+            <span><b>Kiểm tra đèn, còi, gạt mưa</b>Đi đêm và đi mưa phùn</span>
+            <em>150.000 đ</em>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" data-gia="100000" checked>
+            <span><b>Đo áp suất và độ mòn lốp</b>Cả lốp dự phòng</span>
+            <em>100.000 đ</em>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" data-gia="250000" checked>
+            <span><b>Chỉnh góc chiếu đèn pha</b>Xe chở nặng, đèn dễ hắt cao</span>
+            <em>250.000 đ</em>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" data-gia="300000" checked>
+            <span><b>Vệ sinh kính, phủ chống bám nước</b>Kính lái và gương</span>
+            <em>300.000 đ</em>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" data-gia="200000">
+            <span><b>Kiểm tra camera hành trình</b>Thẻ nhớ, góc quay, giờ ghi hình</span>
+            <em>200.000 đ</em>
+          </label>
+        </li>
+        <li>
+          <label>
+            <input type="checkbox" data-gia="500000">
+            <span><b>Vệ sinh nội thất, khử mùi</b>Cả nhà ngồi xe nhiều giờ</span>
+            <em>500.000 đ</em>
+          </label>
+        </li>
+      </ul>
+      <div class="t365__phieu">
+        <h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clipboard-list" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><path d="M12 11h4"></path><path d="M12 16h4"></path><path d="M8 11h.01"></path><path d="M8 16h.01"></path></svg>Phiếu chăm xe</h3>
+        <p role="status"><span class="t365__so">4 việc</span><strong>800.000 đ</strong></p>
+        <p class="t365__ghi">Giá mẫu, thay bằng bảng giá thật của xưởng.</p>
+        <a class="t365__nut" data-kieu="chinh" href="tel:0365365911"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>Gọi 0365 365 911 </a>
+        <a class="t365__nut" href="https://zalo.me/0365365911" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path></svg>Nhắn Zalo</a>
+      </div>
+    </section>
+  </div>
+  <!-- hết mẫu -->
+  <script src="/web/365-web.js" defer></script>
+</body>
+</html>

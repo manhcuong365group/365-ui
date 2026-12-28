@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test"
 import { execFileSync } from "node:child_process"
-import { existsSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import moi from "../src/365/moi.json" with { type: "json" }
 
 const MAU_WEB = moi
@@ -27,50 +27,55 @@ test("CSS, JS và biểu tượng trong repo khớp mẫu React hiện tại (no
   })
 })
 
-test("bản HTML có cùng cấu trúc và chữ với bản React", async ({ page }) => {
-  test.setTimeout(120000)
-  // Bỏ phần riêng của mỗi bản: thẻ style, tiền tố lớp, id tự sinh, dữ liệu cho script, ảnh vẽ sẵn.
-  const gon = (goc: Element) => {
-    const ra: string[] = []
-    const di = (e: Element, bac: number) => {
-      if (e.tagName === "STYLE") return
-      const tt = [...e.attributes]
-        .filter(
-          (a) =>
-            !/^(id|for|data-(ma|id|gia|bo|san|dinh|dinh-den|da-toi|nhom|hang|xe|video|ten)|novalidate|method|aria-describedby|style)$/.test(
-              a.name,
-            ) && !(a.name === "src" && /^data:|\/web\/anh\//.test(a.value)),
-        )
-        .map((a) => a.name + "=" + a.value.replaceAll("t365__", ""))
-      const chu = [...e.childNodes]
-        .filter((n) => n.nodeType === 3)
-        .map((n) => n.textContent)
-        .join("")
-        .replace(/\s+/g, " ")
-        .trim()
-      ra.push(" ".repeat(bac) + e.tagName + " " + tt.sort().join(" ") + " " + chu)
-      for (const c of e.children) di(c, bac + 1)
+// Mỗi mẫu phải mở lại trang kho nên chia nhóm 12, mỗi nhóm một hạn giờ.
+for (let dau = 0; dau < MAU_WEB.length; dau += 12)
+  test(`bản HTML có cùng cấu trúc và chữ với bản React, từ mẫu ${dau + 1}`, async ({ page }) => {
+    test.setTimeout(120000)
+    // Chỉ so cấu trúc: tắt chuyển động cho nhanh.
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    // Bỏ phần riêng của mỗi bản: thẻ style, tiền tố lớp, id tự sinh, dữ liệu cho script, ảnh vẽ sẵn.
+    const gon = (goc: Element) => {
+      const ra: string[] = []
+      const di = (e: Element, bac: number) => {
+        if (e.tagName === "STYLE") return
+        const tt = [...e.attributes]
+          .filter(
+            (a) =>
+              !/^(id|for|data-(ma|id|gia|bo|san|dinh|dinh-den|da-toi|nhom|hang|xe|video|ten)|novalidate|method|aria-describedby|style)$/.test(
+                a.name,
+              ) && !(a.name === "src" && /^data:|\/web\/anh\//.test(a.value)),
+          )
+          .map((a) => a.name + "=" + a.value.replaceAll("t365__", ""))
+        const chu = [...e.childNodes]
+          .filter((n) => n.nodeType === 3)
+          .map((n) => n.textContent)
+          .join("")
+          .replace(/\s+/g, " ")
+          .trim()
+        ra.push(" ".repeat(bac) + e.tagName + " " + tt.sort().join(" ") + " " + chu)
+        for (const c of e.children) di(c, bac + 1)
+      }
+      di(goc, 0)
+      return ra.join("\n")
     }
-    di(goc, 0)
-    return ra.join("\n")
-  }
-  // Mẫu đếm ngược: hai bản phải tính từ cùng một thời điểm.
-  await page.clock.setFixedTime(new Date("2026-12-23T08:00:00+07:00"))
-  for (const m of MAU_WEB) {
-    const slug = m.slug ?? "365-" + m.tep
-    const chon = m.id === "MenuChanTrang" ? "nav" : "[class^=t365-]"
-    await page.goto("/?piece=" + slug)
-    const r = page.locator("dialog[open] .actual [class^=t365-]")
-    await expect(r).toBeVisible({ timeout: 20000 })
-    const react = await page.locator("dialog[open] .actual").locator(chon).first().evaluate(gon)
-    await page.goto("/web/" + m.tep + ".html")
-    expect(await page.locator(chon).first().evaluate(gon), m.id).toBe(react)
-  }
-})
+    // Mẫu đếm ngược: hai bản phải tính từ cùng một thời điểm.
+    await page.clock.setFixedTime(new Date("2026-12-23T08:00:00+07:00"))
+    for (const m of MAU_WEB.slice(dau, dau + 12)) {
+      const slug = m.slug ?? "365-" + m.tep
+      const chon = m.id === "MenuChanTrang" ? "nav" : "[class^=t365-]"
+      await page.goto("/?piece=" + slug)
+      const r = page.locator("dialog[open] .actual [class^=t365-]")
+      await expect(r).toBeVisible({ timeout: 20000 })
+      const react = await page.locator("dialog[open] .actual").locator(chon).first().evaluate(gon)
+      await page.goto("/web/" + m.tep + ".html")
+      expect(await page.locator(chon).first().evaluate(gon), m.id).toBe(react)
+    }
+  })
 
 test("trang HTML trống: không tràn ngang, nút đủ 44px, không lỗi, không gọi ra ngoài", async ({
   page,
 }) => {
+  test.setTimeout(90000)
   for (const width of [1366, 390])
     for (const m of MAU_WEB) {
       await page.setViewportSize({ width, height: 850 })
@@ -202,7 +207,7 @@ test("trang thư viện: lọc Công nghệ, chép Blade và HTML theo màu thư
   for (const [cn, so] of [
     ["blade", MAU_WEB.length],
     ["html", MAU_WEB.length],
-    ["react", 280],
+    ["react", 292],
   ] as const) {
     await page.getByLabel("Công nghệ", { exact: true }).selectOption(cn)
     await expect(cards).toHaveCount(so)
@@ -258,4 +263,113 @@ test("HTML Tết: mở lì xì, đếm ngược, đổi hoa, thiệp theo tên k
   // Windows đổi xuống dòng trong bộ nhớ tạm thành CRLF.
   const chep = (await page.evaluate(() => navigator.clipboard.readText())).replaceAll("\r\n", "\n")
   expect(chep).toContain("Kính gửi <b>chị Lan</b>,\nNăm Đinh Mùi")
+})
+
+const HIEU_UNG = ["TetHoaRoi", "TetPhaoHoa", "TetDenLong", "TetDe", "TetXuRoi", "TetAnhVang"]
+const tepCua = (id: string) => id.replace(/\B[A-Z]/g, "-$&").toLowerCase()
+
+test("hiệu ứng Tết: tối đa 30 KB, chỉ chuyển động bằng transform và opacity", () => {
+  for (const id of HIEU_UNG) {
+    const ma = readFileSync("src/365/pieces/" + id + ".tsx", "utf8")
+    const hinh = new Set(
+      (ma + readFileSync("public/web/" + tepCua(id) + ".html", "utf8")).match(
+        /\/tet\/[\w-]+\.svg/g,
+      ),
+    )
+    const nang = [
+      "src/365/pieces/" + id + ".tsx",
+      "src/365/hieu-ung.ts",
+      ...[...hinh].map((h) => "public" + h),
+    ].reduce((t, f) => t + readFileSync(f).length, 0)
+    expect(nang, id).toBeLessThanOrEqual(30 * 1024)
+    for (const [, khoi] of ma.matchAll(/^@keyframes [\w-]+ \{(.*)\}$/gm))
+      for (const [, tt] of khoi.matchAll(/([a-z-]+): /g))
+        expect(["transform", "opacity", "visibility", "animation-timing-function"], id).toContain(
+          tt,
+        )
+  }
+})
+
+test("hiệu ứng Tết: không chặn bấm, tắt được và nhớ, ra khỏi màn hình hoặc ẩn tab thì dừng", async ({
+  page,
+}) => {
+  const chay = (k: ReturnType<Page["locator"]>) =>
+    k.evaluate((e) => {
+      const ds = e.getAnimations({ subtree: true })
+      return ds.filter((a) => a.playState === "running").length
+    })
+  for (const id of HIEU_UNG) {
+    const { k, loi } = await mo(page, tepCua(id))
+    if (id === "TetXuRoi") await k.getByRole("button", { name: "Nhận lộc đầu năm" }).click()
+    expect(await chay(k), id).toBeGreaterThan(0)
+    const chan = await k.evaluate((e) =>
+      [...e.querySelectorAll(".t365__lop, .t365__lop *")].some(
+        (x) => getComputedStyle(x).pointerEvents !== "none",
+      ),
+    )
+    expect(chan, id).toBe(false)
+    // Đẩy khối xuống dưới màn hình rồi kéo về.
+    await k.evaluate((e) => (e.style.marginTop = "3000px"))
+    await expect(k).toHaveAttribute("data-dung", "")
+    expect(await chay(k), id).toBe(0)
+    await k.evaluate((e) => (e.style.marginTop = ""))
+    await expect(k).not.toHaveAttribute("data-dung")
+    await page.evaluate(() => {
+      Object.defineProperty(document, "hidden", { value: true, configurable: true })
+      document.dispatchEvent(new Event("visibilitychange"))
+    })
+    expect(await chay(k), id).toBe(0)
+    await page.reload()
+    await k.getByRole("button", { name: /^(Tắt|Cho dê đứng yên)/ }).click()
+    expect(await chay(k), id).toBe(0)
+    await page.reload()
+    await expect(k).toHaveAttribute("data-tat", "true")
+    await k.getByRole("button", { name: /^(Bật|Cho dê cử động)/ }).click()
+    await expect(k).not.toHaveAttribute("data-tat")
+    expect(loi).toEqual([])
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  for (const id of HIEU_UNG) {
+    const { k } = await mo(page, tepCua(id))
+    if (id === "TetXuRoi") await k.getByRole("button", { name: "Nhận lộc đầu năm" }).click()
+    expect(await chay(k), id).toBe(0)
+  }
+})
+
+test("HTML Tết: combo tính tiền, lịch chi nhánh theo ngày, thanh ưu đãi, hộp chào", async ({
+  page,
+}) => {
+  let { k } = await mo(page, "tet-combo")
+  const tong = k.getByRole("status")
+  await expect(tong).toHaveText(/4 việc\s*800\.000 đ/)
+  await k.getByRole("button", { name: /Quê xa/ }).click()
+  await expect(tong).toHaveText(/6 việc\s*1\.500\.000 đ/)
+  await k.getByRole("checkbox", { name: /Vệ sinh nội thất/ }).uncheck()
+  await expect(tong).toHaveText(/5 việc\s*1\.000\.000 đ/)
+
+  k = (await mo(page, "tet-lich-chi-nhanh")).k
+  await k.getByRole("button", { name: /Mùng 1/ }).click()
+  await expect(k.getByText("Nghỉ Tết").filter({ visible: true })).toHaveCount(4)
+  await k.getByRole("button", { name: /Mùng 5/ }).click()
+  await expect(k.getByRole("listitem").nth(2)).toContainText("8:00 đến 12:00")
+  await expect(k.getByText("Nghỉ Tết").filter({ visible: true })).toHaveCount(1)
+
+  k = (await mo(page, "tet-hop-chao")).k
+  const hop = k.getByRole("region", { name: "Lời chào Tết" })
+  await expect(hop).toBeHidden()
+  await k.getByRole("button", { name: "Chào Tết", exact: true }).click()
+  await expect(hop).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(hop).toBeHidden()
+  await k.getByRole("button", { name: "Ẩn huy hiệu Tết" }).click()
+  await expect(k.getByRole("button")).toHaveCount(0)
+
+  await page.clock.setFixedTime(new Date("2027-02-04T22:58:57+07:00"))
+  k = (await mo(page, "tet-thanh-uu-dai")).k
+  await expect(k.locator("strong")).toHaveText(["01", "01", "01", "03"])
+  await page.clock.setFixedTime(new Date("2027-02-06T00:00:01+07:00"))
+  await expect(k.getByText("Chúc mừng năm mới Đinh Mùi")).toBeVisible()
+  await expect(k.getByRole("timer")).toBeHidden()
+  await k.getByRole("button", { name: "Đóng thanh ưu đãi" }).click()
+  await expect(k.getByRole("region")).toHaveCount(0)
 })
