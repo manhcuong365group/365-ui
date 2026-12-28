@@ -226,7 +226,10 @@
       var LOI_SDT = "Nhập 10 số bắt đầu bằng 0, hoặc +84 và 9 số.",
         oSdt = form.elements.sdt
       oSdt.addEventListener("blur", function () {
-        if (oSdt.value) loi(oSdt, saiSdt(oSdt.value) ? LOI_SDT : "")
+        // Chỉ đổi khi trạng thái đổi, để trình đọc màn hình không đọc lại câu lỗi.
+        var sai = saiSdt(oSdt.value)
+        if (oSdt.value && sai !== (oSdt.getAttribute("aria-invalid") === "true"))
+          loi(oSdt, sai ? LOI_SDT : "")
       })
       oSdt.addEventListener("input", function () {
         if (oSdt.getAttribute("aria-invalid") === "true" && !saiSdt(oSdt.value)) loi(oSdt, "")
