@@ -3,7 +3,7 @@
 ## 0.38.0 — ô số điện thoại báo lỗi ngay tại ô
 - `ShopQuoteForm`, mẫu 365 "Form nhận báo giá" (React) và bản Blade/HTML (`365-web.js`): báo lỗi khi rời ô, không báo lúc đang gõ dở; sửa đúng là hết lỗi ngay; chữ đã gõ giữ nguyên.
 - Câu lỗi mới nói cách sửa: "Nhập 10 số bắt đầu bằng 0, hoặc +84 và 9 số.". Luật số hợp lệ không đổi.
-- Bấm chuột vào nút gửi không làm ô mất focus trước, để câu lỗi không đẩy nút đi mất.
+- Bấm thẳng nút gửi hoặc ô chọn "Bạn cần làm gì?" khi đang ở ô số không mất cú bấm vì câu lỗi đẩy bố cục.
 - Web dùng bản Blade/HTML: chép lại `365-web.js`.
 
 ## 0.37.0 — bộ Tết đợt hai: 6 hiệu ứng, 6 mẫu khối

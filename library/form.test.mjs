@@ -29,6 +29,10 @@ test("ShopQuoteForm: ô số điện thoại báo lỗi khi rời ô, sửa đú
   assert.match(loi(), /Nhập 10 số/);
   assert.equal(o.getAttribute("aria-invalid"), "true");
   assert.equal(o.value, "090");
+  // Bấm chuột vào nút gửi không được làm ô mất focus trước: câu lỗi hiện ra sẽ đẩy nút đi.
+  const xuong = new window.MouseEvent("mousedown", { bubbles: true, cancelable: true });
+  document.querySelector("[type=submit]").dispatchEvent(xuong);
+  assert.ok(xuong.defaultPrevented, "nút gửi phải chặn mousedown");
   await go("09000000");
   assert.match(loi(), /Nhập 10 số/, "chưa đúng thì còn lỗi");
   await act(async () => { form.dispatchEvent(new window.Event("submit", { bubbles: true, cancelable: true })); });

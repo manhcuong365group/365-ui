@@ -234,9 +234,9 @@
       oSdt.addEventListener("input", function () {
         if (oSdt.getAttribute("aria-invalid") === "true" && !saiSdt(oSdt.value)) loi(oSdt, "")
       })
-      // Giữ focus trong ô, để câu lỗi hiện ra không đẩy nút đi mất.
-      gui.addEventListener("mousedown", function (e) {
-        e.preventDefault()
+      // Giữ focus ở ô đang gõ khi bấm nút, link, ô chọn: câu lỗi hiện ra không đẩy chỗ bấm đi mất.
+      goc.addEventListener("mousedown", function (e) {
+        if (e.target.closest("button, a, .t365__nhu-cau label")) e.preventDefault()
       })
       function chay(co) {
         dang = co

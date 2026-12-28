@@ -576,3 +576,24 @@ test("bộ Tết: lì xì mở bằng phím, giảm chuyển động thì đứn
     expect(rong, m.id).toBeLessThanOrEqual(320)
   }
 })
+
+// Câu lỗi hiện lúc rời ô làm bố cục dịch xuống: cú bấm thẳng từ ô số không được mất.
+// Bấm sát mép trên để chỗ dịch 24px đủ làm trượt.
+for (const width of [1366, 390]) {
+  test(`Web: báo giá ${width}, bấm thẳng nút gửi khi còn ở ô số`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 })
+    const k = await mo(page, "365-web-bao-gia")
+    await k.getByLabel("Số điện thoại").fill("090")
+    await k.getByRole("button", { name: "Nhận báo giá" }).click({ position: { x: 20, y: 4 } })
+    await expect(k.getByLabel("Họ tên")).toBeFocused()
+  })
+  test(`Web: báo giá ${width}, bấm thẳng ô chọn khi còn ở ô số`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 })
+    const k = await mo(page, "365-web-bao-gia")
+    await k.getByLabel("Số điện thoại").fill("090")
+    await k.locator("label", { hasText: "Dán PPF" }).click({ position: { x: 20, y: 4 } })
+    await expect(k.getByRole("radio", { name: "Dán PPF" })).toBeChecked()
+    await k.getByLabel("Ghi chú").focus()
+    await expect(k.getByLabel("Số điện thoại")).toHaveAccessibleDescription(/Nhập 10 số/)
+  })
+}

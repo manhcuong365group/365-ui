@@ -377,11 +377,6 @@ test("HTML Tết: combo tính tiền, lịch chi nhánh theo ngày, thanh ưu đ
 test("bản HTML: ô số điện thoại báo khi rời ô, sửa đúng hết ngay", async ({ page }) => {
   await mo(page, "bao-gia")
   const sdt = page.getByLabel("Số điện thoại")
-  // Bấm chuột vào nút khi con trỏ còn trong ô: câu lỗi không được đẩy nút đi làm mất cú bấm.
-  await sdt.fill("090")
-  await page.getByRole("button", { name: "Nhận báo giá" }).click()
-  await expect(page.getByLabel("Họ tên")).toBeFocused()
-  await page.reload()
   await sdt.pressSequentially("090")
   await expect(sdt).toHaveAttribute("aria-invalid", "false")
   await sdt.press("Tab")
@@ -393,3 +388,17 @@ test("bản HTML: ô số điện thoại báo khi rời ô, sửa đúng hết 
   await expect(sdt).toHaveAttribute("aria-invalid", "false")
   await expect(page.getByRole("alert")).toHaveCount(0)
 })
+
+for (const width of [1366, 390])
+  test(`bản HTML ${width}: bấm thẳng nút gửi, ô chọn khi còn ở ô số`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 })
+    await mo(page, "bao-gia")
+    const sdt = page.getByLabel("Số điện thoại")
+    await sdt.fill("090")
+    await page.locator("label", { hasText: "Dán PPF" }).click({ position: { x: 20, y: 4 } })
+    await expect(page.getByRole("radio", { name: "Dán PPF" })).toBeChecked()
+    await page.reload()
+    await sdt.fill("090")
+    await page.getByRole("button", { name: "Nhận báo giá" }).click({ position: { x: 20, y: 4 } })
+    await expect(page.getByLabel("Họ tên")).toBeFocused()
+  })

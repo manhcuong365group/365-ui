@@ -63,7 +63,12 @@ export default function BaoGia({
   )
   return (
     <div className="t365-bao-gia">
-      <section>
+      <section
+        // Giữ focus ở ô đang gõ khi bấm nút, link, ô chọn: câu lỗi hiện ra không đẩy chỗ bấm đi mất.
+        onMouseDown={(e) => {
+          if ((e.target as Element).closest("button, a, .nhu-cau label")) e.preventDefault()
+        }}
+      >
         <header>
           <h2>{tieuDe}</h2>
           <p>{loiMoi}</p>
@@ -157,8 +162,6 @@ export default function BaoGia({
               className="nut rong"
               data-kieu="chinh"
               aria-disabled={buoc === "dang"}
-              // Giữ focus trong ô, để câu lỗi hiện ra không đẩy nút đi mất.
-              onMouseDown={(e) => e.preventDefault()}
             >
               {buoc === "dang" && <LoaderCircle className="quay" />}
               {buoc === "dang" ? "Đang gửi" : "Nhận báo giá"}
