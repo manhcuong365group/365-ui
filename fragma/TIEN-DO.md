@@ -10,8 +10,10 @@ Mục tiêu: trang thư viện trên nền Fragma, đủ mẫu 365 theo kiểu �
 - E. Sửa trang kho theo góp ý và 20 mẫu cả trang, nhánh `feat/trang-mau-365-20261223` (0.32.0).
 
 - F. Mục "Ý tưởng", nhánh `feat/y-tuong-20261223` (0.33.0): 1.019 mẫu, 1.008 có ảnh, 133 mẫu "Nên xem", 15 đề xuất dựng.
+- G. Bộ Tết Đinh Mùi: 12 mẫu (0.36.0, PR 56) và đợt hai 6 hiệu ứng, 6 mẫu khối, nhánh `feat/tet-dot-2-20261228` (0.37.0).
 
 Còn lại
+- Owner xem đợt hai của bộ Tết rồi mới gộp.
 - Owner xem PR của phần E rồi PR của phần F, sau đó mới gộp.
 - Owner chọn trong 15 đề xuất dựng. Chưa dựng mẫu nào.
 

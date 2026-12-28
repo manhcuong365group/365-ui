@@ -45,10 +45,13 @@ Các trường không bắt buộc trong `moi.json`:
 
 ## Bộ Tết
 
-- 12 mẫu `Tet...` trong `src/365/pieces`. Hình ở `public/tet`, vẽ bằng `node scripts/tet-ve.mjs`: sửa hình thì sửa file đó rồi chạy lại, đừng sửa tay SVG.
+- 24 mẫu `Tet...` trong `src/365/pieces`. Hình ở `public/tet`, vẽ bằng `node scripts/tet-ve.mjs`: sửa hình thì sửa file đó rồi chạy lại, đừng sửa tay SVG.
 - Đưa vào web thì chép thêm `public/tet` vào `public/tet` của web. Phông Phudu theo giấy phép SIL OFL 1.1, giữ `PHUDU-OFL.txt` đi kèm.
 - Menu đáy và nút gọi: thêm `dinh` để ghim vào màn hình, khi đó phần cảnh xem thử tự ẩn.
-- Giá, quà, lịch nghỉ trong mẫu là dữ liệu mẫu. Tết Đinh Mùi: mùng 1 là 06/02/2027, tháng Chạp chỉ có 29 ngày. Năm sau đổi `den`, `lich`, `lichTet` và chữ "Đinh Mùi 2027" trên thiệp.
+- Hiệu ứng `TetHoaRoi`, `TetPhaoHoa`, `TetDenLong`: thêm `dinh` để đặt lên trang thật, khi đó chỉ còn lớp hiệu ứng và nút tắt. `TetXuRoi` thêm `dinh` thì chỉ còn nút. `TetDe` thêm `gon` để lấy riêng con dê. Mỗi trang dùng một hiệu ứng chạy liên tục.
+- Lớp ghim xếp theo thứ tự: hoa, pháo, đèn 30; hộp chào 38; nút gọi 40; thanh ưu đãi 45; menu đáy 50. Hiệu ứng luôn nằm dưới nút gọi.
+- Phần chạy, dừng, tắt của hiệu ứng nằm ở `src/365/hieu-ung.ts`, trang kho tự ghép vào mã React lúc chép. Bản Blade và HTML dùng `365-web.js`.
+- Giá, quà, lịch nghỉ trong mẫu là dữ liệu mẫu. Tết Đinh Mùi: mùng 1 là 06/02/2027, tháng Chạp chỉ có 29 ngày. Năm sau đổi `den`, `lich`, `lichTet`, `ngay`, `moc` và chữ "Đinh Mùi 2027" trên thiệp.
 
 Không sửa file trong `src/pieces`: đó là mẫu gốc của Fragma.
 

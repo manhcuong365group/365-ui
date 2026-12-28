@@ -1,5 +1,226 @@
 [
   {
+    "id": "TetPhaoHoa",
+    "name": "Pháo hoa giao thừa",
+    "dungCho": "web",
+    "part": "background",
+    "kind": "scene",
+    "features": ["particles"],
+    "themes": ["tet"],
+    "palette": {
+      "purple": "#1e1440",
+      "yellow": "#ffc933",
+      "pink": "#ff6f91"
+    },
+    "vi": "Pháo bay lên rồi nổ ở hai bên trời đêm thành phố, giữa để trống cho lời chúc. Thêm dinh thì bắn ba lượt trên trang rồi tự hết. Có nút tắt.",
+    "behavior": "New Year's Eve fireworks over a night skyline, with an off switch.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào hiệu ứng pháo hoa fireworks giao thừa đêm thành phố hiệu ứng tết",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetDe",
+    "name": "Dê Đinh Mùi cử động",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "interactive",
+    "features": ["inspect"],
+    "themes": ["tet"],
+    "palette": {
+      "red": "#b3141c",
+      "yellow": "#f7c948"
+    },
+    "vi": "Dê con đeo yếm đỏ biết chớp mắt, vẫy tai, gật đầu, ngoáy đuôi. Thêm gon để chỉ lấy con dê. Có nút cho đứng yên.",
+    "behavior": "Animated SVG goat that blinks, flicks its ears and nods.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào hiệu ứng dê động svg animation linh vật mascot hiệu ứng tết",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetHoaRoi",
+    "name": "Hoa rơi theo gió",
+    "dungCho": "web",
+    "part": "background",
+    "kind": "scene",
+    "features": ["particles"],
+    "themes": ["tet"],
+    "palette": {
+      "yellow": "#f7c948",
+      "pink": "#f98fae"
+    },
+    "vi": "Cánh mai, cánh đào rơi dày hai lề, thỉnh thoảng có cơn gió đẩy ngang. Thêm dinh để phủ cả trang: không chặn bấm, mờ đi khi khách đang gõ. Có nút tắt.",
+    "behavior": "Wind-blown apricot and peach petals that keep to the page margins.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào hiệu ứng hoa rơi cánh hoa rơi falling petals gió hiệu ứng tết",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetXuRoi",
+    "name": "Bấm nút, xu vàng và lì xì rơi",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "interactive",
+    "features": ["inspect"],
+    "themes": ["tet"],
+    "palette": {
+      "green": "#1f6146",
+      "yellow": "#f7c948",
+      "red": "#b3141c"
+    },
+    "vi": "Bấm nút thì xu vàng và bao lì xì rơi, nảy nhẹ rồi nằm lại dưới sân. Thêm dinh thì chỉ còn nút, hạt rơi trên cả màn hình rồi tan.",
+    "behavior": "Press the button and gold coins and red envelopes drop and bounce.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào hiệu ứng đồng xu rơi xu vàng lì xì rơi confetti bấm nút lộc hiệu ứng tết",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetDenLong",
+    "name": "Đèn lồng hai góc trang",
+    "dungCho": "web",
+    "part": "background",
+    "kind": "scene",
+    "features": ["particles"],
+    "themes": ["tet"],
+    "palette": {
+      "red": "#b3141c",
+      "orange": "#efb044"
+    },
+    "vi": "Ba đèn mỗi góc đung đưa lệch nhịp, tua lắc trễ hơn thân đèn. Thêm dinh để treo ở đầu trang web, cuộn xuống là đi theo. Điện thoại mỗi góc một đèn.",
+    "behavior": "Lanterns swinging in both top corners of the page.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào hiệu ứng đèn lồng đung đưa lantern góc trang trang trí hiệu ứng tết",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetAnhVang",
+    "name": "Ánh vàng chạy viền nút và thẻ",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "card",
+    "features": ["cards"],
+    "themes": ["tet"],
+    "palette": {
+      "red": "#b3141c",
+      "yellow": "#f7c948"
+    },
+    "vi": "Vệt sáng vàng chạy quanh viền thẻ sản phẩm và lướt qua nút gọi. Tắt thì viền vàng đứng yên.",
+    "behavior": "A gold light runs around card borders and sweeps across buttons.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào hiệu ứng ánh vàng viền sáng chạy border beam shine nút thẻ hiệu ứng tết",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetUuDai",
+    "name": "Trang ưu đãi Tết phụ kiện xe",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "section",
+    "features": ["pages"],
+    "themes": ["tet"],
+    "palette": {
+      "red": "#b3141c",
+      "yellow": "#f7c948"
+    },
+    "vi": "Đôi câu đối hai bên lời mời, lưới món có lọc theo nhóm, mốc ngày trước Tết, điều kiện, nút gọi và Zalo. Giá, ưu đãi, mốc ngày là dữ liệu mẫu.",
+    "behavior": "New Year offer page for car accessories with couplets, filters and key dates.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào trang ưu đãi tết khuyến mãi landing page câu đối phụ kiện xe",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetCombo",
+    "name": "Combo chăm xe về quê",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "section",
+    "features": ["pricing"],
+    "themes": ["tet"],
+    "palette": {
+      "red": "#b3141c",
+      "orange": "#f7b678",
+      "green": "#2d5c33"
+    },
+    "vi": "Chọn cột mốc theo quãng đường về quê, danh sách việc tự đánh dấu, thêm bớt là tổng tiền đổi theo. Giá là dữ liệu mẫu.",
+    "behavior": "Pick a milestone by distance and the car check list and total update.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào combo chăm xe về quê gói dịch vụ cột mốc cây số checklist tổng tiền",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetLichChiNhanh",
+    "name": "Lịch làm việc Tết theo chi nhánh",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "section",
+    "features": ["contact"],
+    "themes": ["tet"],
+    "palette": {
+      "green": "#24572a",
+      "red": "#b3141c",
+      "pink": "#f98fae"
+    },
+    "vi": "Bấm tờ lịch để xem từng chi nhánh mở mấy giờ ngày đó, dải tám ô cho thấy cả tuần. Có nút gọi và chỉ đường. Lịch là dữ liệu mẫu.",
+    "behavior": "Holiday opening hours by branch, one day at a time.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào lịch làm việc tết giờ mở cửa chi nhánh lịch nghỉ opening hours",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetThanhUuDai",
+    "name": "Thanh ưu đãi có đếm ngược",
+    "dungCho": "web",
+    "part": "header",
+    "kind": "site-header",
+    "features": ["title"],
+    "themes": ["tet"],
+    "palette": {
+      "red": "#b3141c",
+      "yellow": "#f7c948"
+    },
+    "vi": "Thanh mỏng đầu trang: một câu ưu đãi, đồng hồ tới mùng 1, nút xem và nút đóng. Thêm dinh để dính đầu trang. Ưu đãi là dữ liệu mẫu.",
+    "behavior": "Slim offer bar with a countdown and a close button.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào thanh ưu đãi đếm ngược countdown bar top bar thông báo khuyến mãi",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetHopChao",
+    "name": "Hộp chào Tết góc trang",
+    "dungCho": "web",
+    "part": "access",
+    "kind": "overlay",
+    "features": ["sheet"],
+    "themes": ["tet"],
+    "palette": {
+      "red": "#b3141c",
+      "yellow": "#f7c948"
+    },
+    "vi": "Huy hiệu dê nhỏ ở góc trái dưới, bấm mới mở lời chúc, giờ nghỉ, nút gọi và Zalo. Ẩn hẳn được, không tự bật.",
+    "behavior": "Small goat badge that opens a greeting only when tapped.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào hộp chào tết góc trang popup widget huy hiệu lời chúc",
+    "trang": true,
+    "lo": 4
+  },
+  {
+    "id": "TetKhungAnh",
+    "name": "Khung ảnh Tết",
+    "dungCho": "web",
+    "part": "content",
+    "kind": "gallery",
+    "features": ["pages"],
+    "themes": ["tet"],
+    "palette": {
+      "red": "#b3141c",
+      "yellow": "#eeb02c",
+      "pink": "#e98aa6"
+    },
+    "vi": "Ba khung sơn son, hoa mai, hoa đào cho ảnh đại diện bài viết hoặc sản phẩm. Khung nằm quanh ảnh, không sửa ảnh gốc.",
+    "behavior": "Three festive frames for article covers and product photos.",
+    "tuKhoa": "tết nguyên đán đinh mùi con dê năm mới hoa mai hoa đào khung ảnh tết photo frame ảnh đại diện bài viết sản phẩm",
+    "trang": true,
+    "lo": 4
+  },
+  {
     "id": "TetBanner",
     "name": "Banner xe đón Tết",
     "dungCho": "web",
