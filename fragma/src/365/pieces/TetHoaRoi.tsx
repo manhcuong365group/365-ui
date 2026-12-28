@@ -122,7 +122,7 @@ export default function TetHoaRoi({
   background: var(--muc);
   color: #fff;
   & .nen { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
-  & .nen + .trong::before { content: ""; position: absolute; z-index: -1; inset: 0 -100vw; background: linear-gradient(#2a171200, #2a1712e6 62%); }
+  & .nen + .trong::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50cqw); background: linear-gradient(#2a171200, #2a1712e6 62%); }
   & .trong { position: relative; z-index: 2; align-self: end; width: min(1296px, 100% - 48px); margin: 0 auto; padding: 120px 0 80px; }
   & h2 { color: var(--vang); font: 600 clamp(42px, 6cqw, 78px)/1.14 "Phudu", var(--font-inter, "Inter Variable"), sans-serif; }
   & .trong p { max-width: 40ch; margin-top: 8px; font-size: 18px; line-height: 28px; }

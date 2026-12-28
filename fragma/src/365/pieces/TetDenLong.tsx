@@ -112,6 +112,7 @@ export default function TetDenLong({
   & .goc img { width: 100%; height: auto; }
   & .goc .tua { width: 34%; margin: -4px auto 0; transform-origin: 50% 0; animation: t365-tet-den-tua 4.6s ease-in-out calc(var(--d) + .5s) infinite alternate; }
   &[data-dinh] { position: absolute; z-index: 30; inset: 0 0 auto; width: auto; height: 340px; min-height: 0; background: none; pointer-events: none; }
+  & .lop { overflow: clip; }
   &[data-dinh] .goc { scale: .72; transform-origin: 0 0; }
   &[data-dinh] .goc.phai { transform-origin: 100% 0; }
   &[data-dinh] .tat { position: fixed; pointer-events: auto; }

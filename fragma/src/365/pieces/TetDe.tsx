@@ -193,7 +193,7 @@ export default function TetDe({
   min-height: max(100%, 580px);
   background: linear-gradient(#fbf0d6, #f4d99a);
   & section { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: end; gap: 24px; width: min(1200px, 100% - 48px); margin: 0 auto; }
-  &:not([data-gon])::before { content: ""; position: absolute; z-index: -1; inset: auto -10% 0; height: 118px; border-radius: 50% 50% 0 0 / 60px 60px 0 0; background: linear-gradient(#3f7a35, #24572a); }
+  &:not([data-gon])::before { content: ""; position: absolute; z-index: -1; inset: auto 0 0; height: 118px; clip-path: ellipse(84% 100% at 50% 100%); background: linear-gradient(#3f7a35, #24572a); }
   & .chu { align-self: center; padding: 40px 0 110px; }
   & h2 { max-width: 8em; color: var(--son); font: 600 clamp(42px, 5.8cqw, 76px)/1.12 "Phudu", var(--font-inter, "Inter Variable"), sans-serif; text-wrap: balance; }
   & p { max-width: 36ch; margin-top: 12px; font-size: 18px; line-height: 28px; }

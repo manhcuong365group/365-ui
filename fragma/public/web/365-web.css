@@ -547,11 +547,11 @@ body:has(.t365-tet-hop-chao[data-dinh]) .t365-tet-phao-hoa[data-dinh] .t365__tat
 .t365-tet-de:not([data-gon]):before {
   content: "";
   z-index: -1;
+  clip-path: ellipse(84% 100% at 50% 100%);
   background: linear-gradient(#3f7a35, #24572a);
-  border-radius: 50% 50% 0 0 / 60px 60px 0 0;
   height: 118px;
   position: absolute;
-  inset: auto -10% 0;
+  inset: auto 0 0;
 }
 
 .t365-tet-de .t365__chu {
@@ -885,7 +885,7 @@ body:has(.t365-tet-hop-chao[data-dinh]) .t365-tet-phao-hoa[data-dinh] .t365__tat
   z-index: -1;
   background: linear-gradient(#2a171200, #2a1712e6 62%);
   position: absolute;
-  inset: 0 -100vw;
+  inset: 0 calc(50% - 50cqw);
 }
 
 .t365-tet-hoa-roi .t365__trong {
@@ -1634,6 +1634,10 @@ body:has(:is(input, textarea, select):focus) .t365-tet-hoa-roi[data-dinh] .t365_
   min-height: 0;
   position: absolute;
   inset: 0 0 auto;
+}
+
+.t365-tet-den-long .t365__lop {
+  overflow: clip;
 }
 
 .t365-tet-den-long[data-dinh] .t365__goc {

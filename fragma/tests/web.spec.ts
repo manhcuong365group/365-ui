@@ -207,7 +207,7 @@ test("trang thư viện: lọc Công nghệ, chép Blade và HTML theo màu thư
   for (const [cn, so] of [
     ["blade", MAU_WEB.length],
     ["html", MAU_WEB.length],
-    ["react", 280],
+    ["react", 292],
   ] as const) {
     await page.getByLabel("Công nghệ", { exact: true }).selectOption(cn)
     await expect(cards).toHaveCount(so)
