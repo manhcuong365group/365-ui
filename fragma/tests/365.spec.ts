@@ -480,6 +480,20 @@ test("Web: thẻ sản phẩm, gọi và Zalo theo thương hiệu, gửi báo g
   await expect(page.locator("dialog[open] pre")).toContainText('dienThoai = "19009365"')
 
   k = await mo(page, "365-web-bao-gia")
+  // Gõ dở chưa báo; rời ô mới báo; sửa đúng hết ngay. Đi bằng bàn phím.
+  const sdt = k.getByLabel("Số điện thoại")
+  await sdt.pressSequentially("090")
+  await expect(sdt).toHaveAttribute("aria-invalid", "false")
+  await sdt.press("Tab")
+  await expect(sdt).toHaveAccessibleDescription(/Nhập 10 số/)
+  await expect(k.getByRole("alert")).toContainText("Nhập 10 số")
+  await expect(sdt).toHaveValue("090")
+  await k.getByRole("button", { name: "Nhận báo giá" }).click()
+  await expect(k.getByLabel("Họ tên")).toBeFocused()
+  await sdt.fill("0900000000")
+  await expect(sdt).toHaveAttribute("aria-invalid", "false")
+  await expect(sdt).toHaveAccessibleDescription("")
+  await sdt.fill("")
   await k.getByRole("button", { name: "Nhận báo giá" }).click()
   await expect(k.getByLabel("Họ tên")).toBeFocused()
   await k.getByLabel("Họ tên").fill("Khách mẫu")
@@ -562,3 +576,24 @@ test("bộ Tết: lì xì mở bằng phím, giảm chuyển động thì đứn
     expect(rong, m.id).toBeLessThanOrEqual(320)
   }
 })
+
+// Câu lỗi hiện lúc rời ô làm bố cục dịch xuống: cú bấm thẳng từ ô số không được mất.
+// Bấm sát mép trên để chỗ dịch 24px đủ làm trượt.
+for (const width of [1366, 390]) {
+  test(`Web: báo giá ${width}, bấm thẳng nút gửi khi còn ở ô số`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 })
+    const k = await mo(page, "365-web-bao-gia")
+    await k.getByLabel("Số điện thoại").fill("090")
+    await k.getByRole("button", { name: "Nhận báo giá" }).click({ position: { x: 20, y: 4 } })
+    await expect(k.getByLabel("Họ tên")).toBeFocused()
+  })
+  test(`Web: báo giá ${width}, bấm thẳng ô chọn khi còn ở ô số`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 })
+    const k = await mo(page, "365-web-bao-gia")
+    await k.getByLabel("Số điện thoại").fill("090")
+    await k.locator("label", { hasText: "Dán PPF" }).click({ position: { x: 20, y: 4 } })
+    await expect(k.getByRole("radio", { name: "Dán PPF" })).toBeChecked()
+    await k.getByLabel("Ghi chú").focus()
+    await expect(k.getByLabel("Số điện thoại")).toHaveAccessibleDescription(/Nhập 10 số/)
+  })
+}

@@ -216,8 +216,28 @@
         o.removeAttribute("aria-describedby")
         if (!chu) return
         o.setAttribute("aria-describedby", o.id + "l")
-        o.after(the("p", { class: "t365__loi", id: o.id + "l" }, chu))
+        var p = the("p", { class: "t365__loi", id: o.id + "l" }, chu)
+        if (o.type === "tel") p.setAttribute("role", "alert")
+        o.after(p)
       }
+      function saiSdt(v) {
+        return !/^0\d{9}$/.test(v.replace(/[\s.-]/g, "").replace(/^\+84/, "0"))
+      }
+      var LOI_SDT = "Nhập 10 số bắt đầu bằng 0, hoặc +84 và 9 số.",
+        oSdt = form.elements.sdt
+      oSdt.addEventListener("blur", function () {
+        // Chỉ đổi khi trạng thái đổi, để trình đọc màn hình không đọc lại câu lỗi.
+        var sai = saiSdt(oSdt.value)
+        if (oSdt.value && sai !== (oSdt.getAttribute("aria-invalid") === "true"))
+          loi(oSdt, sai ? LOI_SDT : "")
+      })
+      oSdt.addEventListener("input", function () {
+        if (oSdt.getAttribute("aria-invalid") === "true" && !saiSdt(oSdt.value)) loi(oSdt, "")
+      })
+      // Giữ focus ở ô đang gõ khi bấm nút, link, ô chọn: câu lỗi hiện ra không đẩy chỗ bấm đi mất.
+      goc.addEventListener("mousedown", function (e) {
+        if (e.target.closest("button, a, .t365__nhu-cau label")) e.preventDefault()
+      })
       function chay(co) {
         dang = co
         gui.setAttribute("aria-disabled", co)
@@ -251,7 +271,7 @@
           sdt = form.elements.sdt
         var so = sdt.value.replace(/[\s.-]/g, "").replace(/^\+84/, "0")
         loi(ten, ten.value.trim() ? "" : "Nhập tên để nhân viên tiện xưng hô")
-        loi(sdt, /^0\d{9}$/.test(so) ? "" : "Số điện thoại cần đủ 10 số")
+        loi(sdt, saiSdt(so) ? LOI_SDT : "")
         var sai = form.querySelector('[aria-invalid="true"]')
         if (sai) return sai.focus()
         var hong = form.querySelector(P + "hong")

@@ -7,6 +7,10 @@ const soDep = (s: string) =>
     ? s.replace(/(\d{4})(\d{3})(\d{3})/, "$1 $2 $3")
     : s.replace(/^(1[89]00)(\d+)$/, "$1 $2")
 
+const LOI_SDT = "Nhập 10 số bắt đầu bằng 0, hoặc +84 và 9 số."
+const saiSdt = (v: string) =>
+  !/^0\d{9}$/.test(v.replace(/[\s.-]/g, "").replace(/^\+84/, "0"))
+
 /** `onGui` gọi máy chủ của web; ném lỗi thì giữ nguyên chữ đã nhập và mời khách gọi hotline. Bản xem thử không gửi đi đâu. */
 export default function BaoGia({
   tieuDe = "Nhận báo giá theo xe",
@@ -34,7 +38,7 @@ export default function BaoGia({
     y.sdt = y.sdt.replace(/[\s.-]/g, "").replace(/^\+84/, "0")
     const l: typeof loi = {}
     if (!y.ten.trim()) l.ten = "Nhập tên để nhân viên tiện xưng hô"
-    if (!/^0\d{9}$/.test(y.sdt)) l.sdt = "Số điện thoại cần đủ 10 số"
+    if (saiSdt(y.sdt)) l.sdt = LOI_SDT
     baoLoi(l)
     const dau = Object.keys(l)[0]
     if (dau) {
@@ -59,7 +63,12 @@ export default function BaoGia({
   )
   return (
     <div className="t365-bao-gia">
-      <section>
+      <section
+        // Giữ focus ở ô đang gõ khi bấm nút, link, ô chọn: câu lỗi hiện ra không đẩy chỗ bấm đi mất.
+        onMouseDown={(e) => {
+          if ((e.target as Element).closest("button, a, .nhu-cau label")) e.preventDefault()
+        }}
+      >
         <header>
           <h2>{tieuDe}</h2>
           <p>{loiMoi}</p>
@@ -108,9 +117,17 @@ export default function BaoGia({
                 required
                 aria-invalid={!!loi.sdt}
                 aria-describedby={loi.sdt && id + "sl"}
+                onBlur={(e) => {
+                  const v = e.target.value
+                  if (v) baoLoi((l) => ({ ...l, sdt: saiSdt(v) ? LOI_SDT : undefined }))
+                }}
+                onChange={(e) => {
+                  if (loi.sdt && !saiSdt(e.target.value))
+                    baoLoi((l) => ({ ...l, sdt: undefined }))
+                }}
               />
               {loi.sdt && (
-                <p className="loi" id={id + "sl"}>
+                <p className="loi" id={id + "sl"} role="alert">
                   {loi.sdt}
                 </p>
               )}

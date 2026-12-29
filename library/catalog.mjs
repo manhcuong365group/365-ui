@@ -1022,9 +1022,15 @@ export default function KhoiLienHe() {
   {
     id: "web-bao-gia", ten: "Form nhận báo giá", loai: "form", phamVi: "web", exports: ["ShopQuoteForm"], css: SHOP,
     moTa: "Tên, số điện thoại, dòng xe, nhu cầu. Có báo sai số, đang gửi, gửi lỗi, đã gửi.",
-    khiNao: "Sản phẩm cần tư vấn theo xe trước khi báo giá.",
-    luat: ["Chỉ bắt buộc tên và số điện thoại.", "Gửi lỗi phải giữ nguyên chữ khách đã nhập (mục 5.2)."],
-    js: "kiểm số điện thoại và báo kết quả. Trong Blade: thêm action, method=\"post\" và chỉ thị csrf của Laravel vào thẻ form",
+    khiNao: "Sản phẩm cần tư vấn theo xe trước khi báo giá. Không dùng khi giá đã niêm yết và khách mua được ngay, hoặc khi chỉ cần nút gọi, nút Zalo.",
+    luat: [
+      "Chỉ bắt buộc tên và số điện thoại.", "Gửi lỗi phải giữ nguyên chữ khách đã nhập (mục 5.2).",
+      "Ô số điện thoại: báo lỗi khi rời ô và khi gửi, không báo lúc đang gõ dở; sửa đúng thì xoá lỗi ngay.",
+      "Không báo lỗi khi rời ô còn trống; ô bắt buộc để trống chỉ báo lúc gửi.",
+      "Câu lỗi nói cách sửa, có chữ chứ không chỉ viền đỏ, nối với ô bằng aria-describedby và aria-invalid.",
+      "Số hợp lệ: 0 hoặc +84 rồi 9 số, được cách bằng dấu cách, chấm, gạch. Máy chủ phải kiểm lại.",
+    ],
+    js: "kiểm số điện thoại khi rời ô và khi gửi (sai: đặt aria-invalid, thêm <span class=\"kit-error\" role=\"alert\"> và nối bằng aria-describedby; sửa đúng: gỡ ngay), báo kết quả. Trong Blade: thêm action, method=\"post\" và chỉ thị csrf của Laravel vào thẻ form",
     tuKhoa: "quote đăng ký tư vấn lead",
     code: `import { ShopQuoteForm } from "@365/ui";
 

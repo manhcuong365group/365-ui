@@ -78,9 +78,9 @@ export function css(file) {
 }
 
 /** Nạp @365/ui và các mẫu trong Node: dùng cho sinh HTML và cho test. Dùng chung React của Node để react-dom/server chạy được. */
-export function loadUi() {
+export function loadUi(globals) {
   const code = bundle([["@365/ui", join(root, "src/index.ts")]]);
-  const ctx = vm.createContext({ console, setTimeout, Intl, Date, __react: need("react"), __jsx: need("react/jsx-runtime"), __dom: need("react-dom") });
+  const ctx = vm.createContext({ console, setTimeout, Intl, Date, __react: need("react"), __jsx: need("react/jsx-runtime"), __dom: need("react-dom"), ...globals });
   vm.runInContext(`${code}\n__cache["react"] = { exports: __react }; __cache["react/jsx-runtime"] = { exports: __jsx }; __cache["react-dom"] = { exports: __dom };`, ctx);
   const run = (js) => vm.runInContext(`(function () { var module = { exports: {} }; (function (module, exports, require) {\n${js}\n})(module, module.exports, __req); return module.exports; })()`, ctx);
   return { ui: vm.runInContext(`__req("@365/ui")`, ctx), run };

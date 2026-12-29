@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 22
       - name: Cài công cụ kiểm (không ghi package.json)
-        run: npm install --no-save --no-package-lock typescript@5 @types/react@19 @types/react-dom@19 react@19 react-dom@19 lucide-react@latest
+        run: npm install --no-save --no-package-lock typescript@5 @types/react@19 @types/react-dom@19 react@19 react-dom@19 lucide-react@latest jsdom@26
       - name: tsc
         run: npx tsc -p tsconfig.json
       - name: ui-lint

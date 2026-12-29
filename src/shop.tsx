@@ -13,6 +13,9 @@ import { ImageOff, MessageCircle, Phone } from "lucide-react";
 /** 0365365911 → 0365 365 911; 19009365 → 1900 9365; số khác giữ nguyên. */
 const showPhone = (p: string) => p.replace(/^(\d{4})(\d{3})(\d{3})$/, "$1 $2 $3").replace(/^(1900)(\d{4})$/, "$1 $2");
 
+const cleanPhone = (p: string) => p.replace(/[\s.-]/g, "");
+const validPhone = (p: string) => /^(0|\+84)\d{9}$/.test(cleanPhone(p));
+
 function Thumb({ src, alt }: { src?: string; alt: string }) {
   return <span className="shop-thumb">{src ? <img src={src} alt={alt} width={400} height={300} loading="lazy" /> : <ImageOff aria-hidden />}</span>;
 }
@@ -70,8 +73,7 @@ export function ShopQuoteForm({ title = "Nhận báo giá", text, needs, phone, 
     if (state === "sending") return;
     const form = e.currentTarget;
     const q = Object.fromEntries(new FormData(form)) as ShopQuote;
-    const digits = q.phone.replace(/[\s.-]/g, "");
-    if (!/^(0|\+84)\d{9}$/.test(digits)) {
+    if (!validPhone(q.phone)) {
       setBadPhone(true);
       form.querySelector<HTMLInputElement>("[name=phone]")?.focus();
       return;
@@ -79,7 +81,7 @@ export function ShopQuoteForm({ title = "Nhận báo giá", text, needs, phone, 
     setBadPhone(false);
     setState("sending");
     try {
-      await onSubmit({ ...q, phone: digits });
+      await onSubmit({ ...q, phone: cleanPhone(q.phone) });
       setState("sent");
     } catch {
       setState("failed");
@@ -96,15 +98,15 @@ export function ShopQuoteForm({ title = "Nhận báo giá", text, needs, phone, 
         <label className="kit-field">Họ tên<input className="kit-input" name="name" autoComplete="name" required /></label>
         <div className="kit-field">
           <label htmlFor={`${id}-p`}>Số điện thoại</label>
-          <input id={`${id}-p`} className="kit-input" name="phone" type="tel" inputMode="tel" autoComplete="tel" required aria-invalid={badPhone || undefined} aria-describedby={badPhone ? `${id}-e` : undefined} onChange={() => setBadPhone(false)} />
-          {badPhone ? <span id={`${id}-e`} className="kit-error" role="alert">Số điện thoại gồm 10 số, bắt đầu bằng 0.</span> : null}
+          <input id={`${id}-p`} className="kit-input" name="phone" type="tel" inputMode="tel" autoComplete="tel" required aria-invalid={badPhone || undefined} aria-describedby={badPhone ? `${id}-e` : undefined} onBlur={(e) => { if (e.target.value) setBadPhone(!validPhone(e.target.value)); }} onChange={(e) => { if (validPhone(e.target.value)) setBadPhone(false); }} />
+          {badPhone ? <span id={`${id}-e`} className="kit-error" role="alert">Nhập 10 số bắt đầu bằng 0, hoặc +84 và 9 số.</span> : null}
         </div>
         <label className="kit-field">Dòng xe, đời xe<input className="kit-input" name="car" /></label>
         <label className="kit-field">Bạn cần<select className="kit-input" name="need">{needs.map((n) => <option key={n}>{n}</option>)}</select></label>
         <label className="kit-field" data-wide="">Ghi chú<textarea className="kit-input" name="note" /></label>
       </div>
       {state === "failed" ? <p className="kit-error" role="alert">Chưa gửi được. Bạn thử lại, hoặc gọi <a href={`tel:${phone}`}>{showPhone(phone)}</a>.</p> : null}
-      <button className="shop-btn" type="submit" aria-disabled={state === "sending" || undefined}>{state === "sending" ? "Đang gửi…" : "Gửi yêu cầu"}</button>
+      <button className="shop-btn" type="submit" onMouseDown={(e) => e.preventDefault()} aria-disabled={state === "sending" || undefined}>{state === "sending" ? "Đang gửi…" : "Gửi yêu cầu"}</button>
     </form>
   );
 }
