@@ -15,6 +15,8 @@ const tach = (s) => s.normalize("NFC").toLowerCase().split(/[^\p{L}\p{N}]+/u).fi
 // Chữ khách hay gõ mà nhận xét dùng chữ khác.
 const CUNG_NGHIA = { gara: ["sửa xe", "chăm sóc xe"], garage: ["sửa xe", "chăm sóc xe"], admin: ["quản trị"], dashboard: ["quản trị", "tổng quan"] };
 
+const TOI_THIEU = 0.3;
+
 /** Mẫu khớp câu tìm, xếp theo độ khớp. Câu có dấu thì so có dấu ("bảng giá" không ra "bằng"), câu không dấu thì so không dấu. */
 export function timYTuong(cau) {
   const coDau = boDau(cau.toLowerCase().normalize("NFC")) !== cau.toLowerCase().normalize("NFC");
@@ -30,10 +32,12 @@ export function timYTuong(cau) {
     ...tu.filter((t) => CUNG_NGHIA[t]).map((t) => [CUNG_NGHIA[t].map((c) => chuan(c).trim()), 1]),
   ].map(([cum, he]) => {
     const co = new Set(ds.filter((x) => cum.some((c) => x.chu.includes(` ${c} `))));
-    return { co, nang: co.size ? he * Math.log(1 + ds.length / co.size) : 0 };
+    return { co, nang: co.size ? he * Math.log(1 + ds.length / co.size) : 0, day: he * Math.log(1 + ds.length / (co.size || 1)) };
   });
   const xep = ds.map((x) => ({ m: x.m, d: don.reduce((s, u) => s + (u.co.has(x) ? u.nang : 0), 0) })).filter((x) => x.d > 0);
   const nhat = Math.max(0, ...xep.map((x) => x.d));
+  // Mẫu khớp nhất mà vẫn chỉ trùng phần nhỏ của câu thì coi như không có.
+  if (nhat < don.reduce((s, u) => s + u.day, 0) * TOI_THIEU) return [];
   return xep.filter((x) => x.d >= nhat / 2)
     .sort((a, b) => b.d - a.d || layCode(b.m) - layCode(a.m) || !!b.m.hoc - !!a.m.hoc).map((x) => x.m);
 }

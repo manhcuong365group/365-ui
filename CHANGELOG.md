@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.39.0 — tìm mẫu theo việc người dùng làm
+- Không đổi component. `tim-mau "tiếp nhận xe"` trước đây ra "Banner xe đón Tết", nay ra form phiếu, màn thật của phần mềm gara và mẫu đã duyệt đứng đầu. 20 câu tìm theo nghiệp vụ chạy trong test.
+- Câu không có mẫu hợp thì trả lời "không có", không vớt theo một chữ trùng nhau. Thêm `--du-an`.
+- `nguon-ui/mau-that.json`: 72 màn thật của phần mềm và web khác, mỗi mẫu có dự án, loại trang, nghiệp vụ, lý do hợp, điểm cần tránh, link, ngày kiểm, giấy phép, dùng lại mã được không; 6 luồng; 16 nguồn chỉ lưu link.
+- Trang kho có mục "Mẫu thật": lọc theo các trường trên, hồ sơ từng dự án, luồng, Đã duyệt, Bị từ chối.
+- Ảnh và sổ duyệt là dữ liệu nội bộ, nằm ở thư mục `KHO_MAU_UI` trên máy, không vào repo và gói cài. Không có thư mục đó thì lệnh và trang vẫn chạy.
+
 ## 0.38.0 — ô số điện thoại báo lỗi ngay tại ô
 - `ShopQuoteForm`, mẫu 365 "Form nhận báo giá" (React) và bản Blade/HTML (`365-web.js`): báo lỗi khi rời ô, không báo lúc đang gõ dở; sửa đúng là hết lỗi ngay; chữ đã gõ giữ nguyên.
 - Câu lỗi mới nói cách sửa: "Nhập 10 số bắt đầu bằng 0, hoặc +84 và 9 số.". Luật số hợp lệ không đổi.

@@ -4,6 +4,7 @@ import { join } from "node:path"
 import { defineConfig } from "vite"
 import { MAU, MAU_SAC, theoMau } from "../library/catalog.mjs"
 import { ANH } from "../nguon-ui/y-tuong.mjs"
+import { KHO_MAU } from "../nguon-ui/mau-that.mjs"
 
 const goc = fileURLToPath(new URL("..", import.meta.url))
 const css = (file) =>
@@ -103,6 +104,17 @@ const choAnh = (s) => {
       return res.end()
     }
     res.setHeader("Content-Type", "image/webp")
+    res.end(readFileSync(f))
+  })
+  // Sổ duyệt và ảnh màn thật: dữ liệu nội bộ, chỉ đọc trên máy này.
+  s.middlewares.use("/kho-mau-ui/", (req, res) => {
+    const ten = req.url.match(/^\/(so-duyet\.json|anh\/(?:that|365)\/[\w-]+\.webp)$/)?.[1]
+    const f = ten && join(KHO_MAU, ten)
+    if (!f || !existsSync(f)) {
+      res.statusCode = 404
+      return res.end()
+    }
+    res.setHeader("Content-Type", f.endsWith("json") ? "application/json" : "image/webp")
     res.end(readFileSync(f))
   })
 }
