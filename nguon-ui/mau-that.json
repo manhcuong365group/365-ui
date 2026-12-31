@@ -2030,6 +2030,167 @@
    "anh": [
     "grafana-canh-bao-1.webp"
    ]
+  },
+  {
+   "id": "mercedes-trang-chu",
+   "ten": "Màn đầu ảnh lớn, dịch vụ một thẻ lớn cạnh thẻ nhỏ",
+   "sanPham": "Mercedes-Benz Việt Nam",
+   "duAn": [
+    "3m-pro-shop"
+   ],
+   "loaiTrang": "Trang chủ",
+   "nghiepVu": [
+    "dat-lich",
+    "tay-nghe"
+   ],
+   "chucNang": "Ảnh xe tràn ngang, tên và hai nút nằm góc trái. Dưới là một thẻ ảnh lớn cạnh các thẻ nhỏ, chữ đặt ngay trên ảnh.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Khách biết đang ở đâu và bấm được ngay ở màn đầu.",
+   "lyDoHop": "Cùng khách đi xe sang, chữ Việt, cỡ gọn. Áp dụng: khối 1 Mặt tiền và khối 3 Dịch vụ của trang chủ 3M Pro Shop.",
+   "canTranh": "Chữ có chân và màu xanh là của hãng. Ảnh chụp có khung chat che góc dưới phải.",
+   "url": "https://www.mercedes-benz.com.vn/vi/passengercars.html",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Mercedes-Benz Việt Nam, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "mercedes-trang-chu-1.webp",
+    "mercedes-trang-chu-2.webp"
+   ]
+  },
+  {
+   "id": "lynk-loi-vao",
+   "ten": "Ba lối vào nhanh ngay dưới màn đầu",
+   "sanPham": "Lynk & Co",
+   "duAn": [
+    "3m-pro-shop"
+   ],
+   "loaiTrang": "Trang chủ",
+   "nghiepVu": [
+    "dat-lich",
+    "goi-tu-van"
+   ],
+   "chucNang": "Một dải mỏng ba ô: lái thử, cấu hình xe, tìm nơi gần nhất. Mỗi ô một biểu tượng, một dòng chữ, một link.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Mỗi nhóm khách bấm đúng việc của mình, không phải cuộn tìm.",
+   "lyDoHop": "Pro Shop có ba nhóm khách: hỏi giá, đặt lịch xem, học nghề. Áp dụng: khối 2 Ba lối vào.",
+   "canTranh": "Ảnh chụp có lớp hỏi cookie che màn đầu. Không lấy màu xanh ngọc.",
+   "url": "https://www.lynkco.com/en",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Lynk & Co, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "lynk-loi-vao-1.webp"
+   ]
+  },
+  {
+   "id": "leica-khoi-anh",
+   "ten": "Khối ảnh lệch cỡ, một ảnh lớn cạnh hai ảnh nhỏ",
+   "sanPham": "Leica",
+   "duAn": [
+    "3m-pro-shop"
+   ],
+   "loaiTrang": "Trang chủ",
+   "nghiepVu": [
+    "tay-nghe"
+   ],
+   "chucNang": "Một ảnh lớn bên trái, hai ảnh nhỏ bên phải, chữ nằm trong ô sáng chồng lên ảnh.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Ảnh chính nổi rõ, ảnh phụ vẫn xem được trong một màn.",
+   "lyDoHop": "Cần đặt so kính trước sau cạnh bốn máy thử phim. Áp dụng: khối 4 Thử trước khi chọn.",
+   "canTranh": "Trang gốc rất dài, khoảng trống lớn. Chỉ lấy cách chia ô, giữ cỡ gọn.",
+   "url": "https://leica-camera.com/en-US",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Leica, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "leica-khoi-anh-1.webp"
+   ]
+  },
+  {
+   "id": "hodinkee-bai-video",
+   "ten": "Một bài lớn, nhiều bài nhỏ; khối video nền tối",
+   "sanPham": "Hodinkee",
+   "duAn": [
+    "3m-pro-shop"
+   ],
+   "loaiTrang": "Trang chủ",
+   "nghiepVu": [
+    "tay-nghe"
+   ],
+   "chucNang": "Một ảnh lớn, dưới là lưới ảnh nhỏ. Khối video nền tối: clip đang chọn ở trái, danh sách clip ở phải.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Người xem thấy ngay bài đáng xem nhất, rồi mới chọn bài khác.",
+   "lyDoHop": "Pro Shop có nhiều xe đã làm và clip thi công. Áp dụng: khối 5 Xe đã làm và khối 6 Video, quy trình.",
+   "canTranh": "Trang báo nên nhiều chữ. Chỉ lấy tên xe và việc đã làm.",
+   "url": "https://www.hodinkee.com",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Hodinkee, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "hodinkee-bai-video-1.webp",
+    "hodinkee-bai-video-2.webp"
+   ]
+  },
+  {
+   "id": "akrapovic-nua-anh",
+   "ten": "Ảnh nửa trái, nội dung nửa phải",
+   "sanPham": "Akrapovič",
+   "duAn": [
+    "3m-pro-shop"
+   ],
+   "loaiTrang": "Trang chủ",
+   "nghiepVu": [
+    "tay-nghe"
+   ],
+   "chucNang": "Ảnh sát mép trái, bên phải là tiêu đề, một đoạn ngắn và một link.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Tách hẳn một phần nội dung khác với phần trước.",
+   "lyDoHop": "Khu dạy nghề phải khác khu dịch vụ để học viên nhận ra. Áp dụng: khối 7 Training Center.",
+   "canTranh": "Chữ hoa giãn rộng khó đọc bằng tiếng Việt. Không lấy màu tím.",
+   "url": "https://www.akrapovic.com/en",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Akrapovič, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "akrapovic-nua-anh-1.webp"
+   ]
+  },
+  {
+   "id": "recaro-tim-dai-ly",
+   "ten": "Form nổi trên ảnh mặt tiền",
+   "sanPham": "Recaro",
+   "duAn": [
+    "3m-pro-shop"
+   ],
+   "loaiTrang": "Trang chủ",
+   "nghiepVu": [
+    "dat-lich",
+    "tim-chi-nhanh"
+   ],
+   "chucNang": "Ảnh mặt tiền cửa hàng tràn ngang, một thẻ trắng nổi bên phải chứa form.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Khách thấy nơi sẽ tới ngay lúc để lại thông tin.",
+   "lyDoHop": "Pro Shop muốn khách tới xưởng xem phim. Áp dụng: khối 8 Đến showroom và đặt lịch.",
+   "canTranh": "Ảnh gốc là hình dựng; mình dùng ảnh xưởng thật. Ở điện thoại form nằm dưới ảnh.",
+   "url": "https://www.recaro-automotive.com/en",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Recaro, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "recaro-tim-dai-ly-1.webp"
+   ]
   }
  ],
  "luong": [
