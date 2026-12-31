@@ -1,0 +1,2548 @@
+{
+ "mau": [
+  {
+   "id": "torque360-phieu-sua",
+   "ten": "Phiếu sửa xe, khách và xe nằm một hàng trên cùng",
+   "sanPham": "Torque360",
+   "duAn": [
+    "cua-hang"
+   ],
+   "loaiTrang": "Chi tiết phiếu",
+   "nghiepVu": [
+    "tiep-nhan-xe",
+    "lich-su-khach"
+   ],
+   "chucNang": "Khách, xe, số km và nút in, gửi nằm một hàng. Dưới là bốn tab: khách phàn nàn, việc từng từ chối, lịch sử, kiểm xe.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Nhân viên thấy xe này từng làm gì trước khi nhận việc mới.",
+   "lyDoHop": "Gara có phiếu theo xe như Cửa hàng 365, mở phiếu là thấy lịch sử.",
+   "canTranh": "Hàng trên cùng nhiều nút màu, chữ nhỏ; không chép cách tô màu.",
+   "url": "https://www.torque360.co/features/repair-order-software/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Torque360, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "torque360-phieu-sua-1.webp",
+    "torque360-phieu-sua-2.webp"
+   ]
+  },
+  {
+   "id": "torque360-bang-viec",
+   "ten": "Thẻ xe đang làm có tiến độ và số tiền",
+   "sanPham": "Torque360",
+   "duAn": [
+    "cua-hang"
+   ],
+   "loaiTrang": "Bảng việc",
+   "nghiepVu": [
+    "thi-cong"
+   ],
+   "chucNang": "Mỗi xe một thẻ: tên khách, xe, giờ nhận, thanh tiến độ, đã trả bao nhiêu. Nhãn trạng thái tự đặt.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Quản đốc nhìn một màn biết xe nào chậm, xe nào chờ khách.",
+   "lyDoHop": "Cửa hàng nhiều xe cùng lúc, cần biết xe nào kẹt ở đâu.",
+   "canTranh": "Thẻ chứa quá nhiều chi tiết, trên điện thoại chỉ giữ xe, trạng thái, thợ.",
+   "url": "https://www.torque360.co/features/auto-repair-job-board-software/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Torque360, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "torque360-bang-viec-1.webp",
+    "torque360-bang-viec-2.webp"
+   ]
+  },
+  {
+   "id": "torque360-bao-gia",
+   "ten": "Báo giá có hạng mục, tổng tiền và chữ ký khách",
+   "sanPham": "Torque360",
+   "duAn": [
+    "cua-hang"
+   ],
+   "loaiTrang": "Phiếu nhập",
+   "nghiepVu": [
+    "bao-gia"
+   ],
+   "chucNang": "Từng hạng mục có màu mức cần làm, tổng tiền, ô ký và nhãn đã duyệt.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Khách hiểu việc nào gấp rồi ký ngay.",
+   "lyDoHop": "Cửa hàng 365 cũng cần khách duyệt giá trước khi dán.",
+   "canTranh": "Dải màu to giữa phiếu làm rối mắt.",
+   "url": "https://www.torque360.co/features/auto-repair-estimating-software/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Torque360, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "torque360-bao-gia-1.webp",
+    "torque360-bao-gia-2.webp"
+   ]
+  },
+  {
+   "id": "autoleap-kiem-xe",
+   "ten": "Danh mục kiểm xe ba mức, chụp ảnh từng góc",
+   "sanPham": "AutoLeap",
+   "duAn": [
+    "cua-hang"
+   ],
+   "loaiTrang": "Phiếu nhập",
+   "nghiepVu": [
+    "kiem-xe",
+    "tiep-nhan-xe"
+   ],
+   "chucNang": "Mỗi mục chọn tốt, chú ý hoặc hỏng bằng ba nút màu; bốn ô ảnh trước, sau, trái, phải.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Ghi tình trạng xe nhanh và có ảnh làm bằng chứng.",
+   "lyDoHop": "Đúng bước ghi vết xước trước khi nhận xe dán phim.",
+   "canTranh": "Chỉ màu thì người mù màu không phân biệt, cần thêm chữ.",
+   "url": "https://autoleap.com/features/vehicle-inspection/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của AutoLeap, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "autoleap-kiem-xe-1.webp"
+   ]
+  },
+  {
+   "id": "autoleap-bang-viec",
+   "ten": "Bảng xe theo ba cột: báo giá, đang làm, đã xuất hoá đơn",
+   "sanPham": "AutoLeap",
+   "duAn": [
+    "cua-hang"
+   ],
+   "loaiTrang": "Bảng việc",
+   "nghiepVu": [
+    "thi-cong"
+   ],
+   "chucNang": "Cột có số xe, thẻ có xe, số tiền còn thiếu, nhãn gấp, thợ. Lọc theo thợ và nhãn.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Biết hôm nay còn bao nhiêu xe ở mỗi bước.",
+   "lyDoHop": "Ba bước trùng cách Cửa hàng làm việc.",
+   "canTranh": "Kéo thẻ dễ nhầm trên cảm ứng, cần nút chuyển bước.",
+   "url": "https://autoleap.com/features/work-board/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của AutoLeap, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "autoleap-bang-viec-1.webp"
+   ]
+  },
+  {
+   "id": "autoleap-phieu-bao-gia",
+   "ten": "Phiếu báo giá đổi thành hoá đơn ngay tại chỗ",
+   "sanPham": "AutoLeap",
+   "duAn": [
+    "cua-hang"
+   ],
+   "loaiTrang": "Chi tiết phiếu",
+   "nghiepVu": [
+    "bao-gia",
+    "thu-tien"
+   ],
+   "chucNang": "Cột trái là hạng mục và phụ tùng, cột phải là duyệt, trạng thái phiếu, trạng thái việc. Một nút đổi báo giá thành hoá đơn.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Không phải nhập lại khi khách đồng ý.",
+   "lyDoHop": "Nhân viên Cửa hàng đi từ báo giá tới thu tiền trên cùng một phiếu.",
+   "canTranh": "Hai cột trạng thái dễ nhầm, gọi tên cho rõ.",
+   "url": "https://autoleap.com/features/invoice/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của AutoLeap, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "autoleap-phieu-bao-gia-1.webp",
+    "autoleap-phieu-bao-gia-2.webp",
+    "autoleap-phieu-bao-gia-3.webp"
+   ]
+  },
+  {
+   "id": "autoleap-ho-so-khach",
+   "ten": "Hồ sơ khách có tab xe và phiếu sửa của từng xe",
+   "sanPham": "AutoLeap",
+   "duAn": [
+    "cua-hang",
+    "crm"
+   ],
+   "loaiTrang": "Chi tiết",
+   "nghiepVu": [
+    "lich-su-khach"
+   ],
+   "chucNang": "Khách có nhiều xe, bấm một xe hiện các phiếu cũ, có ô tìm trong phiếu.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Trả lời khách quen mà không phải hỏi lại.",
+   "lyDoHop": "Khách 365 thường có hơn một xe.",
+   "canTranh": "Hộp nổi chồng hai lớp che mất hồ sơ.",
+   "url": "https://autoleap.com/features/crm/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của AutoLeap, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "autoleap-ho-so-khach-1.webp"
+   ]
+  },
+  {
+   "id": "erpnext-bao-hanh",
+   "ten": "Yêu cầu bảo hành theo số seri",
+   "sanPham": "ERPNext",
+   "duAn": [
+    "cua-hang",
+    "kho"
+   ],
+   "loaiTrang": "Phiếu nhập",
+   "nghiepVu": [
+    "bao-hanh",
+    "seri"
+   ],
+   "chucNang": "Nhập số seri ra hàng và hạn bảo hành; bên dưới là lỗi khách báo và cách đã xử lý.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Biết còn bảo hành hay không trước khi nhận hàng.",
+   "lyDoHop": "365 bảo hành theo seri giống vậy.",
+   "canTranh": "Một phiếu dài bốn khối, nên gập khối chưa dùng.",
+   "url": "https://docs.frappe.io/erpnext/warranty-claim",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "GPL-3.0, chỉ học cách làm, không chép mã",
+   "taiSuDung": false,
+   "anh": [
+    "erpnext-bao-hanh-1.webp",
+    "erpnext-bao-hanh-2.webp",
+    "erpnext-bao-hanh-3.webp"
+   ]
+  },
+  {
+   "id": "zoho-chuyen-kho",
+   "ten": "Phiếu chuyển kho thấy tồn hai đầu",
+   "sanPham": "Zoho Inventory",
+   "duAn": [
+    "kho"
+   ],
+   "loaiTrang": "Phiếu nhập",
+   "nghiepVu": [
+    "chuyen-kho"
+   ],
+   "chucNang": "Chọn kho đi, kho đến; mỗi dòng hiện tồn ở cả hai kho cạnh số chuyển.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Không chuyển quá số đang có.",
+   "lyDoHop": "Kho 365 chuyển hàng giữa các chi nhánh mỗi ngày.",
+   "canTranh": "Trên điện thoại phải xếp dọc, không kéo ngang.",
+   "url": "https://www.zoho.com/inventory/help/warehouses/transfer-orders.html",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Zoho Inventory, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "zoho-chuyen-kho-1.webp",
+    "zoho-chuyen-kho-2.webp",
+    "zoho-chuyen-kho-3.webp"
+   ]
+  },
+  {
+   "id": "zoho-dieu-chinh",
+   "ten": "Chỉnh số tồn: số cũ, số mới, chênh lệch, lý do",
+   "sanPham": "Zoho Inventory",
+   "duAn": [
+    "kho"
+   ],
+   "loaiTrang": "Phiếu nhập",
+   "nghiepVu": [
+    "kiem-ke",
+    "ton-kho"
+   ],
+   "chucNang": "Mỗi dòng có số đang có, số đếm được, chênh lệch tự tính; bắt buộc chọn lý do.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Sửa tồn mà vẫn biết vì sao.",
+   "lyDoHop": "Kiểm kê cuối tháng của kho cần đúng ba con số này.",
+   "canTranh": "Đừng cho lưu khi thiếu lý do.",
+   "url": "https://www.zoho.com/inventory/help/items/inventory-adjustments.html",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Zoho Inventory, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "zoho-dieu-chinh-1.webp",
+    "zoho-dieu-chinh-2.webp",
+    "zoho-dieu-chinh-3.webp"
+   ]
+  },
+  {
+   "id": "zoho-nhan-hang",
+   "ten": "Nhận hàng từ đơn mua, thiếu seri thì báo ngay trên dòng",
+   "sanPham": "Zoho Inventory",
+   "duAn": [
+    "kho",
+    "dat-hang"
+   ],
+   "loaiTrang": "Phiếu nhập",
+   "nghiepVu": [
+    "nhap-hang",
+    "seri"
+   ],
+   "chucNang": "Số đặt, số đã nhận, số nhận lần này; dòng thiếu seri có dấu cảnh báo và link nhập seri.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Nhận thiếu, nhận nhiều lần vẫn đúng số.",
+   "lyDoHop": "Kho 365 nhận hàng có seri và hay về làm nhiều đợt.",
+   "canTranh": "Link cảnh báo nhỏ, khó bấm bằng tay.",
+   "url": "https://www.zoho.com/inventory/help/purchase-orders/purchase-receive.html",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Zoho Inventory, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "zoho-nhan-hang-1.webp",
+    "zoho-nhan-hang-2.webp",
+    "zoho-nhan-hang-3.webp"
+   ]
+  },
+  {
+   "id": "zoho-soan-hang",
+   "ten": "Chọn nhiều đơn rồi tạo phiếu soạn hàng",
+   "sanPham": "Zoho Inventory",
+   "duAn": [
+    "kho",
+    "dat-hang"
+   ],
+   "loaiTrang": "Danh sách",
+   "nghiepVu": [
+    "soan-hang"
+   ],
+   "chucNang": "Tick nhiều đơn bán, bấm một lần ra phiếu soạn theo mặt hàng và kho.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Đi lấy hàng một vòng cho nhiều đơn.",
+   "lyDoHop": "Kho soạn hàng cho nhiều chi nhánh cùng lúc.",
+   "canTranh": "Lệnh nằm trong menu ba chấm, khó thấy.",
+   "url": "https://www.zoho.com/inventory/help/picklist/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Zoho Inventory, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "zoho-soan-hang-1.webp",
+    "zoho-soan-hang-2.webp",
+    "zoho-soan-hang-3.webp"
+   ]
+  },
+  {
+   "id": "erpnext-seri",
+   "ten": "Danh sách số seri có kho và trạng thái",
+   "sanPham": "ERPNext",
+   "duAn": [
+    "kho",
+    "cua-hang"
+   ],
+   "loaiTrang": "Danh sách",
+   "nghiepVu": [
+    "seri",
+    "ton-kho"
+   ],
+   "chucNang": "Mỗi seri một dòng: mặt hàng, kho, trạng thái. Mở ra có hạn bảo hành và nút xem sổ kho.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Tra một seri đang ở đâu, còn bảo hành không.",
+   "lyDoHop": "Kho 365 quản phim, camera theo seri.",
+   "canTranh": "Bộ lọc nhiều ô nhỏ, điện thoại nên chỉ có một ô tìm.",
+   "url": "https://docs.frappe.io/erpnext/serial-no",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "GPL-3.0, chỉ học cách làm, không chép mã",
+   "taiSuDung": false,
+   "anh": [
+    "erpnext-seri-1.webp",
+    "erpnext-seri-2.webp"
+   ]
+  },
+  {
+   "id": "erpnext-the-kho",
+   "ten": "Thẻ kho: nhập, xuất, tồn sau mỗi phiếu",
+   "sanPham": "ERPNext",
+   "duAn": [
+    "kho"
+   ],
+   "loaiTrang": "Báo cáo",
+   "nghiepVu": [
+    "ton-kho"
+   ],
+   "chucNang": "Mỗi dòng một lần nhập hoặc xuất, có số tồn còn lại và mã phiếu.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Dò ngược khi tồn bị lệch.",
+   "lyDoHop": "Kho cần truy ra phiếu làm sai số.",
+   "canTranh": "Bảng rộng nhiều cột, giữ ngày, mã, nhập, xuất, tồn.",
+   "url": "https://docs.frappe.io/erpnext/stock-ledger",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "GPL-3.0, chỉ học cách làm, không chép mã",
+   "taiSuDung": false,
+   "anh": [
+    "erpnext-the-kho-1.webp"
+   ]
+  },
+  {
+   "id": "erpnext-kiem-ke",
+   "ten": "Phiếu kiểm kê lấy sẵn hàng của một kho",
+   "sanPham": "ERPNext",
+   "duAn": [
+    "kho"
+   ],
+   "loaiTrang": "Phiếu nhập",
+   "nghiepVu": [
+    "kiem-ke"
+   ],
+   "chucNang": "Chọn kho rồi lấy danh sách hàng, quét mã vạch để đếm; mở dòng thấy số trước khi kiểm.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Đếm kho không phải gõ từng mã.",
+   "lyDoHop": "Kho 365 kiểm kê có quét mã.",
+   "canTranh": "Số trước khi kiểm hiện sẵn dễ làm người đếm chép lại.",
+   "url": "https://docs.frappe.io/erpnext/stock-reconciliation",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "GPL-3.0, chỉ học cách làm, không chép mã",
+   "taiSuDung": false,
+   "anh": [
+    "erpnext-kiem-ke-1.webp",
+    "erpnext-kiem-ke-2.webp",
+    "erpnext-kiem-ke-3.webp"
+   ]
+  },
+  {
+   "id": "erpnext-don-mua",
+   "ten": "Đơn mua: từ đơn bấm ra phiếu nhận, hoá đơn, thanh toán",
+   "sanPham": "ERPNext",
+   "duAn": [
+    "dat-hang",
+    "kho"
+   ],
+   "loaiTrang": "Chi tiết phiếu",
+   "nghiepVu": [
+    "nhap-hang"
+   ],
+   "chucNang": "Nút Tạo đưa sang bước sau, nhãn trạng thái cho biết còn chờ nhận hay chờ hoá đơn.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Theo một đơn từ lúc đặt tới lúc trả tiền.",
+   "lyDoHop": "Đặt hàng 365 đi đúng chuỗi này.",
+   "canTranh": "Quá nhiều ô mặc định rỗng.",
+   "url": "https://docs.frappe.io/erpnext/purchase-order",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "GPL-3.0, chỉ học cách làm, không chép mã",
+   "taiSuDung": false,
+   "anh": [
+    "erpnext-don-mua-1.webp",
+    "erpnext-don-mua-2.webp"
+   ]
+  },
+  {
+   "id": "inventree-dien-thoai",
+   "ten": "Ứng dụng kho trên điện thoại: tồn theo vị trí, quét mã, đếm",
+   "sanPham": "InvenTree",
+   "duAn": [
+    "kho"
+   ],
+   "loaiTrang": "Danh sách và chi tiết",
+   "nghiepVu": [
+    "ton-kho",
+    "kiem-ke"
+   ],
+   "chucNang": "Danh sách hàng tại một vị trí có ảnh và số tồn; nút tròn mở đếm, nhập, xuất, chuyển; có quét mã.",
+   "thietBi": [
+    "mobile"
+   ],
+   "mucTieu": "Người kho làm hết việc bằng một tay.",
+   "lyDoHop": "Người kho 365 đứng ở kệ, cầm điện thoại.",
+   "canTranh": "Nút xoá nằm chung nhóm với nút đếm, dễ bấm nhầm.",
+   "url": "https://docs.inventree.org/en/stable/app/stock/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "MIT (inventree/InvenTree), giữ dòng ghi công",
+   "taiSuDung": true,
+   "anh": [
+    "inventree-dien-thoai-1.webp",
+    "inventree-dien-thoai-2.webp",
+    "inventree-dien-thoai-3.webp"
+   ]
+  },
+  {
+   "id": "inventree-chuyen-kho",
+   "ten": "Chuyển nhiều mặt hàng sang một nơi trong một bảng",
+   "sanPham": "InvenTree",
+   "duAn": [
+    "kho"
+   ],
+   "loaiTrang": "Hộp thoại",
+   "nghiepVu": [
+    "chuyen-kho"
+   ],
+   "chucNang": "Mỗi dòng có tồn, nhãn tình trạng và số chuyển; chọn nơi đến một lần cho cả bảng.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Chuyển cả lô không phải lập từng phiếu.",
+   "lyDoHop": "Chuyển hàng giữa chi nhánh thường nhiều mã một lần.",
+   "canTranh": "Nơi đến nằm dưới bảng, dễ quên.",
+   "url": "https://docs.inventree.org/en/stable/stock/adjust/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "MIT (inventree/InvenTree), giữ dòng ghi công",
+   "taiSuDung": true,
+   "anh": [
+    "inventree-chuyen-kho-1.webp",
+    "inventree-chuyen-kho-2.webp"
+   ]
+  },
+  {
+   "id": "inventree-seri-trung",
+   "ten": "Báo trùng số seri ngay dưới ô nhập",
+   "sanPham": "InvenTree",
+   "duAn": [
+    "kho",
+    "cua-hang"
+   ],
+   "loaiTrang": "Hộp thoại",
+   "nghiepVu": [
+    "seri"
+   ],
+   "chucNang": "Trên cùng báo phiếu có lỗi, ô sai viền đỏ và câu \"số seri này đã có\" nằm ngay dưới ô.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Sửa đúng ô sai, không mất dữ liệu đã gõ.",
+   "lyDoHop": "Nhập seri phim, camera hay bị trùng do gõ tay.",
+   "canTranh": "Câu báo chung phía trên không nói gì thêm.",
+   "url": "https://docs.inventree.org/en/stable/stock/tracking/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "MIT (inventree/InvenTree), giữ dòng ghi công",
+   "taiSuDung": true,
+   "anh": [
+    "inventree-seri-trung-1.webp"
+   ]
+  },
+  {
+   "id": "inventree-lich-su",
+   "ten": "Lịch sử của một món hàng: ai làm, lúc nào, đổi gì",
+   "sanPham": "InvenTree",
+   "duAn": [
+    "kho"
+   ],
+   "loaiTrang": "Lịch sử",
+   "nghiepVu": [
+    "ton-kho"
+   ],
+   "chucNang": "Mỗi dòng có ngày, việc đã làm bằng nhãn màu, số lượng thay đổi, người làm.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Truy được ai làm lệch tồn.",
+   "lyDoHop": "Kho cần biết phiếu nào, người nào đổi số.",
+   "canTranh": "Nhãn viết hoa toàn bộ, khó đọc.",
+   "url": "https://docs.inventree.org/en/stable/stock/tracking/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "MIT (inventree/InvenTree), giữ dòng ghi công",
+   "taiSuDung": true,
+   "anh": [
+    "inventree-lich-su-1.webp"
+   ]
+  },
+  {
+   "id": "hoangkim-theo-xe",
+   "ten": "Phụ kiện theo xe: chọn hãng rồi thấy dòng xe có ảnh",
+   "sanPham": "Ô Tô Hoàng Kim",
+   "duAn": [
+    "auto365",
+    "x-light"
+   ],
+   "loaiTrang": "Trang danh mục",
+   "nghiepVu": [
+    "tim-theo-xe"
+   ],
+   "chucNang": "Hàng logo hãng, bên dưới là thẻ từng dòng xe kèm số sản phẩm.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Khách chọn đúng xe trước, xem hàng sau.",
+   "lyDoHop": "Cùng khách, cùng ngành, cùng tiếng Việt với auto365.vn.",
+   "canTranh": "Dòng xe chỉ có 1 sản phẩm vẫn chiếm một thẻ lớn.",
+   "url": "https://otohoangkim.com/phu-kien-do-choi-theo-xe.html",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Ô Tô Hoàng Kim, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "hoangkim-theo-xe-1.webp",
+    "hoangkim-theo-xe-2.webp"
+   ]
+  },
+  {
+   "id": "hoangkim-ppf",
+   "ten": "Trang phim PPF có ô tìm theo dòng xe ngay dưới tiêu đề",
+   "sanPham": "Ô Tô Hoàng Kim",
+   "duAn": [
+    "auto365",
+    "web-3m"
+   ],
+   "loaiTrang": "Trang dịch vụ",
+   "nghiepVu": [
+    "tim-theo-xe",
+    "so-sanh"
+   ],
+   "chucNang": "Bốn lợi ích ngắn, ảnh lớn, rồi ô chọn hãng và dòng xe.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Khách tới thẳng giá cho xe của mình.",
+   "lyDoHop": "Cùng loại trang, cùng khách với trang phim auto365.vn.",
+   "canTranh": "Ở điện thoại tiêu đề chiếm hết màn đầu, chữ bị bẻ từng từ.",
+   "url": "https://otohoangkim.com/san-pham-ppf-3m",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Ô Tô Hoàng Kim, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "hoangkim-ppf-1.webp",
+    "hoangkim-ppf-2.webp"
+   ]
+  },
+  {
+   "id": "hoangkim-den",
+   "ten": "Danh mục đèn pha có chọn xe, hãng và lọc giá",
+   "sanPham": "Ô Tô Hoàng Kim",
+   "duAn": [
+    "x-light",
+    "auto365"
+   ],
+   "loaiTrang": "Trang danh mục",
+   "nghiepVu": [
+    "tim-theo-xe"
+   ],
+   "chucNang": "Ô chọn xe, hàng nút hãng hay tìm, lọc giá bên trái, sắp xếp bên phải.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Lọc 86 đèn còn vài mẫu lắp được.",
+   "lyDoHop": "Đúng nhóm hàng đèn của X-Light tại Việt Nam.",
+   "canTranh": "Ảnh quảng cáo to đẩy sản phẩm xuống dưới màn đầu.",
+   "url": "https://otohoangkim.com/san-pham-den-pha-o-to",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Ô Tô Hoàng Kim, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "hoangkim-den-1.webp",
+    "hoangkim-den-2.webp"
+   ]
+  },
+  {
+   "id": "cellphones-cua-hang",
+   "ten": "Tìm cửa hàng: danh sách bên trái, bản đồ bên phải",
+   "sanPham": "CellphoneS",
+   "duAn": [
+    "auto365",
+    "quan-ha-noi"
+   ],
+   "loaiTrang": "Trang tìm nơi bán",
+   "nghiepVu": [
+    "tim-chi-nhanh",
+    "goi-tu-van"
+   ],
+   "chucNang": "Mỗi cửa hàng có giờ mở, nút gọi, Google Maps và Zalo. Lọc theo tỉnh, quận.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Khách tìm nơi gần nhất rồi gọi ngay.",
+   "lyDoHop": "Hệ thống nhiều điểm bán tại Việt Nam như Auto365.",
+   "canTranh": "Bản đồ trống khi chưa cho định vị, nên hiện sẵn các điểm.",
+   "url": "https://cellphones.com.vn/dia-chi-cua-hang",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của CellphoneS, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "cellphones-cua-hang-1.webp",
+    "cellphones-cua-hang-2.webp"
+   ]
+  },
+  {
+   "id": "cellphones-danh-muc",
+   "ten": "Danh mục camera hành trình: chọn nhóm bằng ảnh",
+   "sanPham": "CellphoneS",
+   "duAn": [
+    "auto365"
+   ],
+   "loaiTrang": "Trang danh mục",
+   "nghiepVu": [
+    "mua-hang"
+   ],
+   "chucNang": "Ba nhóm có ảnh nhỏ ở đầu trang, dưới là hàng sản phẩm giảm giá.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Khách vào đúng nhóm trong một lần bấm.",
+   "lyDoHop": "Bán cùng loại camera hành trình với auto365.vn.",
+   "canTranh": "Nút nổi khuyến mãi che chữ ở điện thoại.",
+   "url": "https://cellphones.com.vn/phu-kien/camera/hanh-trinh.html",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của CellphoneS, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "cellphones-danh-muc-1.webp",
+    "cellphones-danh-muc-2.webp"
+   ]
+  },
+  {
+   "id": "rockauto-cay-xe",
+   "ten": "Cây chọn xe: hãng, năm, dòng, máy",
+   "sanPham": "RockAuto",
+   "duAn": [
+    "auto365",
+    "gtr"
+   ],
+   "loaiTrang": "Trang danh mục",
+   "nghiepVu": [
+    "tim-theo-xe"
+   ],
+   "chucNang": "Mở từng nhánh ngay trên một trang, đường dẫn phía trên luôn cho biết đang ở xe nào.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Người rành xe tới đúng phụ tùng rất nhanh.",
+   "lyDoHop": "Hàng theo đời xe và loại máy cần chọn nhiều cấp.",
+   "canTranh": "Giao diện cũ, chữ nhỏ; chỉ học thứ tự chọn.",
+   "url": "https://www.rockauto.com/en/catalog/honda,2022,civic,1.5l+l4+turbocharged,3449342",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của RockAuto, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "rockauto-cay-xe-1.webp",
+    "rockauto-cay-xe-2.webp"
+   ]
+  },
+  {
+   "id": "halfords-bong-den",
+   "ten": "Bóng đèn: nhập biển số hoặc chọn xe, lọc bằng nút",
+   "sanPham": "Halfords",
+   "duAn": [
+    "auto365",
+    "x-light"
+   ],
+   "loaiTrang": "Trang danh mục",
+   "nghiepVu": [
+    "tim-theo-xe",
+    "so-sanh"
+   ],
+   "chucNang": "Ô tìm theo biển số hoặc dòng xe ở đầu trang, hàng nút lọc độ sáng, hãng, công suất; công tắc bật so sánh.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Mua đúng loại bóng lắp vừa xe.",
+   "lyDoHop": "Khách đèn của 365 cũng không biết xe mình dùng chân bóng nào.",
+   "canTranh": "Việt Nam chưa tra xe theo biển số, dùng hãng và dòng xe.",
+   "url": "https://www.halfords.com/motoring/bulbs/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Halfords, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "halfords-bong-den-1.webp",
+    "halfords-bong-den-2.webp"
+   ]
+  },
+  {
+   "id": "xpel-ppf",
+   "ten": "Trang một loại phim: ảnh thợ dán chiếm nửa màn",
+   "sanPham": "XPEL",
+   "duAn": [
+    "3m-pro-shop",
+    "web-3m"
+   ],
+   "loaiTrang": "Trang sản phẩm",
+   "nghiepVu": [
+    "tay-nghe",
+    "chon-phim"
+   ],
+   "chucNang": "Ảnh tay thợ đang dán, dải ảnh nhỏ bên trái, tên phim, đoạn ngắn và một nút tìm nơi dán.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Khách tin chất lượng thi công trước khi hỏi giá.",
+   "lyDoHop": "3M Pro Shop bán tay nghề, cần ảnh thi công thật.",
+   "canTranh": "Chữ trắng nhỏ trên nền đen.",
+   "url": "https://www.xpel.com/products/ultimate-plus",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của XPEL, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "xpel-ppf-1.webp",
+    "xpel-ppf-2.webp"
+   ]
+  },
+  {
+   "id": "xpel-tim-noi-dan",
+   "ten": "Tìm nơi dán: nhập địa chỉ, chọn loại phim",
+   "sanPham": "XPEL",
+   "duAn": [
+    "3m-pro-shop",
+    "web-3m"
+   ],
+   "loaiTrang": "Trang tìm nơi bán",
+   "nghiepVu": [
+    "tim-chi-nhanh"
+   ],
+   "chucNang": "Ô địa chỉ, danh sách loại phim tick chọn, nút tìm cố định dưới cùng, bản đồ bên phải.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Chỉ hiện nơi làm được đúng việc khách cần.",
+   "lyDoHop": "Đại lý 3M không phải nơi nào cũng dán đủ loại phim.",
+   "canTranh": "Báo đỏ thiếu địa chỉ ngay khi khách chưa gõ gì.",
+   "url": "https://www.xpel.com/installer-locator",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của XPEL, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "xpel-tim-noi-dan-1.webp",
+    "xpel-tim-noi-dan-2.webp"
+   ]
+  },
+  {
+   "id": "xpel-thong-so",
+   "ten": "Thông số từng phim gập trong một trang",
+   "sanPham": "XPEL",
+   "duAn": [
+    "web-3m"
+   ],
+   "loaiTrang": "Trang thông số",
+   "nghiepVu": [
+    "so-sanh",
+    "chon-phim"
+   ],
+   "chucNang": "Mỗi phim một dòng, bấm mở bảng số liệu kỹ thuật.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Người cần số liệu tìm được, người khác không bị ngợp.",
+   "lyDoHop": "Web 3M có nhiều dòng phim và nhiều số.",
+   "canTranh": "Ảnh đầu trang lớn mà không giúp gì.",
+   "url": "https://www.xpel.com/product-specifications",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của XPEL, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "xpel-thong-so-1.webp",
+    "xpel-thong-so-2.webp"
+   ]
+  },
+  {
+   "id": "llumar-trang-chu",
+   "ten": "Trang chủ phim: ảnh xe cắt chéo, một câu, một nút",
+   "sanPham": "LLumar",
+   "duAn": [
+    "3m-pro-shop",
+    "web-3m"
+   ],
+   "loaiTrang": "Trang chủ",
+   "nghiepVu": [
+    "tay-nghe",
+    "chon-phim"
+   ],
+   "chucNang": "Ảnh xe chiếm nửa phải, tên lớn bên trái, nút tìm đại lý luôn ở đầu trang.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Nhìn là biết hãng phim và đi tiếp được.",
+   "lyDoHop": "Cùng ngành phim, bố cục gọn, ảnh xe thật.",
+   "canTranh": "Ở điện thoại chữ trắng đè lên thân xe trắng, khó đọc.",
+   "url": "https://llumar.com/en/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của LLumar, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "llumar-trang-chu-1.webp",
+    "llumar-trang-chu-2.webp"
+   ]
+  },
+  {
+   "id": "suntek-so-sanh",
+   "ten": "Bảng so sánh sáu loại phim PPF trên bốn tiêu chí",
+   "sanPham": "SunTek",
+   "duAn": [
+    "web-3m",
+    "3m-pro-shop",
+    "auto365"
+   ],
+   "loaiTrang": "Bảng so sánh",
+   "nghiepVu": [
+    "so-sanh",
+    "chon-phim"
+   ],
+   "chucNang": "Mỗi phim một hàng, cột là độ bóng, lớp phủ, hiệu năng, thời hạn bảo hành.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Chọn được loại phim mà không mở từng trang.",
+   "lyDoHop": "Web 3M cần đặt các dòng phim cạnh nhau như vậy.",
+   "canTranh": "Chữ trong ô nhỏ, điện thoại nên đổi thành thẻ.",
+   "url": "https://suntekfilms.com/na/en/paint-protection-film/compare/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của SunTek, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "suntek-so-sanh-1.webp"
+   ]
+  },
+  {
+   "id": "suntek-mo-phong",
+   "ten": "Mô phỏng phim: chọn kiểu xe rồi xem vùng dán",
+   "sanPham": "SunTek",
+   "duAn": [
+    "3m-pro-shop",
+    "web-3m"
+   ],
+   "loaiTrang": "Công cụ chọn",
+   "nghiepVu": [
+    "chon-phim"
+   ],
+   "chucNang": "Sáu kiểu xe bằng hình; ảnh đầu trang tô sáng từng miếng phim trên thân xe.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Khách hiểu dán chỗ nào trước khi hỏi giá.",
+   "lyDoHop": "Giải thích gói dán đầu xe, toàn xe rất nhanh.",
+   "canTranh": "Trang chờ tải lâu, chưa chọn xe thì để trống.",
+   "url": "https://suntekfilms.com/na/en/paint-protection-film/automotive-film-simulator/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của SunTek, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "suntek-mo-phong-1.webp",
+    "suntek-mo-phong-2.webp"
+   ]
+  },
+  {
+   "id": "stek-tim-noi-dan",
+   "ten": "Bản đồ nơi dán hiện sẵn mọi điểm",
+   "sanPham": "STEK",
+   "duAn": [
+    "3m-pro-shop",
+    "web-3m"
+   ],
+   "loaiTrang": "Trang tìm nơi bán",
+   "nghiepVu": [
+    "tim-chi-nhanh"
+   ],
+   "chucNang": "Nút lấy vị trí của tôi, ô nhập nơi ở, bản đồ có sẵn các điểm.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Thấy ngay hãng có mặt ở đâu.",
+   "lyDoHop": "Bản đồ đầy điểm chứng minh độ phủ của hệ thống 3M.",
+   "canTranh": "Ảnh đầu trang to, phải cuộn mới thấy bản đồ.",
+   "url": "https://www.stek-usa.com/company/find-an-installer/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của STEK, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "stek-tim-noi-dan-1.webp",
+    "stek-tim-noi-dan-2.webp"
+   ]
+  },
+  {
+   "id": "mrtint-trang-chu",
+   "ten": "Xưởng dán phim: nêu số năm làm nghề và nút nhận báo giá",
+   "sanPham": "Mr. Tint",
+   "duAn": [
+    "3m-pro-shop",
+    "quan-ha-noi"
+   ],
+   "loaiTrang": "Trang chủ",
+   "nghiepVu": [
+    "tay-nghe",
+    "dat-lich",
+    "goi-tu-van"
+   ],
+   "chucNang": "Nền là cảnh thợ dán thật, câu đầu nói 30 năm nghề, nút báo giá và nút đặt lịch ở góc.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Khách tin xưởng rồi liên hệ.",
+   "lyDoHop": "Một xưởng địa phương làm phim như 3M Pro Shop và Quân Hà Nội.",
+   "canTranh": "Lớp phủ tối quá, không thấy rõ xưởng.",
+   "url": "https://www.mistertint.com/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Mr. Tint, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "mrtint-trang-chu-1.webp",
+    "mrtint-trang-chu-2.webp"
+   ]
+  },
+  {
+   "id": "ziebart-bao-gia",
+   "ten": "Xin báo giá: chọn cửa hàng gần trước",
+   "sanPham": "Ziebart",
+   "duAn": [
+    "3m-pro-shop",
+    "quan-ha-noi"
+   ],
+   "loaiTrang": "Trang liên hệ",
+   "nghiepVu": [
+    "dat-lich",
+    "tim-chi-nhanh"
+   ],
+   "chucNang": "Nhập mã vùng, ra thẻ cửa hàng có bản đồ nhỏ, khoảng cách và nút chọn.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Yêu cầu tới đúng cửa hàng sẽ làm.",
+   "lyDoHop": "Hệ thống nhiều cửa hàng, báo giá do từng nơi trả lời.",
+   "canTranh": "Ảnh người đứng bên phải không giúp gì cho việc chọn.",
+   "url": "https://www.ziebart.com/find-my-ziebart/request-an-estimate",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Ziebart, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "ziebart-bao-gia-1.webp",
+    "ziebart-bao-gia-2.webp"
+   ]
+  },
+  {
+   "id": "tintacar-trang-chu",
+   "ten": "Hai nút lớn: tìm cửa hàng gần nhất, gửi yêu cầu",
+   "sanPham": "Tint a Car",
+   "duAn": [
+    "quan-ha-noi",
+    "3m-pro-shop"
+   ],
+   "loaiTrang": "Trang chủ",
+   "nghiepVu": [
+    "goi-tu-van",
+    "tim-chi-nhanh"
+   ],
+   "chucNang": "Số điện thoại luôn ở đầu trang, hai nút to ngay dưới ảnh, rồi tới sản phẩm hay mua.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Khách điện thoại liên hệ được ngay màn đầu.",
+   "lyDoHop": "Dịch vụ dán phim địa phương, khách chủ yếu gọi.",
+   "canTranh": "Chữ quảng cáo nằm trong ảnh, đọc máy không thấy.",
+   "url": "https://tintacar.com.au/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Tint a Car, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "tintacar-trang-chu-1.webp",
+    "tintacar-trang-chu-2.webp"
+   ]
+  },
+  {
+   "id": "lazer-theo-xe",
+   "ten": "Bộ đèn lắp vừa từng hãng xe",
+   "sanPham": "Lazer Lamps",
+   "duAn": [
+    "x-light",
+    "titan-moto"
+   ],
+   "loaiTrang": "Trang danh mục",
+   "nghiepVu": [
+    "tim-theo-xe"
+   ],
+   "chucNang": "Mỗi hãng xe một thẻ lớn có nút mua, trên đầu là ảnh đèn đã lắp trên xe.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Khách tìm bộ gá đúng xe mình.",
+   "lyDoHop": "X-Light bán đèn cần biết lắp vừa xe nào.",
+   "canTranh": "Thẻ chỉ có chữ, thiếu ảnh xe.",
+   "url": "https://www.lazerlamps.com/en/integration-kits.html",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Lazer Lamps, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "lazer-theo-xe-1.webp"
+   ]
+  },
+  {
+   "id": "lazer-trang-chu",
+   "ten": "Trang chủ hãng đèn: ảnh đèn sáng trong đêm",
+   "sanPham": "Lazer Lamps",
+   "duAn": [
+    "x-light"
+   ],
+   "loaiTrang": "Trang chủ",
+   "nghiepVu": [
+    "tay-nghe",
+    "mua-hang"
+   ],
+   "chucNang": "Ảnh xe bật đèn thật ban đêm, dải ba cam kết nơi làm, giao hàng, bảo hành.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Thấy hiệu quả ánh sáng trước khi đọc số.",
+   "lyDoHop": "X-Light cần cho thấy đèn sáng thế nào.",
+   "canTranh": "Ở điện thoại thông báo cookie chiếm nửa màn.",
+   "url": "https://www.lazerlamps.com/en/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Lazer Lamps, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "lazer-trang-chu-1.webp"
+   ]
+  },
+  {
+   "id": "greddy-r35",
+   "ten": "Phụ tùng GT-R R35 có thanh chọn năm, hãng, dòng xe",
+   "sanPham": "GReddy",
+   "duAn": [
+    "gtr"
+   ],
+   "loaiTrang": "Trang danh mục",
+   "nghiepVu": [
+    "tim-theo-xe"
+   ],
+   "chucNang": "Thanh chọn xe nằm dưới đầu trang ở mọi trang, dưới là phụ tùng của riêng R35.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Chủ GT-R thấy đúng đồ cho xe mình.",
+   "lyDoHop": "GTR Vietnam bán đồ cho đúng dòng xe này.",
+   "canTranh": "Khoảng trắng lớn giữa tiêu đề và sản phẩm.",
+   "url": "https://www.greddy.com/collections/greddy-catalog-vr38-r35-gt-r",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của GReddy, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "greddy-r35-1.webp",
+    "greddy-r35-2.webp"
+   ]
+  },
+  {
+   "id": "hks-gtr",
+   "ten": "Trang riêng cho Skyline GT-R",
+   "sanPham": "HKS",
+   "duAn": [
+    "gtr"
+   ],
+   "loaiTrang": "Trang giới thiệu dòng xe",
+   "nghiepVu": [
+    "tay-nghe",
+    "mua-hang"
+   ],
+   "chucNang": "Ảnh xe đua chiếm màn đầu, đoạn ngắn về lịch sử, rồi tới phụ tùng.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Kể câu chuyện xe trước khi bán đồ.",
+   "lyDoHop": "Khách GTR Vietnam mua vì dòng xe.",
+   "canTranh": "Chữ đè lên logo xe trong ảnh.",
+   "url": "https://www.hks-power.co.jp/en/pickup-car/skyline_gtr/index.html",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của HKS, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "hks-gtr-1.webp",
+    "hks-gtr-2.webp"
+   ]
+  },
+  {
+   "id": "hks-tim",
+   "ten": "Tìm phụ tùng ba cách: theo xe, theo hàng, theo chữ",
+   "sanPham": "HKS",
+   "duAn": [
+    "gtr",
+    "x-light"
+   ],
+   "loaiTrang": "Trang tìm kiếm",
+   "nghiepVu": [
+    "tim-theo-xe"
+   ],
+   "chucNang": "Ba tab lớn có biểu tượng, chọn theo xe thì đi từng bước hãng rồi dòng.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Người rành và người mới đều tìm được.",
+   "lyDoHop": "Khách độ xe tìm theo mã hàng hoặc theo xe.",
+   "canTranh": "Bảng chữ cái nhỏ, khó bấm trên điện thoại.",
+   "url": "https://www.hks-power.co.jp/en/product/search",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của HKS, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "hks-tim-1.webp",
+    "hks-tim-2.webp"
+   ]
+  },
+  {
+   "id": "garrett-dua",
+   "ten": "Trang nhóm hàng hiệu suất: ảnh đủ bộ sản phẩm",
+   "sanPham": "Garrett",
+   "duAn": [
+    "gtr"
+   ],
+   "loaiTrang": "Trang danh mục",
+   "nghiepVu": [
+    "mua-hang"
+   ],
+   "chucNang": "Một ảnh gom các loại turbo, két gió, van; tên nhóm và đoạn ngắn bên trái.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Biết hãng có những loại hàng nào.",
+   "lyDoHop": "GTR Vietnam bán turbo và đồ máy.",
+   "canTranh": "Đoạn giới thiệu dài, chưa có lối vào từng loại ở màn đầu.",
+   "url": "https://www.garrettmotion.com/racing-and-performance/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Garrett, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "garrett-dua-1.webp",
+    "garrett-dua-2.webp"
+   ]
+  },
+  {
+   "id": "swmotech-danh-muc",
+   "ten": "Thêm xe của tôi rồi lọc phụ kiện",
+   "sanPham": "SW-Motech",
+   "duAn": [
+    "titan-moto"
+   ],
+   "loaiTrang": "Trang danh mục",
+   "nghiepVu": [
+    "tim-theo-xe"
+   ],
+   "chucNang": "Nút thêm xe ở đầu mọi trang, danh mục có hàng chọn hãng, dòng, năm.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Chọn xe một lần, trang nào cũng lọc đúng.",
+   "lyDoHop": "Titan Moto bán đồ theo dòng xe máy.",
+   "canTranh": "Ô chọn mờ, trông như bị khoá.",
+   "url": "https://sw-motech.com/en/c/navigation",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của SW-Motech, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "swmotech-danh-muc-1.webp",
+    "swmotech-danh-muc-2.webp"
+   ]
+  },
+  {
+   "id": "swmotech-san-pham",
+   "ten": "Trang phụ kiện xe máy có chọn từng phần của bộ",
+   "sanPham": "SW-Motech",
+   "duAn": [
+    "titan-moto"
+   ],
+   "loaiTrang": "Trang sản phẩm",
+   "nghiepVu": [
+    "mua-hang"
+   ],
+   "chucNang": "Ảnh lớn có hàng ảnh nhỏ, sao đánh giá, chọn từng phần của bộ rồi nút mua.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Mua đủ bộ không thiếu món.",
+   "lyDoHop": "Thùng và giá đỡ xe máy thường bán theo bộ.",
+   "canTranh": "Chưa thấy giá ở màn đầu.",
+   "url": "https://sw-motech.com/en/p/4052572316740",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của SW-Motech, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "swmotech-san-pham-1.webp",
+    "swmotech-san-pham-2.webp"
+   ]
+  },
+  {
+   "id": "givi-thung-xe",
+   "ten": "Danh mục thùng sau xe máy theo chất liệu",
+   "sanPham": "GIVI",
+   "duAn": [
+    "titan-moto"
+   ],
+   "loaiTrang": "Trang danh mục",
+   "nghiepVu": [
+    "mua-hang"
+   ],
+   "chucNang": "Ảnh thùng lắp trên xe, chia nhựa và nhôm, có menu \"cho xe của bạn\" cố định bên phải.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Chọn loại thùng trước rồi mới chọn mẫu.",
+   "lyDoHop": "Titan Moto bán đúng nhóm hàng này.",
+   "canTranh": "Hai đoạn chữ dài đứng trước sản phẩm.",
+   "url": "https://www.givi.it/prodotti-givi/bauletti-moto-e-scooter",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của GIVI, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "givi-thung-xe-1.webp",
+    "givi-thung-xe-2.webp"
+   ]
+  },
+  {
+   "id": "quadlock-xe-may",
+   "ten": "Gá điện thoại xe máy: lọc bằng một hàng chữ, có video ngắn",
+   "sanPham": "Quad Lock",
+   "duAn": [
+    "titan-moto"
+   ],
+   "loaiTrang": "Trang danh mục",
+   "nghiepVu": [
+    "mua-hang"
+   ],
+   "chucNang": "Lọc theo máy điện thoại và loại phụ kiện trên một hàng, video 19 giây ở đầu.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Hiểu cách gắn trước khi mua.",
+   "lyDoHop": "Phụ kiện xe máy cần cho thấy cách lắp.",
+   "canTranh": "Thanh chọn vùng và nút giảm giá che đáy màn.",
+   "url": "https://www.quadlockcase.com/collections/shop-motorcycle",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Quad Lock, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "quadlock-xe-may-1.webp",
+    "quadlock-xe-may-2.webp"
+   ]
+  },
+  {
+   "id": "netlify-dien-dan",
+   "ten": "Diễn đàn hỗ trợ: ô tìm lớn trước, chuyên mục và bài mới cạnh nhau",
+   "sanPham": "Netlify Forums",
+   "duAn": [
+    "365forum"
+   ],
+   "loaiTrang": "Diễn đàn",
+   "nghiepVu": [
+    "hoi-dap"
+   ],
+   "chucNang": "Nhắc tìm trước khi hỏi, bên trái là chuyên mục có số bài, bên phải là bài mới.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Khách tự tìm thấy câu trả lời.",
+   "lyDoHop": "365Forum trả lời câu hỏi kỹ thuật của khách.",
+   "canTranh": "Mô tả chuyên mục dài, chữ nhạt.",
+   "url": "https://answers.netlify.com/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Netlify Forums, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "netlify-dien-dan-1.webp",
+    "netlify-dien-dan-2.webp"
+   ]
+  },
+  {
+   "id": "flarum-cong-dong",
+   "ten": "Trang chủ diễn đàn có khung \"Đã giải quyết\" và nút đặt câu hỏi",
+   "sanPham": "Flarum",
+   "duAn": [
+    "365forum"
+   ],
+   "loaiTrang": "Diễn đàn",
+   "nghiepVu": [
+    "hoi-dap"
+   ],
+   "chucNang": "Ô \"bạn cần giúp gì\" cạnh nút hỏi, danh sách đang bàn, cột phải là câu vừa được giải quyết.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Người mới biết nơi này có người trả lời.",
+   "lyDoHop": "365Forum cần cho thấy câu hỏi được trả lời.",
+   "canTranh": "Băng đếm ngược và hoa giấy chiếm chỗ.",
+   "url": "https://discuss.flarum.org/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "MIT (flarum/framework), giữ dòng ghi công",
+   "taiSuDung": true,
+   "anh": [
+    "flarum-cong-dong-1.webp",
+    "flarum-cong-dong-2.webp"
+   ]
+  },
+  {
+   "id": "flarum-bai",
+   "ten": "Trang bài: nội dung giữa, thanh mốc thời gian bên phải",
+   "sanPham": "Flarum",
+   "duAn": [
+    "365forum"
+   ],
+   "loaiTrang": "Trang bài viết",
+   "nghiepVu": [
+    "hoi-dap"
+   ],
+   "chucNang": "Tên người viết và ngày ở trên, bên phải là nút trả lời, chia sẻ và thanh nhảy theo bài.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Đọc chủ đề dài mà biết đang ở đâu.",
+   "lyDoHop": "Bài hỏi đáp của 365Forum có thể dài, cần biết đang đọc tới đâu.",
+   "canTranh": "Đầu trang màu xanh lớn lặp lại tiêu đề.",
+   "url": "https://discuss.flarum.org/d/39178-markdown-tables-for-flarum-20",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "MIT (flarum/framework), giữ dòng ghi công",
+   "taiSuDung": true,
+   "anh": [
+    "flarum-bai-1.webp",
+    "flarum-bai-2.webp"
+   ]
+  },
+  {
+   "id": "nodebb-chuyen-muc",
+   "ten": "Chuyên mục có biểu tượng, số chủ đề, số bài, bài cuối",
+   "sanPham": "NodeBB",
+   "duAn": [
+    "365forum"
+   ],
+   "loaiTrang": "Diễn đàn",
+   "nghiepVu": [
+    "hoi-dap"
+   ],
+   "chucNang": "Mỗi chuyên mục một hàng, biểu tượng màu, hai con số và bài mới nhất.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Biết mục nào đang có người.",
+   "lyDoHop": "365Forum chia theo chủ đề xe tương tự.",
+   "canTranh": "Trang trí Giáng sinh và dải thẻ trên cùng làm rối.",
+   "url": "https://community.nodebb.org/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "GPL-3.0, chỉ học cách làm, không chép mã",
+   "taiSuDung": false,
+   "anh": [
+    "nodebb-chuyen-muc-1.webp",
+    "nodebb-chuyen-muc-2.webp"
+   ]
+  },
+  {
+   "id": "frappehr-nghi-phep",
+   "ten": "Đơn nghỉ: thấy số ngày còn lại trước khi gửi",
+   "sanPham": "Frappe HR",
+   "duAn": [
+    "nhan-su"
+   ],
+   "loaiTrang": "Phiếu nhập",
+   "nghiepVu": [
+    "nghi-phep"
+   ],
+   "chucNang": "Bảng phép được cấp, đã dùng, chờ duyệt, còn lại; chọn ngày, lý do, người duyệt.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Nhân viên không xin quá số ngày, người duyệt đủ thông tin.",
+   "lyDoHop": "Nhân sự 365 có đúng luồng xin, duyệt, lưu.",
+   "canTranh": "Nhiều ô mã nội bộ, nhân viên không cần thấy.",
+   "url": "https://docs.frappe.io/hr/leave-application",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "GPL-3.0, chỉ học cách làm, không chép mã",
+   "taiSuDung": false,
+   "anh": [
+    "frappehr-nghi-phep-1.webp",
+    "frappehr-nghi-phep-2.webp",
+    "frappehr-nghi-phep-3.webp"
+   ]
+  },
+  {
+   "id": "orangehrm-nghi-phep",
+   "ten": "Các loại phép là thẻ số ngày, bấm để chọn",
+   "sanPham": "OrangeHRM",
+   "duAn": [
+    "nhan-su"
+   ],
+   "loaiTrang": "Phiếu nhập",
+   "nghiepVu": [
+    "nghi-phep"
+   ],
+   "chucNang": "Mỗi loại phép một thẻ có số ngày còn, chọn xong mới nhập ngày.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Chọn loại phép bằng một lần chạm.",
+   "lyDoHop": "Nhân viên 365 làm đơn chủ yếu trên điện thoại.",
+   "canTranh": "Ảnh giới thiệu, chữ trong form không đọc rõ.",
+   "url": "https://www.orangehrm.com/solutions/compensation/leave-management",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của OrangeHRM, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "orangehrm-nghi-phep-1.webp",
+    "orangehrm-nghi-phep-2.webp"
+   ]
+  },
+  {
+   "id": "bamboohr-duyet-phep",
+   "ten": "Duyệt nghỉ: lịch cho biết ngày đó còn ai nghỉ",
+   "sanPham": "BambooHR",
+   "duAn": [
+    "nhan-su"
+   ],
+   "loaiTrang": "Phiếu duyệt",
+   "nghiepVu": [
+    "nghi-phep",
+    "cham-cong"
+   ],
+   "chucNang": "Lịch tô ngày xin nghỉ, báo có ai trùng không, hai nút duyệt và từ chối, ô nhắn.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Người duyệt quyết trong một màn.",
+   "lyDoHop": "Cửa hàng cần đủ thợ mỗi ngày, trùng ngày nghỉ là thiếu người.",
+   "canTranh": "Hình minh hoạ, không phải toàn bộ màn thật.",
+   "url": "https://www.bamboohr.com/platform/time-and-attendance",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của BambooHR, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "bamboohr-duyet-phep-1.webp",
+    "bamboohr-duyet-phep-2.webp"
+   ]
+  },
+  {
+   "id": "frappehr-xep-ca",
+   "ten": "Bảng xếp ca theo người và ngày",
+   "sanPham": "Frappe HR",
+   "duAn": [
+    "nhan-su"
+   ],
+   "loaiTrang": "Lịch",
+   "nghiepVu": [
+    "cham-cong"
+   ],
+   "chucNang": "Hàng là người, cột là ngày, ô là ca có giờ; bấm ô trống để thêm ca, có lặp lại theo tuần.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Thấy ngày nào thiếu người.",
+   "lyDoHop": "Cửa hàng xếp ca thợ theo tuần.",
+   "canTranh": "Điện thoại không đủ rộng, xem theo từng người.",
+   "url": "https://docs.frappe.io/hr/roster",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "GPL-3.0, chỉ học cách làm, không chép mã",
+   "taiSuDung": false,
+   "anh": [
+    "frappehr-xep-ca-1.webp",
+    "frappehr-xep-ca-2.webp",
+    "frappehr-xep-ca-3.webp"
+   ]
+  },
+  {
+   "id": "frappehr-cham-cong",
+   "ten": "Chấm công cả nhóm một lần",
+   "sanPham": "Frappe HR",
+   "duAn": [
+    "nhan-su"
+   ],
+   "loaiTrang": "Phiếu nhập",
+   "nghiepVu": [
+    "cham-cong"
+   ],
+   "chucNang": "Lọc theo phòng ban và ca, tick người có mặt, bảng dưới cho biết ai đã chấm.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Trưởng nhóm chấm cho cả đội trong một phút.",
+   "lyDoHop": "Cửa hàng có trưởng ca chấm giúp thợ.",
+   "canTranh": "Danh sách tên ba cột chữ nhỏ.",
+   "url": "https://docs.frappe.io/hr/employee-attendance-tool",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "GPL-3.0, chỉ học cách làm, không chép mã",
+   "taiSuDung": false,
+   "anh": [
+    "frappehr-cham-cong-1.webp",
+    "frappehr-cham-cong-2.webp"
+   ]
+  },
+  {
+   "id": "frappehr-ho-so",
+   "ten": "Danh sách nhân viên và hồ sơ chia tab",
+   "sanPham": "Frappe HR",
+   "duAn": [
+    "nhan-su"
+   ],
+   "loaiTrang": "Danh sách và chi tiết",
+   "nghiepVu": [
+    "ho-so-nhan-vien"
+   ],
+   "chucNang": "Danh sách có trạng thái, phòng ban, chức danh; hồ sơ chia tab cá nhân, công việc, lương.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Tìm một người và sửa đúng phần cần sửa.",
+   "lyDoHop": "Nhân sự 365 có hồ sơ nhiều phần.",
+   "canTranh": "Quá nhiều ô bắt buộc trong lần tạo đầu.",
+   "url": "https://docs.frappe.io/hr/employee",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "GPL-3.0, chỉ học cách làm, không chép mã",
+   "taiSuDung": false,
+   "anh": [
+    "frappehr-ho-so-1.webp",
+    "frappehr-ho-so-2.webp",
+    "frappehr-ho-so-3.webp"
+   ]
+  },
+  {
+   "id": "frappehr-chi-phi",
+   "ten": "Đề nghị hoàn chi phí: từng khoản, trừ tạm ứng, người duyệt",
+   "sanPham": "Frappe HR",
+   "duAn": [
+    "nhan-su",
+    "dieu-hanh"
+   ],
+   "loaiTrang": "Phiếu nhập",
+   "nghiepVu": [
+    "chi-phi"
+   ],
+   "chucNang": "Bảng khoản chi, bảng tạm ứng, tổng còn phải trả và trạng thái duyệt.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Kế toán thấy ngay còn trả bao nhiêu.",
+   "lyDoHop": "365 có tạm ứng đi công tác và lắp đặt.",
+   "canTranh": "Phiếu dài, nên gập phần thuế.",
+   "url": "https://docs.frappe.io/hr/expense-claim",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "GPL-3.0, chỉ học cách làm, không chép mã",
+   "taiSuDung": false,
+   "anh": [
+    "frappehr-chi-phi-1.webp",
+    "frappehr-chi-phi-2.webp"
+   ]
+  },
+  {
+   "id": "frappehr-so-do",
+   "ten": "Sơ đồ tổ chức có tìm người, gập từng nhánh",
+   "sanPham": "Frappe HR",
+   "duAn": [
+    "nhan-su",
+    "dieu-hanh"
+   ],
+   "loaiTrang": "Sơ đồ",
+   "nghiepVu": [
+    "ho-so-nhan-vien"
+   ],
+   "chucNang": "Thẻ người có chức danh và số người dưới quyền, phóng to, thu nhỏ, đổi chiều.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Biết ai quản ai.",
+   "lyDoHop": "365 nhiều chi nhánh, nhiều cấp.",
+   "canTranh": "Điện thoại khó kéo, nên có dạng danh sách.",
+   "url": "https://docs.frappe.io/hr/organizational-chart",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "GPL-3.0, chỉ học cách làm, không chép mã",
+   "taiSuDung": false,
+   "anh": [
+    "frappehr-so-do-1.webp",
+    "frappehr-so-do-2.webp"
+   ]
+  },
+  {
+   "id": "geckoboard-giam-doc",
+   "ten": "Bảng giám đốc: số lớn kèm so với tháng trước",
+   "sanPham": "Geckoboard",
+   "duAn": [
+    "dieu-hanh",
+    "cua-hang"
+   ],
+   "loaiTrang": "Báo cáo",
+   "nghiepVu": [
+    "doanh-thu"
+   ],
+   "chucNang": "Mỗi ô một con số lớn, mũi tên so với kỳ trước, vượt ngưỡng thì ô đổi đỏ.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Nhìn năm giây biết chỗ nào có chuyện.",
+   "lyDoHop": "Màn Điều hành cần số để quyết, không cần bảng dài.",
+   "canTranh": "Nền tối nhiều ô, chỉ chọn 5 tới 7 số.",
+   "url": "https://www.geckoboard.com/dashboard-examples/executive/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Geckoboard, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "geckoboard-giam-doc-1.webp",
+    "geckoboard-giam-doc-2.webp",
+    "geckoboard-giam-doc-3.webp"
+   ]
+  },
+  {
+   "id": "geckoboard-muc-tieu",
+   "ten": "Bảng mục tiêu: số đạt, thanh tiến độ, chia theo vùng",
+   "sanPham": "Geckoboard",
+   "duAn": [
+    "dieu-hanh",
+    "cua-hang"
+   ],
+   "loaiTrang": "Báo cáo",
+   "nghiepVu": [
+    "doanh-thu"
+   ],
+   "chucNang": "Ba cột, mỗi cột một mục tiêu: đã đạt, còn bao xa, vùng nào góp bao nhiêu.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Biết KPI đang ở đâu và do ai.",
+   "lyDoHop": "KPI Cửa hàng chia theo chi nhánh đúng kiểu này.",
+   "canTranh": "Đồng hồ kim khó đọc số chính xác.",
+   "url": "https://www.geckoboard.com/dashboard-examples/operations/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Geckoboard, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "geckoboard-muc-tieu-1.webp",
+    "geckoboard-muc-tieu-2.webp"
+   ]
+  },
+  {
+   "id": "twenty-tong-quan",
+   "ten": "Tổng quan bán hàng: số chính, xu hướng, cơ hội sắp mất",
+   "sanPham": "Twenty",
+   "duAn": [
+    "dieu-hanh",
+    "crm"
+   ],
+   "loaiTrang": "Báo cáo",
+   "nghiepVu": [
+    "doanh-thu",
+    "khach-moi"
+   ],
+   "chucNang": "Hàng số trên cùng, biểu đồ theo tháng và bảng cơ hội có nguy cơ bấm vào được.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Từ con số đi thẳng tới việc cần làm.",
+   "lyDoHop": "Điều hành 365 cần danh sách việc cần quyết cạnh con số.",
+   "canTranh": "Hai đồng hồ phần trăm chiếm chỗ mà ít nghĩa.",
+   "url": "https://docs.twenty.com/user-guide/dashboards/overview",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "AGPL-3.0, chỉ học cách làm, không chép mã",
+   "taiSuDung": false,
+   "anh": [
+    "twenty-tong-quan-1.webp"
+   ]
+  },
+  {
+   "id": "hubspot-khach-moi",
+   "ten": "Thẻ khách: gọi, nhắn, hẹn trên một hàng và việc tiếp theo",
+   "sanPham": "HubSpot",
+   "duAn": [
+    "crm",
+    "cua-hang"
+   ],
+   "loaiTrang": "Chi tiết",
+   "nghiepVu": [
+    "khach-moi"
+   ],
+   "chucNang": "Hàng nút ghi chú, email, gọi, việc, hẹn; thanh giai đoạn; ô việc gần nhất và việc tiếp theo.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Không để khách nào thiếu việc tiếp theo.",
+   "lyDoHop": "CRM 365 theo khách để lại số.",
+   "canTranh": "Sáu nút tròn giống nhau, chỉ giữ gọi, Zalo, ghi chú.",
+   "url": "https://knowledge.hubspot.com/records/view-a-lead-record",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của HubSpot, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "hubspot-khach-moi-1.webp",
+    "hubspot-khach-moi-2.webp",
+    "hubspot-khach-moi-3.webp"
+   ]
+  },
+  {
+   "id": "hubspot-bo-cuc",
+   "ten": "Hồ sơ khách: cột thông tin chính và tab hoạt động",
+   "sanPham": "HubSpot",
+   "duAn": [
+    "crm"
+   ],
+   "loaiTrang": "Chi tiết",
+   "nghiepVu": [
+    "khach-moi",
+    "lich-su-khach"
+   ],
+   "chucNang": "Thông tin chính gọn một thẻ, các tab tổng quan, hoạt động, doanh thu; chọn được ô nào hiện ở đầu.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Mở hồ sơ là nắm được khách.",
+   "lyDoHop": "CRM 365 cần tóm tắt khách trước khi gọi.",
+   "canTranh": "Phần tóm tắt máy viết có thể sai, phải ghi nguồn.",
+   "url": "https://knowledge.hubspot.com/records/understand-the-default-record-layout",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của HubSpot, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "hubspot-bo-cuc-1.webp",
+    "hubspot-bo-cuc-2.webp",
+    "hubspot-bo-cuc-3.webp"
+   ]
+  },
+  {
+   "id": "erpnext-khach-moi",
+   "ten": "Khách mới đổi thành cơ hội rồi báo giá",
+   "sanPham": "ERPNext",
+   "duAn": [
+    "crm"
+   ],
+   "loaiTrang": "Chi tiết phiếu",
+   "nghiepVu": [
+    "khach-moi",
+    "bao-gia"
+   ],
+   "chucNang": "Nút Tạo sinh bước sau từ phiếu trước; mất khách thì phải chọn lý do.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Không nhập lại và biết vì sao mất khách.",
+   "lyDoHop": "CRM 365 cần lý do khách không mua.",
+   "canTranh": "Phiếu nhiều ô, chỉ giữ tên, số, xe, nhu cầu.",
+   "url": "https://docs.frappe.io/erpnext/opportunity",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "GPL-3.0, chỉ học cách làm, không chép mã",
+   "taiSuDung": false,
+   "anh": [
+    "erpnext-khach-moi-1.webp",
+    "erpnext-khach-moi-2.webp",
+    "erpnext-khach-moi-3.webp"
+   ]
+  },
+  {
+   "id": "chatwoot-hop-thu",
+   "ten": "Hộp thư khách ba cột",
+   "sanPham": "Chatwoot",
+   "duAn": [
+    "crm",
+    "cua-hang"
+   ],
+   "loaiTrang": "Hộp thư",
+   "nghiepVu": [
+    "hop-thu"
+   ],
+   "chucNang": "Danh sách hội thoại, nội dung chat, thông tin khách; ghi chú nội bộ nền vàng.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Trả lời khách từ nhiều kênh ở một nơi.",
+   "lyDoHop": "365 nhận khách từ Zalo, web, Facebook.",
+   "canTranh": "Điện thoại chỉ hiện một cột mỗi lúc.",
+   "url": "https://www.chatwoot.com/hc/user-guide/articles/1677231493-lesson-2-dashboard-basics",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Chatwoot, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "chatwoot-hop-thu-1.webp"
+   ]
+  },
+  {
+   "id": "semrush-loi",
+   "ten": "Danh sách lỗi SEO xếp lỗi nặng trước",
+   "sanPham": "Semrush",
+   "duAn": [
+    "seo-365"
+   ],
+   "loaiTrang": "Danh sách",
+   "nghiepVu": [
+    "loi-seo"
+   ],
+   "chucNang": "Lỗi, cảnh báo, lưu ý chia nhóm; mỗi dòng có số trang dính, số mới, xu hướng, cách sửa.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Biết sửa gì trước.",
+   "lyDoHop": "SEO.365 là danh sách việc sửa, cần thứ tự trước sau.",
+   "canTranh": "Quá nhiều tab phía trên.",
+   "url": "https://www.semrush.com/kb/541-site-audit-issues-report",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Semrush, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "semrush-loi-1.webp"
+   ]
+  },
+  {
+   "id": "ahrefs-du-an",
+   "ten": "Nhiều web trên một trang, mỗi web một thẻ số",
+   "sanPham": "Ahrefs",
+   "duAn": [
+    "seo-365"
+   ],
+   "loaiTrang": "Danh sách",
+   "nghiepVu": [
+    "tu-khoa",
+    "loi-seo"
+   ],
+   "chucNang": "Mỗi web có điểm sức khoẻ, lượt vào, từ khoá kèm tăng giảm; ghim web quan trọng lên đầu.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "So các web của mình trong một lần nhìn.",
+   "lyDoHop": "SEO.365 theo nhiều web cùng lúc.",
+   "canTranh": "Thẻ nhiều biểu đồ nhỏ, giữ ba số chính.",
+   "url": "https://help.ahrefs.com/en/articles/647189-how-to-organize-projects-in-your-ahrefs-dashboard",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Ahrefs, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "ahrefs-du-an-1.webp",
+    "ahrefs-du-an-2.webp"
+   ]
+  },
+  {
+   "id": "ahrefs-lich-tu-khoa",
+   "ten": "Lịch tăng giảm từ khoá từng ngày",
+   "sanPham": "Ahrefs",
+   "duAn": [
+    "seo-365"
+   ],
+   "loaiTrang": "Lịch",
+   "nghiepVu": [
+    "tu-khoa"
+   ],
+   "chucNang": "Mỗi ô ngày có số từ khoá tăng xanh, giảm đỏ; chọn khoảng ngày; ngày Google cập nhật có dấu.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Biết tụt hạng bắt đầu từ ngày nào.",
+   "lyDoHop": "SEO.365 cần nối ngày tụt hạng với ngày sửa web.",
+   "canTranh": "Chỉ xanh đỏ thì khó đọc, cần dấu cộng trừ.",
+   "url": "https://help.ahrefs.com/en/articles/2110721-how-to-monitor-daily-changes-in-organic-keywords-pages-and-referring-domains-in-site-explorer",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Ahrefs, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "ahrefs-lich-tu-khoa-1.webp",
+    "ahrefs-lich-tu-khoa-2.webp"
+   ]
+  },
+  {
+   "id": "linear-viec-moi",
+   "ten": "Hộp việc mới chờ phân loại",
+   "sanPham": "Linear",
+   "duAn": [
+    "it-control"
+   ],
+   "loaiTrang": "Danh sách",
+   "nghiepVu": [
+    "hang-viec"
+   ],
+   "chucNang": "Việc từ người khác vào một hộp riêng, nhận, gộp, từ chối hoặc hoãn trước khi vào hàng việc.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Hàng việc không lẫn việc chưa rõ.",
+   "lyDoHop": "IT Control nhận việc từ nhiều nơi, cần phân loại trước.",
+   "canTranh": "Nền tối chữ mờ.",
+   "url": "https://linear.app/docs/triage",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Linear, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "linear-viec-moi-1.webp"
+   ]
+  },
+  {
+   "id": "github-lich-su-chay",
+   "ten": "Lịch sử chạy theo từng quy trình",
+   "sanPham": "GitHub Actions",
+   "duAn": [
+    "it-control"
+   ],
+   "loaiTrang": "Danh sách",
+   "nghiepVu": [
+    "canh-bao"
+   ],
+   "chucNang": "Cột trái là các quy trình, bấm vào ra các lần chạy của riêng nó.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Tìm nhanh lần chạy hỏng.",
+   "lyDoHop": "IT Control theo dõi các lần chạy tự động.",
+   "canTranh": "Tên theo tệp mã, người không làm kỹ thuật khó hiểu.",
+   "url": "https://docs.github.com/en/actions/how-tos/monitor-workflows/view-workflow-run-history",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của GitHub Actions, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "github-lich-su-chay-1.webp"
+   ]
+  },
+  {
+   "id": "grafana-canh-bao",
+   "ten": "Danh sách cảnh báo có tạm dừng, tắt tiếng",
+   "sanPham": "Grafana",
+   "duAn": [
+    "it-control"
+   ],
+   "loaiTrang": "Danh sách",
+   "nghiepVu": [
+    "canh-bao"
+   ],
+   "chucNang": "Mỗi cảnh báo có trạng thái và menu tạm dừng, tắt tiếng, chép link.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Xử lý cảnh báo mà không phải tìm nơi khác.",
+   "lyDoHop": "IT Control cần tắt tạm cảnh báo đã biết.",
+   "canTranh": "Tên cảnh báo kỹ thuật, cần câu tiếng Việt dễ hiểu.",
+   "url": "https://grafana.com/docs/grafana/latest/alerting/monitor-status/view-alert-state/",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Grafana, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "grafana-canh-bao-1.webp"
+   ]
+  },
+  {
+   "id": "mercedes-trang-chu",
+   "ten": "Màn đầu ảnh lớn, dịch vụ một thẻ lớn cạnh thẻ nhỏ",
+   "sanPham": "Mercedes-Benz Việt Nam",
+   "duAn": [
+    "3m-pro-shop"
+   ],
+   "loaiTrang": "Trang chủ",
+   "nghiepVu": [
+    "dat-lich",
+    "tay-nghe"
+   ],
+   "chucNang": "Ảnh xe tràn ngang, tên và hai nút nằm góc trái. Dưới là một thẻ ảnh lớn cạnh các thẻ nhỏ, chữ đặt ngay trên ảnh.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Khách biết đang ở đâu và bấm được ngay ở màn đầu.",
+   "lyDoHop": "Cùng khách đi xe sang, chữ Việt, cỡ gọn. Áp dụng: khối 1 Mặt tiền và khối 3 Dịch vụ của trang chủ 3M Pro Shop.",
+   "canTranh": "Chữ có chân và màu xanh là của hãng. Ảnh chụp có khung chat che góc dưới phải.",
+   "url": "https://www.mercedes-benz.com.vn/vi/passengercars.html",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Mercedes-Benz Việt Nam, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "mercedes-trang-chu-1.webp",
+    "mercedes-trang-chu-2.webp"
+   ]
+  },
+  {
+   "id": "lynk-loi-vao",
+   "ten": "Ba lối vào nhanh ngay dưới màn đầu",
+   "sanPham": "Lynk & Co",
+   "duAn": [
+    "3m-pro-shop"
+   ],
+   "loaiTrang": "Trang chủ",
+   "nghiepVu": [
+    "dat-lich",
+    "goi-tu-van"
+   ],
+   "chucNang": "Một dải mỏng ba ô: lái thử, cấu hình xe, tìm nơi gần nhất. Mỗi ô một biểu tượng, một dòng chữ, một link.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Mỗi nhóm khách bấm đúng việc của mình, không phải cuộn tìm.",
+   "lyDoHop": "Pro Shop có ba nhóm khách: hỏi giá, đặt lịch xem, học nghề. Áp dụng: khối 2 Ba lối vào.",
+   "canTranh": "Ảnh chụp có lớp hỏi cookie che màn đầu. Không lấy màu xanh ngọc.",
+   "url": "https://www.lynkco.com/en",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Lynk & Co, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "lynk-loi-vao-1.webp"
+   ]
+  },
+  {
+   "id": "leica-khoi-anh",
+   "ten": "Khối ảnh lệch cỡ, một ảnh lớn cạnh hai ảnh nhỏ",
+   "sanPham": "Leica",
+   "duAn": [
+    "3m-pro-shop"
+   ],
+   "loaiTrang": "Trang chủ",
+   "nghiepVu": [
+    "tay-nghe"
+   ],
+   "chucNang": "Một ảnh lớn bên trái, hai ảnh nhỏ bên phải, chữ nằm trong ô sáng chồng lên ảnh.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Ảnh chính nổi rõ, ảnh phụ vẫn xem được trong một màn.",
+   "lyDoHop": "Cần đặt so kính trước sau cạnh bốn máy thử phim. Áp dụng: khối 4 Thử trước khi chọn.",
+   "canTranh": "Trang gốc rất dài, khoảng trống lớn. Chỉ lấy cách chia ô, giữ cỡ gọn.",
+   "url": "https://leica-camera.com/en-US",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Leica, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "leica-khoi-anh-1.webp"
+   ]
+  },
+  {
+   "id": "hodinkee-bai-video",
+   "ten": "Một bài lớn, nhiều bài nhỏ; khối video nền tối",
+   "sanPham": "Hodinkee",
+   "duAn": [
+    "3m-pro-shop"
+   ],
+   "loaiTrang": "Trang chủ",
+   "nghiepVu": [
+    "tay-nghe"
+   ],
+   "chucNang": "Một ảnh lớn, dưới là lưới ảnh nhỏ. Khối video nền tối: clip đang chọn ở trái, danh sách clip ở phải.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Người xem thấy ngay bài đáng xem nhất, rồi mới chọn bài khác.",
+   "lyDoHop": "Pro Shop có nhiều xe đã làm và clip thi công. Áp dụng: khối 5 Xe đã làm và khối 6 Video, quy trình.",
+   "canTranh": "Trang báo nên nhiều chữ. Chỉ lấy tên xe và việc đã làm.",
+   "url": "https://www.hodinkee.com",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Hodinkee, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "hodinkee-bai-video-1.webp",
+    "hodinkee-bai-video-2.webp"
+   ]
+  },
+  {
+   "id": "akrapovic-nua-anh",
+   "ten": "Ảnh nửa trái, nội dung nửa phải",
+   "sanPham": "Akrapovič",
+   "duAn": [
+    "3m-pro-shop"
+   ],
+   "loaiTrang": "Trang chủ",
+   "nghiepVu": [
+    "tay-nghe"
+   ],
+   "chucNang": "Ảnh sát mép trái, bên phải là tiêu đề, một đoạn ngắn và một link.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Tách hẳn một phần nội dung khác với phần trước.",
+   "lyDoHop": "Khu dạy nghề phải khác khu dịch vụ để học viên nhận ra. Áp dụng: khối 7 Training Center.",
+   "canTranh": "Chữ hoa giãn rộng khó đọc bằng tiếng Việt. Không lấy màu tím.",
+   "url": "https://www.akrapovic.com/en",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Akrapovič, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "akrapovic-nua-anh-1.webp"
+   ]
+  },
+  {
+   "id": "recaro-tim-dai-ly",
+   "ten": "Form nổi trên ảnh mặt tiền",
+   "sanPham": "Recaro",
+   "duAn": [
+    "3m-pro-shop"
+   ],
+   "loaiTrang": "Trang chủ",
+   "nghiepVu": [
+    "dat-lich",
+    "tim-chi-nhanh"
+   ],
+   "chucNang": "Ảnh mặt tiền cửa hàng tràn ngang, một thẻ trắng nổi bên phải chứa form.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Khách thấy nơi sẽ tới ngay lúc để lại thông tin.",
+   "lyDoHop": "Pro Shop muốn khách tới xưởng xem phim. Áp dụng: khối 8 Đến showroom và đặt lịch.",
+   "canTranh": "Ảnh gốc là hình dựng; mình dùng ảnh xưởng thật. Ở điện thoại form nằm dưới ảnh.",
+   "url": "https://www.recaro-automotive.com/en",
+   "ngayKiem": "2026-12-31",
+   "giayPhep": "Bản quyền của Recaro, chỉ xem cách làm",
+   "taiSuDung": false,
+   "anh": [
+    "recaro-tim-dai-ly-1.webp"
+   ]
+  }
+ ],
+ "luong": [
+  {
+   "id": "luong-sua-xe",
+   "ten": "Từ kiểm xe tới thu tiền",
+   "sanPham": "AutoLeap",
+   "duAn": [
+    "cua-hang"
+   ],
+   "buoc": [
+    [
+     "Kiểm xe",
+     "autoleap-kiem-xe",
+     0
+    ],
+    [
+     "Báo giá",
+     "autoleap-phieu-bao-gia",
+     1
+    ],
+    [
+     "Đang làm",
+     "autoleap-bang-viec",
+     0
+    ],
+    [
+     "Xuất hoá đơn",
+     "autoleap-phieu-bao-gia",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "luong-kho",
+   "ten": "Nhận hàng, chuyển kho, soạn hàng",
+   "sanPham": "Zoho Inventory",
+   "duAn": [
+    "kho",
+    "dat-hang"
+   ],
+   "buoc": [
+    [
+     "Mở đơn mua, bấm Nhận",
+     "zoho-nhan-hang",
+     2
+    ],
+    [
+     "Nhập số nhận và seri",
+     "zoho-nhan-hang",
+     0
+    ],
+    [
+     "Chuyển sang kho khác",
+     "zoho-chuyen-kho",
+     0
+    ],
+    [
+     "Soạn theo đơn bán",
+     "zoho-soan-hang",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "luong-kiem-ke",
+   "ten": "Kiểm kê một kho",
+   "sanPham": "ERPNext",
+   "duAn": [
+    "kho"
+   ],
+   "buoc": [
+    [
+     "Lấy hàng của kho",
+     "erpnext-kiem-ke",
+     1
+    ],
+    [
+     "Đếm và nhập số",
+     "erpnext-kiem-ke",
+     0
+    ],
+    [
+     "Xem số trước khi kiểm",
+     "erpnext-kiem-ke",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "luong-khach-moi",
+   "ten": "Khách mới tới báo giá",
+   "sanPham": "ERPNext",
+   "duAn": [
+    "crm"
+   ],
+   "buoc": [
+    [
+     "Ghi khách mới",
+     "erpnext-khach-moi",
+     2
+    ],
+    [
+     "Tạo báo giá từ cơ hội",
+     "erpnext-khach-moi",
+     0
+    ],
+    [
+     "Mất khách thì ghi lý do",
+     "erpnext-khach-moi",
+     1
+    ]
+   ]
+  },
+  {
+   "id": "luong-nghi-phep",
+   "ten": "Xin nghỉ tới được duyệt",
+   "sanPham": "Frappe HR",
+   "duAn": [
+    "nhan-su"
+   ],
+   "buoc": [
+    [
+     "Xem phép còn lại",
+     "frappehr-nghi-phep",
+     0
+    ],
+    [
+     "Chọn ngày, người duyệt",
+     "frappehr-nghi-phep",
+     1
+    ],
+    [
+     "Đã duyệt",
+     "frappehr-nghi-phep",
+     2
+    ]
+   ]
+  },
+  {
+   "id": "luong-chon-phim",
+   "ten": "Chọn phim rồi tìm nơi dán",
+   "sanPham": "XPEL",
+   "duAn": [
+    "3m-pro-shop",
+    "web-3m"
+   ],
+   "buoc": [
+    [
+     "Xem loại phim",
+     "xpel-ppf",
+     0
+    ],
+    [
+     "Đọc thông số",
+     "xpel-thong-so",
+     0
+    ],
+    [
+     "Tìm nơi dán",
+     "xpel-tim-noi-dan",
+     0
+    ]
+   ]
+  }
+ ],
+ "link": [
+  {
+   "sanPham": "Shopmonkey",
+   "url": "https://www.shopmonkey.io/",
+   "duAn": [
+    "cua-hang"
+   ],
+   "nghiepVu": [
+    "tiep-nhan-xe",
+    "bao-gia",
+    "thi-cong"
+   ],
+   "vi": "chặn máy tự động"
+  },
+  {
+   "sanPham": "Tekmetric",
+   "url": "https://www.tekmetric.com/feature/real-time-reporting",
+   "duAn": [
+    "cua-hang",
+    "dieu-hanh"
+   ],
+   "nghiepVu": [
+    "doanh-thu"
+   ],
+   "vi": "điều khoản cấm chép hoặc cấm máy tự động"
+  },
+  {
+   "sanPham": "Shop-Ware",
+   "url": "https://shop-ware.com/",
+   "duAn": [
+    "cua-hang"
+   ],
+   "nghiepVu": [
+    "tiep-nhan-xe",
+    "bao-gia"
+   ],
+   "vi": "chặn máy tự động"
+  },
+  {
+   "sanPham": "Odoo",
+   "url": "https://www.odoo.com/app/inventory",
+   "duAn": [
+    "kho"
+   ],
+   "nghiepVu": [
+    "ton-kho",
+    "chuyen-kho",
+    "kiem-ke"
+   ],
+   "vi": "chặn máy tự động"
+  },
+  {
+   "sanPham": "inFlow",
+   "url": "https://www.inflowinventory.com/",
+   "duAn": [
+    "kho"
+   ],
+   "nghiepVu": [
+    "seri",
+    "kiem-ke"
+   ],
+   "vi": "báo quá nhiều lượt truy cập"
+  },
+  {
+   "sanPham": "KiotViet",
+   "url": "https://www.kiotviet.vn/",
+   "duAn": [
+    "kho",
+    "cua-hang"
+   ],
+   "nghiepVu": [
+    "ton-kho"
+   ],
+   "vi": "điều khoản cấm chép hoặc cấm máy tự động"
+  },
+  {
+   "sanPham": "Crutchfield",
+   "url": "https://www.crutchfield.com/",
+   "duAn": [
+    "auto365"
+   ],
+   "nghiepVu": [
+    "tim-theo-xe",
+    "so-sanh"
+   ],
+   "vi": "chặn máy tự động"
+  },
+  {
+   "sanPham": "Tire Rack",
+   "url": "https://www.tirerack.com/",
+   "duAn": [
+    "auto365"
+   ],
+   "nghiepVu": [
+    "tim-theo-xe",
+    "so-sanh"
+   ],
+   "vi": "chặn máy tự động"
+  },
+  {
+   "sanPham": "Porsche",
+   "url": "https://www.porsche.com/",
+   "duAn": [
+    "3m-pro-shop"
+   ],
+   "nghiepVu": [
+    "tay-nghe"
+   ],
+   "vi": "chặn máy tự động"
+  },
+  {
+   "sanPham": "3M",
+   "url": "https://www.3m.com/",
+   "duAn": [
+    "web-3m",
+    "3m-pro-shop"
+   ],
+   "nghiepVu": [
+    "chon-phim"
+   ],
+   "vi": "chặn máy tự động"
+  },
+  {
+   "sanPham": "Morimoto",
+   "url": "https://www.morimotohid.com/",
+   "duAn": [
+    "x-light"
+   ],
+   "nghiepVu": [
+    "tim-theo-xe"
+   ],
+   "vi": "điều khoản cấm chép hoặc cấm máy tự động"
+  },
+  {
+   "sanPham": "Baja Designs",
+   "url": "https://www.bajadesigns.com/",
+   "duAn": [
+    "x-light",
+    "titan-moto"
+   ],
+   "nghiepVu": [
+    "tim-theo-xe"
+   ],
+   "vi": "chặn máy tự động"
+  },
+  {
+   "sanPham": "RevZilla",
+   "url": "https://www.revzilla.com/",
+   "duAn": [
+    "titan-moto"
+   ],
+   "nghiepVu": [
+    "tim-theo-xe"
+   ],
+   "vi": "chặn máy tự động"
+  },
+  {
+   "sanPham": "Discourse Meta",
+   "url": "https://meta.discourse.org/",
+   "duAn": [
+    "365forum"
+   ],
+   "nghiepVu": [
+    "hoi-dap"
+   ],
+   "vi": "chặn máy tự động"
+  },
+  {
+   "sanPham": "Google Search Console",
+   "url": "https://support.google.com/webmasters/answer/7576553?hl=vi",
+   "duAn": [
+    "seo-365"
+   ],
+   "nghiepVu": [
+    "tu-khoa"
+   ],
+   "vi": "trang hướng dẫn không có ảnh màn báo cáo"
+  },
+  {
+   "sanPham": "Mobbin",
+   "url": "https://mobbin.com/",
+   "duAn": [
+    "tat-ca"
+   ],
+   "nghiepVu": [],
+   "vi": "cần đăng nhập, trả phí"
+  }
+ ]
+}

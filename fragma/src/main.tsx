@@ -34,6 +34,7 @@ import {
   Store,
   Building2,
   Lightbulb,
+  ScanSearch,
 } from "lucide-react"
 import "@fontsource-variable/fraunces"
 import "@fontsource-variable/inter"
@@ -69,8 +70,10 @@ import { TenGoi, TuDien } from "./365/TenGoi"
 import { hieuCau } from "../../nguon-ui/ten-goi.mjs"
 import { BO, HopNguon, LuoiNguon, maMuc, useNguon, type Muc } from "./365/Nguon"
 
-// Danh sách ý tưởng chỉ tải khi mở mục này.
+// Danh sách ý tưởng và mẫu thật chỉ tải khi mở mục đó.
 const MucYTuong = lazy(() => import("./365/YTuong"))
+const MucMauThat = lazy(() => import("./365/MauThat"))
+type MucRieng = "" | "y-tuong" | "mau-that"
 
 const offline = location.protocol === "file:"
 const normalizedPath = location.pathname.endsWith("/") ? location.pathname : location.pathname + "/"
@@ -329,16 +332,15 @@ function App() {
     const dau = new URL(location.href).searchParams.get("dungCho")
     return nguon.startsWith("365") && (dau === "web" || dau === "noi-bo") ? dau : ""
   })
-  const [yTuong, datYTuong] = useState(
-    () =>
-      !import.meta.env.VITE_CHI_FRAGMA &&
-      new URL(location.href).searchParams.get("muc") === "y-tuong",
-  )
-  function moYTuong(mo: boolean) {
-    if (mo) browse(false)
-    datYTuong(mo)
+  const [mucRieng, datMucRieng] = useState<MucRieng>(() => {
+    const dau = new URL(location.href).searchParams.get("muc")
+    return !import.meta.env.VITE_CHI_FRAGMA && (dau === "y-tuong" || dau === "mau-that") ? dau : ""
+  })
+  function moRieng(muc: MucRieng) {
+    if (muc) browse(false)
+    datMucRieng(muc)
     const url = new URL(location.href)
-    if (mo) url.searchParams.set("muc", "y-tuong")
+    if (muc) url.searchParams.set("muc", muc)
     else url.searchParams.delete("muc")
     history.replaceState(history.state, "", url)
   }
@@ -540,7 +542,7 @@ function App() {
     setFeature("buttons")
   }
   function goHome(savedOnly: boolean) {
-    moYTuong(false)
+    moRieng("")
     if (direct || info) {
       location.href = savedOnly ? (offline ? "#saved" : "/?saved=1") : home
     } else browse(savedOnly)
@@ -555,9 +557,9 @@ function App() {
     <div className="loiVao">
       <button
         className="loiTet"
-        aria-pressed={!yTuong && style === "tet"}
+        aria-pressed={!mucRieng && style === "tet"}
         onClick={() => {
-          moYTuong(false)
+          moRieng("")
           if (style === "tet") setStyle("")
           else chonChuDe("tet")
         }}
@@ -571,13 +573,13 @@ function App() {
         </span>
       </button>
       {LOI_VAO.map(([id, Icon, ten, en]) => {
-        const chon = !yTuong && nguon === "365" && dungCho === id
+        const chon = !mucRieng && nguon === "365" && dungCho === id
         return (
           <button
             key={id}
             aria-pressed={chon}
             onClick={() => {
-              moYTuong(false)
+              moRieng("")
               if (chon) setNguon("")
               else setNguon("365", id)
             }}
@@ -592,7 +594,20 @@ function App() {
           </button>
         )
       })}
-      <button aria-pressed={yTuong} onClick={() => moYTuong(!yTuong)}>
+      <button
+        aria-pressed={mucRieng === "mau-that"}
+        onClick={() => moRieng(mucRieng === "mau-that" ? "" : "mau-that")}
+      >
+        <ScanSearch aria-hidden="true" />
+        <span>
+          {vi ? "Mẫu thật" : "Real screens"}
+          <small>{vi ? "Tìm theo việc, đã duyệt" : "By task"}</small>
+        </span>
+      </button>
+      <button
+        aria-pressed={mucRieng === "y-tuong"}
+        onClick={() => moRieng(mucRieng === "y-tuong" ? "" : "y-tuong")}
+      >
         <Lightbulb aria-hidden="true" />
         <span>
           {vi ? "Ý tưởng" : "Ideas"}
@@ -654,17 +669,23 @@ function App() {
           saved={saved.includes(direct.id)}
           toggle={() => toggle(direct.id)}
         />
-      ) : yTuong ? (
+      ) : mucRieng ? (
         <main className="wrap">
           <div className="intro">
             <h1>
-              {vi ? "Ý tưởng" : "Ideas"}
+              {mucRieng === "mau-that"
+                ? vi
+                  ? "Mẫu thật"
+                  : "Real screens"
+                : vi
+                  ? "Ý tưởng"
+                  : "Ideas"}
               <em>.</em>
             </h1>
           </div>
           {loiVao}
           <Suspense fallback={<p role="status">{vi ? "Đang tải…" : "Loading…"}</p>}>
-            <MucYTuong />
+            {mucRieng === "mau-that" ? <MucMauThat /> : <MucYTuong />}
           </Suspense>
         </main>
       ) : (

@@ -701,7 +701,7 @@
 /* Hai lối vào lớn, nút mở bộ lọc trên điện thoại. */
 .loiVao {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 12px;
   margin-top: 24px;
 }
@@ -760,7 +760,24 @@
 .nutLoc {
   display: none;
 }
+@media (max-width: 1023px) {
+  .loiVao {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .loiVao button {
+    grid-column: span 2;
+  }
+  .loiVao button:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
 @media (max-width: 640px) {
+  .loiVao button:nth-child(n) {
+    grid-column: auto;
+  }
+  .loiVao button:first-child {
+    grid-column: 1 / -1;
+  }
   .loiVao {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;

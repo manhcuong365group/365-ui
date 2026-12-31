@@ -1,0 +1,174 @@
+/* Phần chung (lọc, thẻ, lưới) dùng lại y-tuong.css. */
+.mauThat .locMau {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.mauThat h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+  font: 600 18px/1.4 var(--font, inherit);
+  letter-spacing: 0;
+}
+.mauThat article > div:has(> :only-child) {
+  grid-template-columns: 1fr;
+}
+.mauThat .luoiYTuong article > div button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font: 500 14px/1.4 var(--font, inherit);
+}
+.anhMau {
+  display: block;
+  height: 240px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.anhMau img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.trongAnh {
+  display: grid;
+  place-items: center;
+  color: var(--sub);
+  font-size: 14px;
+}
+.mauThat .anhThem {
+  display: flex;
+  gap: 8px;
+}
+.anhThem a,
+.chiLink a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--text);
+  font-size: 14px;
+}
+.mauThat :is(.hop, .khongLap) {
+  display: flex;
+  gap: 8px;
+}
+.mauThat :is(.hop, .khongLap) svg {
+  margin-top: 3px;
+}
+.hop svg {
+  color: var(--accent);
+}
+.khongLap svg {
+  color: var(--sub);
+}
+.mauThat blockquote {
+  margin: 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--line);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.mauThat cite {
+  display: block;
+  color: var(--sub);
+  font-size: 13px;
+  font-style: normal;
+}
+.hoSo dl {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 0;
+}
+.hoSo dl div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.hoSo dt {
+  color: var(--sub);
+  font-size: 13px;
+}
+.hoSo dd {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.mauThat .hoSo {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.luong,
+.chuaDu,
+.chiLink {
+  display: grid;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.luong small {
+  color: var(--sub);
+  font-size: 14px;
+  font-weight: 450;
+}
+.luong ol {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  counter-reset: buoc;
+  list-style: none;
+}
+.luong li {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  counter-increment: buoc;
+  font-size: 14px;
+}
+.luong li p::before {
+  content: counter(buoc) ". ";
+}
+.chiLink ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chiLink li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 12px;
+  color: var(--sub);
+  font-size: 14px;
+}
+@media (max-width: 1023px) {
+  .mauThat .locMau,
+  .luong ol,
+  .chiLink ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mauThat .locMau select:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .luong ol,
+  .chiLink ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .anhMau {
+    height: 200px;
+  }
+}

@@ -166,7 +166,7 @@ export function hieuCau(cau) {
   const ten = timTen(cau), chac = ten.filter((x) => x.muc > 1).slice(0, 1).map((x) => x.e);
   const loai = nhanLoai(cau);
   return {
-    ten: ten.map((x) => x.e), chac,
+    ten: ten.map((x) => x.e), chac, dungTen: ten[0]?.muc === 3,
     loaiTim: ten[0]?.muc === 3 ? [ten[0].e.loai] : loai.length ? loai : chac.map((e) => e.loai),
     tuTim: [...new Set([...tachTu(cau), ...chac.flatMap((e) => tachTu(e.en.join(" ")))])],
     mau: chac.flatMap((e) => e.mau),
