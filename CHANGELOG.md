@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.39.1 — menu ba chấm không bị khuất trên điện thoại thấp
+- `RowActionsMenu`: khi cả trên và dưới nút đều không đủ chỗ, menu dời vào trong màn thay vì tràn ra ngoài (trước đây mục cuối bị khuất). Chiều cao tối đa tính theo phần màn nhìn thấy thật (`dvh`). Phím mũi tên cuộn tới mục đang chọn.
+
 ## 0.39.0 — tìm mẫu theo việc người dùng làm
 - Không đổi component. `tim-mau "tiếp nhận xe"` trước đây ra "Banner xe đón Tết", nay ra form phiếu, màn thật của phần mềm gara và mẫu đã duyệt đứng đầu. 20 câu tìm theo nghiệp vụ chạy trong test.
 - Câu không có mẫu hợp thì trả lời "không có", không vớt theo một chữ trùng nhau. Thêm `--du-an`.

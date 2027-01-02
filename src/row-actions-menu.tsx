@@ -61,6 +61,14 @@ export function nextMenuIndex(key: string, current: number, count: number): numb
   }
 }
 
+/** Mép trên của menu: dưới nút, không đủ thì trên nút; cả hai đều không đủ (màn thấp, menu dài) thì dời vào trong màn, chấp nhận che nút. */
+export function menuTop(trigger: { top: number; bottom: number }, height: number, screen: number): number {
+  const below = trigger.bottom + 4;
+  if (below + height <= screen - 4) return below;
+  const above = trigger.top - height - 4;
+  return above >= 4 ? above : Math.max(4, screen - height - 4);
+}
+
 function renderIcon(icon: RowMenuItem["icon"]) {
   if (!icon) return null;
   if (typeof icon === "function" || (typeof icon === "object" && icon !== null && "render" in icon)) {
@@ -94,9 +102,7 @@ export function RowActionsMenu({ items: all, recordLabel, linkComponent: LinkCom
     const rect = triggerRef.current?.getBoundingClientRect();
     const h = menuRef.current?.offsetHeight ?? 0;
     if (!rect) return;
-    const below = rect.bottom + 4;
-    const fitsBelow = below + h <= window.innerHeight - 4;
-    const top = fitsBelow || window.innerHeight - rect.bottom >= rect.top ? below : Math.max(4, rect.top - h - 4);
+    const top = menuTop(rect, h, window.innerHeight);
     const left = Math.max(4, Math.min(rect.right - width, window.innerWidth - width - 4));
     setPos({ top, left });
   }, [open, width]);
@@ -139,7 +145,7 @@ export function RowActionsMenu({ items: all, recordLabel, linkComponent: LinkCom
     const enabled = itemRefs.current.filter((el): el is HTMLElement => !!el && !(el as HTMLButtonElement).disabled);
     const current = enabled.findIndex((el) => el === document.activeElement);
     const next = nextMenuIndex(e.key, current, enabled.length);
-    if (next >= 0) { e.preventDefault(); enabled[next].focus({ preventScroll: true }); }
+    if (next >= 0) { e.preventDefault(); enabled[next].focus({ preventScroll: true }); enabled[next].scrollIntoView?.({ block: "nearest" }); }
   };
 
   const firstDanger = items.findIndex((i) => i.danger);
