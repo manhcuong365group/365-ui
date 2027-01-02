@@ -22,14 +22,14 @@ type TuChoi = {
 }
 type Chua = { id: string; ten: string; duAn: string[]; url: string; vi: string; anh: string[] }
 type So = { daDuyet: Duyet[]; tuChoi: TuChoi[]; chuaDuBangChung: Chua[] }
-type Xem = "man" | "du-an" | "luong" | "duyet" | "tu-choi"
+type Xem = "man" | "app" | "du-an" | "luong" | "duyet" | "tu-choi"
 
 const mau = DL.mau
 const ANH = "/kho-mau-ui/anh/"
 const THIET_BI: Record<string, string> = { desktop: "Máy tính", tablet: "Máy tính bảng", mobile: "Điện thoại" }
 const tenDuAn = (id: string) => DU_AN.find((d) => d.id === id)?.ten ?? (id === "tat-ca" ? "Mọi dự án" : id)
 const tenViec = (id: string) => NGHIEP_VU.find((v) => v.id === id)?.ten ?? id
-const LOAI_TRANG = [...new Set(mau.map((m) => m.loaiTrang))].sort((a, b) => a.localeCompare(b, "vi"))
+const LOAI_TRANG = [...new Set([...mau, ...DL.app].map((m) => m.loaiTrang))].sort((a, b) => a.localeCompare(b, "vi"))
 const ngayVn = (s: string) => s.split("-").reverse().join("/")
 const ra = { target: "_blank", rel: "noreferrer" }
 
@@ -73,6 +73,7 @@ export default function MucMauThat() {
   const them = (m: Mau) =>
     (!thietBi || m.thietBi.includes(thietBi)) && (!dungLai || m.taiSuDung === (dungLai === "co"))
   const man = loc(mau).filter(them)
+  const app = loc<Mau>(DL.app).filter(them)
   const luong = DL.luong.filter((l) => !duAn || l.duAn.includes(duAn))
   const daDuyet = loc(so?.daDuyet ?? []).filter(them)
   const tuChoi = loc(so?.tuChoi ?? [])
@@ -80,6 +81,7 @@ export default function MucMauThat() {
   const chiLink = DL.link.filter((l) => duAn && l.duAn.includes(duAn))
   const TAB: [Xem, string, number | undefined][] = [
     ["man", "Màn thật", man.length],
+    ["app", "App và dashboard", app.length],
     ["du-an", "Hồ sơ dự án", DU_AN.length],
     ["luong", "Luồng", luong.length],
     ["duyet", "Đã duyệt", so ? daDuyet.length : undefined],
@@ -97,6 +99,10 @@ export default function MucMauThat() {
       ? man.length
         ? man.length + " màn thật"
         : "Không có mẫu nào hợp"
+      : xem === "app"
+        ? app.length
+          ? app.length + " mẫu app và dashboard"
+          : "Không có mẫu nào hợp"
       : xem === "luong"
         ? luong.length
           ? luong.length + " luồng"
@@ -119,7 +125,9 @@ export default function MucMauThat() {
     <section className="yTuong mauThat" aria-label="Mẫu thật">
       <p className="luuY">
         <Info aria-hidden="true" />
-        Màn của phần mềm và web đang chạy, để học cách làm. Không chép giao diện, chữ hay ảnh.
+        {xem === "app"
+          ? "Chỉ lưu link và ghi chú để học bố cục. Không chép ảnh, logo. Mã chỉ lấy ở mẫu ghi Dùng lại mã được và phải giữ dòng ghi công."
+          : "Màn của phần mềm và web đang chạy, để học cách làm. Không chép giao diện, chữ hay ảnh."}
       </p>
       <div className="locYTuong locMau">
         <label className="search">
@@ -187,6 +195,14 @@ export default function MucMauThat() {
             </div>
           )}
         </>
+      )}
+
+      {xem === "app" && (
+        <div className="luoiYTuong">
+          {app.map((m) => (
+            <TheMau key={m.id} m={m} thu="" />
+          ))}
+        </div>
       )}
 
       {xem === "du-an" && (

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tìm mẫu giao diện cho agent: mẫu đã duyệt, mẫu 365, màn thật cùng nghiệp vụ, nguồn ngoài, cuối cùng là mục Ý tưởng. Tiếng Việt có/không dấu hoặc tiếng Anh. Xem nguon-ui/README.md.
+// Tìm mẫu giao diện cho agent: mẫu đã duyệt, mẫu 365, mẫu app và dashboard, màn thật cùng nghiệp vụ, nguồn ngoài, cuối cùng là mục Ý tưởng. Tiếng Việt có/không dấu hoặc tiếng Anh. Xem nguon-ui/README.md.
 // Dùng: node bin/tim-mau.mjs "tiếp nhận xe" [--du-an "Cửa hàng"] [--loai form] [--cong-nghe react|html|blade|tailwind|bootstrap]
 import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
@@ -15,14 +15,14 @@ import { nhacBanCu } from "../nguon-ui/ban-moi.mjs";
 import { anhCua, coYTuong, layCode, timYTuong } from "../nguon-ui/y-tuong.mjs";
 
 const docJson = (f) => JSON.parse(readFileSync(new URL(`../nguon-ui/${f}`, import.meta.url), "utf8"));
-const TOI_DA_365 = 6, TOI_DA_NGOAI = 12, TOI_DA_Y_TUONG = 8, TOI_DA_THAT = 5;
+const TOI_DA_365 = 6, TOI_DA_NGOAI = 12, TOI_DA_Y_TUONG = 8, TOI_DA_THAT = 5, TOI_DA_APP = 3;
 
-/** → { nghiepVu, duyet, tuChoi, that, ten, loaiTim, trong365, ngoai, yTuong }, mỗi danh sách đã xếp hạng (chưa cắt). */
+/** → { nghiepVu, duyet, tuChoi, that, app, ten, loaiTim, trong365, ngoai, yTuong }, mỗi danh sách đã xếp hạng (chưa cắt). */
 export function tim(cau, { loai, congNghe, duAn } = {}) {
   const { ten, chac, loaiTim, tuTim, mau, dungTen } = hieuCau(cau);
   const nghiepVu = nhanViec(cau), duAnTim = duAn ? [duAn] : nhanDuAn(cau);
   const theoViec = (ds) => locTheoViec(duAn ? ds.filter((m) => m.duAn.includes(duAn.id)) : ds, nghiepVu, duAnTim);
-  const so = soDuyet();
+  const so = soDuyet(), { mau: manThat, app } = mauThat();
   // Câu là đúng tên một mẫu giao diện ("nút gọi") thì mẫu đó đứng đầu, còn lại mẫu của việc đứng đầu.
   const mauViec = dungTen ? [] : [...new Set(nghiepVu.slice(0, 2).flatMap((v) => v.mau))];
   // Không nhận ra loại và tên thì phải trùng phần lớn câu, một chữ "xe" trùng nhau chưa phải là hợp.
@@ -43,7 +43,7 @@ export function tim(cau, { loai, congNghe, duAn } = {}) {
     dem.set(k, luot + 1);
     return { ...x, luot };
   }).sort((a, b) => b.d - a.d || a.luot - b.luot || thuTu.get(a.e.nguon) - thuTu.get(b.e.nguon));
-  return { nghiepVu, duyet: theoViec(so.daDuyet), tuChoi: theoViec(so.tuChoi), that: theoViec(mauThat().mau), ten, loaiTim, trong365: xep(mau365()).map((x) => x.e), ngoai: ngoai.map((x) => x.e), yTuong: timYTuong(cau) };
+  return { nghiepVu, duyet: theoViec(so.daDuyet), tuChoi: theoViec(so.tuChoi), that: theoViec(manThat), app: theoViec(app), ten, loaiTim, trong365: xep(mau365()).map((x) => x.e), ngoai: ngoai.map((x) => x.e), yTuong: timYTuong(cau) };
 }
 
 function main() {
@@ -63,11 +63,13 @@ function main() {
   if (congNghe && !["react", "html", "blade", "tailwind", "bootstrap"].includes(congNghe)) { console.error(`Không có công nghệ "${congNghe}".\n${dung}`); process.exit(2); }
   const duAn = a.values["du-an"] && (DU_AN.find((d) => d.id === a.values["du-an"]) ?? nhanDuAn(a.values["du-an"])[0]);
   if (a.values["du-an"] && !duAn) { console.error(`Không có dự án "${a.values["du-an"]}". Các dự án: ${DU_AN.map((d) => d.ten).join(", ")}`); process.exit(2); }
-  const { nghiepVu, duyet, tuChoi, that, ten, loaiTim, trong365, ngoai, yTuong } = tim(cau, { loai, congNghe, duAn });
+  const { nghiepVu, duyet, tuChoi, that, app, ten, loaiTim, trong365, ngoai, yTuong } = tim(cau, { loai, congNghe, duAn });
   const nguon = new Map(docJson("nguon.json").map((n) => [n.ten, n]));
   const goc = join(homedir(), "nguon-ui");
   const nhan = (e) => `[${e.loai.map(tenLoai).join(", ")}] ${e.congNghe.join("+")}`;
-  const con = (ds, n) => ds.length > n && console.log(`   … còn ${ds.length - n} mẫu, thêm từ khoá, --loai hoặc --cong-nghe để thu hẹp`);
+  const con = (ds, n, cach = "--loai hoặc --cong-nghe") => ds.length > n && console.log(`   … còn ${ds.length - n} mẫu, thêm từ khoá, ${cach} để thu hẹp`);
+
+  const inMan = (m, i, ...them) => console.log([`${i + 1}. ${m.sanPham}: ${m.ten} [${m.loaiTrang}]`, `Vì sao hợp: ${m.lyDoHop}`, `Học được: ${m.chucNang}`, `Cần tránh: ${m.canTranh}`, `Mở: ${m.url} (kiểm ${m.ngayKiem}) · ${m.giayPhep}`, ...them].join("\n   "));
 
   const nhac = nhacBanCu(fileURLToPath(GOC));
   if (nhac) console.log(`${nhac}\n`);
@@ -88,9 +90,14 @@ function main() {
   if (!trong365.length) console.log("   Chưa có mẫu 365 phù hợp.");
   trong365.slice(0, TOI_DA_365).forEach((e, i) => console.log(`${i + 1}. ${e.ten}${e.component?.length ? ` · ${e.component.join(", ")}` : ""} ${nhan(e)}\n   ${fileURLToPath(new URL(e.file, GOC))}:${e.dong}`));
   con(trong365, TOI_DA_365);
+  if (app.length) {
+    console.log("\nMẪU APP VÀ DASHBOARD (chỉ link và ghi chú, học bố cục rồi dựng bằng token 365)");
+    app.slice(0, TOI_DA_APP).forEach((m, i) => inMan(m, i));
+    con(app, TOI_DA_APP, "--du-an");
+  }
   console.log("\nMÀN THẬT CÙNG NGHIỆP VỤ (học cách làm, không chép giao diện)");
   if (!that.length) console.log("   Không có màn thật phù hợp.");
-  that.slice(0, TOI_DA_THAT).forEach((m, i) => console.log([`${i + 1}. ${m.sanPham}: ${m.ten} [${m.loaiTrang}]`, `Vì sao hợp: ${m.lyDoHop}`, `Học được: ${m.chucNang}`, `Cần tránh: ${m.canTranh}`, `Mở: ${m.url} (kiểm ${m.ngayKiem}) · ${m.giayPhep}`, `Ảnh: ${anhMau(m).join(" | ") || "không có trên máy này"}`].join("\n   ")));
+  that.slice(0, TOI_DA_THAT).forEach((m, i) => inMan(m, i, `Ảnh: ${anhMau(m).join(" | ") || "không có trên máy này"}`));
   con(that, TOI_DA_THAT);
   console.log("\nNGUỒN NGOÀI (chỉ tham chiếu; chép thì đổi sang token 365 và giữ dòng ghi công)");
   if (!existsSync(goc)) console.log(`   ! Chưa tải nguồn về máy: node ${fileURLToPath(new URL("nguon-ui/tai.mjs", GOC))}`);

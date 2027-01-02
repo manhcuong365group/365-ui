@@ -10,7 +10,7 @@ thi-cong | Chia việc, theo dõi thi công | chia việc, giao việc cho thợ
 thu-tien | Thu tiền, đặt cọc | thu tiền, đặt cọc, tiền cọc, thanh toán, công nợ, còn nợ, còn thiếu tiền, còn thiếu bao nhiêu tiền, xuất hóa đơn, trả tiền, tiền mặt, chuyển khoản | ChiTietPhieu FormPhieu HopThoai
 lich-su-khach | Lịch sử xe và khách | lịch sử sửa xe, lịch sử xe, lịch sử khách, khách cũ, khách quen, xe từng làm gì, từng sửa gì, từng mua gì, từng dán gì, trước đây làm gì, xe trước đây, khách ghé trước đây, xe đã làm gì, hồ sơ khách | LichSu ChiTietPhieu
 bao-hanh | Bảo hành | bảo hành, phiếu bảo hành, đổi trả hàng lỗi, đổi hàng lỗi | FormPhieu ChiTietPhieu LichSu
-ton-kho | Xem tồn kho | tồn kho, hàng tồn, còn hàng, còn trong kho, còn bao nhiêu trong kho, hàng còn bao nhiêu, còn đủ số lượng, hết hàng, hàng ở kho nào, thẻ kho, sắp hết hàng | TrangDanhSach BangDuLieu ChiTietPhieu
+ton-kho | Xem tồn kho | tồn kho, hàng tồn, còn hàng, còn trong kho, còn bao nhiêu trong kho, hàng còn bao nhiêu, còn đủ số lượng, nhập xuất tồn, hết hàng, hàng ở kho nào, thẻ kho, sắp hết hàng | TrangDanhSach BangDuLieu ChiTietPhieu
 seri | Tra số seri | seri, serial, imei, mã seri, mã trên hộp, hàng thật hay không | TrangDanhSach LichSu ChonTim
 chuyen-kho | Chuyển kho | chuyển kho, chuyển hàng, điều chuyển, giữa hai kho, sang kho khác, từ kho này sang, gửi hàng từ kho, chuyển sang chi nhánh, chuyển qua chi nhánh, chuyển cho chi nhánh | FormPhieu ChiTietPhieu CacBuoc
 kiem-ke | Kiểm kê | kiểm kê, đếm kho, đếm hàng, đếm lại hàng, đếm trong kho, lệch tồn, lệch sổ, chỉnh tồn | BangDuLieu FormPhieu TienDo
@@ -28,12 +28,14 @@ nghi-phep | Xin và duyệt nghỉ phép | nghỉ phép, xin nghỉ, đơn ngh�
 cham-cong | Chấm công, xếp ca | chấm công, xếp ca, chia ca, ca làm, đi trễ, đi muộn, giờ vào ra, ai đi làm, bảng công | BangDuLieu TrangDanhSach BoLoc
 ho-so-nhan-vien | Hồ sơ nhân viên | hồ sơ nhân viên, danh sách nhân viên, thông tin nhân viên, thông tin của nhân viên, giấy tờ nhân viên, sơ đồ tổ chức, nhân viên mới, hợp đồng lao động, cccd | TrangDanhSach ChiTietPhieu HangTab
 chi-phi | Duyệt chi phí, tạm ứng | chi phí, tạm ứng, ứng tiền, hoàn tiền công tác, đề nghị chi, duyệt chi, duyệt hóa đơn, tiền xăng | ChiTietPhieu BangDuLieu FormPhieu
+tong-quan | Xem tổng quan | tổng quan, dashboard, bảng điều khiển, màn quản trị, trang quản trị, màn hình chính, tình hình hôm nay, tình hình trong ngày, số liệu hôm nay | TrangTongQuan TheSoLieu
+kpi-nhan-vien | Đánh giá, KPI nhân viên | kpi nhân viên, kpi từng người, kpi thợ, hiệu suất nhân viên, năng suất thợ, đánh giá nhân viên, chấm điểm nhân viên, chấm điểm thợ, xếp loại nhân viên | TrangTongQuan TheSoLieu BangDuLieu
 doanh-thu | Xem doanh thu, KPI | doanh thu, doanh số, kpi, số bán, bán được bao nhiêu, bán được, báo cáo tháng, báo cáo ngày, báo cáo bán hàng, chỉ tiêu | TrangTongQuan TheSoLieu TienDo
 khach-moi | Chăm khách mới | khách mới, khách lần đầu, để lại số, chăm khách, chăm sóc khách, khách cần chăm sóc, khách tiềm năng, theo khách, gọi lại cho khách, gọi lại khách, lead | BangTheCrm TrangDanhSach ChiTietPhieu
 hop-thu | Trả lời tin khách | trả lời khách, tin nhắn khách, tin nhắn chưa đọc, hộp thư khách, chat với khách, khách nhắn, khách nhắn tin | TrangDanhSach LichSu
 loi-seo | Sửa lỗi SEO | lỗi seo, việc seo, sửa seo, điểm seo, web bị lỗi tiêu đề, lỗi tiêu đề, trang web lỗi, google báo lỗi, trang bị lỗi | TrangDanhSach NhanTrangThai BangDuLieu
 tu-khoa | Theo dõi từ khóa, lượt vào web | từ khóa, thứ hạng google, tụt hạng, lên hạng, lượt vào web, khách vào web, lượt truy cập, người truy cập | TrangTongQuan BangDuLieu SoLieuMay
-hang-viec | Theo dõi hàng việc | hàng việc, việc cần làm, việc tồn, việc của tôi, công việc đang chờ, danh sách công việc, việc đang chờ, phân loại việc, ai đang làm gì | BangTheCrm TrangDanhSach BoLoc
+hang-viec | Theo dõi hàng việc | hàng việc, việc cần làm, việc tồn, việc của tôi, công việc đang chờ, danh sách công việc, việc đang chờ, phân loại việc, ai đang làm gì, quản lý dự án, theo dõi dự án, tiến độ dự án | BangTheCrm TrangDanhSach BoLoc
 canh-bao | Cảnh báo hệ thống | cảnh báo máy chủ, cảnh báo hệ thống, hệ thống báo đỏ, hệ thống lỗi, hệ thống có lỗi, máy chủ lỗi, sự cố, web bị sập, lần chạy hỏng, thông báo lạ | KhungBao TrangDanhSach LichSu
 hoi-dap | Hỏi đáp cộng đồng | diễn đàn, hỏi chuyên gia, hỏi mọi người, đặt câu hỏi, câu trả lời hay, bài thảo luận, ai biết cách | TrangBaiViet HoiDap TrangTimKiem
 `;
