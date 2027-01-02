@@ -9,10 +9,11 @@ node bin/tim-mau.mjs "bảng" --loai bo-loc --cong-nghe html    # công nghệ: 
 ```
 Ở repo app đã cài gói từ 0.28.0: `node node_modules/@365/ui/bin/tim-mau.mjs "…"`. Phần Ý tưởng không nằm trong gói, muốn có thì chạy lệnh ở thư mục 365-ui.
 
-Nói việc người dùng làm, không nói hình thức: `node bin/tim-mau.mjs "tra số seri" --du-an "Kho"`. Kết quả xếp theo thứ tự: đã duyệt, bị từ chối (đừng lặp lại), mẫu 365, màn thật cùng nghiệp vụ, nguồn ngoài, ý tưởng.
+Nói việc người dùng làm, không nói hình thức: `node bin/tim-mau.mjs "tra số seri" --du-an "Kho"`. Kết quả xếp theo thứ tự: đã duyệt, bị từ chối (đừng lặp lại), mẫu 365, mẫu app và dashboard, màn thật cùng nghiệp vụ, nguồn ngoài, ý tưởng.
 
 - `nghiep-vu.mjs`: từ điển việc, cách người dùng nói, mẫu 365 dựng được việc đó. Tìm không ra thì thêm cách nói ở đây, kèm một câu trong `nghiep-vu.test.mjs`.
 - `mau-that.json`: màn thật của phần mềm khác. Mẫu mới phải đủ trường, nhất là `lyDoHop` và `canTranh`; đọc robots.txt và điều khoản trước khi chụp; nguồn chặn máy, cần đăng nhập hoặc trả phí thì ghi vào `link`.
+- Danh sách `app` trong `mau-that.json`: mẫu app và dashboard, chỉ link và ghi chú nên `anh` để rỗng. Mẫu của gsheets.vn là hàng bán có bản quyền: không chép mã, ảnh, logo. Cần nghề khác thì xem https://gsheets.vn/template/.
 - Ảnh và sổ duyệt (`so-duyet.json`) nằm ở `KHO_MAU_UI`, không đưa vào repo này vì repo công khai. Chỉ ghi đã duyệt khi có lời người duyệt, ngày, và ảnh hoặc link.
 
 Phần cuối "Ý TƯỞNG" là trang mẫu bên ngoài, tìm bằng `y-tuong.mjs`: "Lấy code được" thì chép được kèm dòng ghi công, "Chỉ xem ý tưởng, không chép" thì chỉ mở ảnh hoặc demo để học cách sắp xếp khối. Dòng `!` ở đầu nghĩa là thư mục 365-ui đang cũ, chạy lệnh `git pull` trong dòng đó.

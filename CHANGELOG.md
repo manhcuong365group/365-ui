@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.40.0 — nhóm "Mẫu app và dashboard", tìm màn tổng quan ngay trong kho
+- Không đổi component. Thêm nhóm "App và dashboard" (lệnh `tim-mau` và mục Mẫu thật của trang kho): 8 mẫu từ gsheets.vn, Tabler, Tremor, Shadcn Admin, TailAdmin. Chỉ link và ghi chú: ngày kiểm, giấy phép đọc tại nguồn, hợp dự án nào, học gì, tránh gì. Không lưu ảnh, không chép mã.
+- `tim-mau` nhận thêm hai việc: "Xem tổng quan" (tổng quan, dashboard, màn quản trị, màn hình chính…) và "Đánh giá, KPI nhân viên". "tổng quan cửa hàng sửa xe" trước đây ra phiếu tiếp nhận xe, nay ra Trang tổng quan của 365 và mẫu tiệm sửa xe. Bài kiểm có 23 câu theo nghiệp vụ.
+- Màn thật mới 02/01/2027: bảng điểm KPI từng nhân viên của Frappe HR.
+
 ## 0.39.1 — menu ba chấm không bị khuất trên điện thoại thấp
 - `RowActionsMenu`: khi cả trên và dưới nút đều không đủ chỗ, menu dời vào trong màn thay vì tràn ra ngoài (trước đây mục cuối bị khuất). Chiều cao tối đa tính theo phần màn nhìn thấy thật (`dvh`). Phím mũi tên cuộn tới mục đang chọn.
 

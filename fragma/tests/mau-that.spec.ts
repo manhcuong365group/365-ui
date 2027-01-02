@@ -65,6 +65,16 @@ test("mẫu thật: chỉ tải khi mở, tìm theo việc, lọc, hồ sơ dự
   await expect(the).toHaveCount(mau.filter((x) => x.taiSuDung && x.thietBi.includes("mobile")).length)
   await xoa.click()
 
+  await page.getByRole("button", { name: /^App và dashboard/ }).click()
+  await expect(the).toHaveCount(DL.app.length)
+  await expect(page.locator(".anhMau")).toHaveCount(0)
+  await page.getByLabel("Tìm theo việc").fill("tổng quan cửa hàng sửa xe")
+  await expect(the.first()).toContainText("sửa xe")
+  await xoa.click()
+  await page.getByLabel("Loại trang").selectOption("Khung quản trị")
+  await expect(the).toHaveCount(1)
+  await xoa.click()
+
   await page.getByRole("button", { name: /^Hồ sơ dự án/ }).click()
   await page.getByRole("button", { name: "Xem mẫu của Kho", exact: true }).click()
   await expect(the).toHaveCount(mau.filter((x) => x.duAn.includes("kho")).length)
@@ -89,7 +99,7 @@ test("mẫu thật: máy không có sổ và ảnh thì nói rõ, không vỡ kh
     await page.setViewportSize({ width, height: 900 })
     await page.goto("/?muc=mau-that")
     await expect(page.locator(".trongAnh").first()).toHaveText("Chưa có ảnh trên máy này")
-    for (const phan of ["Màn thật", "Hồ sơ dự án", "Luồng", "Đã duyệt", "Bị từ chối"]) {
+    for (const phan of ["Màn thật", "App và dashboard", "Hồ sơ dự án", "Luồng", "Đã duyệt", "Bị từ chối"]) {
       await page.getByRole("button", { name: new RegExp("^" + phan) }).click()
       const loi = await page.evaluate(() => [
         document.documentElement.scrollWidth - innerWidth,

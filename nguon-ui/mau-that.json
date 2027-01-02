@@ -1683,7 +1683,8 @@
    ],
    "loaiTrang": "Báo cáo",
    "nghiepVu": [
-    "doanh-thu"
+    "doanh-thu",
+    "tong-quan"
    ],
    "chucNang": "Mỗi ô một con số lớn, mũi tên so với kỳ trước, vượt ngưỡng thì ô đổi đỏ.",
    "thietBi": [
@@ -1741,7 +1742,8 @@
    "loaiTrang": "Báo cáo",
    "nghiepVu": [
     "doanh-thu",
-    "khach-moi"
+    "khach-moi",
+    "tong-quan"
    ],
    "chucNang": "Hàng số trên cùng, biểu đồ theo tháng và bảng cơ hội có nguy cơ bấm vào được.",
    "thietBi": [
@@ -2191,6 +2193,264 @@
    "anh": [
     "recaro-tim-dai-ly-1.webp"
    ]
+  },
+  {
+   "id": "frappehr-kpi",
+   "ten": "Bảng điểm KPI từng nhân viên, mở ra thấy điểm tính từ đâu",
+   "sanPham": "Frappe HR",
+   "duAn": [
+    "nhan-su",
+    "dieu-hanh",
+    "cua-hang"
+   ],
+   "loaiTrang": "Báo cáo",
+   "nghiepVu": [
+    "kpi-nhan-vien"
+   ],
+   "chucNang": "Mỗi người một dòng: điểm mục tiêu, tự chấm, người khác góp ý, điểm cuối. Mở một người thì thấy từng mục tiêu có trọng số, phần trăm đạt và điểm.",
+   "thietBi": [
+    "desktop"
+   ],
+   "mucTieu": "Quản lý so điểm cả nhóm rồi giải thích được điểm của từng người.",
+   "lyDoHop": "Chấm KPI nhân viên, thợ cần công khai cách tính, tránh cãi nhau về điểm.",
+   "canTranh": "Người chưa chấm hiện 0 điểm, dễ hiểu là làm kém; cần ghi Chưa chấm. Biểu đồ bốn cột mỗi người rối khi nhóm đông. Khung đỏ trong ảnh là chú thích của tài liệu.",
+   "url": "https://docs.frappe.io/hr/appraisal-overview-report",
+   "ngayKiem": "2027-01-02",
+   "giayPhep": "GPL-3.0, chỉ học cách làm, không chép mã",
+   "taiSuDung": false,
+   "anh": [
+    "frappehr-kpi-1.webp",
+    "frappehr-kpi-2.webp"
+   ]
+  }
+ ],
+ "app": [
+  {
+   "id": "gsheets-tiem-sua-xe",
+   "ten": "Tổng quan tiệm sửa xe: câu tóm tắt, bốn ô số, xe trong xưởng",
+   "sanPham": "gsheets.vn",
+   "duAn": [
+    "cua-hang"
+   ],
+   "loaiTrang": "Tổng quan",
+   "nghiepVu": [
+    "tong-quan",
+    "tiep-nhan-xe",
+    "thi-cong",
+    "thu-tien",
+    "doanh-thu"
+   ],
+   "chucNang": "Đầu trang một câu: trong xưởng mấy xe, mấy xe trễ hẹn, hôm nay thu bao nhiêu, kèm nút Tiếp nhận xe, Nhập hàng, Thu nợ. Dưới là bốn ô số có so kỳ trước, rồi danh sách xe lọc theo trạng thái.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Chủ tiệm mở máy là biết xe nào trễ và bấm được việc tiếp theo.",
+   "lyDoHop": "Cùng nghề với Cửa hàng: nhận xe, sửa, giao xe, thu tiền.",
+   "canTranh": "Hàng nút và chip bị cắt mép phải trên điện thoại; nút tròn che chữ của dòng cuối.",
+   "url": "https://gsheets.vn/template/webapp-quan-ly-tiem-sua-xe-v3-0/",
+   "ngayKiem": "2027-01-02",
+   "giayPhep": "Bản quyền gsheets.vn: chỉ dùng nội bộ cho người đã mua, cấm bán lại, chia sẻ công khai. Chỉ xem bố cục",
+   "taiSuDung": false,
+   "anh": []
+  },
+  {
+   "id": "gsheets-nhap-xuat-ton",
+   "ten": "Tổng quan kho: giá trị tồn, phiếu trong tháng, hàng cần nhập thêm",
+   "sanPham": "gsheets.vn",
+   "duAn": [
+    "kho",
+    "dat-hang"
+   ],
+   "loaiTrang": "Tổng quan",
+   "nghiepVu": [
+    "tong-quan",
+    "ton-kho",
+    "nhap-hang",
+    "chuyen-kho"
+   ],
+   "chucNang": "Câu tóm tắt tháng kèm nút Phiếu nhập, Phiếu xuất, Phiếu chuyển. Ô giá trị tồn to nhất, ô Cần nhập thêm có dấu đỏ, rồi biểu đồ nhập và xuất sáu tháng.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Thủ kho biết còn bao nhiêu hàng và món nào phải đặt thêm.",
+   "lyDoHop": "Kho 365 cũng có nhập, xuất, chuyển giữa các chi nhánh.",
+   "canTranh": "Doanh thu, lãi gộp nằm chung màn với thủ kho; phải ẩn theo quyền. Bảng trong phiếu bị cắt cột trên điện thoại.",
+   "url": "https://gsheets.vn/template/webapp-quan-ly-nhap-xuat-ton-kho-v2-0/",
+   "ngayKiem": "2027-01-02",
+   "giayPhep": "Bản quyền gsheets.vn: chỉ dùng nội bộ cho người đã mua, cấm bán lại, chia sẻ công khai. Chỉ xem bố cục",
+   "taiSuDung": false,
+   "anh": []
+  },
+  {
+   "id": "gsheets-kpi",
+   "ten": "Tổng quan KPI: điểm trung bình, phiếu chờ duyệt, xếp loại",
+   "sanPham": "gsheets.vn",
+   "duAn": [
+    "nhan-su",
+    "dieu-hanh"
+   ],
+   "loaiTrang": "Tổng quan",
+   "nghiepVu": [
+    "tong-quan",
+    "kpi-nhan-vien"
+   ],
+   "chucNang": "Câu tóm tắt: mấy phiếu chờ duyệt, mấy phiếu chưa gửi. Ô số theo tháng: điểm trung bình so tháng trước, tiến độ đánh giá, phòng dẫn đầu. Nhân viên có trang Mục tiêu của tôi riêng.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Quản lý biết kỳ đánh giá còn kẹt ở ai; nhân viên biết mình đang được bao nhiêu điểm.",
+   "lyDoHop": "Nhân sự và Điều hành chấm KPI theo tháng, có tự chấm rồi quản lý chấm lại.",
+   "canTranh": "Năm ô số năm màu nền chuyển sắc, nhìn rối; 365 dùng nền trắng, chỉ tô màu khi có việc cần chú ý.",
+   "url": "https://gsheets.vn/template/webapp-quan-ly-kpi-danh-gia-hieu-suat-v1-0/",
+   "ngayKiem": "2027-01-02",
+   "giayPhep": "Bản quyền gsheets.vn: chỉ dùng nội bộ cho người đã mua, cấm bán lại, chia sẻ công khai. Chỉ xem bố cục",
+   "taiSuDung": false,
+   "anh": []
+  },
+  {
+   "id": "gsheets-du-an",
+   "ten": "Dự án và việc của tôi: quá hạn, 7 ngày tới, sau đó",
+   "sanPham": "gsheets.vn",
+   "duAn": [
+    "it-control",
+    "dieu-hanh"
+   ],
+   "loaiTrang": "Tổng quan",
+   "nghiepVu": [
+    "tong-quan",
+    "hang-viec"
+   ],
+   "chucNang": "Việc của tôi chia ba nhóm theo hạn, việc trễ có nhãn đỏ ghi số ngày. Trang dự án có tiến độ, việc quá hạn, các giai đoạn và bảng cột; việc chờ duyệt có nút duyệt lần lượt.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Mở ra là biết việc nào trễ, việc nào đang chờ mình duyệt.",
+   "lyDoHop": "IT Control theo dõi nhiều việc của nhiều người, hay kẹt ở bước chờ duyệt.",
+   "canTranh": "Ảnh trang trí ở menu trái và dải màu đầu trang chiếm chỗ, không dùng ở hệ nội bộ.",
+   "url": "https://gsheets.vn/template/webapp-quan-ly-du-an-cong-viec-v6-0/",
+   "ngayKiem": "2027-01-02",
+   "giayPhep": "Bản quyền gsheets.vn: chỉ dùng nội bộ cho người đã mua, cấm bán lại, chia sẻ công khai. Chỉ xem bố cục",
+   "taiSuDung": false,
+   "anh": []
+  },
+  {
+   "id": "tabler-dashboard",
+   "ten": "Trang tổng quan nhiều kiểu ô số và biểu đồ nhỏ",
+   "sanPham": "Tabler",
+   "duAn": [
+    "cua-hang",
+    "kho",
+    "dieu-hanh",
+    "crm"
+   ],
+   "loaiTrang": "Tổng quan",
+   "nghiepVu": [
+    "tong-quan",
+    "doanh-thu"
+   ],
+   "chucNang": "Ô số kèm đường xu hướng, thanh tiến độ, chọn kỳ ngay trong ô; nút tạo báo cáo ở góc phải đầu trang.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Chọn kiểu ô số hợp với từng loại số liệu.",
+   "lyDoHop": "HTML và Bootstrap, đọc cấu trúc rồi viết lại được cho trang Blade.",
+   "canTranh": "Hình minh hoạ chào mừng, ô mạng xã hội, bản đồ: bỏ. Một màn có quá nhiều biểu đồ nhỏ, chọn tối đa năm ô.",
+   "url": "https://preview.tabler.io/",
+   "ngayKiem": "2027-01-02",
+   "giayPhep": "MIT, Copyright (c) 2018-2026 The Tabler Authors (kho tabler/tabler); dùng mã thì giữ dòng ghi công",
+   "taiSuDung": true,
+   "anh": []
+  },
+  {
+   "id": "tremor-kpi",
+   "ten": "Bộ thẻ KPI và khối biểu đồ cho dashboard",
+   "sanPham": "Tremor",
+   "duAn": [
+    "dieu-hanh",
+    "nhan-su",
+    "seo-365",
+    "cua-hang"
+   ],
+   "loaiTrang": "Khối số liệu",
+   "nghiepVu": [
+    "tong-quan",
+    "doanh-thu",
+    "kpi-nhan-vien"
+   ],
+   "chucNang": "Nhiều kiểu thẻ KPI: số lớn cạnh phần trăm đổi, thẻ có thanh đạt chỉ tiêu, thẻ có đường nhỏ. Mỗi kiểu có nút xem trước và xem mã.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "So các cách trình bày một con số trước khi chọn.",
+   "lyDoHop": "Ít màu, chữ rõ, gần với thẻ số liệu của 365.",
+   "canTranh": "Kho mã của bộ khối không cập nhật từ 01/2025, quá 12 tháng: chỉ xem cách trình bày, không lấy mã. Mỗi màn chỉ dùng một kiểu thẻ.",
+   "url": "https://blocks.tremor.so/blocks/kpi-cards",
+   "ngayKiem": "2027-01-02",
+   "giayPhep": "Khối mẫu: MIT, Copyright (c) Tremor Labs, Inc. Thư viện tremorlabs/tremor: Apache-2.0",
+   "taiSuDung": false,
+   "anh": []
+  },
+  {
+   "id": "shadcn-admin",
+   "ten": "Khung quản trị: menu trái, tổng quan, bảng việc có lọc",
+   "sanPham": "Shadcn Admin",
+   "duAn": [
+    "it-control",
+    "dieu-hanh",
+    "crm"
+   ],
+   "loaiTrang": "Khung quản trị",
+   "nghiepVu": [
+    "tong-quan",
+    "hang-viec"
+   ],
+   "chucNang": "Menu trái gom nhóm và thu gọn được, tìm nhanh bằng Ctrl K. Tổng quan có bốn ô số, một biểu đồ, một danh sách mới nhất. Trang Tasks có lọc trạng thái, chọn cột, chọn nhiều dòng.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Dựng khung phần mềm nội bộ mới mà không phải nghĩ lại bố cục.",
+   "lyDoHop": "Cùng kiểu React và Tailwind với hệ nội bộ 365, bố cục thoáng, ít màu.",
+   "canTranh": "Hai tầng menu (trái và trên) trùng nhau; tab bị khoá vẫn hiện. 365 dùng khung có sẵn trong gói, không cài bộ này.",
+   "url": "https://shadcn-admin.netlify.app/",
+   "ngayKiem": "2027-01-02",
+   "giayPhep": "MIT, Copyright (c) 2024 Sat Naing (kho satnaing/shadcn-admin); dùng mã thì giữ dòng ghi công",
+   "taiSuDung": true,
+   "anh": []
+  },
+  {
+   "id": "tailadmin",
+   "ten": "Tổng quan bán hàng có đồng hồ chỉ tiêu tháng",
+   "sanPham": "TailAdmin",
+   "duAn": [
+    "cua-hang",
+    "dat-hang",
+    "dieu-hanh"
+   ],
+   "loaiTrang": "Tổng quan",
+   "nghiepVu": [
+    "tong-quan",
+    "doanh-thu"
+   ],
+   "chucNang": "Ô số có nhãn tăng giảm, đồng hồ phần trăm đạt chỉ tiêu tháng kèm mục tiêu, doanh thu, hôm nay; biểu đồ đổi theo tháng, quý, năm.",
+   "thietBi": [
+    "desktop",
+    "mobile"
+   ],
+   "mucTieu": "Biết tháng này đã đạt bao nhiêu phần chỉ tiêu.",
+   "lyDoHop": "Cửa hàng và Điều hành theo chỉ tiêu doanh thu tháng.",
+   "canTranh": "Bảng đơn hàng trên điện thoại bị chữ dính nhau. Bản đồ, cờ nước: bỏ. Các dashboard khác thuộc bản trả tiền, không lấy mã.",
+   "url": "https://free-react-demo.tailadmin.com/",
+   "ngayKiem": "2027-01-02",
+   "giayPhep": "Bản miễn phí: MIT, Copyright (c) 2023 TailAdmin. Bản Pro: giấy phép trả tiền, chỉ xem",
+   "taiSuDung": true,
+   "anh": []
   }
  ],
  "luong": [
